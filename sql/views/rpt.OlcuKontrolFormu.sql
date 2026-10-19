@@ -1,0 +1,38 @@
+-- rpt.OlcuKontrolFormu: Olcu Kontrol Formu basligi ([@HS_MSRMNTCONTFORM]), raporun ipucu (tooltip) kartinda.
+-- Kodlu alanlar rpt.KodMetin ile metne cevrilir; karsiligi yoksa kod gosterilir.
+CREATE OR ALTER VIEW rpt.OlcuKontrolFormu
+AS
+SELECT
+      F.DocEntry                                              AS FormNo
+    , F.U_ItemCode                                            AS Kalem
+    , F.U_ItemName                                            AS KalemAdi
+    , COALESCE(NULLIF(F.U_Batch, N''), F.U_DistNum)           AS Parti
+    , F.U_Doctype                                             AS BelgeTuru
+    , F.U_DocEntry                                            AS BelgeNo
+    , CAST(F.U_DocDate AS DATE)                               AS DuzenlemeTarihi
+    , COALESCE(KS.Metin, F.U_Status)                          AS Durum
+    , COALESCE(KG.Metin, F.U_Entrance)                        AS GirisTuru
+    , COALESCE(KA.Metin, F.U_Accept)                          AS Karar
+    , COALESCE(KN.Metin, F.U_AcpReason)                       AS KararNedeni
+    , F.U_Onay                                                AS Onay
+    , F.U_KntSeviye                                           AS KontrolSeviye
+    , F.U_KNS                                                 AS KNS
+    , F.U_Numune                                              AS NumuneSayisi
+    , CAST(F.U_AcceptQt  AS FLOAT)                            AS KabulSayisi
+    , CAST(F.U_Refuse    AS FLOAT)                            AS RedSayisi
+    , CAST(F.U_AcpValue  AS FLOAT)                            AS KabulMiktari
+    , CAST(F.U_Repaired  AS FLOAT)                            AS TamirMiktari
+    , CAST(F.U_Rejection AS FLOAT)                            AS HataMiktari
+    , LTRIM(RTRIM(ISNULL(E.firstName, N'') + N' ' + ISNULL(E.lastName, N''))) AS Olusturan
+    , F.U_UretmSefi                                           AS UretimSefi
+    , COALESCE(NULLIF(F.U_TslmEdnAd, N''), F.U_TslmEdn)       AS TeslimEden
+    , F.U_SupplyName                                          AS Tedarikci
+    , CAST(F.U_Comment AS NVARCHAR(1000))                     AS Aciklama
+FROM [@HS_MSRMNTCONTFORM] F
+LEFT JOIN OHEM E ON E.empID = TRY_CAST(F.U_Owner AS INT)
+LEFT JOIN rpt.KodMetin KS ON KS.Alan = N'U_Status'    AND KS.Kod = F.U_Status    COLLATE DATABASE_DEFAULT
+LEFT JOIN rpt.KodMetin KG ON KG.Alan = N'U_Entrance'  AND KG.Kod = F.U_Entrance  COLLATE DATABASE_DEFAULT
+LEFT JOIN rpt.KodMetin KA ON KA.Alan = N'U_Accept'    AND KA.Kod = F.U_Accept    COLLATE DATABASE_DEFAULT
+LEFT JOIN rpt.KodMetin KN ON KN.Alan = N'U_AcpReason' AND KN.Kod = F.U_AcpReason COLLATE DATABASE_DEFAULT
+WHERE ISNULL(F.Canceled, 'N') <> 'Y';
+GO
