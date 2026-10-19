@@ -1366,7 +1366,9 @@ table UretimZinciri
 				    // pPartiler slicer'a coklu secimle baglaninca liste gelir; '|' ile birlestirilir.
 				    Partiler = if Value.Is(pPartiler, type list) then Text.Combine(List.Transform(pPartiler, Text.From), "|") else pPartiler,
 				    Esc = (t as text) as text => Text.Replace(t, "'", "''"),
-				    Sorgu = "SELECT * FROM rpt.fn_PartiZinciri(N'" & Esc(pKalem) & "', N'" & Esc(Partiler) & "')",
+				    // Kalem slicer'i "KOD | AD" gosterir; fonksiyona sadece KOD gider.
+				    KalemKodu = Text.Trim(if Text.Contains(pKalem, " | ") then Text.BeforeDelimiter(pKalem, " | ") else pKalem),
+				    Sorgu = "SELECT * FROM rpt.fn_PartiZinciri(N'" & Esc(KalemKodu) & "', N'" & Esc(Partiler) & "')",
 				    Kaynak = Sql.Database(SqlServer, SqlDatabase, [Query = Sorgu])
 				in
 				    Kaynak

@@ -4,5 +4,12 @@
   "displayName": "Parti Zinciri",
   "displayOption": "FitToPage",
   "height": 1080,
-  "width": 1920
+  "width": 1920,
+  "visualInteractions": [
+    {
+      "source": "slicerParti",
+      "target": "slicerKalem",
+      "type": "NoFilter"
+    }
+  ]
 }

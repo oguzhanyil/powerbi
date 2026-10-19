@@ -15,6 +15,14 @@ table PartiListesi
 
 		annotation SummarizationSetBy = User
 
+	column KalemKodu
+		dataType: string
+		lineageTag: 92cfd418-1065-46cb-a090-c0f809324b28
+		summarizeBy: none
+		sourceColumn: KalemKodu
+
+		annotation SummarizationSetBy = User
+
 	column KalemAdi
 		dataType: string
 		lineageTag: 349d82c8-972d-48e3-9340-ccac0815c5f2
@@ -49,7 +57,7 @@ table PartiListesi
 		mode: import
 		source =
 				let
-				    Kaynak = Sql.Database(SqlServer, SqlDatabase, [Query = "SELECT ItemCode AS Kalem, ItemName AS KalemAdi, DistNumber AS Parti, Tip FROM rpt.UretimParti WHERE Tip <> N'H'"])
+				    Kaynak = Sql.Database(SqlServer, SqlDatabase, [Query = "SELECT ItemCode + N' | ' + ISNULL(ItemName, N'') AS Kalem, ItemCode AS KalemKodu, ItemName AS KalemAdi, DistNumber AS Parti, Tip FROM rpt.UretimParti WHERE Tip <> N'H'"])
 				in
 				    Kaynak
 
