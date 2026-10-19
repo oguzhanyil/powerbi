@@ -5,12 +5,11 @@
   "displayOption": "FitToPage",
   "height": 600,
   "width": 960,
-  "type": "Tooltip",
   "pageBinding": {
     "name": "OlcuKontrolIpucuBaglanti",
-    "type": "Tooltip"
+    "type": "Tooltip",
+    "parameters": []
   },
-  "visibility": "HiddenInViewMode",
   "objects": {
     "background": [
       {
@@ -36,5 +35,7 @@
         }
       }
     ]
-  }
+  },
+  "visibility": "HiddenInViewMode",
+  "type": "Tooltip"
 }
