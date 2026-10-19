@@ -68,7 +68,8 @@ function Add-Measure($n, $expr, $fmt = $null, [switch]$Hidden) {
 
 # ---------------- PartiListesi (Import): slicer kaynagi ----------------
 $pl = "table $TL`n`tlineageTag: $(G)`n`n"
-$pl += Add-Col 'Kalem' 'string' -ParamBound
+$pl += Add-Col 'Kalem' 'string' -ParamBound      # "KOD | AD": slicer'da kod ya da adla aranabilsin
+$pl += Add-Col 'KalemKodu' 'string'
 $pl += Add-Col 'KalemAdi' 'string'
 $pl += Add-Col 'Parti' 'string' -ParamBound
 $pl += Add-Col 'Tip' 'string'
@@ -77,7 +78,7 @@ $pl += @"
 		mode: import
 		source =
 				let
-				    Kaynak = Sql.Database(SqlServer, SqlDatabase, [Query = "SELECT ItemCode AS Kalem, ItemName AS KalemAdi, DistNumber AS Parti, Tip FROM rpt.UretimParti WHERE Tip <> N'H'"])
+				    Kaynak = Sql.Database(SqlServer, SqlDatabase, [Query = "SELECT ItemCode + N' | ' + ISNULL(ItemName, N'') AS Kalem, ItemCode AS KalemKodu, ItemName AS KalemAdi, DistNumber AS Parti, Tip FROM rpt.UretimParti WHERE Tip <> N'H'"])
 				in
 				    Kaynak
 
@@ -128,7 +129,9 @@ $z += @"
 				    // pPartiler slicer'a coklu secimle baglaninca liste gelir; '|' ile birlestirilir.
 				    Partiler = if Value.Is(pPartiler, type list) then Text.Combine(List.Transform(pPartiler, Text.From), "|") else pPartiler,
 				    Esc = (t as text) as text => Text.Replace(t, "'", "''"),
-				    Sorgu = "SELECT * FROM rpt.fn_PartiZinciri(N'" & Esc(pKalem) & "', N'" & Esc(Partiler) & "')",
+				    // Kalem slicer'i "KOD | AD" gosterir; fonksiyona sadece KOD gider.
+				    KalemKodu = Text.Trim(if Text.Contains(pKalem, " | ") then Text.BeforeDelimiter(pKalem, " | ") else pKalem),
+				    Sorgu = "SELECT * FROM rpt.fn_PartiZinciri(N'" & Esc(KalemKodu) & "', N'" & Esc(Partiler) & "')",
 				    Kaynak = Sql.Database(SqlServer, SqlDatabase, [Query = Sorgu])
 				in
 				    Kaynak
@@ -167,7 +170,12 @@ function Slicer($name, $col, $x, $w, $mode, [switch]$Single) {
         visual = [ordered]@{
             visualType = 'slicer'
             query = @{ queryState = @{ Values = @{ projections = @( (Proj (ColF $TL $col) $TL $col) ) } } }
-            objects = @{ data = @( @{ properties = $data } ); selection = @{ properties = $sel } }
+            # Her nesne karti bir DIZI olmali ({properties} listesi); aksi halde Desktop ayari yok sayar.
+            objects = @{
+                data      = @( @{ properties = $data } )
+                selection = @( @{ properties = $sel } )
+                general   = @( @{ properties = @{ selfFilterEnabled = (Lit 'true') } } )   # arama kutusu
+            }
             drillFilterOtherVisuals = $true
         }
     }
@@ -188,6 +196,10 @@ $matrix = [ordered]@{
 W (Join-Path $vis 'slicerKalem\visual.json')  ((Slicer 'slicerKalem' 'Kalem' 20 500 'Dropdown' -Single) | ConvertTo-Json -Depth 30)
 W (Join-Path $vis 'slicerParti\visual.json')  ((Slicer 'slicerParti' 'Parti' 540 500 'Dropdown' -Single) | ConvertTo-Json -Depth 30)
 W (Join-Path $vis 'matrixZincir\visual.json') ($matrix | ConvertTo-Json -Depth 30)
-$pj = [IO.File]::ReadAllText((Join-Path $page 'page.json'), $utf8) -replace '"displayName": "[^"]*"', ('"displayName": "' + 'Parti Zinciri' + '"')
-W (Join-Path $page 'page.json') $pj
+$pg = [IO.File]::ReadAllText((Join-Path $page 'page.json'), $utf8) | ConvertFrom-Json
+$pg.displayName = 'Parti Zinciri'
+# Parti secimi Kalem listesini daraltmasin (yoksa kalem degistirilemez); Kalem -> Parti filtresi kalir.
+$pg | Add-Member -Force -NotePropertyName visualInteractions -NotePropertyValue @(
+    [ordered]@{ source = 'slicerParti'; target = 'slicerKalem'; type = 'NoFilter' })
+W (Join-Path $page 'page.json') ($pg | ConvertTo-Json -Depth 10)
 "ok: $T ($MaxLvl seviye), $TL, 3 gorsel"
