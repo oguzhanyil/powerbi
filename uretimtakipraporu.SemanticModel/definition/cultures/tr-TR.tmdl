@@ -674,6 +674,16 @@ cultureInfo tr-TR
 			            },
 			            "Weight": 0.9
 			          }
+			        },
+			        {
+			          "K/R": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },
@@ -709,6 +719,121 @@ cultureInfo tr-TR
 			      "Terms": [
 			        {
 			          "K/R 3": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "K/R": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "olcuform.f_onay": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OlcuForm",
+			          "ConceptualProperty": "F_Onay"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Onay": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "olcuform.f_kabulmiktari": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OlcuForm",
+			          "ConceptualProperty": "F_KabulMiktari"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Kabul Miktarı": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "olcuform.f_tamirmiktari": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OlcuForm",
+			          "ConceptualProperty": "F_TamirMiktari"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tamir": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "olcuform.f_hatamiktari": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OlcuForm",
+			          "ConceptualProperty": "F_HataMiktari"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Hata Miktarı": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "olcuform.f_aciklama": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OlcuForm",
+			          "ConceptualProperty": "F_Aciklama"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Açıklama": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",

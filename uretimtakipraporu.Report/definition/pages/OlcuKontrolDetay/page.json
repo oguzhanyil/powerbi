@@ -5,7 +5,47 @@
   "displayOption": "FitToPage",
   "height": 1080,
   "width": 1920,
-  "visibility": "HiddenInViewMode",
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "7b29d9fda3e3b4e74dab",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "UretimZinciri"
+              }
+            },
+            "Property": "Lvl1"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "1aa4ceee85e87b50d124",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "a077adb4dfdad3dafcf7",
+        "boundFilter": "7b29d9fda3e3b4e74dab",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "UretimZinciri"
+              }
+            },
+            "Property": "Lvl1"
+          }
+        }
+      }
+    ]
+  },
   "objects": {
     "background": [
       {
@@ -31,5 +71,6 @@
         }
       }
     ]
-  }
+  },
+  "visibility": "HiddenInViewMode"
 }
