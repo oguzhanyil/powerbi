@@ -1,0 +1,44 @@
+table PartiListesi
+	lineageTag: 445f2e8c-6dc2-42b5-8a8f-87a6e624d479
+
+	column Kalem
+		dataType: string
+		lineageTag: d70817ed-d6b0-49aa-b436-f48c3e45e72e
+		summarizeBy: none
+		sourceColumn: Kalem
+
+		annotation SummarizationSetBy = User
+
+	column KalemAdi
+		dataType: string
+		lineageTag: 548bb642-9735-4f73-a4be-872fa7899f7a
+		summarizeBy: none
+		sourceColumn: KalemAdi
+
+		annotation SummarizationSetBy = User
+
+	column Parti
+		dataType: string
+		lineageTag: 5519b2f7-1ffe-41d6-8cab-b969c436a581
+		summarizeBy: none
+		sourceColumn: Parti
+
+		annotation SummarizationSetBy = User
+
+	column Tip
+		dataType: string
+		lineageTag: 4e8b01e4-ea71-4ea6-8d79-911310ebb5da
+		summarizeBy: none
+		sourceColumn: Tip
+
+		annotation SummarizationSetBy = User
+
+	partition PartiListesi = m
+		mode: import
+		source =
+				let
+				    Kaynak = Sql.Database(SqlServer, SqlDatabase, [Query = "SELECT ItemCode AS Kalem, ItemName AS KalemAdi, DistNumber AS Parti, Tip FROM rpt.UretimParti WHERE Tip <> N'H'"])
+				in
+				    Kaynak
+
+	annotation PBI_ResultType = Table

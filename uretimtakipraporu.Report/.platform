@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "uretimtakipraporu"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "fc692899-fa70-48af-af0f-73a5cb497a29"
+  }
+}

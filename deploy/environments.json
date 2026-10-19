@@ -1,0 +1,14 @@
+{
+  "PAV-CANLI": {
+    "server": "SAP-SERVER",
+    "database": "PAV-CANLI",
+    "user": "sa",
+    "production": true
+  },
+  "Test_Berrmak": {
+    "server": "HITSOFTDEVSQL",
+    "database": "Test_Berrmak",
+    "user": "sa",
+    "production": false
+  }
+}

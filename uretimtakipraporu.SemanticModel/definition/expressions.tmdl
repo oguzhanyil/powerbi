@@ -1,0 +1,19 @@
+expression SqlServer = "SAP-SERVER" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 8c91a96e-08b7-4199-b17c-f045a76d4bac
+
+	annotation PBI_ResultType = Text
+
+expression SqlDatabase = "PAV-CANLI" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 4d9fa57d-f4a3-46dd-a1c2-3632f52f51b1
+
+	annotation PBI_ResultType = Text
+
+expression pKalem = "YM.95.005" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 6ed16af3-0b62-4e00-871a-3efe3aad20a0
+
+	annotation PBI_ResultType = Text
+
+expression pPartiler = "__TUMU__" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 55eb858f-ffcb-4b90-a9ea-27be632632ec
+
+	annotation PBI_ResultType = Text

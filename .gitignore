@@ -1,0 +1,6 @@
+# Power BI yerel/cache dosyalari
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+*.pbix
+# Deploy loglari
+*.log

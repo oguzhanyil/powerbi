@@ -1,0 +1,24 @@
+-- rpt.UretimParti: zincirde gorunen her parti (dugum) icin tek satir ozellik tablosu.
+-- Tip: H = hic uretilmemis (hammadde), M = uretilmis ama baska uretime girmemis, YM = uretilmis ve tuketilmis.
+-- Koken* alanlari sadece H partiler icin dolu (ilk stok giris hareketi: satin alma faturasi / mal girisi vb.).
+-- rpt.UretimKenar_Yenile tarafindan tazelenir.
+IF OBJECT_ID('rpt.UretimParti','U') IS NULL
+BEGIN
+    CREATE TABLE rpt.UretimParti (
+          ItemCode          NVARCHAR(50)    NOT NULL
+        , DistNumber        NVARCHAR(36)    NOT NULL
+        , ItemName          NVARCHAR(200)   NULL
+        , TakipTipi         VARCHAR(1)      NULL
+        , Tip               NVARCHAR(2)     NOT NULL
+        , TuketilenMiktar   NUMERIC(38,6)   NULL
+        , UretilenMiktar    NUMERIC(38,6)   NULL
+        , UretenOwor        NVARCHAR(200)   NULL     -- partiyi ureten OWOR DocNum'lari (birden fazlaysa virgullu)
+        , Etiket            NVARCHAR(320)   NOT NULL -- Matrix'te gorunen metin: ItemCode::DistNumber (OWOR n)
+        , KokenBelgeTuru    NVARCHAR(60)    NULL
+        , KokenBelgeNo      INT             NULL
+        , KokenTedarikci    NVARCHAR(100)   NULL
+        , KokenTarih        DATE            NULL
+        , CONSTRAINT PK_rpt_UretimParti PRIMARY KEY CLUSTERED (ItemCode, DistNumber)
+    );
+END
+GO

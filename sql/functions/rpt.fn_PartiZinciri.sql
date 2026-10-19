@@ -1,0 +1,375 @@
+-- rpt.fn_PartiZinciri
+-- Secilen kalemin (ve istenirse belirli partilerinin) uretim zincirini GERIYE dogru (urunden
+-- hammaddeye) kurar. Power BI DirectQuery'den slicer secimine bagli parametrelerle cagrilir:
+--     SELECT * FROM rpt.fn_PartiZinciri(N'YM.95.005', N'YM.95.005.26047|YM.95.005.26048')
+--     @Partiler: '|' ile ayrilmis DistNumber listesi; NULL, '' veya '__TUMU__' = kalemin en yeni 10 partisi.
+--
+-- Tekrar kurali: bir parti, ayni secilen parti (Lvl1) altinda birden fazla yerde gecerse HER yerde
+-- gosterilir; ama alt agaci sadece ILK gectigi yerde acilir, sonrakiler etiketin sonunda isaretlenir
+-- (Tekrar = 1). Tam acilim PAV-CANLI'de parti basina milyarlarca satira cikiyordu (bkz. docs).
+--
+-- Cikti: agacin her YAPRAGI icin bir satir; Lvl1..Lvl20 yapragin yolu (Lvl1 = secilen parti), *Lvl<k>
+-- kolonlari o yoldaki k. dugumun ozellikleri (Power BI'da ISINSCOPE olculeri bunlari okur).
+-- Kaynak tablolar: rpt.UretimKenar, rpt.UretimParti (rpt.UretimKenar_Yenile ile tazelenir).
+CREATE OR ALTER FUNCTION rpt.fn_PartiZinciri (@ItemCode NVARCHAR(50), @Partiler NVARCHAR(MAX))
+RETURNS @R TABLE (
+          SatirID INT NOT NULL PRIMARY KEY
+        , SecilenItemCode NVARCHAR(50) NULL
+        , SecilenDistNumber NVARCHAR(36) NULL
+        , Derinlik INT NOT NULL
+        , Tekrar BIT NOT NULL
+        , KesildiMi BIT NOT NULL
+        , KokenBelgeTuru NVARCHAR(60) NULL
+        , KokenBelgeNo INT NULL
+        , KokenTedarikci NVARCHAR(100) NULL
+        , KokenTarih DATE NULL
+        , Lvl1 NVARCHAR(330) NULL
+        , Lvl2 NVARCHAR(330) NULL
+        , Lvl3 NVARCHAR(330) NULL
+        , Lvl4 NVARCHAR(330) NULL
+        , Lvl5 NVARCHAR(330) NULL
+        , Lvl6 NVARCHAR(330) NULL
+        , Lvl7 NVARCHAR(330) NULL
+        , Lvl8 NVARCHAR(330) NULL
+        , Lvl9 NVARCHAR(330) NULL
+        , Lvl10 NVARCHAR(330) NULL
+        , Lvl11 NVARCHAR(330) NULL
+        , Lvl12 NVARCHAR(330) NULL
+        , Lvl13 NVARCHAR(330) NULL
+        , Lvl14 NVARCHAR(330) NULL
+        , Lvl15 NVARCHAR(330) NULL
+        , Lvl16 NVARCHAR(330) NULL
+        , Lvl17 NVARCHAR(330) NULL
+        , Lvl18 NVARCHAR(330) NULL
+        , Lvl19 NVARCHAR(330) NULL
+        , Lvl20 NVARCHAR(330) NULL
+        , KalemAdiLvl1 NVARCHAR(200) NULL
+        , KalemAdiLvl2 NVARCHAR(200) NULL
+        , KalemAdiLvl3 NVARCHAR(200) NULL
+        , KalemAdiLvl4 NVARCHAR(200) NULL
+        , KalemAdiLvl5 NVARCHAR(200) NULL
+        , KalemAdiLvl6 NVARCHAR(200) NULL
+        , KalemAdiLvl7 NVARCHAR(200) NULL
+        , KalemAdiLvl8 NVARCHAR(200) NULL
+        , KalemAdiLvl9 NVARCHAR(200) NULL
+        , KalemAdiLvl10 NVARCHAR(200) NULL
+        , KalemAdiLvl11 NVARCHAR(200) NULL
+        , KalemAdiLvl12 NVARCHAR(200) NULL
+        , KalemAdiLvl13 NVARCHAR(200) NULL
+        , KalemAdiLvl14 NVARCHAR(200) NULL
+        , KalemAdiLvl15 NVARCHAR(200) NULL
+        , KalemAdiLvl16 NVARCHAR(200) NULL
+        , KalemAdiLvl17 NVARCHAR(200) NULL
+        , KalemAdiLvl18 NVARCHAR(200) NULL
+        , KalemAdiLvl19 NVARCHAR(200) NULL
+        , KalemAdiLvl20 NVARCHAR(200) NULL
+        , UretimNoLvl1 NVARCHAR(200) NULL
+        , UretimNoLvl2 NVARCHAR(200) NULL
+        , UretimNoLvl3 NVARCHAR(200) NULL
+        , UretimNoLvl4 NVARCHAR(200) NULL
+        , UretimNoLvl5 NVARCHAR(200) NULL
+        , UretimNoLvl6 NVARCHAR(200) NULL
+        , UretimNoLvl7 NVARCHAR(200) NULL
+        , UretimNoLvl8 NVARCHAR(200) NULL
+        , UretimNoLvl9 NVARCHAR(200) NULL
+        , UretimNoLvl10 NVARCHAR(200) NULL
+        , UretimNoLvl11 NVARCHAR(200) NULL
+        , UretimNoLvl12 NVARCHAR(200) NULL
+        , UretimNoLvl13 NVARCHAR(200) NULL
+        , UretimNoLvl14 NVARCHAR(200) NULL
+        , UretimNoLvl15 NVARCHAR(200) NULL
+        , UretimNoLvl16 NVARCHAR(200) NULL
+        , UretimNoLvl17 NVARCHAR(200) NULL
+        , UretimNoLvl18 NVARCHAR(200) NULL
+        , UretimNoLvl19 NVARCHAR(200) NULL
+        , UretimNoLvl20 NVARCHAR(200) NULL
+        , TipLvl1 NVARCHAR(2) NULL
+        , TipLvl2 NVARCHAR(2) NULL
+        , TipLvl3 NVARCHAR(2) NULL
+        , TipLvl4 NVARCHAR(2) NULL
+        , TipLvl5 NVARCHAR(2) NULL
+        , TipLvl6 NVARCHAR(2) NULL
+        , TipLvl7 NVARCHAR(2) NULL
+        , TipLvl8 NVARCHAR(2) NULL
+        , TipLvl9 NVARCHAR(2) NULL
+        , TipLvl10 NVARCHAR(2) NULL
+        , TipLvl11 NVARCHAR(2) NULL
+        , TipLvl12 NVARCHAR(2) NULL
+        , TipLvl13 NVARCHAR(2) NULL
+        , TipLvl14 NVARCHAR(2) NULL
+        , TipLvl15 NVARCHAR(2) NULL
+        , TipLvl16 NVARCHAR(2) NULL
+        , TipLvl17 NVARCHAR(2) NULL
+        , TipLvl18 NVARCHAR(2) NULL
+        , TipLvl19 NVARCHAR(2) NULL
+        , TipLvl20 NVARCHAR(2) NULL
+        , TuketilenMiktarLvl1 FLOAT NULL
+        , TuketilenMiktarLvl2 FLOAT NULL
+        , TuketilenMiktarLvl3 FLOAT NULL
+        , TuketilenMiktarLvl4 FLOAT NULL
+        , TuketilenMiktarLvl5 FLOAT NULL
+        , TuketilenMiktarLvl6 FLOAT NULL
+        , TuketilenMiktarLvl7 FLOAT NULL
+        , TuketilenMiktarLvl8 FLOAT NULL
+        , TuketilenMiktarLvl9 FLOAT NULL
+        , TuketilenMiktarLvl10 FLOAT NULL
+        , TuketilenMiktarLvl11 FLOAT NULL
+        , TuketilenMiktarLvl12 FLOAT NULL
+        , TuketilenMiktarLvl13 FLOAT NULL
+        , TuketilenMiktarLvl14 FLOAT NULL
+        , TuketilenMiktarLvl15 FLOAT NULL
+        , TuketilenMiktarLvl16 FLOAT NULL
+        , TuketilenMiktarLvl17 FLOAT NULL
+        , TuketilenMiktarLvl18 FLOAT NULL
+        , TuketilenMiktarLvl19 FLOAT NULL
+        , TuketilenMiktarLvl20 FLOAT NULL
+        , UretilenMiktarLvl1 FLOAT NULL
+        , UretilenMiktarLvl2 FLOAT NULL
+        , UretilenMiktarLvl3 FLOAT NULL
+        , UretilenMiktarLvl4 FLOAT NULL
+        , UretilenMiktarLvl5 FLOAT NULL
+        , UretilenMiktarLvl6 FLOAT NULL
+        , UretilenMiktarLvl7 FLOAT NULL
+        , UretilenMiktarLvl8 FLOAT NULL
+        , UretilenMiktarLvl9 FLOAT NULL
+        , UretilenMiktarLvl10 FLOAT NULL
+        , UretilenMiktarLvl11 FLOAT NULL
+        , UretilenMiktarLvl12 FLOAT NULL
+        , UretilenMiktarLvl13 FLOAT NULL
+        , UretilenMiktarLvl14 FLOAT NULL
+        , UretilenMiktarLvl15 FLOAT NULL
+        , UretilenMiktarLvl16 FLOAT NULL
+        , UretilenMiktarLvl17 FLOAT NULL
+        , UretilenMiktarLvl18 FLOAT NULL
+        , UretilenMiktarLvl19 FLOAT NULL
+        , UretilenMiktarLvl20 FLOAT NULL
+)
+AS
+BEGIN
+    DECLARE @MaxLvl INT = 20;
+    DECLARE @MaxDugum INT = 200000;   -- tek secimde ust sinir (DirectQuery'yi korumak icin)
+    DECLARE @MaxParti INT = 10;       -- parti secilmeden sadece kalem secilirse en yeni 10 parti (tum partiler DirectQuery icin cok agir)
+
+    DECLARE @N TABLE (
+          NodeID     INT IDENTITY(1,1) PRIMARY KEY
+        , ParentID   INT NULL
+        , SeedID     INT NOT NULL
+        , Lvl        INT NOT NULL
+        , ItemCode   NVARCHAR(50) COLLATE DATABASE_DEFAULT NOT NULL
+        , DistNumber NVARCHAR(36) COLLATE DATABASE_DEFAULT NOT NULL
+        , Acilacak   BIT NOT NULL DEFAULT 0
+        , Tekrar     BIT NOT NULL DEFAULT 0
+        , INDEX IX_N_Lvl (Lvl, Acilacak)
+        , INDEX IX_N_Parent (ParentID)
+    );
+    DECLARE @Gor TABLE (
+          SeedID     INT NOT NULL
+        , ItemCode   NVARCHAR(50) COLLATE DATABASE_DEFAULT NOT NULL
+        , DistNumber NVARCHAR(36) COLLATE DATABASE_DEFAULT NOT NULL
+        , PRIMARY KEY (SeedID, ItemCode, DistNumber)
+    );
+
+    -- Lvl1: secilen partiler
+    INSERT INTO @N (SeedID, Lvl, ItemCode, DistNumber, Acilacak)
+    SELECT TOP (@MaxParti) 0, 1, P.ItemCode, P.DistNumber, 1
+    FROM rpt.UretimParti P
+    WHERE P.ItemCode = @ItemCode
+      AND (NULLIF(@Partiler, N'') IS NULL OR @Partiler = N'__TUMU__'
+           OR P.DistNumber IN (SELECT LTRIM(RTRIM(value)) FROM STRING_SPLIT(@Partiler, N'|')))
+    ORDER BY P.DistNumber DESC;
+
+    UPDATE @N SET SeedID = NodeID;
+    INSERT INTO @Gor (SeedID, ItemCode, DistNumber) SELECT SeedID, ItemCode, DistNumber FROM @N;
+
+    DECLARE @lvl INT = 1;
+    WHILE @lvl < @MaxLvl
+    BEGIN
+        -- Acilacak dugumlerin girdileri (o partiyi ureten OWOR'larin tukettigi partiler) bir alt seviyeye.
+        INSERT INTO @N (ParentID, SeedID, Lvl, ItemCode, DistNumber)
+        SELECT N.NodeID, N.SeedID, @lvl + 1, K.ParentItemCode, K.ParentDistNumber
+        FROM @N N
+        JOIN rpt.UretimKenar K ON K.ChildItemCode = N.ItemCode AND K.ChildDistNumber = N.DistNumber
+        WHERE N.Lvl = @lvl AND N.Acilacak = 1
+        GROUP BY N.NodeID, N.SeedID, K.ParentItemCode, K.ParentDistNumber
+        ORDER BY N.NodeID, K.ParentItemCode, K.ParentDistNumber;
+
+        IF @@ROWCOUNT = 0 BREAK;
+
+        -- Ayni secim altinda ilk kez gorulen parti acilir; daha once acilmis olan tekrar olarak kalir.
+        UPDATE N SET Acilacak = 1
+        FROM @N N
+        WHERE N.Lvl = @lvl + 1
+          AND N.NodeID IN (SELECT MIN(X.NodeID) FROM @N X WHERE X.Lvl = @lvl + 1 GROUP BY X.SeedID, X.ItemCode, X.DistNumber)
+          AND NOT EXISTS (SELECT 1 FROM @Gor G WHERE G.SeedID = N.SeedID AND G.ItemCode = N.ItemCode AND G.DistNumber = N.DistNumber);
+
+        INSERT INTO @Gor (SeedID, ItemCode, DistNumber)
+        SELECT SeedID, ItemCode, DistNumber FROM @N WHERE Lvl = @lvl + 1 AND Acilacak = 1;
+
+        -- Tekrar isareti sadece uretilmis (alti olan) partiler icin anlamli; hammadde zaten yaprak.
+        UPDATE N SET Tekrar = 1
+        FROM @N N
+        WHERE N.Lvl = @lvl + 1 AND N.Acilacak = 0
+          AND EXISTS (SELECT 1 FROM rpt.UretimKenar K WHERE K.ChildItemCode = N.ItemCode AND K.ChildDistNumber = N.DistNumber);
+
+        SET @lvl += 1;
+        IF (SELECT COUNT(*) FROM @N) > @MaxDugum BREAK;
+    END;
+
+    -- Her yaprak icin yolundaki dugumleri (ata zinciri) toplayip Lvl kolonlarina cevir.
+    WITH Yaprak AS (
+        SELECT N.NodeID FROM @N N WHERE NOT EXISTS (SELECT 1 FROM @N C WHERE C.ParentID = N.NodeID)
+    ),
+    Ata AS (
+        SELECT Y.NodeID AS LeafID, N.NodeID, N.ParentID
+        FROM Yaprak Y JOIN @N N ON N.NodeID = Y.NodeID
+        UNION ALL
+        SELECT A.LeafID, P.NodeID, P.ParentID
+        FROM Ata A JOIN @N P ON P.NodeID = A.ParentID
+    )
+    INSERT INTO @R (SatirID, SecilenItemCode, SecilenDistNumber, Derinlik, Tekrar, KesildiMi,
+                    KokenBelgeTuru, KokenBelgeNo, KokenTedarikci, KokenTarih,
+                    Lvl1, Lvl2, Lvl3, Lvl4, Lvl5, Lvl6, Lvl7, Lvl8, Lvl9, Lvl10, Lvl11, Lvl12, Lvl13, Lvl14, Lvl15, Lvl16, Lvl17, Lvl18, Lvl19, Lvl20,
+                    KalemAdiLvl1, KalemAdiLvl2, KalemAdiLvl3, KalemAdiLvl4, KalemAdiLvl5, KalemAdiLvl6, KalemAdiLvl7, KalemAdiLvl8, KalemAdiLvl9, KalemAdiLvl10, KalemAdiLvl11, KalemAdiLvl12, KalemAdiLvl13, KalemAdiLvl14, KalemAdiLvl15, KalemAdiLvl16, KalemAdiLvl17, KalemAdiLvl18, KalemAdiLvl19, KalemAdiLvl20,
+                    UretimNoLvl1, UretimNoLvl2, UretimNoLvl3, UretimNoLvl4, UretimNoLvl5, UretimNoLvl6, UretimNoLvl7, UretimNoLvl8, UretimNoLvl9, UretimNoLvl10, UretimNoLvl11, UretimNoLvl12, UretimNoLvl13, UretimNoLvl14, UretimNoLvl15, UretimNoLvl16, UretimNoLvl17, UretimNoLvl18, UretimNoLvl19, UretimNoLvl20,
+                    TipLvl1, TipLvl2, TipLvl3, TipLvl4, TipLvl5, TipLvl6, TipLvl7, TipLvl8, TipLvl9, TipLvl10, TipLvl11, TipLvl12, TipLvl13, TipLvl14, TipLvl15, TipLvl16, TipLvl17, TipLvl18, TipLvl19, TipLvl20,
+                    TuketilenMiktarLvl1, TuketilenMiktarLvl2, TuketilenMiktarLvl3, TuketilenMiktarLvl4, TuketilenMiktarLvl5, TuketilenMiktarLvl6, TuketilenMiktarLvl7, TuketilenMiktarLvl8, TuketilenMiktarLvl9, TuketilenMiktarLvl10, TuketilenMiktarLvl11, TuketilenMiktarLvl12, TuketilenMiktarLvl13, TuketilenMiktarLvl14, TuketilenMiktarLvl15, TuketilenMiktarLvl16, TuketilenMiktarLvl17, TuketilenMiktarLvl18, TuketilenMiktarLvl19, TuketilenMiktarLvl20,
+                    UretilenMiktarLvl1, UretilenMiktarLvl2, UretilenMiktarLvl3, UretilenMiktarLvl4, UretilenMiktarLvl5, UretilenMiktarLvl6, UretilenMiktarLvl7, UretilenMiktarLvl8, UretilenMiktarLvl9, UretilenMiktarLvl10, UretilenMiktarLvl11, UretilenMiktarLvl12, UretilenMiktarLvl13, UretilenMiktarLvl14, UretilenMiktarLvl15, UretilenMiktarLvl16, UretilenMiktarLvl17, UretilenMiktarLvl18, UretilenMiktarLvl19, UretilenMiktarLvl20)
+    SELECT A.LeafID
+        , MAX(CASE WHEN N.Lvl = 1 THEN N.ItemCode END)
+        , MAX(CASE WHEN N.Lvl = 1 THEN N.DistNumber END)
+        , MAX(N.Lvl)
+        , MAX(CASE WHEN N.NodeID = A.LeafID THEN CAST(N.Tekrar AS INT) END)
+        -- Kesildi: yaprak acilmasi gereken bir parti ama seviye/satir siniri yuzunden altina inilmedi.
+        , MAX(CASE WHEN N.NodeID = A.LeafID AND N.Acilacak = 1 AND D.Tip <> N'H' THEN 1 ELSE 0 END)
+        , MAX(CASE WHEN N.NodeID = A.LeafID THEN D.KokenBelgeTuru END)
+        , MAX(CASE WHEN N.NodeID = A.LeafID THEN D.KokenBelgeNo END)
+        , MAX(CASE WHEN N.NodeID = A.LeafID THEN D.KokenTedarikci END)
+        , MAX(CASE WHEN N.NodeID = A.LeafID THEN D.KokenTarih END)
+        , MAX(CASE WHEN N.Lvl = 1 THEN D.Etiket + CASE WHEN N.Tekrar = 1 THEN NCHAR(32) + NCHAR(8635) ELSE N'' END END)
+        , MAX(CASE WHEN N.Lvl = 2 THEN D.Etiket + CASE WHEN N.Tekrar = 1 THEN NCHAR(32) + NCHAR(8635) ELSE N'' END END)
+        , MAX(CASE WHEN N.Lvl = 3 THEN D.Etiket + CASE WHEN N.Tekrar = 1 THEN NCHAR(32) + NCHAR(8635) ELSE N'' END END)
+        , MAX(CASE WHEN N.Lvl = 4 THEN D.Etiket + CASE WHEN N.Tekrar = 1 THEN NCHAR(32) + NCHAR(8635) ELSE N'' END END)
+        , MAX(CASE WHEN N.Lvl = 5 THEN D.Etiket + CASE WHEN N.Tekrar = 1 THEN NCHAR(32) + NCHAR(8635) ELSE N'' END END)
+        , MAX(CASE WHEN N.Lvl = 6 THEN D.Etiket + CASE WHEN N.Tekrar = 1 THEN NCHAR(32) + NCHAR(8635) ELSE N'' END END)
+        , MAX(CASE WHEN N.Lvl = 7 THEN D.Etiket + CASE WHEN N.Tekrar = 1 THEN NCHAR(32) + NCHAR(8635) ELSE N'' END END)
+        , MAX(CASE WHEN N.Lvl = 8 THEN D.Etiket + CASE WHEN N.Tekrar = 1 THEN NCHAR(32) + NCHAR(8635) ELSE N'' END END)
+        , MAX(CASE WHEN N.Lvl = 9 THEN D.Etiket + CASE WHEN N.Tekrar = 1 THEN NCHAR(32) + NCHAR(8635) ELSE N'' END END)
+        , MAX(CASE WHEN N.Lvl = 10 THEN D.Etiket + CASE WHEN N.Tekrar = 1 THEN NCHAR(32) + NCHAR(8635) ELSE N'' END END)
+        , MAX(CASE WHEN N.Lvl = 11 THEN D.Etiket + CASE WHEN N.Tekrar = 1 THEN NCHAR(32) + NCHAR(8635) ELSE N'' END END)
+        , MAX(CASE WHEN N.Lvl = 12 THEN D.Etiket + CASE WHEN N.Tekrar = 1 THEN NCHAR(32) + NCHAR(8635) ELSE N'' END END)
+        , MAX(CASE WHEN N.Lvl = 13 THEN D.Etiket + CASE WHEN N.Tekrar = 1 THEN NCHAR(32) + NCHAR(8635) ELSE N'' END END)
+        , MAX(CASE WHEN N.Lvl = 14 THEN D.Etiket + CASE WHEN N.Tekrar = 1 THEN NCHAR(32) + NCHAR(8635) ELSE N'' END END)
+        , MAX(CASE WHEN N.Lvl = 15 THEN D.Etiket + CASE WHEN N.Tekrar = 1 THEN NCHAR(32) + NCHAR(8635) ELSE N'' END END)
+        , MAX(CASE WHEN N.Lvl = 16 THEN D.Etiket + CASE WHEN N.Tekrar = 1 THEN NCHAR(32) + NCHAR(8635) ELSE N'' END END)
+        , MAX(CASE WHEN N.Lvl = 17 THEN D.Etiket + CASE WHEN N.Tekrar = 1 THEN NCHAR(32) + NCHAR(8635) ELSE N'' END END)
+        , MAX(CASE WHEN N.Lvl = 18 THEN D.Etiket + CASE WHEN N.Tekrar = 1 THEN NCHAR(32) + NCHAR(8635) ELSE N'' END END)
+        , MAX(CASE WHEN N.Lvl = 19 THEN D.Etiket + CASE WHEN N.Tekrar = 1 THEN NCHAR(32) + NCHAR(8635) ELSE N'' END END)
+        , MAX(CASE WHEN N.Lvl = 20 THEN D.Etiket + CASE WHEN N.Tekrar = 1 THEN NCHAR(32) + NCHAR(8635) ELSE N'' END END)
+        , MAX(CASE WHEN N.Lvl = 1 THEN D.ItemName END)
+        , MAX(CASE WHEN N.Lvl = 2 THEN D.ItemName END)
+        , MAX(CASE WHEN N.Lvl = 3 THEN D.ItemName END)
+        , MAX(CASE WHEN N.Lvl = 4 THEN D.ItemName END)
+        , MAX(CASE WHEN N.Lvl = 5 THEN D.ItemName END)
+        , MAX(CASE WHEN N.Lvl = 6 THEN D.ItemName END)
+        , MAX(CASE WHEN N.Lvl = 7 THEN D.ItemName END)
+        , MAX(CASE WHEN N.Lvl = 8 THEN D.ItemName END)
+        , MAX(CASE WHEN N.Lvl = 9 THEN D.ItemName END)
+        , MAX(CASE WHEN N.Lvl = 10 THEN D.ItemName END)
+        , MAX(CASE WHEN N.Lvl = 11 THEN D.ItemName END)
+        , MAX(CASE WHEN N.Lvl = 12 THEN D.ItemName END)
+        , MAX(CASE WHEN N.Lvl = 13 THEN D.ItemName END)
+        , MAX(CASE WHEN N.Lvl = 14 THEN D.ItemName END)
+        , MAX(CASE WHEN N.Lvl = 15 THEN D.ItemName END)
+        , MAX(CASE WHEN N.Lvl = 16 THEN D.ItemName END)
+        , MAX(CASE WHEN N.Lvl = 17 THEN D.ItemName END)
+        , MAX(CASE WHEN N.Lvl = 18 THEN D.ItemName END)
+        , MAX(CASE WHEN N.Lvl = 19 THEN D.ItemName END)
+        , MAX(CASE WHEN N.Lvl = 20 THEN D.ItemName END)
+        , MAX(CASE WHEN N.Lvl = 1 THEN D.UretenOwor END)
+        , MAX(CASE WHEN N.Lvl = 2 THEN D.UretenOwor END)
+        , MAX(CASE WHEN N.Lvl = 3 THEN D.UretenOwor END)
+        , MAX(CASE WHEN N.Lvl = 4 THEN D.UretenOwor END)
+        , MAX(CASE WHEN N.Lvl = 5 THEN D.UretenOwor END)
+        , MAX(CASE WHEN N.Lvl = 6 THEN D.UretenOwor END)
+        , MAX(CASE WHEN N.Lvl = 7 THEN D.UretenOwor END)
+        , MAX(CASE WHEN N.Lvl = 8 THEN D.UretenOwor END)
+        , MAX(CASE WHEN N.Lvl = 9 THEN D.UretenOwor END)
+        , MAX(CASE WHEN N.Lvl = 10 THEN D.UretenOwor END)
+        , MAX(CASE WHEN N.Lvl = 11 THEN D.UretenOwor END)
+        , MAX(CASE WHEN N.Lvl = 12 THEN D.UretenOwor END)
+        , MAX(CASE WHEN N.Lvl = 13 THEN D.UretenOwor END)
+        , MAX(CASE WHEN N.Lvl = 14 THEN D.UretenOwor END)
+        , MAX(CASE WHEN N.Lvl = 15 THEN D.UretenOwor END)
+        , MAX(CASE WHEN N.Lvl = 16 THEN D.UretenOwor END)
+        , MAX(CASE WHEN N.Lvl = 17 THEN D.UretenOwor END)
+        , MAX(CASE WHEN N.Lvl = 18 THEN D.UretenOwor END)
+        , MAX(CASE WHEN N.Lvl = 19 THEN D.UretenOwor END)
+        , MAX(CASE WHEN N.Lvl = 20 THEN D.UretenOwor END)
+        , MAX(CASE WHEN N.Lvl = 1 THEN D.Tip END)
+        , MAX(CASE WHEN N.Lvl = 2 THEN D.Tip END)
+        , MAX(CASE WHEN N.Lvl = 3 THEN D.Tip END)
+        , MAX(CASE WHEN N.Lvl = 4 THEN D.Tip END)
+        , MAX(CASE WHEN N.Lvl = 5 THEN D.Tip END)
+        , MAX(CASE WHEN N.Lvl = 6 THEN D.Tip END)
+        , MAX(CASE WHEN N.Lvl = 7 THEN D.Tip END)
+        , MAX(CASE WHEN N.Lvl = 8 THEN D.Tip END)
+        , MAX(CASE WHEN N.Lvl = 9 THEN D.Tip END)
+        , MAX(CASE WHEN N.Lvl = 10 THEN D.Tip END)
+        , MAX(CASE WHEN N.Lvl = 11 THEN D.Tip END)
+        , MAX(CASE WHEN N.Lvl = 12 THEN D.Tip END)
+        , MAX(CASE WHEN N.Lvl = 13 THEN D.Tip END)
+        , MAX(CASE WHEN N.Lvl = 14 THEN D.Tip END)
+        , MAX(CASE WHEN N.Lvl = 15 THEN D.Tip END)
+        , MAX(CASE WHEN N.Lvl = 16 THEN D.Tip END)
+        , MAX(CASE WHEN N.Lvl = 17 THEN D.Tip END)
+        , MAX(CASE WHEN N.Lvl = 18 THEN D.Tip END)
+        , MAX(CASE WHEN N.Lvl = 19 THEN D.Tip END)
+        , MAX(CASE WHEN N.Lvl = 20 THEN D.Tip END)
+        , MAX(CASE WHEN N.Lvl = 1 THEN CAST(D.TuketilenMiktar AS FLOAT) END)
+        , MAX(CASE WHEN N.Lvl = 2 THEN CAST(D.TuketilenMiktar AS FLOAT) END)
+        , MAX(CASE WHEN N.Lvl = 3 THEN CAST(D.TuketilenMiktar AS FLOAT) END)
+        , MAX(CASE WHEN N.Lvl = 4 THEN CAST(D.TuketilenMiktar AS FLOAT) END)
+        , MAX(CASE WHEN N.Lvl = 5 THEN CAST(D.TuketilenMiktar AS FLOAT) END)
+        , MAX(CASE WHEN N.Lvl = 6 THEN CAST(D.TuketilenMiktar AS FLOAT) END)
+        , MAX(CASE WHEN N.Lvl = 7 THEN CAST(D.TuketilenMiktar AS FLOAT) END)
+        , MAX(CASE WHEN N.Lvl = 8 THEN CAST(D.TuketilenMiktar AS FLOAT) END)
+        , MAX(CASE WHEN N.Lvl = 9 THEN CAST(D.TuketilenMiktar AS FLOAT) END)
+        , MAX(CASE WHEN N.Lvl = 10 THEN CAST(D.TuketilenMiktar AS FLOAT) END)
+        , MAX(CASE WHEN N.Lvl = 11 THEN CAST(D.TuketilenMiktar AS FLOAT) END)
+        , MAX(CASE WHEN N.Lvl = 12 THEN CAST(D.TuketilenMiktar AS FLOAT) END)
+        , MAX(CASE WHEN N.Lvl = 13 THEN CAST(D.TuketilenMiktar AS FLOAT) END)
+        , MAX(CASE WHEN N.Lvl = 14 THEN CAST(D.TuketilenMiktar AS FLOAT) END)
+        , MAX(CASE WHEN N.Lvl = 15 THEN CAST(D.TuketilenMiktar AS FLOAT) END)
+        , MAX(CASE WHEN N.Lvl = 16 THEN CAST(D.TuketilenMiktar AS FLOAT) END)
+        , MAX(CASE WHEN N.Lvl = 17 THEN CAST(D.TuketilenMiktar AS FLOAT) END)
+        , MAX(CASE WHEN N.Lvl = 18 THEN CAST(D.TuketilenMiktar AS FLOAT) END)
+        , MAX(CASE WHEN N.Lvl = 19 THEN CAST(D.TuketilenMiktar AS FLOAT) END)
+        , MAX(CASE WHEN N.Lvl = 20 THEN CAST(D.TuketilenMiktar AS FLOAT) END)
+        , MAX(CASE WHEN N.Lvl = 1 THEN CAST(D.UretilenMiktar AS FLOAT) END)
+        , MAX(CASE WHEN N.Lvl = 2 THEN CAST(D.UretilenMiktar AS FLOAT) END)
+        , MAX(CASE WHEN N.Lvl = 3 THEN CAST(D.UretilenMiktar AS FLOAT) END)
+        , MAX(CASE WHEN N.Lvl = 4 THEN CAST(D.UretilenMiktar AS FLOAT) END)
+        , MAX(CASE WHEN N.Lvl = 5 THEN CAST(D.UretilenMiktar AS FLOAT) END)
+        , MAX(CASE WHEN N.Lvl = 6 THEN CAST(D.UretilenMiktar AS FLOAT) END)
+        , MAX(CASE WHEN N.Lvl = 7 THEN CAST(D.UretilenMiktar AS FLOAT) END)
+        , MAX(CASE WHEN N.Lvl = 8 THEN CAST(D.UretilenMiktar AS FLOAT) END)
+        , MAX(CASE WHEN N.Lvl = 9 THEN CAST(D.UretilenMiktar AS FLOAT) END)
+        , MAX(CASE WHEN N.Lvl = 10 THEN CAST(D.UretilenMiktar AS FLOAT) END)
+        , MAX(CASE WHEN N.Lvl = 11 THEN CAST(D.UretilenMiktar AS FLOAT) END)
+        , MAX(CASE WHEN N.Lvl = 12 THEN CAST(D.UretilenMiktar AS FLOAT) END)
+        , MAX(CASE WHEN N.Lvl = 13 THEN CAST(D.UretilenMiktar AS FLOAT) END)
+        , MAX(CASE WHEN N.Lvl = 14 THEN CAST(D.UretilenMiktar AS FLOAT) END)
+        , MAX(CASE WHEN N.Lvl = 15 THEN CAST(D.UretilenMiktar AS FLOAT) END)
+        , MAX(CASE WHEN N.Lvl = 16 THEN CAST(D.UretilenMiktar AS FLOAT) END)
+        , MAX(CASE WHEN N.Lvl = 17 THEN CAST(D.UretilenMiktar AS FLOAT) END)
+        , MAX(CASE WHEN N.Lvl = 18 THEN CAST(D.UretilenMiktar AS FLOAT) END)
+        , MAX(CASE WHEN N.Lvl = 19 THEN CAST(D.UretilenMiktar AS FLOAT) END)
+        , MAX(CASE WHEN N.Lvl = 20 THEN CAST(D.UretilenMiktar AS FLOAT) END)
+    FROM Ata A
+    JOIN @N N ON N.NodeID = A.NodeID
+    JOIN rpt.UretimParti D ON D.ItemCode = N.ItemCode AND D.DistNumber = N.DistNumber
+    GROUP BY A.LeafID;
+
+    RETURN;
+END
+GO
