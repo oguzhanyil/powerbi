@@ -104,13 +104,27 @@ BEGIN
            STRING_AGG(CAST(x.FormNo AS NVARCHAR(20)), N', ') WITHIN GROUP (ORDER BY x.FormNo) AS OlcuKontrolNo
     INTO #Olcu
     FROM (
-        SELECT DISTINCT K.ChildItemCode AS ItemCode, K.ChildDistNumber AS DistNumber, F.DocEntry AS FormNo
+        SELECT K.ChildItemCode AS ItemCode, K.ChildDistNumber AS DistNumber, F.DocEntry AS FormNo
         FROM [@HS_MSRMNTCONTFORM] F
         JOIN #K K ON K.OwrDocEntry = TRY_CAST(F.U_DocEntry AS INT)
                  AND K.ChildDistNumber = F.U_Batch COLLATE DATABASE_DEFAULT
                  AND K.ChildItemCode = F.U_ItemCode COLLATE DATABASE_DEFAULT
         WHERE F.U_Doctype = N'Üretim Siparişi'
           AND ISNULL(F.Canceled, 'N') <> 'Y'
+
+        UNION
+
+        -- Mal girisi kontrol formlari -> hammadde partisi. Ekran SAP parti numarasini U_DistNum'a
+        -- (ya da U_Batch'e) yaziyorsa birebir eslesir. Su an giris formlarinin cogunda U_Batch
+        -- SAP'den bagimsiz bir sira no oldugu icin eslesme az; tahmini (tarih/tedarikci lotu)
+        -- eslestirme bilincli olarak YAPILMIYOR (yanlis forma baglama riski).
+        SELECT P.ItemCode, P.DistNumber, F.DocEntry
+        FROM [@HS_MSRMNTCONTFORM] F
+        JOIN #P P ON P.ItemCode = F.U_ItemCode COLLATE DATABASE_DEFAULT
+                 AND P.DistNumber IN (F.U_DistNum COLLATE DATABASE_DEFAULT, F.U_Batch COLLATE DATABASE_DEFAULT)
+        WHERE ISNULL(F.U_Doctype, N'') <> N'Üretim Siparişi'
+          AND ISNULL(F.Canceled, 'N') <> 'Y'
+          AND NOT EXISTS (SELECT 1 FROM #Ure U WHERE U.ItemCode = P.ItemCode AND U.DistNumber = P.DistNumber)
     ) x
     GROUP BY x.ItemCode, x.DistNumber;
 

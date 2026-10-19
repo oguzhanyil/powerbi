@@ -1,4 +1,5 @@
 -- rpt.UretimParti: zincirde gorunen her parti (dugum) icin tek satir ozellik tablosu.
+-- OlcuKontrolNo: uretilen partide uretim siparisi formu, hammaddede (eslesebiliyorsa) mal girisi formu.
 -- Tip: H = hic uretilmemis (hammadde), M = uretilmis ama baska uretime girmemis, YM = uretilmis ve tuketilmis.
 -- Koken* alanlari sadece H partiler icin dolu (ilk stok giris hareketi: satin alma faturasi / mal girisi vb.).
 -- rpt.UretimKenar_Yenile tarafindan tazelenir.
