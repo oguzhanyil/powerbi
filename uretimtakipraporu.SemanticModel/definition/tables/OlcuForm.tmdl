@@ -95,6 +95,34 @@ table OlcuForm
 		formatString: dd.MM.yyyy
 		lineageTag: 67cf10ff-29bb-477c-b837-e72d98a08af0
 
+	measure F_KabulMiktari =
+			VAR f = [AktifFormNo]
+			RETURN IF(NOT ISBLANK(f), CALCULATE(MAX(OlcuForm[KabulMiktari]), OlcuForm[FormNo] = f))
+		formatString: #,0.##
+		lineageTag: 756c7736-cd43-4400-8c3e-df89e7f5a095
+
+	measure F_TamirMiktari =
+			VAR f = [AktifFormNo]
+			RETURN IF(NOT ISBLANK(f), CALCULATE(MAX(OlcuForm[TamirMiktari]), OlcuForm[FormNo] = f))
+		formatString: #,0.##
+		lineageTag: 21ac67dc-967c-42c5-b4cb-692500db1cc8
+
+	measure F_HataMiktari =
+			VAR f = [AktifFormNo]
+			RETURN IF(NOT ISBLANK(f), CALCULATE(MAX(OlcuForm[HataMiktari]), OlcuForm[FormNo] = f))
+		formatString: #,0.##
+		lineageTag: 40a4091f-4a04-4184-8b14-d5763a898faf
+
+	measure F_Aciklama =
+			VAR f = [AktifFormNo]
+			RETURN IF(NOT ISBLANK(f), CALCULATE(MAX(OlcuForm[Aciklama]), OlcuForm[FormNo] = f))
+		lineageTag: a64b541e-246b-4415-b620-11a5d406c6cd
+
+	measure F_Onay =
+			VAR f = [AktifFormNo]
+			RETURN IF(NOT ISBLANK(f), CALCULATE(MAX(OlcuForm[Onay]), OlcuForm[FormNo] = f))
+		lineageTag: 7f960fba-358d-4a26-a818-a543ca591007
+
 	column FormNo
 		dataType: int64
 		lineageTag: 1c30801d-d7f4-453a-8b79-5f5c2818a6bf

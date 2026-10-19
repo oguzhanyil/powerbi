@@ -1,0 +1,234 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "mrcKarar",
+  "position": {
+    "x": 30,
+    "y": 335,
+    "z": 150,
+    "width": 1860,
+    "height": 150,
+    "tabOrder": 150
+  },
+  "visual": {
+    "visualType": "multiRowCard",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OlcuForm"
+                    }
+                  },
+                  "Property": "F_Karar"
+                }
+              },
+              "queryRef": "OlcuForm.F_Karar",
+              "nativeQueryRef": "F_Karar",
+              "displayName": "Karar"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OlcuForm"
+                    }
+                  },
+                  "Property": "F_KararNedeni"
+                }
+              },
+              "queryRef": "OlcuForm.F_KararNedeni",
+              "nativeQueryRef": "F_KararNedeni",
+              "displayName": "Karar Nedeni"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OlcuForm"
+                    }
+                  },
+                  "Property": "F_KabulSayisi"
+                }
+              },
+              "queryRef": "OlcuForm.F_KabulSayisi",
+              "nativeQueryRef": "F_KabulSayisi",
+              "displayName": "Kabul Sayısı"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OlcuForm"
+                    }
+                  },
+                  "Property": "F_RedSayisi"
+                }
+              },
+              "queryRef": "OlcuForm.F_RedSayisi",
+              "nativeQueryRef": "F_RedSayisi",
+              "displayName": "Red Sayısı"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OlcuForm"
+                    }
+                  },
+                  "Property": "F_KabulMiktari"
+                }
+              },
+              "queryRef": "OlcuForm.F_KabulMiktari",
+              "nativeQueryRef": "F_KabulMiktari",
+              "displayName": "Kabul Miktarı"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OlcuForm"
+                    }
+                  },
+                  "Property": "F_TamirMiktari"
+                }
+              },
+              "queryRef": "OlcuForm.F_TamirMiktari",
+              "nativeQueryRef": "F_TamirMiktari",
+              "displayName": "Tamir"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OlcuForm"
+                    }
+                  },
+                  "Property": "F_HataMiktari"
+                }
+              },
+              "queryRef": "OlcuForm.F_HataMiktari",
+              "nativeQueryRef": "F_HataMiktari",
+              "displayName": "Hata Miktarı"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OlcuForm"
+                    }
+                  },
+                  "Property": "F_Aciklama"
+                }
+              },
+              "queryRef": "OlcuForm.F_Aciklama",
+              "nativeQueryRef": "F_Aciklama",
+              "displayName": "Açıklama"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E2E8F0'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

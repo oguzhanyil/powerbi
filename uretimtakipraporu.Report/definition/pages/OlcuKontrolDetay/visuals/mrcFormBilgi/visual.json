@@ -1,0 +1,324 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "mrcFormBilgi",
+  "position": {
+    "x": 30,
+    "y": 110,
+    "z": 100,
+    "width": 1860,
+    "height": 210,
+    "tabOrder": 100
+  },
+  "visual": {
+    "visualType": "multiRowCard",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OlcuForm"
+                    }
+                  },
+                  "Property": "F_Kalem"
+                }
+              },
+              "queryRef": "OlcuForm.F_Kalem",
+              "nativeQueryRef": "F_Kalem",
+              "displayName": "Ürün Kodu"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OlcuForm"
+                    }
+                  },
+                  "Property": "F_KalemAdi"
+                }
+              },
+              "queryRef": "OlcuForm.F_KalemAdi",
+              "nativeQueryRef": "F_KalemAdi",
+              "displayName": "Ürün Tanımı"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OlcuForm"
+                    }
+                  },
+                  "Property": "F_Parti"
+                }
+              },
+              "queryRef": "OlcuForm.F_Parti",
+              "nativeQueryRef": "F_Parti",
+              "displayName": "Parti"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OlcuForm"
+                    }
+                  },
+                  "Property": "F_BelgeNo"
+                }
+              },
+              "queryRef": "OlcuForm.F_BelgeNo",
+              "nativeQueryRef": "F_BelgeNo",
+              "displayName": "Belge No (OWOR)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OlcuForm"
+                    }
+                  },
+                  "Property": "F_GirisTuru"
+                }
+              },
+              "queryRef": "OlcuForm.F_GirisTuru",
+              "nativeQueryRef": "F_GirisTuru",
+              "displayName": "Giriş Türü"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OlcuForm"
+                    }
+                  },
+                  "Property": "F_Durum"
+                }
+              },
+              "queryRef": "OlcuForm.F_Durum",
+              "nativeQueryRef": "F_Durum",
+              "displayName": "Durum"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OlcuForm"
+                    }
+                  },
+                  "Property": "F_Onay"
+                }
+              },
+              "queryRef": "OlcuForm.F_Onay",
+              "nativeQueryRef": "F_Onay",
+              "displayName": "Onay"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OlcuForm"
+                    }
+                  },
+                  "Property": "F_DuzenlemeTarihi"
+                }
+              },
+              "queryRef": "OlcuForm.F_DuzenlemeTarihi",
+              "nativeQueryRef": "F_DuzenlemeTarihi",
+              "displayName": "Düzenleme Tarihi"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OlcuForm"
+                    }
+                  },
+                  "Property": "F_KontrolSeviye"
+                }
+              },
+              "queryRef": "OlcuForm.F_KontrolSeviye",
+              "nativeQueryRef": "F_KontrolSeviye",
+              "displayName": "Kontrol Seviye"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OlcuForm"
+                    }
+                  },
+                  "Property": "F_KNS"
+                }
+              },
+              "queryRef": "OlcuForm.F_KNS",
+              "nativeQueryRef": "F_KNS",
+              "displayName": "KNS"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OlcuForm"
+                    }
+                  },
+                  "Property": "F_NumuneSayisi"
+                }
+              },
+              "queryRef": "OlcuForm.F_NumuneSayisi",
+              "nativeQueryRef": "F_NumuneSayisi",
+              "displayName": "Numune Sayısı"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OlcuForm"
+                    }
+                  },
+                  "Property": "F_Olusturan"
+                }
+              },
+              "queryRef": "OlcuForm.F_Olusturan",
+              "nativeQueryRef": "F_Olusturan",
+              "displayName": "Oluşturan"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OlcuForm"
+                    }
+                  },
+                  "Property": "F_UretimSefi"
+                }
+              },
+              "queryRef": "OlcuForm.F_UretimSefi",
+              "nativeQueryRef": "F_UretimSefi",
+              "displayName": "Üretim Şefi"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OlcuForm"
+                    }
+                  },
+                  "Property": "F_TeslimEden"
+                }
+              },
+              "queryRef": "OlcuForm.F_TeslimEden",
+              "nativeQueryRef": "F_TeslimEden",
+              "displayName": "Teslim Eden"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E2E8F0'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
