@@ -178,6 +178,15 @@ BEGIN
            OR P.DistNumber IN (SELECT LTRIM(RTRIM(value)) FROM STRING_SPLIT(@Partiler, N'|')))
     ORDER BY P.DistNumber DESC;
 
+    -- Secili parti(ler) bu kaleme ait degilse (raporda kalem degisti, parti slicer'inda eski secim
+    -- kaldi) bos zincir yerine kalemin en yeni partisi gosterilir.
+    IF NOT EXISTS (SELECT 1 FROM @N)
+        INSERT INTO @N (SeedID, Lvl, ItemCode, DistNumber, Acilacak)
+        SELECT TOP (1) 0, 1, P.ItemCode, P.DistNumber, 1
+        FROM rpt.UretimParti P
+        WHERE P.ItemCode = @ItemCode
+        ORDER BY P.DistNumber DESC;
+
     UPDATE @N SET SeedID = NodeID;
     INSERT INTO @Gor (SeedID, ItemCode, DistNumber) SELECT SeedID, ItemCode, DistNumber FROM @N;
 
