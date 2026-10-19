@@ -20,8 +20,10 @@ $TL = 'PartiListesi'
 $sm = Join-Path $Root 'uretimtakipraporu.SemanticModel\definition'
 
 # ---------------- parametreler ----------------
-# pKalem / pPartiler: rapordaki Kalem ve Parti slicer'larina "Bind to parameter" ile baglanir
-# (Model gorunumu > PartiListesi[Kalem] / [Parti] > Gelismis > Parametreye bagla).
+# pKalem / pPartiler: PartiListesi[Kalem] / [Parti] slicer'larina bagli dinamik M parametreleri.
+# Baglanti Desktop'in "Parametreye bagla" ayarinin TMDL karsiligi: parametrede parameterValuesColumn,
+# sutunda extendedProperty ParameterMetadata (kind 1). Ikisi de tek secim; parti secilmezse
+# pPartiler varsayilan '__TUMU__' kalir ve fonksiyon kalemin en yeni partisini getirir.
 W (Join-Path $sm 'expressions.tmdl') @"
 expression SqlServer = "SAP-SERVER" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: $(G)
@@ -35,22 +37,26 @@ expression SqlDatabase = "PAV-CANLI" meta [IsParameterQuery=true, Type="Text", I
 
 expression pKalem = "YM.95.005" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: $(G)
+	parameterValuesColumn: $TL.Kalem
 
 	annotation PBI_ResultType = Text
 
 expression pPartiler = "__TUMU__" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: $(G)
+	parameterValuesColumn: $TL.Parti
 
 	annotation PBI_ResultType = Text
 
 "@
 
 # ---------------- ortak yardimcilar ----------------
-function Add-Col($n, $t, [switch]$Hidden, $fmt = $null, $sum = 'none') {
+function Add-Col($n, $t, [switch]$Hidden, $fmt = $null, $sum = 'none', [switch]$ParamBound) {
     $s = "`tcolumn $n`n`t`tdataType: $t`n"
     if ($fmt) { $s += "`t`tformatString: $fmt`n" }
     if ($Hidden) { $s += "`t`tisHidden`n" }
-    $s + "`t`tlineageTag: $(G)`n`t`tsummarizeBy: $sum`n`t`tsourceColumn: $n`n`n`t`tannotation SummarizationSetBy = User`n`n"
+    $s += "`t`tlineageTag: $(G)`n`t`tsummarizeBy: $sum`n`t`tsourceColumn: $n`n`n"
+    if ($ParamBound) { $s += "`t`textendedProperty ParameterMetadata =`n`t`t`t`t{`n`t`t`t`t  `"version`": 2,`n`t`t`t`t  `"kind`": 1`n`t`t`t`t}`n`n" }
+    $s + "`t`tannotation SummarizationSetBy = User`n`n"
 }
 function Add-Measure($n, $expr, $fmt = $null, [switch]$Hidden) {
     $lines = ($expr -split "`n" | % { "`t`t`t$_" }) -join "`n"
@@ -62,9 +68,9 @@ function Add-Measure($n, $expr, $fmt = $null, [switch]$Hidden) {
 
 # ---------------- PartiListesi (Import): slicer kaynagi ----------------
 $pl = "table $TL`n`tlineageTag: $(G)`n`n"
-$pl += Add-Col 'Kalem' 'string'
+$pl += Add-Col 'Kalem' 'string' -ParamBound
 $pl += Add-Col 'KalemAdi' 'string'
-$pl += Add-Col 'Parti' 'string'
+$pl += Add-Col 'Parti' 'string' -ParamBound
 $pl += Add-Col 'Tip' 'string'
 $pl += @"
 	partition $TL = m
@@ -180,7 +186,7 @@ $matrix = [ordered]@{
     }
 }
 W (Join-Path $vis 'slicerKalem\visual.json')  ((Slicer 'slicerKalem' 'Kalem' 20 500 'Dropdown' -Single) | ConvertTo-Json -Depth 30)
-W (Join-Path $vis 'slicerParti\visual.json')  ((Slicer 'slicerParti' 'Parti' 540 500 'Dropdown') | ConvertTo-Json -Depth 30)
+W (Join-Path $vis 'slicerParti\visual.json')  ((Slicer 'slicerParti' 'Parti' 540 500 'Dropdown' -Single) | ConvertTo-Json -Depth 30)
 W (Join-Path $vis 'matrixZincir\visual.json') ($matrix | ConvertTo-Json -Depth 30)
 $pj = [IO.File]::ReadAllText((Join-Path $page 'page.json'), $utf8) -replace '"displayName": "[^"]*"', ('"displayName": "' + 'Parti Zinciri' + '"')
 W (Join-Path $page 'page.json') $pj

@@ -20,7 +20,7 @@ $sql = @"
 -- Secilen kalemin (ve istenirse belirli partilerinin) uretim zincirini GERIYE dogru (urunden
 -- hammaddeye) kurar. Power BI DirectQuery'den slicer secimine bagli parametrelerle cagrilir:
 --     SELECT * FROM rpt.fn_PartiZinciri(N'YM.95.005', N'YM.95.005.26047|YM.95.005.26048')
---     @Partiler: '|' ile ayrilmis DistNumber listesi; NULL, '' veya '__TUMU__' = kalemin en yeni 10 partisi.
+--     @Partiler: '|' ile ayrilmis DistNumber listesi; NULL, '' veya '__TUMU__' = kalemin en yeni partisi.
 --
 -- Tekrar kurali: bir parti, ayni secilen parti (Lvl1) altinda birden fazla yerde gecerse HER yerde
 -- gosterilir; ama alt agaci sadece ILK gectigi yerde acilir, sonrakiler etiketin sonunda isaretlenir
@@ -47,7 +47,7 @@ AS
 BEGIN
     DECLARE @MaxLvl INT = $MaxLvl;
     DECLARE @MaxDugum INT = 200000;   -- tek secimde ust sinir (DirectQuery'yi korumak icin)
-    DECLARE @MaxParti INT = 10;       -- parti secilmeden sadece kalem secilirse en yeni 10 parti (tum partiler DirectQuery icin cok agir)
+    DECLARE @MaxParti INT = 1;        -- parti secilmeden sadece kalem secilirse en yeni parti (10 parti ~20 sn suruyordu)
 
     DECLARE @N TABLE (
           NodeID     INT IDENTITY(1,1) PRIMARY KEY

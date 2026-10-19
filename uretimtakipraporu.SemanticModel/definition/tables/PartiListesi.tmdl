@@ -1,17 +1,23 @@
 table PartiListesi
-	lineageTag: 445f2e8c-6dc2-42b5-8a8f-87a6e624d479
+	lineageTag: 95563371-e4cb-485b-835d-6140b1cea897
 
 	column Kalem
 		dataType: string
-		lineageTag: d70817ed-d6b0-49aa-b436-f48c3e45e72e
+		lineageTag: dc17002c-083b-4aa0-bf55-69f156680f3a
 		summarizeBy: none
 		sourceColumn: Kalem
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 2,
+				  "kind": 1
+				}
 
 		annotation SummarizationSetBy = User
 
 	column KalemAdi
 		dataType: string
-		lineageTag: 548bb642-9735-4f73-a4be-872fa7899f7a
+		lineageTag: 349d82c8-972d-48e3-9340-ccac0815c5f2
 		summarizeBy: none
 		sourceColumn: KalemAdi
 
@@ -19,15 +25,21 @@ table PartiListesi
 
 	column Parti
 		dataType: string
-		lineageTag: 5519b2f7-1ffe-41d6-8cab-b969c436a581
+		lineageTag: 1e483081-8eb4-4f7a-b225-8a0cdf7f1099
 		summarizeBy: none
 		sourceColumn: Parti
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 2,
+				  "kind": 1
+				}
 
 		annotation SummarizationSetBy = User
 
 	column Tip
 		dataType: string
-		lineageTag: 4e8b01e4-ea71-4ea6-8d79-911310ebb5da
+		lineageTag: cac09580-5c13-4f0b-a7f0-65e7438228b1
 		summarizeBy: none
 		sourceColumn: Tip
 

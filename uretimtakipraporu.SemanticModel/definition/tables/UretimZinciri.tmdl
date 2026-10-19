@@ -1,5 +1,5 @@
 table UretimZinciri
-	lineageTag: 92c9a702-286d-4090-8bcf-af415771e0ed
+	lineageTag: b7ba7242-b7f3-4191-b46e-703414710e3a
 
 	measure _Seviye = ```
 			SWITCH(TRUE(),
@@ -26,7 +26,7 @@ table UretimZinciri
 				BLANK())
 			```
 		isHidden
-		lineageTag: 94b7c1da-b2bc-4389-a13f-e8683f7f4c47
+		lineageTag: 013ed8c2-d5be-4e5b-8185-5bf216dbd945
 
 	measure KalemAdi = ```
 			SWITCH(TRUE(),
@@ -52,7 +52,7 @@ table UretimZinciri
 				ISINSCOPE(UretimZinciri[Lvl1]), MAX(UretimZinciri[KalemAdiLvl1]),
 				BLANK())
 			```
-		lineageTag: 62be0b8c-a01c-47bf-9640-0ab2b1c5361a
+		lineageTag: 867f3a55-7d23-4f02-9a38-23f9138477a7
 
 	measure UretimNo = ```
 			SWITCH(TRUE(),
@@ -78,7 +78,7 @@ table UretimZinciri
 				ISINSCOPE(UretimZinciri[Lvl1]), MAX(UretimZinciri[UretimNoLvl1]),
 				BLANK())
 			```
-		lineageTag: 077dd782-5f0b-418c-9af1-3ec9b3ba8350
+		lineageTag: df68532b-0e6c-480c-8799-8e18517b373c
 
 	measure Tip = ```
 			SWITCH(TRUE(),
@@ -104,7 +104,7 @@ table UretimZinciri
 				ISINSCOPE(UretimZinciri[Lvl1]), MAX(UretimZinciri[TipLvl1]),
 				BLANK())
 			```
-		lineageTag: 9b5ebc22-fa0e-4a35-a737-bf49e326651e
+		lineageTag: a405b006-140b-4f14-85c2-0ff1164a07b4
 
 	measure TuketilenMiktar = ```
 			SWITCH(TRUE(),
@@ -131,7 +131,7 @@ table UretimZinciri
 				BLANK())
 			```
 		formatString: #,0.###
-		lineageTag: 1ae57962-4908-4dc2-9d3a-1c6b1099e7a5
+		lineageTag: 03e3894d-7621-4f66-b68d-76bd7746c957
 
 	measure UretilenMiktar = ```
 			SWITCH(TRUE(),
@@ -158,36 +158,36 @@ table UretimZinciri
 				BLANK())
 			```
 		formatString: #,0.###
-		lineageTag: 068596e7-6325-4c5b-b112-d6b7fe60bceb
+		lineageTag: 0f5e7978-7ec6-4982-b8ea-aebb447dbd00
 
 	measure KokenTedarikciListesi = ```
 			IF(HASONEVALUE(UretimZinciri[SatirID]) && MAX(UretimZinciri[Derinlik]) = [_Seviye],
 				CONCATENATEX(FILTER(DISTINCT(UretimZinciri[KokenTedarikci]), NOT ISBLANK(UretimZinciri[KokenTedarikci])), UretimZinciri[KokenTedarikci], ", "))
 			```
-		lineageTag: 41067a20-14fb-44a9-83e8-f91a08ab65bc
+		lineageTag: 324dedf1-1849-4421-94fe-9498a7d8eee9
 
 	measure KokenBelgeNoListesi = ```
 			IF(HASONEVALUE(UretimZinciri[SatirID]) && MAX(UretimZinciri[Derinlik]) = [_Seviye],
 				CONCATENATEX(FILTER(DISTINCT(UretimZinciri[KokenBelgeNo]), NOT ISBLANK(UretimZinciri[KokenBelgeNo])), UretimZinciri[KokenBelgeNo], ", "))
 			```
-		lineageTag: 57de503c-8296-4741-bb8b-34991cd06850
+		lineageTag: 7bc8d03a-f38b-44fb-9daa-436908e075b0
 
 	measure KokenBelgeTuruListesi = ```
 			IF(HASONEVALUE(UretimZinciri[SatirID]) && MAX(UretimZinciri[Derinlik]) = [_Seviye],
 				CONCATENATEX(FILTER(DISTINCT(UretimZinciri[KokenBelgeTuru]), NOT ISBLANK(UretimZinciri[KokenBelgeTuru])), UretimZinciri[KokenBelgeTuru], ", "))
 			```
-		lineageTag: ca104d70-c629-4d31-b5a5-3ce570517ac7
+		lineageTag: 05c44eb4-7f5c-4772-8942-0c4359de4107
 
 	measure KokenTarihi = ```
 			IF(HASONEVALUE(UretimZinciri[SatirID]) && MAX(UretimZinciri[Derinlik]) = [_Seviye], MAX(UretimZinciri[KokenTarih]))
 			```
 		formatString: dd.MM.yyyy
-		lineageTag: 69dfb664-e824-4c7f-938a-a1522927ba86
+		lineageTag: 55829500-7020-4399-85c3-c72ed37fac5e
 
 	column SatirID
 		dataType: int64
 		isHidden
-		lineageTag: 53f4362d-b070-454b-94b6-d8b59784ab02
+		lineageTag: 05115cd7-3f0c-4c76-a4d9-163aba51ae53
 		summarizeBy: none
 		sourceColumn: SatirID
 
@@ -195,7 +195,7 @@ table UretimZinciri
 
 	column SecilenItemCode
 		dataType: string
-		lineageTag: 7272be42-8dfd-4923-af90-3c8ae5f3f2f9
+		lineageTag: c7576369-77ef-4ccb-8afc-7bdfc3bb6cc1
 		summarizeBy: none
 		sourceColumn: SecilenItemCode
 
@@ -203,7 +203,7 @@ table UretimZinciri
 
 	column SecilenDistNumber
 		dataType: string
-		lineageTag: 5bc900b0-db3b-4559-804c-9d176e1b253c
+		lineageTag: 079ece9c-9908-4cd7-afaa-d61de3d8fd60
 		summarizeBy: none
 		sourceColumn: SecilenDistNumber
 
@@ -211,7 +211,7 @@ table UretimZinciri
 
 	column Derinlik
 		dataType: int64
-		lineageTag: 77cb28d5-0d59-420f-90e6-f1dd6e13443e
+		lineageTag: 51459877-de95-4240-9246-ade24b873e0a
 		summarizeBy: none
 		sourceColumn: Derinlik
 
@@ -219,7 +219,7 @@ table UretimZinciri
 
 	column Tekrar
 		dataType: boolean
-		lineageTag: f35b84dd-99db-4262-8708-f5979baf1081
+		lineageTag: a6cc324a-68f3-4947-a322-c6ad47fdf99d
 		summarizeBy: none
 		sourceColumn: Tekrar
 
@@ -227,7 +227,7 @@ table UretimZinciri
 
 	column KesildiMi
 		dataType: boolean
-		lineageTag: 58287a84-355e-411a-9d4a-bbd28d9d7c68
+		lineageTag: 367e7f23-67d1-499c-92e9-a1f099785290
 		summarizeBy: none
 		sourceColumn: KesildiMi
 
@@ -236,7 +236,7 @@ table UretimZinciri
 	column KokenBelgeTuru
 		dataType: string
 		isHidden
-		lineageTag: ef5c24ae-09dc-492f-b895-bbe8ba767015
+		lineageTag: 6a30f6e8-b336-4b10-9608-1ab776a47572
 		summarizeBy: none
 		sourceColumn: KokenBelgeTuru
 
@@ -245,7 +245,7 @@ table UretimZinciri
 	column KokenBelgeNo
 		dataType: int64
 		isHidden
-		lineageTag: e6e05265-b405-4283-9455-663799438cfa
+		lineageTag: 33407a1a-435c-43b9-b3f6-c68d388a4695
 		summarizeBy: none
 		sourceColumn: KokenBelgeNo
 
@@ -254,7 +254,7 @@ table UretimZinciri
 	column KokenTedarikci
 		dataType: string
 		isHidden
-		lineageTag: e5f68c6d-a6ea-4381-95af-acb4a3177db8
+		lineageTag: 9054a1f9-408e-4437-be56-eda845958192
 		summarizeBy: none
 		sourceColumn: KokenTedarikci
 
@@ -264,7 +264,7 @@ table UretimZinciri
 		dataType: dateTime
 		formatString: dd.MM.yyyy
 		isHidden
-		lineageTag: 359333c1-dbc5-401e-bded-de8b3db2d990
+		lineageTag: 14513fa2-aa14-43f9-af2f-89b757221ba5
 		summarizeBy: none
 		sourceColumn: KokenTarih
 
@@ -272,7 +272,7 @@ table UretimZinciri
 
 	column Lvl1
 		dataType: string
-		lineageTag: f25c161b-0c14-41db-99d8-03bef6613f2a
+		lineageTag: 354c525a-fe2a-4d2c-a7ea-bd19bdb4e4b9
 		summarizeBy: none
 		sourceColumn: Lvl1
 
@@ -280,7 +280,7 @@ table UretimZinciri
 
 	column Lvl2
 		dataType: string
-		lineageTag: be446117-f564-4bed-80cc-dc1be541c1b8
+		lineageTag: 3fa421c4-787c-454f-99f9-2ef4297ee9eb
 		summarizeBy: none
 		sourceColumn: Lvl2
 
@@ -288,7 +288,7 @@ table UretimZinciri
 
 	column Lvl3
 		dataType: string
-		lineageTag: cf7f0eec-6365-41ac-96b8-64c4458b4785
+		lineageTag: ab9c2b1b-fc0b-44c8-9a15-1d700fc0f1c4
 		summarizeBy: none
 		sourceColumn: Lvl3
 
@@ -296,7 +296,7 @@ table UretimZinciri
 
 	column Lvl4
 		dataType: string
-		lineageTag: a659a770-960b-4aa3-9b1a-d5f951017cdc
+		lineageTag: e217f5c7-9200-412e-be44-bcb20c5bbed4
 		summarizeBy: none
 		sourceColumn: Lvl4
 
@@ -304,7 +304,7 @@ table UretimZinciri
 
 	column Lvl5
 		dataType: string
-		lineageTag: 3c938c6d-503a-42a9-9e3d-3e73e7dc2b62
+		lineageTag: 51191362-bb51-4733-989d-fcd7c95e8851
 		summarizeBy: none
 		sourceColumn: Lvl5
 
@@ -312,7 +312,7 @@ table UretimZinciri
 
 	column Lvl6
 		dataType: string
-		lineageTag: 593a897e-b7a0-4ba1-953a-40d4ec00c183
+		lineageTag: 03a92923-f12b-4b53-a6fe-1e1c094a9e5a
 		summarizeBy: none
 		sourceColumn: Lvl6
 
@@ -320,7 +320,7 @@ table UretimZinciri
 
 	column Lvl7
 		dataType: string
-		lineageTag: a55b1431-7590-4ead-a0f4-d7bf51fbc3f2
+		lineageTag: cbb35cc5-8566-45cd-8740-f7769749dcbe
 		summarizeBy: none
 		sourceColumn: Lvl7
 
@@ -328,7 +328,7 @@ table UretimZinciri
 
 	column Lvl8
 		dataType: string
-		lineageTag: b8dc3e7d-6f82-444e-8c80-2671c7967f4e
+		lineageTag: baeeba31-4fff-4883-99bc-f1999fda306e
 		summarizeBy: none
 		sourceColumn: Lvl8
 
@@ -336,7 +336,7 @@ table UretimZinciri
 
 	column Lvl9
 		dataType: string
-		lineageTag: bc5b3eaf-1f1a-4526-9d68-23f0df8fafd6
+		lineageTag: a16ee8e8-462e-4d79-bd17-7a2737950794
 		summarizeBy: none
 		sourceColumn: Lvl9
 
@@ -344,7 +344,7 @@ table UretimZinciri
 
 	column Lvl10
 		dataType: string
-		lineageTag: 0f37b4af-ddfd-4407-9e42-0c1fcc0e4d5c
+		lineageTag: 6ff37898-4785-48af-9460-9cebb76cb8e2
 		summarizeBy: none
 		sourceColumn: Lvl10
 
@@ -352,7 +352,7 @@ table UretimZinciri
 
 	column Lvl11
 		dataType: string
-		lineageTag: 02e9d873-515a-4379-9c3e-deed77a14d2d
+		lineageTag: 80f95850-61b0-4ab4-bbc4-5909dff5cb6f
 		summarizeBy: none
 		sourceColumn: Lvl11
 
@@ -360,7 +360,7 @@ table UretimZinciri
 
 	column Lvl12
 		dataType: string
-		lineageTag: ed36076f-94d9-4aae-82f6-6bc220e888b9
+		lineageTag: a5c26142-7134-42bd-812e-e4871ebbb24f
 		summarizeBy: none
 		sourceColumn: Lvl12
 
@@ -368,7 +368,7 @@ table UretimZinciri
 
 	column Lvl13
 		dataType: string
-		lineageTag: df1ca5dd-33bb-4ae1-98cc-86a7fbae8c08
+		lineageTag: f703758d-fd6d-401c-8dac-faff857b80ad
 		summarizeBy: none
 		sourceColumn: Lvl13
 
@@ -376,7 +376,7 @@ table UretimZinciri
 
 	column Lvl14
 		dataType: string
-		lineageTag: cde99ad2-9210-4f2b-8c63-93434993c95c
+		lineageTag: 4c980231-3a37-4f55-a3f2-e6751d159310
 		summarizeBy: none
 		sourceColumn: Lvl14
 
@@ -384,7 +384,7 @@ table UretimZinciri
 
 	column Lvl15
 		dataType: string
-		lineageTag: 0799adbd-580e-465d-bcae-727a3656db74
+		lineageTag: 460b2a36-2ac1-40f1-8279-412b6f44025d
 		summarizeBy: none
 		sourceColumn: Lvl15
 
@@ -392,7 +392,7 @@ table UretimZinciri
 
 	column Lvl16
 		dataType: string
-		lineageTag: fb44e98f-3935-4ed5-bbe1-d962a1005984
+		lineageTag: 021e0564-07f7-417d-a48b-bc851d613030
 		summarizeBy: none
 		sourceColumn: Lvl16
 
@@ -400,7 +400,7 @@ table UretimZinciri
 
 	column Lvl17
 		dataType: string
-		lineageTag: 9ce0a980-98cf-4629-9bc8-4e9cb6569775
+		lineageTag: 0085258a-eb5d-4e76-ab66-43df2bdb92e9
 		summarizeBy: none
 		sourceColumn: Lvl17
 
@@ -408,7 +408,7 @@ table UretimZinciri
 
 	column Lvl18
 		dataType: string
-		lineageTag: 044f645e-b01d-4517-bfb9-36119fa0e360
+		lineageTag: b8920290-0228-4e4c-a51d-094826d512a0
 		summarizeBy: none
 		sourceColumn: Lvl18
 
@@ -416,7 +416,7 @@ table UretimZinciri
 
 	column Lvl19
 		dataType: string
-		lineageTag: ba4380ee-2558-4fe1-bc57-60be476f3c63
+		lineageTag: 836dffe7-1e9c-48d2-a75d-fbd7012b349a
 		summarizeBy: none
 		sourceColumn: Lvl19
 
@@ -424,7 +424,7 @@ table UretimZinciri
 
 	column Lvl20
 		dataType: string
-		lineageTag: e683062d-e970-417b-af79-7388b8ea79ff
+		lineageTag: deff8042-4117-401f-a1e9-4738c00481a4
 		summarizeBy: none
 		sourceColumn: Lvl20
 
@@ -433,7 +433,7 @@ table UretimZinciri
 	column KalemAdiLvl1
 		dataType: string
 		isHidden
-		lineageTag: 2634dabf-2f68-481a-a31c-04275b23577a
+		lineageTag: 012cacdc-ae4f-4c31-a2be-d371bea026e2
 		summarizeBy: none
 		sourceColumn: KalemAdiLvl1
 
@@ -442,7 +442,7 @@ table UretimZinciri
 	column KalemAdiLvl2
 		dataType: string
 		isHidden
-		lineageTag: 9dd8df47-1dc5-4374-8848-5b94336e9962
+		lineageTag: 105b5470-e551-4aed-b605-bb1413a039c2
 		summarizeBy: none
 		sourceColumn: KalemAdiLvl2
 
@@ -451,7 +451,7 @@ table UretimZinciri
 	column KalemAdiLvl3
 		dataType: string
 		isHidden
-		lineageTag: 99b4f87b-a49c-4cc3-89dd-531cb983085c
+		lineageTag: 1380952c-f486-4c28-9b38-4754c3e9c457
 		summarizeBy: none
 		sourceColumn: KalemAdiLvl3
 
@@ -460,7 +460,7 @@ table UretimZinciri
 	column KalemAdiLvl4
 		dataType: string
 		isHidden
-		lineageTag: 3fe217fd-cdc3-4f50-9a9f-0e779ce727da
+		lineageTag: 3b3fd906-ccdd-4e69-a3ab-570c9348c107
 		summarizeBy: none
 		sourceColumn: KalemAdiLvl4
 
@@ -469,7 +469,7 @@ table UretimZinciri
 	column KalemAdiLvl5
 		dataType: string
 		isHidden
-		lineageTag: 317522cb-6ea3-4ccc-894b-2386521a817c
+		lineageTag: be341adc-d7cb-423c-a990-c62608944de1
 		summarizeBy: none
 		sourceColumn: KalemAdiLvl5
 
@@ -478,7 +478,7 @@ table UretimZinciri
 	column KalemAdiLvl6
 		dataType: string
 		isHidden
-		lineageTag: 56454810-0422-41a7-961c-4c31d2944f3d
+		lineageTag: 23f22c38-3e36-46fb-a06e-a1527c11a581
 		summarizeBy: none
 		sourceColumn: KalemAdiLvl6
 
@@ -487,7 +487,7 @@ table UretimZinciri
 	column KalemAdiLvl7
 		dataType: string
 		isHidden
-		lineageTag: 76e3db00-8fa1-4f14-8a6b-4a312c418a11
+		lineageTag: e9709fef-4bb2-4ab9-9a30-179a14ea286c
 		summarizeBy: none
 		sourceColumn: KalemAdiLvl7
 
@@ -496,7 +496,7 @@ table UretimZinciri
 	column KalemAdiLvl8
 		dataType: string
 		isHidden
-		lineageTag: b083066e-b5b0-4c73-aff0-e6b18bd8cf37
+		lineageTag: e16aa255-72f9-4475-b661-119e55227541
 		summarizeBy: none
 		sourceColumn: KalemAdiLvl8
 
@@ -505,7 +505,7 @@ table UretimZinciri
 	column KalemAdiLvl9
 		dataType: string
 		isHidden
-		lineageTag: f661dc34-7b70-45eb-b163-5918f50ae136
+		lineageTag: 16572c43-fbb0-4de6-813d-7d581bc242d3
 		summarizeBy: none
 		sourceColumn: KalemAdiLvl9
 
@@ -514,7 +514,7 @@ table UretimZinciri
 	column KalemAdiLvl10
 		dataType: string
 		isHidden
-		lineageTag: a0e5ab8d-5fd2-4959-b390-d005ba220fe7
+		lineageTag: d466c5c9-6003-477f-8693-57c0f4bd8209
 		summarizeBy: none
 		sourceColumn: KalemAdiLvl10
 
@@ -523,7 +523,7 @@ table UretimZinciri
 	column KalemAdiLvl11
 		dataType: string
 		isHidden
-		lineageTag: a2942ca6-9f16-4002-938e-15ae71582fee
+		lineageTag: 530273b8-420f-443c-8f46-91031018a1f8
 		summarizeBy: none
 		sourceColumn: KalemAdiLvl11
 
@@ -532,7 +532,7 @@ table UretimZinciri
 	column KalemAdiLvl12
 		dataType: string
 		isHidden
-		lineageTag: 6a1f36bf-d9f6-411b-86c4-763834e62ff3
+		lineageTag: 15714002-6429-4305-9ae4-c518c433d2fc
 		summarizeBy: none
 		sourceColumn: KalemAdiLvl12
 
@@ -541,7 +541,7 @@ table UretimZinciri
 	column KalemAdiLvl13
 		dataType: string
 		isHidden
-		lineageTag: b4e72fd3-1993-4f54-a955-2678fffc2d13
+		lineageTag: 230b54ab-61bf-42ad-8f93-94a6876fe802
 		summarizeBy: none
 		sourceColumn: KalemAdiLvl13
 
@@ -550,7 +550,7 @@ table UretimZinciri
 	column KalemAdiLvl14
 		dataType: string
 		isHidden
-		lineageTag: c8e40b2e-61b3-4eb6-962c-010ec305ba3f
+		lineageTag: c58047da-370f-44a3-8c27-9b933278f72d
 		summarizeBy: none
 		sourceColumn: KalemAdiLvl14
 
@@ -559,7 +559,7 @@ table UretimZinciri
 	column KalemAdiLvl15
 		dataType: string
 		isHidden
-		lineageTag: b9c22e42-bc68-4add-abb2-c30d0288b1b4
+		lineageTag: 306a1f55-5e15-436b-81dd-c4460ed1a838
 		summarizeBy: none
 		sourceColumn: KalemAdiLvl15
 
@@ -568,7 +568,7 @@ table UretimZinciri
 	column KalemAdiLvl16
 		dataType: string
 		isHidden
-		lineageTag: c10e81df-6955-498e-8d61-41f00c6d1f2a
+		lineageTag: 50c8ee50-c412-4ec1-ba29-6aac51fb1aad
 		summarizeBy: none
 		sourceColumn: KalemAdiLvl16
 
@@ -577,7 +577,7 @@ table UretimZinciri
 	column KalemAdiLvl17
 		dataType: string
 		isHidden
-		lineageTag: adabe447-6cf9-4105-b2c3-d2b39b838f49
+		lineageTag: d1e2f881-b009-4c57-9ccd-285855033f7f
 		summarizeBy: none
 		sourceColumn: KalemAdiLvl17
 
@@ -586,7 +586,7 @@ table UretimZinciri
 	column KalemAdiLvl18
 		dataType: string
 		isHidden
-		lineageTag: 3b161872-151c-48d4-95d2-f36125810618
+		lineageTag: 6fcd70d4-c386-4117-933c-f47d9b738751
 		summarizeBy: none
 		sourceColumn: KalemAdiLvl18
 
@@ -595,7 +595,7 @@ table UretimZinciri
 	column KalemAdiLvl19
 		dataType: string
 		isHidden
-		lineageTag: 59e69fc8-29d0-4fba-8104-05e0672a2a11
+		lineageTag: a95f767f-7920-4c38-9a4e-6524a237f088
 		summarizeBy: none
 		sourceColumn: KalemAdiLvl19
 
@@ -604,7 +604,7 @@ table UretimZinciri
 	column KalemAdiLvl20
 		dataType: string
 		isHidden
-		lineageTag: bf96a1aa-1573-45a9-938f-7a0f512affae
+		lineageTag: d091b6d6-37bf-4761-bdc4-28d04e2c73fe
 		summarizeBy: none
 		sourceColumn: KalemAdiLvl20
 
@@ -613,7 +613,7 @@ table UretimZinciri
 	column UretimNoLvl1
 		dataType: string
 		isHidden
-		lineageTag: 36d2560d-43cb-4083-a34a-72412dd1d8bb
+		lineageTag: 3fc48727-b670-467e-8d02-1faa69694fe6
 		summarizeBy: none
 		sourceColumn: UretimNoLvl1
 
@@ -622,7 +622,7 @@ table UretimZinciri
 	column UretimNoLvl2
 		dataType: string
 		isHidden
-		lineageTag: 48f91aaf-3fd9-4fec-bcfe-fd4650c21fda
+		lineageTag: fb3350fa-dc70-4afc-92cf-32daedb0e54e
 		summarizeBy: none
 		sourceColumn: UretimNoLvl2
 
@@ -631,7 +631,7 @@ table UretimZinciri
 	column UretimNoLvl3
 		dataType: string
 		isHidden
-		lineageTag: d2ef3278-4794-4f58-beff-2b297cf798b5
+		lineageTag: 522524c5-7015-4bf6-a28c-9c38e2e86bf2
 		summarizeBy: none
 		sourceColumn: UretimNoLvl3
 
@@ -640,7 +640,7 @@ table UretimZinciri
 	column UretimNoLvl4
 		dataType: string
 		isHidden
-		lineageTag: a36b3618-d49a-4e5b-8111-a59e71dff8e7
+		lineageTag: e9ac8abc-baed-48f9-a047-b5522d56be69
 		summarizeBy: none
 		sourceColumn: UretimNoLvl4
 
@@ -649,7 +649,7 @@ table UretimZinciri
 	column UretimNoLvl5
 		dataType: string
 		isHidden
-		lineageTag: 5070c9bf-fdbd-4194-a5af-36434beb7c89
+		lineageTag: 69bf425a-870f-42e0-997a-238676aba8ce
 		summarizeBy: none
 		sourceColumn: UretimNoLvl5
 
@@ -658,7 +658,7 @@ table UretimZinciri
 	column UretimNoLvl6
 		dataType: string
 		isHidden
-		lineageTag: 7882edc4-7320-45ba-88f2-0036ba0cac40
+		lineageTag: f51c3552-2714-43b4-a813-f0c53c761ffe
 		summarizeBy: none
 		sourceColumn: UretimNoLvl6
 
@@ -667,7 +667,7 @@ table UretimZinciri
 	column UretimNoLvl7
 		dataType: string
 		isHidden
-		lineageTag: 74170da3-9237-4a35-bb45-c30d849a054a
+		lineageTag: ab861486-8eec-4a1a-be33-2172f4abdc2e
 		summarizeBy: none
 		sourceColumn: UretimNoLvl7
 
@@ -676,7 +676,7 @@ table UretimZinciri
 	column UretimNoLvl8
 		dataType: string
 		isHidden
-		lineageTag: 4ce8e9a6-1c5c-4f1c-be4d-1110743d495d
+		lineageTag: 3d5f4037-3f9b-4b1a-adf2-1283c7b0d0c1
 		summarizeBy: none
 		sourceColumn: UretimNoLvl8
 
@@ -685,7 +685,7 @@ table UretimZinciri
 	column UretimNoLvl9
 		dataType: string
 		isHidden
-		lineageTag: 1b6d78a6-a68c-40d6-8f55-243ae533a5aa
+		lineageTag: ec341607-d657-4967-ba09-669b678127d1
 		summarizeBy: none
 		sourceColumn: UretimNoLvl9
 
@@ -694,7 +694,7 @@ table UretimZinciri
 	column UretimNoLvl10
 		dataType: string
 		isHidden
-		lineageTag: 8bccbc20-286e-4f95-887a-25cc565d2ccc
+		lineageTag: b4247d8d-ccea-4450-93a5-77ad51df02bf
 		summarizeBy: none
 		sourceColumn: UretimNoLvl10
 
@@ -703,7 +703,7 @@ table UretimZinciri
 	column UretimNoLvl11
 		dataType: string
 		isHidden
-		lineageTag: d2e77038-dae4-46f9-b7a9-5eeadc3fe4e2
+		lineageTag: 17f8ba95-6201-4d59-913a-2c85065c1b6b
 		summarizeBy: none
 		sourceColumn: UretimNoLvl11
 
@@ -712,7 +712,7 @@ table UretimZinciri
 	column UretimNoLvl12
 		dataType: string
 		isHidden
-		lineageTag: 5f385718-2161-491b-bc9d-64ead0fbcd8d
+		lineageTag: bab77591-3f20-420e-9875-23ea9fa8e3f7
 		summarizeBy: none
 		sourceColumn: UretimNoLvl12
 
@@ -721,7 +721,7 @@ table UretimZinciri
 	column UretimNoLvl13
 		dataType: string
 		isHidden
-		lineageTag: d91db2b7-67a1-4e67-b57a-7244754570d7
+		lineageTag: 148c575c-d487-449e-95bd-ea05290b3b6d
 		summarizeBy: none
 		sourceColumn: UretimNoLvl13
 
@@ -730,7 +730,7 @@ table UretimZinciri
 	column UretimNoLvl14
 		dataType: string
 		isHidden
-		lineageTag: ea3c91ce-5881-420a-87fb-5c8ca98d98f2
+		lineageTag: e677dc15-9bf1-41ea-9275-4db0dcbf095d
 		summarizeBy: none
 		sourceColumn: UretimNoLvl14
 
@@ -739,7 +739,7 @@ table UretimZinciri
 	column UretimNoLvl15
 		dataType: string
 		isHidden
-		lineageTag: 6b9dda00-d520-4261-a923-095dd3948b4f
+		lineageTag: de6a1917-9113-4032-8ea0-4993d41e1c23
 		summarizeBy: none
 		sourceColumn: UretimNoLvl15
 
@@ -748,7 +748,7 @@ table UretimZinciri
 	column UretimNoLvl16
 		dataType: string
 		isHidden
-		lineageTag: af6d4d26-31d2-4df4-b436-defdcd727df4
+		lineageTag: 61e7b2c3-bb63-445a-a67c-7d1ce5cd02fa
 		summarizeBy: none
 		sourceColumn: UretimNoLvl16
 
@@ -757,7 +757,7 @@ table UretimZinciri
 	column UretimNoLvl17
 		dataType: string
 		isHidden
-		lineageTag: 6855ff0a-9dfa-49ae-943f-d3b472f41347
+		lineageTag: 39abb801-db22-4b49-94e2-6c76d072bee0
 		summarizeBy: none
 		sourceColumn: UretimNoLvl17
 
@@ -766,7 +766,7 @@ table UretimZinciri
 	column UretimNoLvl18
 		dataType: string
 		isHidden
-		lineageTag: 7b763673-3b86-4490-a542-0a27a1077b21
+		lineageTag: 0dd7a881-048e-432b-a286-9c937dcbea61
 		summarizeBy: none
 		sourceColumn: UretimNoLvl18
 
@@ -775,7 +775,7 @@ table UretimZinciri
 	column UretimNoLvl19
 		dataType: string
 		isHidden
-		lineageTag: 62b6ce5d-7733-49d0-89df-601fa9ce1390
+		lineageTag: a4c6ab55-6b39-489f-8998-0d9f70be29cb
 		summarizeBy: none
 		sourceColumn: UretimNoLvl19
 
@@ -784,7 +784,7 @@ table UretimZinciri
 	column UretimNoLvl20
 		dataType: string
 		isHidden
-		lineageTag: f443b4ca-22d3-4767-9775-0b9da8da8095
+		lineageTag: 174dec38-d17d-4e9c-9e07-5d9e6123fd4f
 		summarizeBy: none
 		sourceColumn: UretimNoLvl20
 
@@ -793,7 +793,7 @@ table UretimZinciri
 	column TipLvl1
 		dataType: string
 		isHidden
-		lineageTag: 95eb2f71-5d96-4b0e-b3fe-ad82dbba3286
+		lineageTag: 556ad60c-be0b-456d-821f-f5fb3e19a440
 		summarizeBy: none
 		sourceColumn: TipLvl1
 
@@ -802,7 +802,7 @@ table UretimZinciri
 	column TipLvl2
 		dataType: string
 		isHidden
-		lineageTag: b16eb782-65dc-4a11-a7f7-fdd0e5832291
+		lineageTag: 356b968d-3758-4bff-bf33-43420029b034
 		summarizeBy: none
 		sourceColumn: TipLvl2
 
@@ -811,7 +811,7 @@ table UretimZinciri
 	column TipLvl3
 		dataType: string
 		isHidden
-		lineageTag: b41db619-6aa6-4b34-bd5d-180e2b77ea83
+		lineageTag: 0ade5cea-4314-4a6e-8789-a7c38a02b728
 		summarizeBy: none
 		sourceColumn: TipLvl3
 
@@ -820,7 +820,7 @@ table UretimZinciri
 	column TipLvl4
 		dataType: string
 		isHidden
-		lineageTag: c4f37e29-0a53-448e-9eb9-aeb50ef3aa44
+		lineageTag: e4fcb42f-7ec9-465b-b3f6-c8a7153ad5d6
 		summarizeBy: none
 		sourceColumn: TipLvl4
 
@@ -829,7 +829,7 @@ table UretimZinciri
 	column TipLvl5
 		dataType: string
 		isHidden
-		lineageTag: 39246a8d-8a30-4f36-8185-196ca34218eb
+		lineageTag: 40f250ab-ef47-4cd6-a2d9-b8b532d93a29
 		summarizeBy: none
 		sourceColumn: TipLvl5
 
@@ -838,7 +838,7 @@ table UretimZinciri
 	column TipLvl6
 		dataType: string
 		isHidden
-		lineageTag: 0d9aceb1-9fb3-4754-a575-12fa20890930
+		lineageTag: 02f7499a-68d4-428a-9a34-a36f0274d576
 		summarizeBy: none
 		sourceColumn: TipLvl6
 
@@ -847,7 +847,7 @@ table UretimZinciri
 	column TipLvl7
 		dataType: string
 		isHidden
-		lineageTag: 1a92fbd6-a881-4b2d-a2f0-1c9ad452eac0
+		lineageTag: 4635ffc7-0d9e-4d1d-8b17-ffe114ead39f
 		summarizeBy: none
 		sourceColumn: TipLvl7
 
@@ -856,7 +856,7 @@ table UretimZinciri
 	column TipLvl8
 		dataType: string
 		isHidden
-		lineageTag: 35d06b3b-9acd-4d23-9f5a-e0b4c9ec7580
+		lineageTag: 565555b2-906b-48b2-95b9-9d7200ae680f
 		summarizeBy: none
 		sourceColumn: TipLvl8
 
@@ -865,7 +865,7 @@ table UretimZinciri
 	column TipLvl9
 		dataType: string
 		isHidden
-		lineageTag: 8ef040b7-f4cf-44c0-93c9-bd0688e3bbe1
+		lineageTag: 608779ae-8ff8-4949-a38e-f7de54b14425
 		summarizeBy: none
 		sourceColumn: TipLvl9
 
@@ -874,7 +874,7 @@ table UretimZinciri
 	column TipLvl10
 		dataType: string
 		isHidden
-		lineageTag: 472f2b9a-6c9f-440f-9474-0b7aabf74f45
+		lineageTag: c035968e-ba0a-4dbb-ad37-6653eb8d6558
 		summarizeBy: none
 		sourceColumn: TipLvl10
 
@@ -883,7 +883,7 @@ table UretimZinciri
 	column TipLvl11
 		dataType: string
 		isHidden
-		lineageTag: 95201083-0187-44b3-9499-5d2c1e67fe43
+		lineageTag: 6db8ee23-9e10-4506-b934-26d37487fb04
 		summarizeBy: none
 		sourceColumn: TipLvl11
 
@@ -892,7 +892,7 @@ table UretimZinciri
 	column TipLvl12
 		dataType: string
 		isHidden
-		lineageTag: f9f15617-6acb-433d-978c-24af2560037f
+		lineageTag: 19ffb382-5fba-4346-886a-c84934fdc16a
 		summarizeBy: none
 		sourceColumn: TipLvl12
 
@@ -901,7 +901,7 @@ table UretimZinciri
 	column TipLvl13
 		dataType: string
 		isHidden
-		lineageTag: b1b2c567-4d5d-4612-8410-cdfbcb216376
+		lineageTag: 3bc6b7c6-eeeb-47a1-857d-383a4e65784d
 		summarizeBy: none
 		sourceColumn: TipLvl13
 
@@ -910,7 +910,7 @@ table UretimZinciri
 	column TipLvl14
 		dataType: string
 		isHidden
-		lineageTag: e5a78680-6568-40b4-9a99-97bd3907ba25
+		lineageTag: 90ab4be4-2505-442f-bc6a-48e2a7a9fb15
 		summarizeBy: none
 		sourceColumn: TipLvl14
 
@@ -919,7 +919,7 @@ table UretimZinciri
 	column TipLvl15
 		dataType: string
 		isHidden
-		lineageTag: f86b38b0-28c4-4fb0-82bd-e201405c2ab9
+		lineageTag: b013795b-1dd7-4cef-b63a-fe314d97d235
 		summarizeBy: none
 		sourceColumn: TipLvl15
 
@@ -928,7 +928,7 @@ table UretimZinciri
 	column TipLvl16
 		dataType: string
 		isHidden
-		lineageTag: 938c4752-5554-411d-ba7d-d75b81617f4b
+		lineageTag: b44bec52-34ee-47ab-9a4b-74c312a0befd
 		summarizeBy: none
 		sourceColumn: TipLvl16
 
@@ -937,7 +937,7 @@ table UretimZinciri
 	column TipLvl17
 		dataType: string
 		isHidden
-		lineageTag: f1adc83f-8ad2-4b54-b339-58d538bc4496
+		lineageTag: a80df42a-afd9-4e43-8876-706c6eb275f0
 		summarizeBy: none
 		sourceColumn: TipLvl17
 
@@ -946,7 +946,7 @@ table UretimZinciri
 	column TipLvl18
 		dataType: string
 		isHidden
-		lineageTag: c49a865a-642e-4e31-a5c5-688309807f20
+		lineageTag: 6b2bae94-3bb1-49a0-99a7-05429f49ceb2
 		summarizeBy: none
 		sourceColumn: TipLvl18
 
@@ -955,7 +955,7 @@ table UretimZinciri
 	column TipLvl19
 		dataType: string
 		isHidden
-		lineageTag: ff2e8219-023d-4512-91ef-9142d2f7a871
+		lineageTag: a2942d0d-4cc9-4821-9f14-60c8b3d920f0
 		summarizeBy: none
 		sourceColumn: TipLvl19
 
@@ -964,7 +964,7 @@ table UretimZinciri
 	column TipLvl20
 		dataType: string
 		isHidden
-		lineageTag: 63a1dfef-6988-4bd7-a81e-df90fb29f6d7
+		lineageTag: affb4bc3-4dc2-4a0f-a87f-f5cb62e40366
 		summarizeBy: none
 		sourceColumn: TipLvl20
 
@@ -974,7 +974,7 @@ table UretimZinciri
 		dataType: double
 		formatString: #,0.###
 		isHidden
-		lineageTag: aa22417f-48d2-4a6b-aa5f-052402190a84
+		lineageTag: f1708b63-c7ed-459f-b5c4-19080545aa69
 		summarizeBy: none
 		sourceColumn: TuketilenMiktarLvl1
 
@@ -984,7 +984,7 @@ table UretimZinciri
 		dataType: double
 		formatString: #,0.###
 		isHidden
-		lineageTag: ada28a88-489b-490c-842c-79f9e722222e
+		lineageTag: 93d28828-7ddb-45de-bdcc-396a92db19bf
 		summarizeBy: none
 		sourceColumn: TuketilenMiktarLvl2
 
@@ -994,7 +994,7 @@ table UretimZinciri
 		dataType: double
 		formatString: #,0.###
 		isHidden
-		lineageTag: d5248f57-aeec-4ebb-8ce9-0ece18c94530
+		lineageTag: dd7d897e-4e05-4471-a226-ab713087d24b
 		summarizeBy: none
 		sourceColumn: TuketilenMiktarLvl3
 
@@ -1004,7 +1004,7 @@ table UretimZinciri
 		dataType: double
 		formatString: #,0.###
 		isHidden
-		lineageTag: 259dae84-945a-4ddb-b715-0a437ae65439
+		lineageTag: bb7d95ea-07af-40ee-ba26-8300c0783bf8
 		summarizeBy: none
 		sourceColumn: TuketilenMiktarLvl4
 
@@ -1014,7 +1014,7 @@ table UretimZinciri
 		dataType: double
 		formatString: #,0.###
 		isHidden
-		lineageTag: a0044e83-d3ed-4939-89ea-5f2f18eaeaa6
+		lineageTag: f8ca6b5b-676c-483e-930f-22d785f9c17e
 		summarizeBy: none
 		sourceColumn: TuketilenMiktarLvl5
 
@@ -1024,7 +1024,7 @@ table UretimZinciri
 		dataType: double
 		formatString: #,0.###
 		isHidden
-		lineageTag: 18ab3fad-b057-4695-8e09-9de74dff8a5c
+		lineageTag: a24e89e3-266f-4fec-9e73-767e234658cb
 		summarizeBy: none
 		sourceColumn: TuketilenMiktarLvl6
 
@@ -1034,7 +1034,7 @@ table UretimZinciri
 		dataType: double
 		formatString: #,0.###
 		isHidden
-		lineageTag: ae932746-4a52-4c92-9bad-51281c925ef2
+		lineageTag: 9e86e4bf-b442-4396-8c17-07baa9cabe79
 		summarizeBy: none
 		sourceColumn: TuketilenMiktarLvl7
 
@@ -1044,7 +1044,7 @@ table UretimZinciri
 		dataType: double
 		formatString: #,0.###
 		isHidden
-		lineageTag: d0db326e-c4cb-4a67-9f09-b369a0eae153
+		lineageTag: 9d294163-0bbf-4869-b5af-ed21062f534b
 		summarizeBy: none
 		sourceColumn: TuketilenMiktarLvl8
 
@@ -1054,7 +1054,7 @@ table UretimZinciri
 		dataType: double
 		formatString: #,0.###
 		isHidden
-		lineageTag: 94e0e47e-9680-43d3-a485-8c39633bafae
+		lineageTag: b855d075-aa2d-4ab4-b2b9-e07c039d242b
 		summarizeBy: none
 		sourceColumn: TuketilenMiktarLvl9
 
@@ -1064,7 +1064,7 @@ table UretimZinciri
 		dataType: double
 		formatString: #,0.###
 		isHidden
-		lineageTag: 9195b92f-4ae8-4c37-889c-349c0eee398d
+		lineageTag: 35556bc3-a863-499a-bc4d-7867944cdb2a
 		summarizeBy: none
 		sourceColumn: TuketilenMiktarLvl10
 
@@ -1074,7 +1074,7 @@ table UretimZinciri
 		dataType: double
 		formatString: #,0.###
 		isHidden
-		lineageTag: 4d329288-3ea3-45da-9e48-53f249d556f6
+		lineageTag: bcdbd4c1-caef-4721-a204-986145f3f2ff
 		summarizeBy: none
 		sourceColumn: TuketilenMiktarLvl11
 
@@ -1084,7 +1084,7 @@ table UretimZinciri
 		dataType: double
 		formatString: #,0.###
 		isHidden
-		lineageTag: 907d9cc7-dca6-4aa8-a4a5-e92d11620bb7
+		lineageTag: 93c50aca-e099-4cd9-901e-1ebd41141e7e
 		summarizeBy: none
 		sourceColumn: TuketilenMiktarLvl12
 
@@ -1094,7 +1094,7 @@ table UretimZinciri
 		dataType: double
 		formatString: #,0.###
 		isHidden
-		lineageTag: 758823ad-696c-4ed7-81b0-5ad649250b3c
+		lineageTag: 96df277a-7600-409f-a96f-8d2a557e7f4c
 		summarizeBy: none
 		sourceColumn: TuketilenMiktarLvl13
 
@@ -1104,7 +1104,7 @@ table UretimZinciri
 		dataType: double
 		formatString: #,0.###
 		isHidden
-		lineageTag: 0f8c3ead-7765-4bc1-a699-f35cf7949161
+		lineageTag: 217a2b98-92f1-469d-9e87-7618f62e4a77
 		summarizeBy: none
 		sourceColumn: TuketilenMiktarLvl14
 
@@ -1114,7 +1114,7 @@ table UretimZinciri
 		dataType: double
 		formatString: #,0.###
 		isHidden
-		lineageTag: c5c17aa4-71ae-49d4-96f2-cf6a6b9ef540
+		lineageTag: c4ddcf3d-a249-4444-b5e6-94f139a64c46
 		summarizeBy: none
 		sourceColumn: TuketilenMiktarLvl15
 
@@ -1124,7 +1124,7 @@ table UretimZinciri
 		dataType: double
 		formatString: #,0.###
 		isHidden
-		lineageTag: 8830b99e-d4c5-434c-be9e-736ceebf1f67
+		lineageTag: 18464aba-ec5a-45fe-a3f9-60e5bba5b26b
 		summarizeBy: none
 		sourceColumn: TuketilenMiktarLvl16
 
@@ -1134,7 +1134,7 @@ table UretimZinciri
 		dataType: double
 		formatString: #,0.###
 		isHidden
-		lineageTag: 07c7c4e8-0230-4c65-8ee6-101f6f66c317
+		lineageTag: e1fd1cf3-1a3a-4563-9054-83e0e8a66134
 		summarizeBy: none
 		sourceColumn: TuketilenMiktarLvl17
 
@@ -1144,7 +1144,7 @@ table UretimZinciri
 		dataType: double
 		formatString: #,0.###
 		isHidden
-		lineageTag: 0b7ddf87-a30a-4c2d-8196-89f7f985ba70
+		lineageTag: 8384d33c-d28f-4582-8403-1fab203da248
 		summarizeBy: none
 		sourceColumn: TuketilenMiktarLvl18
 
@@ -1154,7 +1154,7 @@ table UretimZinciri
 		dataType: double
 		formatString: #,0.###
 		isHidden
-		lineageTag: c7890c2e-9660-4a7a-8e18-fb1ce792c590
+		lineageTag: b2e9d950-0a23-470f-94ea-bd46ffcc8993
 		summarizeBy: none
 		sourceColumn: TuketilenMiktarLvl19
 
@@ -1164,7 +1164,7 @@ table UretimZinciri
 		dataType: double
 		formatString: #,0.###
 		isHidden
-		lineageTag: 54d35cb5-3aad-4d22-926d-ebef8a1bc41b
+		lineageTag: 40f4c1cc-6be6-4f14-90b5-12e999635814
 		summarizeBy: none
 		sourceColumn: TuketilenMiktarLvl20
 
@@ -1174,7 +1174,7 @@ table UretimZinciri
 		dataType: double
 		formatString: #,0.###
 		isHidden
-		lineageTag: 1e43dfe1-2ff2-4cea-b6bc-cb6d729c6726
+		lineageTag: 0427fa84-8a23-4f27-a3f2-9e4af2a6a763
 		summarizeBy: none
 		sourceColumn: UretilenMiktarLvl1
 
@@ -1184,7 +1184,7 @@ table UretimZinciri
 		dataType: double
 		formatString: #,0.###
 		isHidden
-		lineageTag: 525d86a2-b754-47e2-b899-82d057540b8e
+		lineageTag: 422d466e-2527-4dff-96f9-5836764b9426
 		summarizeBy: none
 		sourceColumn: UretilenMiktarLvl2
 
@@ -1194,7 +1194,7 @@ table UretimZinciri
 		dataType: double
 		formatString: #,0.###
 		isHidden
-		lineageTag: bdde6332-326e-4bb1-864e-aa018ea60a8b
+		lineageTag: fc73169c-fcf9-4c9d-a840-bfaa91de014d
 		summarizeBy: none
 		sourceColumn: UretilenMiktarLvl3
 
@@ -1204,7 +1204,7 @@ table UretimZinciri
 		dataType: double
 		formatString: #,0.###
 		isHidden
-		lineageTag: 299756ad-d9a1-4edb-9170-76400f54b350
+		lineageTag: 001dcb3d-0736-4a8d-ab93-6e7b6e0b9195
 		summarizeBy: none
 		sourceColumn: UretilenMiktarLvl4
 
@@ -1214,7 +1214,7 @@ table UretimZinciri
 		dataType: double
 		formatString: #,0.###
 		isHidden
-		lineageTag: 923cc8f6-f58e-4bc1-bcae-47a1746c2419
+		lineageTag: 199393b8-6ed8-42e5-a7c3-5407894f58c7
 		summarizeBy: none
 		sourceColumn: UretilenMiktarLvl5
 
@@ -1224,7 +1224,7 @@ table UretimZinciri
 		dataType: double
 		formatString: #,0.###
 		isHidden
-		lineageTag: 9e3eabcf-70b0-4f88-a173-e4ba193e6800
+		lineageTag: 60a55039-559e-41c8-aae3-641444399d19
 		summarizeBy: none
 		sourceColumn: UretilenMiktarLvl6
 
@@ -1234,7 +1234,7 @@ table UretimZinciri
 		dataType: double
 		formatString: #,0.###
 		isHidden
-		lineageTag: b8e749d9-3506-454e-b338-ee7339ec2e55
+		lineageTag: 53b301ab-86ac-4696-8f7d-d7951c7c8025
 		summarizeBy: none
 		sourceColumn: UretilenMiktarLvl7
 
@@ -1244,7 +1244,7 @@ table UretimZinciri
 		dataType: double
 		formatString: #,0.###
 		isHidden
-		lineageTag: 29263114-8d27-456c-821d-de113dcadfed
+		lineageTag: 52e243d7-98e5-483d-8b59-c3195d1c9c19
 		summarizeBy: none
 		sourceColumn: UretilenMiktarLvl8
 
@@ -1254,7 +1254,7 @@ table UretimZinciri
 		dataType: double
 		formatString: #,0.###
 		isHidden
-		lineageTag: cdd7d6f9-41bf-4a13-b4e3-dd23d34c619a
+		lineageTag: 02e41e30-76d1-40d7-b988-328919c75084
 		summarizeBy: none
 		sourceColumn: UretilenMiktarLvl9
 
@@ -1264,7 +1264,7 @@ table UretimZinciri
 		dataType: double
 		formatString: #,0.###
 		isHidden
-		lineageTag: c8cf137e-962d-4bc7-b496-ed5de87dace1
+		lineageTag: b97618ac-ff8b-460c-ab7e-c7b27c552768
 		summarizeBy: none
 		sourceColumn: UretilenMiktarLvl10
 
@@ -1274,7 +1274,7 @@ table UretimZinciri
 		dataType: double
 		formatString: #,0.###
 		isHidden
-		lineageTag: 33878855-66db-47b3-9e17-4120bf548331
+		lineageTag: 19c287d9-1f7f-40e9-a755-da55ec646af1
 		summarizeBy: none
 		sourceColumn: UretilenMiktarLvl11
 
@@ -1284,7 +1284,7 @@ table UretimZinciri
 		dataType: double
 		formatString: #,0.###
 		isHidden
-		lineageTag: 4946a3da-7bc3-47f3-841b-b1e9388b01e0
+		lineageTag: 6ea1aecb-e217-4c06-b7b8-01a7869c4930
 		summarizeBy: none
 		sourceColumn: UretilenMiktarLvl12
 
@@ -1294,7 +1294,7 @@ table UretimZinciri
 		dataType: double
 		formatString: #,0.###
 		isHidden
-		lineageTag: 66fdd29c-3343-456e-aad9-29f12044eaeb
+		lineageTag: 1ccfa079-59eb-48b0-a68a-d3ad8980d553
 		summarizeBy: none
 		sourceColumn: UretilenMiktarLvl13
 
@@ -1304,7 +1304,7 @@ table UretimZinciri
 		dataType: double
 		formatString: #,0.###
 		isHidden
-		lineageTag: 66d1ed9c-51da-4573-9e88-4311441d1f64
+		lineageTag: f488653d-7043-47b0-8b1b-9683bb24a2ae
 		summarizeBy: none
 		sourceColumn: UretilenMiktarLvl14
 
@@ -1314,7 +1314,7 @@ table UretimZinciri
 		dataType: double
 		formatString: #,0.###
 		isHidden
-		lineageTag: 8e48f8a3-0e80-4865-9571-deeea3e21b00
+		lineageTag: 6e301418-b2c1-4b35-aec2-10217e7a825c
 		summarizeBy: none
 		sourceColumn: UretilenMiktarLvl15
 
@@ -1324,7 +1324,7 @@ table UretimZinciri
 		dataType: double
 		formatString: #,0.###
 		isHidden
-		lineageTag: 238c754a-d863-471b-b90a-5e6425423e9d
+		lineageTag: 26fbf083-8110-4f9f-b203-ad96cd922ed0
 		summarizeBy: none
 		sourceColumn: UretilenMiktarLvl16
 
@@ -1334,7 +1334,7 @@ table UretimZinciri
 		dataType: double
 		formatString: #,0.###
 		isHidden
-		lineageTag: c0229cc1-0035-4f89-9001-3e835e1985f1
+		lineageTag: 94fc3ccf-77f1-4f7f-a44a-9fb66700b539
 		summarizeBy: none
 		sourceColumn: UretilenMiktarLvl17
 
@@ -1344,7 +1344,7 @@ table UretimZinciri
 		dataType: double
 		formatString: #,0.###
 		isHidden
-		lineageTag: a5453e5d-eaf0-4187-8fce-25395b64f864
+		lineageTag: 6b90d789-00e7-45b9-879a-62780258637e
 		summarizeBy: none
 		sourceColumn: UretilenMiktarLvl18
 
@@ -1354,7 +1354,7 @@ table UretimZinciri
 		dataType: double
 		formatString: #,0.###
 		isHidden
-		lineageTag: 3f402a1e-7690-49c5-b7a6-5ded7a74df2d
+		lineageTag: d73924c4-3264-4521-9c59-90d7e24a2220
 		summarizeBy: none
 		sourceColumn: UretilenMiktarLvl19
 
@@ -1364,7 +1364,7 @@ table UretimZinciri
 		dataType: double
 		formatString: #,0.###
 		isHidden
-		lineageTag: b6f7ab70-c974-4298-9347-f88aa4c71fe6
+		lineageTag: 0ce8a3a6-8853-45c6-b9ca-e8113af9c6f1
 		summarizeBy: none
 		sourceColumn: UretilenMiktarLvl20
 
