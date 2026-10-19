@@ -1,434 +1,1078 @@
 {
-    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
-    "name":  "matrixZincir",
-    "position":  {
-                     "x":  20,
-                     "y":  160,
-                     "z":  1000,
-                     "height":  900,
-                     "width":  1880,
-                     "tabOrder":  1000
-                 },
-    "visual":  {
-                   "visualType":  "pivotTable",
-                   "query":  {
-                                 "queryState":  {
-                                                    "Rows":  {
-                                                                 "projections":  [
-                                                                                     {
-                                                                                         "field":  {
-                                                                                                       "Column":  {
-                                                                                                                      "Expression":  {
-                                                                                                                                         "SourceRef":  {
-                                                                                                                                                           "Entity":  "UretimZinciri"
-                                                                                                                                                       }
-                                                                                                                                     },
-                                                                                                                      "Property":  "Lvl1"
-                                                                                                                  }
-                                                                                                   },
-                                                                                         "nativeQueryRef":  "Lvl1",
-                                                                                         "queryRef":  "UretimZinciri.Lvl1"
-                                                                                     },
-                                                                                     {
-                                                                                         "field":  {
-                                                                                                       "Column":  {
-                                                                                                                      "Expression":  {
-                                                                                                                                         "SourceRef":  {
-                                                                                                                                                           "Entity":  "UretimZinciri"
-                                                                                                                                                       }
-                                                                                                                                     },
-                                                                                                                      "Property":  "Lvl2"
-                                                                                                                  }
-                                                                                                   },
-                                                                                         "nativeQueryRef":  "Lvl2",
-                                                                                         "queryRef":  "UretimZinciri.Lvl2"
-                                                                                     },
-                                                                                     {
-                                                                                         "field":  {
-                                                                                                       "Column":  {
-                                                                                                                      "Expression":  {
-                                                                                                                                         "SourceRef":  {
-                                                                                                                                                           "Entity":  "UretimZinciri"
-                                                                                                                                                       }
-                                                                                                                                     },
-                                                                                                                      "Property":  "Lvl3"
-                                                                                                                  }
-                                                                                                   },
-                                                                                         "nativeQueryRef":  "Lvl3",
-                                                                                         "queryRef":  "UretimZinciri.Lvl3"
-                                                                                     },
-                                                                                     {
-                                                                                         "field":  {
-                                                                                                       "Column":  {
-                                                                                                                      "Expression":  {
-                                                                                                                                         "SourceRef":  {
-                                                                                                                                                           "Entity":  "UretimZinciri"
-                                                                                                                                                       }
-                                                                                                                                     },
-                                                                                                                      "Property":  "Lvl4"
-                                                                                                                  }
-                                                                                                   },
-                                                                                         "nativeQueryRef":  "Lvl4",
-                                                                                         "queryRef":  "UretimZinciri.Lvl4"
-                                                                                     },
-                                                                                     {
-                                                                                         "field":  {
-                                                                                                       "Column":  {
-                                                                                                                      "Expression":  {
-                                                                                                                                         "SourceRef":  {
-                                                                                                                                                           "Entity":  "UretimZinciri"
-                                                                                                                                                       }
-                                                                                                                                     },
-                                                                                                                      "Property":  "Lvl5"
-                                                                                                                  }
-                                                                                                   },
-                                                                                         "nativeQueryRef":  "Lvl5",
-                                                                                         "queryRef":  "UretimZinciri.Lvl5"
-                                                                                     },
-                                                                                     {
-                                                                                         "field":  {
-                                                                                                       "Column":  {
-                                                                                                                      "Expression":  {
-                                                                                                                                         "SourceRef":  {
-                                                                                                                                                           "Entity":  "UretimZinciri"
-                                                                                                                                                       }
-                                                                                                                                     },
-                                                                                                                      "Property":  "Lvl6"
-                                                                                                                  }
-                                                                                                   },
-                                                                                         "nativeQueryRef":  "Lvl6",
-                                                                                         "queryRef":  "UretimZinciri.Lvl6"
-                                                                                     },
-                                                                                     {
-                                                                                         "field":  {
-                                                                                                       "Column":  {
-                                                                                                                      "Expression":  {
-                                                                                                                                         "SourceRef":  {
-                                                                                                                                                           "Entity":  "UretimZinciri"
-                                                                                                                                                       }
-                                                                                                                                     },
-                                                                                                                      "Property":  "Lvl7"
-                                                                                                                  }
-                                                                                                   },
-                                                                                         "nativeQueryRef":  "Lvl7",
-                                                                                         "queryRef":  "UretimZinciri.Lvl7"
-                                                                                     },
-                                                                                     {
-                                                                                         "field":  {
-                                                                                                       "Column":  {
-                                                                                                                      "Expression":  {
-                                                                                                                                         "SourceRef":  {
-                                                                                                                                                           "Entity":  "UretimZinciri"
-                                                                                                                                                       }
-                                                                                                                                     },
-                                                                                                                      "Property":  "Lvl8"
-                                                                                                                  }
-                                                                                                   },
-                                                                                         "nativeQueryRef":  "Lvl8",
-                                                                                         "queryRef":  "UretimZinciri.Lvl8"
-                                                                                     },
-                                                                                     {
-                                                                                         "field":  {
-                                                                                                       "Column":  {
-                                                                                                                      "Expression":  {
-                                                                                                                                         "SourceRef":  {
-                                                                                                                                                           "Entity":  "UretimZinciri"
-                                                                                                                                                       }
-                                                                                                                                     },
-                                                                                                                      "Property":  "Lvl9"
-                                                                                                                  }
-                                                                                                   },
-                                                                                         "nativeQueryRef":  "Lvl9",
-                                                                                         "queryRef":  "UretimZinciri.Lvl9"
-                                                                                     },
-                                                                                     {
-                                                                                         "field":  {
-                                                                                                       "Column":  {
-                                                                                                                      "Expression":  {
-                                                                                                                                         "SourceRef":  {
-                                                                                                                                                           "Entity":  "UretimZinciri"
-                                                                                                                                                       }
-                                                                                                                                     },
-                                                                                                                      "Property":  "Lvl10"
-                                                                                                                  }
-                                                                                                   },
-                                                                                         "nativeQueryRef":  "Lvl10",
-                                                                                         "queryRef":  "UretimZinciri.Lvl10"
-                                                                                     },
-                                                                                     {
-                                                                                         "field":  {
-                                                                                                       "Column":  {
-                                                                                                                      "Expression":  {
-                                                                                                                                         "SourceRef":  {
-                                                                                                                                                           "Entity":  "UretimZinciri"
-                                                                                                                                                       }
-                                                                                                                                     },
-                                                                                                                      "Property":  "Lvl11"
-                                                                                                                  }
-                                                                                                   },
-                                                                                         "nativeQueryRef":  "Lvl11",
-                                                                                         "queryRef":  "UretimZinciri.Lvl11"
-                                                                                     },
-                                                                                     {
-                                                                                         "field":  {
-                                                                                                       "Column":  {
-                                                                                                                      "Expression":  {
-                                                                                                                                         "SourceRef":  {
-                                                                                                                                                           "Entity":  "UretimZinciri"
-                                                                                                                                                       }
-                                                                                                                                     },
-                                                                                                                      "Property":  "Lvl12"
-                                                                                                                  }
-                                                                                                   },
-                                                                                         "nativeQueryRef":  "Lvl12",
-                                                                                         "queryRef":  "UretimZinciri.Lvl12"
-                                                                                     },
-                                                                                     {
-                                                                                         "field":  {
-                                                                                                       "Column":  {
-                                                                                                                      "Expression":  {
-                                                                                                                                         "SourceRef":  {
-                                                                                                                                                           "Entity":  "UretimZinciri"
-                                                                                                                                                       }
-                                                                                                                                     },
-                                                                                                                      "Property":  "Lvl13"
-                                                                                                                  }
-                                                                                                   },
-                                                                                         "nativeQueryRef":  "Lvl13",
-                                                                                         "queryRef":  "UretimZinciri.Lvl13"
-                                                                                     },
-                                                                                     {
-                                                                                         "field":  {
-                                                                                                       "Column":  {
-                                                                                                                      "Expression":  {
-                                                                                                                                         "SourceRef":  {
-                                                                                                                                                           "Entity":  "UretimZinciri"
-                                                                                                                                                       }
-                                                                                                                                     },
-                                                                                                                      "Property":  "Lvl14"
-                                                                                                                  }
-                                                                                                   },
-                                                                                         "nativeQueryRef":  "Lvl14",
-                                                                                         "queryRef":  "UretimZinciri.Lvl14"
-                                                                                     },
-                                                                                     {
-                                                                                         "field":  {
-                                                                                                       "Column":  {
-                                                                                                                      "Expression":  {
-                                                                                                                                         "SourceRef":  {
-                                                                                                                                                           "Entity":  "UretimZinciri"
-                                                                                                                                                       }
-                                                                                                                                     },
-                                                                                                                      "Property":  "Lvl15"
-                                                                                                                  }
-                                                                                                   },
-                                                                                         "nativeQueryRef":  "Lvl15",
-                                                                                         "queryRef":  "UretimZinciri.Lvl15"
-                                                                                     },
-                                                                                     {
-                                                                                         "field":  {
-                                                                                                       "Column":  {
-                                                                                                                      "Expression":  {
-                                                                                                                                         "SourceRef":  {
-                                                                                                                                                           "Entity":  "UretimZinciri"
-                                                                                                                                                       }
-                                                                                                                                     },
-                                                                                                                      "Property":  "Lvl16"
-                                                                                                                  }
-                                                                                                   },
-                                                                                         "nativeQueryRef":  "Lvl16",
-                                                                                         "queryRef":  "UretimZinciri.Lvl16"
-                                                                                     },
-                                                                                     {
-                                                                                         "field":  {
-                                                                                                       "Column":  {
-                                                                                                                      "Expression":  {
-                                                                                                                                         "SourceRef":  {
-                                                                                                                                                           "Entity":  "UretimZinciri"
-                                                                                                                                                       }
-                                                                                                                                     },
-                                                                                                                      "Property":  "Lvl17"
-                                                                                                                  }
-                                                                                                   },
-                                                                                         "nativeQueryRef":  "Lvl17",
-                                                                                         "queryRef":  "UretimZinciri.Lvl17"
-                                                                                     },
-                                                                                     {
-                                                                                         "field":  {
-                                                                                                       "Column":  {
-                                                                                                                      "Expression":  {
-                                                                                                                                         "SourceRef":  {
-                                                                                                                                                           "Entity":  "UretimZinciri"
-                                                                                                                                                       }
-                                                                                                                                     },
-                                                                                                                      "Property":  "Lvl18"
-                                                                                                                  }
-                                                                                                   },
-                                                                                         "nativeQueryRef":  "Lvl18",
-                                                                                         "queryRef":  "UretimZinciri.Lvl18"
-                                                                                     },
-                                                                                     {
-                                                                                         "field":  {
-                                                                                                       "Column":  {
-                                                                                                                      "Expression":  {
-                                                                                                                                         "SourceRef":  {
-                                                                                                                                                           "Entity":  "UretimZinciri"
-                                                                                                                                                       }
-                                                                                                                                     },
-                                                                                                                      "Property":  "Lvl19"
-                                                                                                                  }
-                                                                                                   },
-                                                                                         "nativeQueryRef":  "Lvl19",
-                                                                                         "queryRef":  "UretimZinciri.Lvl19"
-                                                                                     },
-                                                                                     {
-                                                                                         "field":  {
-                                                                                                       "Column":  {
-                                                                                                                      "Expression":  {
-                                                                                                                                         "SourceRef":  {
-                                                                                                                                                           "Entity":  "UretimZinciri"
-                                                                                                                                                       }
-                                                                                                                                     },
-                                                                                                                      "Property":  "Lvl20"
-                                                                                                                  }
-                                                                                                   },
-                                                                                         "nativeQueryRef":  "Lvl20",
-                                                                                         "queryRef":  "UretimZinciri.Lvl20"
-                                                                                     }
-                                                                                 ]
-                                                             },
-                                                    "Values":  {
-                                                                   "projections":  [
-                                                                                       {
-                                                                                           "field":  {
-                                                                                                         "Measure":  {
-                                                                                                                         "Expression":  {
-                                                                                                                                            "SourceRef":  {
-                                                                                                                                                              "Entity":  "UretimZinciri"
-                                                                                                                                                          }
-                                                                                                                                        },
-                                                                                                                         "Property":  "KalemAdi"
-                                                                                                                     }
-                                                                                                     },
-                                                                                           "nativeQueryRef":  "KalemAdi",
-                                                                                           "queryRef":  "UretimZinciri.KalemAdi"
-                                                                                       },
-                                                                                       {
-                                                                                           "field":  {
-                                                                                                         "Measure":  {
-                                                                                                                         "Expression":  {
-                                                                                                                                            "SourceRef":  {
-                                                                                                                                                              "Entity":  "UretimZinciri"
-                                                                                                                                                          }
-                                                                                                                                        },
-                                                                                                                         "Property":  "UretimNo"
-                                                                                                                     }
-                                                                                                     },
-                                                                                           "nativeQueryRef":  "UretimNo",
-                                                                                           "queryRef":  "UretimZinciri.UretimNo"
-                                                                                       },
-                                                                                       {
-                                                                                           "field":  {
-                                                                                                         "Measure":  {
-                                                                                                                         "Expression":  {
-                                                                                                                                            "SourceRef":  {
-                                                                                                                                                              "Entity":  "UretimZinciri"
-                                                                                                                                                          }
-                                                                                                                                        },
-                                                                                                                         "Property":  "Tip"
-                                                                                                                     }
-                                                                                                     },
-                                                                                           "nativeQueryRef":  "Tip",
-                                                                                           "queryRef":  "UretimZinciri.Tip"
-                                                                                       },
-                                                                                       {
-                                                                                           "field":  {
-                                                                                                         "Measure":  {
-                                                                                                                         "Expression":  {
-                                                                                                                                            "SourceRef":  {
-                                                                                                                                                              "Entity":  "UretimZinciri"
-                                                                                                                                                          }
-                                                                                                                                        },
-                                                                                                                         "Property":  "TuketilenMiktar"
-                                                                                                                     }
-                                                                                                     },
-                                                                                           "nativeQueryRef":  "TuketilenMiktar",
-                                                                                           "queryRef":  "UretimZinciri.TuketilenMiktar"
-                                                                                       },
-                                                                                       {
-                                                                                           "field":  {
-                                                                                                         "Measure":  {
-                                                                                                                         "Expression":  {
-                                                                                                                                            "SourceRef":  {
-                                                                                                                                                              "Entity":  "UretimZinciri"
-                                                                                                                                                          }
-                                                                                                                                        },
-                                                                                                                         "Property":  "UretilenMiktar"
-                                                                                                                     }
-                                                                                                     },
-                                                                                           "nativeQueryRef":  "UretilenMiktar",
-                                                                                           "queryRef":  "UretimZinciri.UretilenMiktar"
-                                                                                       },
-                                                                                       {
-                                                                                           "field":  {
-                                                                                                         "Measure":  {
-                                                                                                                         "Expression":  {
-                                                                                                                                            "SourceRef":  {
-                                                                                                                                                              "Entity":  "UretimZinciri"
-                                                                                                                                                          }
-                                                                                                                                        },
-                                                                                                                         "Property":  "KokenTedarikciListesi"
-                                                                                                                     }
-                                                                                                     },
-                                                                                           "nativeQueryRef":  "KokenTedarikciListesi",
-                                                                                           "queryRef":  "UretimZinciri.KokenTedarikciListesi"
-                                                                                       },
-                                                                                       {
-                                                                                           "field":  {
-                                                                                                         "Measure":  {
-                                                                                                                         "Expression":  {
-                                                                                                                                            "SourceRef":  {
-                                                                                                                                                              "Entity":  "UretimZinciri"
-                                                                                                                                                          }
-                                                                                                                                        },
-                                                                                                                         "Property":  "KokenBelgeTuruListesi"
-                                                                                                                     }
-                                                                                                     },
-                                                                                           "nativeQueryRef":  "KokenBelgeTuruListesi",
-                                                                                           "queryRef":  "UretimZinciri.KokenBelgeTuruListesi"
-                                                                                       },
-                                                                                       {
-                                                                                           "field":  {
-                                                                                                         "Measure":  {
-                                                                                                                         "Expression":  {
-                                                                                                                                            "SourceRef":  {
-                                                                                                                                                              "Entity":  "UretimZinciri"
-                                                                                                                                                          }
-                                                                                                                                        },
-                                                                                                                         "Property":  "KokenBelgeNoListesi"
-                                                                                                                     }
-                                                                                                     },
-                                                                                           "nativeQueryRef":  "KokenBelgeNoListesi",
-                                                                                           "queryRef":  "UretimZinciri.KokenBelgeNoListesi"
-                                                                                       },
-                                                                                       {
-                                                                                           "field":  {
-                                                                                                         "Measure":  {
-                                                                                                                         "Expression":  {
-                                                                                                                                            "SourceRef":  {
-                                                                                                                                                              "Entity":  "UretimZinciri"
-                                                                                                                                                          }
-                                                                                                                                        },
-                                                                                                                         "Property":  "KokenTarihi"
-                                                                                                                     }
-                                                                                                     },
-                                                                                           "nativeQueryRef":  "KokenTarihi",
-                                                                                           "queryRef":  "UretimZinciri.KokenTarihi"
-                                                                                       }
-                                                                                   ]
-                                                               }
-                                                }
-                             },
-                   "drillFilterOtherVisuals":  true
-               }
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "matrixZincir",
+  "position": {
+    "x": 20,
+    "y": 160,
+    "z": 1000,
+    "height": 900,
+    "width": 1880,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimZinciri"
+                    }
+                  },
+                  "Property": "Lvl1"
+                }
+              },
+              "queryRef": "UretimZinciri.Lvl1",
+              "nativeQueryRef": "Lvl1",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimZinciri"
+                    }
+                  },
+                  "Property": "Lvl2"
+                }
+              },
+              "queryRef": "UretimZinciri.Lvl2",
+              "nativeQueryRef": "Lvl2",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimZinciri"
+                    }
+                  },
+                  "Property": "Lvl3"
+                }
+              },
+              "queryRef": "UretimZinciri.Lvl3",
+              "nativeQueryRef": "Lvl3",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimZinciri"
+                    }
+                  },
+                  "Property": "Lvl4"
+                }
+              },
+              "queryRef": "UretimZinciri.Lvl4",
+              "nativeQueryRef": "Lvl4",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimZinciri"
+                    }
+                  },
+                  "Property": "Lvl5"
+                }
+              },
+              "queryRef": "UretimZinciri.Lvl5",
+              "nativeQueryRef": "Lvl5",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimZinciri"
+                    }
+                  },
+                  "Property": "Lvl6"
+                }
+              },
+              "queryRef": "UretimZinciri.Lvl6",
+              "nativeQueryRef": "Lvl6",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimZinciri"
+                    }
+                  },
+                  "Property": "Lvl7"
+                }
+              },
+              "queryRef": "UretimZinciri.Lvl7",
+              "nativeQueryRef": "Lvl7",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimZinciri"
+                    }
+                  },
+                  "Property": "Lvl8"
+                }
+              },
+              "queryRef": "UretimZinciri.Lvl8",
+              "nativeQueryRef": "Lvl8",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimZinciri"
+                    }
+                  },
+                  "Property": "Lvl9"
+                }
+              },
+              "queryRef": "UretimZinciri.Lvl9",
+              "nativeQueryRef": "Lvl9",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimZinciri"
+                    }
+                  },
+                  "Property": "Lvl10"
+                }
+              },
+              "queryRef": "UretimZinciri.Lvl10",
+              "nativeQueryRef": "Lvl10",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimZinciri"
+                    }
+                  },
+                  "Property": "Lvl11"
+                }
+              },
+              "queryRef": "UretimZinciri.Lvl11",
+              "nativeQueryRef": "Lvl11",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimZinciri"
+                    }
+                  },
+                  "Property": "Lvl12"
+                }
+              },
+              "queryRef": "UretimZinciri.Lvl12",
+              "nativeQueryRef": "Lvl12",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimZinciri"
+                    }
+                  },
+                  "Property": "Lvl13"
+                }
+              },
+              "queryRef": "UretimZinciri.Lvl13",
+              "nativeQueryRef": "Lvl13",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimZinciri"
+                    }
+                  },
+                  "Property": "Lvl14"
+                }
+              },
+              "queryRef": "UretimZinciri.Lvl14",
+              "nativeQueryRef": "Lvl14",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimZinciri"
+                    }
+                  },
+                  "Property": "Lvl15"
+                }
+              },
+              "queryRef": "UretimZinciri.Lvl15",
+              "nativeQueryRef": "Lvl15",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimZinciri"
+                    }
+                  },
+                  "Property": "Lvl16"
+                }
+              },
+              "queryRef": "UretimZinciri.Lvl16",
+              "nativeQueryRef": "Lvl16",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimZinciri"
+                    }
+                  },
+                  "Property": "Lvl17"
+                }
+              },
+              "queryRef": "UretimZinciri.Lvl17",
+              "nativeQueryRef": "Lvl17",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimZinciri"
+                    }
+                  },
+                  "Property": "Lvl18"
+                }
+              },
+              "queryRef": "UretimZinciri.Lvl18",
+              "nativeQueryRef": "Lvl18",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimZinciri"
+                    }
+                  },
+                  "Property": "Lvl19"
+                }
+              },
+              "queryRef": "UretimZinciri.Lvl19",
+              "nativeQueryRef": "Lvl19",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimZinciri"
+                    }
+                  },
+                  "Property": "Lvl20"
+                }
+              },
+              "queryRef": "UretimZinciri.Lvl20",
+              "nativeQueryRef": "Lvl20",
+              "active": false
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimZinciri"
+                    }
+                  },
+                  "Property": "KalemAdi"
+                }
+              },
+              "queryRef": "UretimZinciri.KalemAdi",
+              "nativeQueryRef": "KalemAdi"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimZinciri"
+                    }
+                  },
+                  "Property": "UretimNo"
+                }
+              },
+              "queryRef": "UretimZinciri.UretimNo",
+              "nativeQueryRef": "UretimNo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimZinciri"
+                    }
+                  },
+                  "Property": "Tip"
+                }
+              },
+              "queryRef": "UretimZinciri.Tip",
+              "nativeQueryRef": "Tip"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimZinciri"
+                    }
+                  },
+                  "Property": "TuketilenMiktar"
+                }
+              },
+              "queryRef": "UretimZinciri.TuketilenMiktar",
+              "nativeQueryRef": "TuketilenMiktar"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimZinciri"
+                    }
+                  },
+                  "Property": "UretilenMiktar"
+                }
+              },
+              "queryRef": "UretimZinciri.UretilenMiktar",
+              "nativeQueryRef": "UretilenMiktar"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimZinciri"
+                    }
+                  },
+                  "Property": "KokenTedarikciListesi"
+                }
+              },
+              "queryRef": "UretimZinciri.KokenTedarikciListesi",
+              "nativeQueryRef": "KokenTedarikciListesi"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimZinciri"
+                    }
+                  },
+                  "Property": "KokenBelgeTuruListesi"
+                }
+              },
+              "queryRef": "UretimZinciri.KokenBelgeTuruListesi",
+              "nativeQueryRef": "KokenBelgeTuruListesi"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimZinciri"
+                    }
+                  },
+                  "Property": "KokenBelgeNoListesi"
+                }
+              },
+              "queryRef": "UretimZinciri.KokenBelgeNoListesi",
+              "nativeQueryRef": "KokenBelgeNoListesi"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimZinciri"
+                    }
+                  },
+                  "Property": "KokenTarihi"
+                }
+              },
+              "queryRef": "UretimZinciri.KokenTarihi",
+              "nativeQueryRef": "KokenTarihi"
+            }
+          ]
+        }
+      }
+    },
+    "expansionStates": [
+      {
+        "roles": [
+          "Rows"
+        ],
+        "levels": [
+          {
+            "queryRefs": [
+              "UretimZinciri.Lvl1"
+            ],
+            "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimZinciri"
+                    }
+                  },
+                  "Property": "Lvl1"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "UretimZinciri.Lvl2"
+            ],
+            "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimZinciri"
+                    }
+                  },
+                  "Property": "Lvl2"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "UretimZinciri.Lvl3"
+            ],
+            "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimZinciri"
+                    }
+                  },
+                  "Property": "Lvl3"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "UretimZinciri.Lvl4"
+            ],
+            "isCollapsed": true,
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "UretimZinciri.Lvl5"
+            ],
+            "isCollapsed": true
+          },
+          {
+            "queryRefs": [
+              "UretimZinciri.Lvl6"
+            ],
+            "isCollapsed": true
+          },
+          {
+            "queryRefs": [
+              "UretimZinciri.Lvl7"
+            ],
+            "isCollapsed": true
+          },
+          {
+            "queryRefs": [
+              "UretimZinciri.Lvl8"
+            ],
+            "isCollapsed": true
+          },
+          {
+            "queryRefs": [
+              "UretimZinciri.Lvl9"
+            ],
+            "isCollapsed": true
+          },
+          {
+            "queryRefs": [
+              "UretimZinciri.Lvl10"
+            ],
+            "isCollapsed": true
+          },
+          {
+            "queryRefs": [
+              "UretimZinciri.Lvl11"
+            ],
+            "isCollapsed": true
+          },
+          {
+            "queryRefs": [
+              "UretimZinciri.Lvl12"
+            ],
+            "isCollapsed": true
+          },
+          {
+            "queryRefs": [
+              "UretimZinciri.Lvl13"
+            ],
+            "isCollapsed": true
+          },
+          {
+            "queryRefs": [
+              "UretimZinciri.Lvl14"
+            ],
+            "isCollapsed": true
+          },
+          {
+            "queryRefs": [
+              "UretimZinciri.Lvl15"
+            ],
+            "isCollapsed": true
+          },
+          {
+            "queryRefs": [
+              "UretimZinciri.Lvl16"
+            ],
+            "isCollapsed": true
+          },
+          {
+            "queryRefs": [
+              "UretimZinciri.Lvl17"
+            ],
+            "isCollapsed": true
+          },
+          {
+            "queryRefs": [
+              "UretimZinciri.Lvl18"
+            ],
+            "isCollapsed": true
+          },
+          {
+            "queryRefs": [
+              "UretimZinciri.Lvl19"
+            ],
+            "isCollapsed": true
+          },
+          {
+            "queryRefs": [
+              "UretimZinciri.Lvl20"
+            ],
+            "isCollapsed": true
+          }
+        ],
+        "root": {
+          "children": [
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "'YM.95.005::YM.95.005.26093 (OWOR 3677)'"
+                  }
+                }
+              ],
+              "children": [
+                {
+                  "identityValues": [
+                    {
+                      "Literal": {
+                        "Value": "'YM.95.003::YM.95.003.26090 (OWOR 3676)'"
+                      }
+                    }
+                  ],
+                  "isToggled": true
+                }
+              ]
+            },
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "'YM.ZrC.001::YM.ZrC.001.26010 (OWOR 3688)'"
+                  }
+                }
+              ],
+              "isToggled": true
+            },
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "'YM.ZrC.001::20260616 (OWOR 3400)'"
+                  }
+                }
+              ],
+              "isToggled": true
+            }
+          ]
+        }
+      }
+    ],
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "7d32c9329e9d804437d3",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "UretimZinciri"
+              }
+            },
+            "Property": "Lvl1"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "dbb84674a3ea14cd6709",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "UretimZinciri"
+              }
+            },
+            "Property": "Lvl2"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "43db0fd00d09fad670bd",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "UretimZinciri"
+              }
+            },
+            "Property": "Lvl3"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "1c3c1568034310e34f51",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "UretimZinciri"
+              }
+            },
+            "Property": "Lvl4"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "67ceb76a4dfc9c4347f7",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "UretimZinciri"
+              }
+            },
+            "Property": "Lvl5"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "518e1ad3e95f34d1a3f6",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "UretimZinciri"
+              }
+            },
+            "Property": "Lvl6"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "304d212bdf89ffa9572c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "UretimZinciri"
+              }
+            },
+            "Property": "Lvl7"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "7ef2f5048d3f5e8b43f5",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "UretimZinciri"
+              }
+            },
+            "Property": "Lvl8"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "19fc0215b10a09d8807e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "UretimZinciri"
+              }
+            },
+            "Property": "Lvl9"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "39faf60f06314272143b",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "UretimZinciri"
+              }
+            },
+            "Property": "Lvl10"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "36f331d0f83fa3db6aa0",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "UretimZinciri"
+              }
+            },
+            "Property": "Lvl11"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "eb068532ecade4c3a8ab",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "UretimZinciri"
+              }
+            },
+            "Property": "Lvl12"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "0319d599bea0d57e8880",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "UretimZinciri"
+              }
+            },
+            "Property": "Lvl13"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "e631a3aef3b41f3bdc45",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "UretimZinciri"
+              }
+            },
+            "Property": "Lvl14"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "51821dc17169e09c7a98",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "UretimZinciri"
+              }
+            },
+            "Property": "Lvl15"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "8ba6a946ae2fd7b546f6",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "UretimZinciri"
+              }
+            },
+            "Property": "Lvl16"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "0f91e9eab2d7cd15cf54",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "UretimZinciri"
+              }
+            },
+            "Property": "Lvl17"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "e1b319a25c3c4a018fb3",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "UretimZinciri"
+              }
+            },
+            "Property": "Lvl18"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "f8f31b0ebfeedf6f948d",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "UretimZinciri"
+              }
+            },
+            "Property": "Lvl19"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "28fa128f31baed43ed37",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "UretimZinciri"
+              }
+            },
+            "Property": "Lvl20"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "e2c5d92c13be024241ec",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "UretimZinciri"
+              }
+            },
+            "Property": "KalemAdi"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "3c97f78e30383702f6b0",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "UretimZinciri"
+              }
+            },
+            "Property": "UretimNo"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "72768d4c376f7377516d",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "UretimZinciri"
+              }
+            },
+            "Property": "Tip"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "6d5efd8f1fafb162beec",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "UretimZinciri"
+              }
+            },
+            "Property": "TuketilenMiktar"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "942d10d415fb220c5a2e",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "UretimZinciri"
+              }
+            },
+            "Property": "UretilenMiktar"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "0f2148983c0300db0613",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "UretimZinciri"
+              }
+            },
+            "Property": "KokenTedarikciListesi"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "d46c2153b1db858a6695",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "UretimZinciri"
+              }
+            },
+            "Property": "KokenBelgeTuruListesi"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "b81709e36cfb32b08674",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "UretimZinciri"
+              }
+            },
+            "Property": "KokenBelgeNoListesi"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "a49d87c35ac88ad17bd9",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "UretimZinciri"
+              }
+            },
+            "Property": "KokenTarihi"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
 }

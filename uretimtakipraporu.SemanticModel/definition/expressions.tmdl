@@ -19,3 +19,4 @@ expression pPartiler = "__TUMU__" meta [IsParameterQuery=true, Type="Text", IsPa
 	parameterValuesColumn: PartiListesi.Parti
 
 	annotation PBI_ResultType = Text
+

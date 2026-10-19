@@ -1,7 +1,7 @@
 table UretimZinciri
 	lineageTag: b7ba7242-b7f3-4191-b46e-703414710e3a
 
-	measure _Seviye = ```
+	measure _Seviye =
 			SWITCH(TRUE(),
 				ISINSCOPE(UretimZinciri[Lvl20]), 20,
 				ISINSCOPE(UretimZinciri[Lvl19]), 19,
@@ -24,11 +24,10 @@ table UretimZinciri
 				ISINSCOPE(UretimZinciri[Lvl2]), 2,
 				ISINSCOPE(UretimZinciri[Lvl1]), 1,
 				BLANK())
-			```
 		isHidden
 		lineageTag: 013ed8c2-d5be-4e5b-8185-5bf216dbd945
 
-	measure KalemAdi = ```
+	measure KalemAdi =
 			SWITCH(TRUE(),
 				ISINSCOPE(UretimZinciri[Lvl20]), MAX(UretimZinciri[KalemAdiLvl20]),
 				ISINSCOPE(UretimZinciri[Lvl19]), MAX(UretimZinciri[KalemAdiLvl19]),
@@ -51,10 +50,9 @@ table UretimZinciri
 				ISINSCOPE(UretimZinciri[Lvl2]), MAX(UretimZinciri[KalemAdiLvl2]),
 				ISINSCOPE(UretimZinciri[Lvl1]), MAX(UretimZinciri[KalemAdiLvl1]),
 				BLANK())
-			```
 		lineageTag: 867f3a55-7d23-4f02-9a38-23f9138477a7
 
-	measure UretimNo = ```
+	measure UretimNo =
 			SWITCH(TRUE(),
 				ISINSCOPE(UretimZinciri[Lvl20]), MAX(UretimZinciri[UretimNoLvl20]),
 				ISINSCOPE(UretimZinciri[Lvl19]), MAX(UretimZinciri[UretimNoLvl19]),
@@ -77,10 +75,9 @@ table UretimZinciri
 				ISINSCOPE(UretimZinciri[Lvl2]), MAX(UretimZinciri[UretimNoLvl2]),
 				ISINSCOPE(UretimZinciri[Lvl1]), MAX(UretimZinciri[UretimNoLvl1]),
 				BLANK())
-			```
 		lineageTag: df68532b-0e6c-480c-8799-8e18517b373c
 
-	measure Tip = ```
+	measure Tip =
 			SWITCH(TRUE(),
 				ISINSCOPE(UretimZinciri[Lvl20]), MAX(UretimZinciri[TipLvl20]),
 				ISINSCOPE(UretimZinciri[Lvl19]), MAX(UretimZinciri[TipLvl19]),
@@ -103,10 +100,9 @@ table UretimZinciri
 				ISINSCOPE(UretimZinciri[Lvl2]), MAX(UretimZinciri[TipLvl2]),
 				ISINSCOPE(UretimZinciri[Lvl1]), MAX(UretimZinciri[TipLvl1]),
 				BLANK())
-			```
 		lineageTag: a405b006-140b-4f14-85c2-0ff1164a07b4
 
-	measure TuketilenMiktar = ```
+	measure TuketilenMiktar =
 			SWITCH(TRUE(),
 				ISINSCOPE(UretimZinciri[Lvl20]), MAX(UretimZinciri[TuketilenMiktarLvl20]),
 				ISINSCOPE(UretimZinciri[Lvl19]), MAX(UretimZinciri[TuketilenMiktarLvl19]),
@@ -129,11 +125,10 @@ table UretimZinciri
 				ISINSCOPE(UretimZinciri[Lvl2]), MAX(UretimZinciri[TuketilenMiktarLvl2]),
 				ISINSCOPE(UretimZinciri[Lvl1]), MAX(UretimZinciri[TuketilenMiktarLvl1]),
 				BLANK())
-			```
 		formatString: #,0.###
 		lineageTag: 03e3894d-7621-4f66-b68d-76bd7746c957
 
-	measure UretilenMiktar = ```
+	measure UretilenMiktar =
 			SWITCH(TRUE(),
 				ISINSCOPE(UretimZinciri[Lvl20]), MAX(UretimZinciri[UretilenMiktarLvl20]),
 				ISINSCOPE(UretimZinciri[Lvl19]), MAX(UretimZinciri[UretilenMiktarLvl19]),
@@ -156,31 +151,25 @@ table UretimZinciri
 				ISINSCOPE(UretimZinciri[Lvl2]), MAX(UretimZinciri[UretilenMiktarLvl2]),
 				ISINSCOPE(UretimZinciri[Lvl1]), MAX(UretimZinciri[UretilenMiktarLvl1]),
 				BLANK())
-			```
 		formatString: #,0.###
 		lineageTag: 0f5e7978-7ec6-4982-b8ea-aebb447dbd00
 
-	measure KokenTedarikciListesi = ```
+	measure KokenTedarikciListesi =
 			IF(HASONEVALUE(UretimZinciri[SatirID]) && MAX(UretimZinciri[Derinlik]) = [_Seviye],
 				CONCATENATEX(FILTER(DISTINCT(UretimZinciri[KokenTedarikci]), NOT ISBLANK(UretimZinciri[KokenTedarikci])), UretimZinciri[KokenTedarikci], ", "))
-			```
 		lineageTag: 324dedf1-1849-4421-94fe-9498a7d8eee9
 
-	measure KokenBelgeNoListesi = ```
+	measure KokenBelgeNoListesi =
 			IF(HASONEVALUE(UretimZinciri[SatirID]) && MAX(UretimZinciri[Derinlik]) = [_Seviye],
 				CONCATENATEX(FILTER(DISTINCT(UretimZinciri[KokenBelgeNo]), NOT ISBLANK(UretimZinciri[KokenBelgeNo])), UretimZinciri[KokenBelgeNo], ", "))
-			```
 		lineageTag: 7bc8d03a-f38b-44fb-9daa-436908e075b0
 
-	measure KokenBelgeTuruListesi = ```
+	measure KokenBelgeTuruListesi =
 			IF(HASONEVALUE(UretimZinciri[SatirID]) && MAX(UretimZinciri[Derinlik]) = [_Seviye],
 				CONCATENATEX(FILTER(DISTINCT(UretimZinciri[KokenBelgeTuru]), NOT ISBLANK(UretimZinciri[KokenBelgeTuru])), UretimZinciri[KokenBelgeTuru], ", "))
-			```
 		lineageTag: 05c44eb4-7f5c-4772-8942-0c4359de4107
 
-	measure KokenTarihi = ```
-			IF(HASONEVALUE(UretimZinciri[SatirID]) && MAX(UretimZinciri[Derinlik]) = [_Seviye], MAX(UretimZinciri[KokenTarih]))
-			```
+	measure KokenTarihi = IF(HASONEVALUE(UretimZinciri[SatirID]) && MAX(UretimZinciri[Derinlik]) = [_Seviye], MAX(UretimZinciri[KokenTarih]))
 		formatString: dd.MM.yyyy
 		lineageTag: 55829500-7020-4399-85c3-c72ed37fac5e
 
@@ -262,8 +251,8 @@ table UretimZinciri
 
 	column KokenTarih
 		dataType: dateTime
-		formatString: dd.MM.yyyy
 		isHidden
+		formatString: dd.MM.yyyy
 		lineageTag: 14513fa2-aa14-43f9-af2f-89b757221ba5
 		summarizeBy: none
 		sourceColumn: KokenTarih
@@ -972,8 +961,8 @@ table UretimZinciri
 
 	column TuketilenMiktarLvl1
 		dataType: double
-		formatString: #,0.###
 		isHidden
+		formatString: #,0.###
 		lineageTag: f1708b63-c7ed-459f-b5c4-19080545aa69
 		summarizeBy: none
 		sourceColumn: TuketilenMiktarLvl1
@@ -982,8 +971,8 @@ table UretimZinciri
 
 	column TuketilenMiktarLvl2
 		dataType: double
-		formatString: #,0.###
 		isHidden
+		formatString: #,0.###
 		lineageTag: 93d28828-7ddb-45de-bdcc-396a92db19bf
 		summarizeBy: none
 		sourceColumn: TuketilenMiktarLvl2
@@ -992,8 +981,8 @@ table UretimZinciri
 
 	column TuketilenMiktarLvl3
 		dataType: double
-		formatString: #,0.###
 		isHidden
+		formatString: #,0.###
 		lineageTag: dd7d897e-4e05-4471-a226-ab713087d24b
 		summarizeBy: none
 		sourceColumn: TuketilenMiktarLvl3
@@ -1002,8 +991,8 @@ table UretimZinciri
 
 	column TuketilenMiktarLvl4
 		dataType: double
-		formatString: #,0.###
 		isHidden
+		formatString: #,0.###
 		lineageTag: bb7d95ea-07af-40ee-ba26-8300c0783bf8
 		summarizeBy: none
 		sourceColumn: TuketilenMiktarLvl4
@@ -1012,8 +1001,8 @@ table UretimZinciri
 
 	column TuketilenMiktarLvl5
 		dataType: double
-		formatString: #,0.###
 		isHidden
+		formatString: #,0.###
 		lineageTag: f8ca6b5b-676c-483e-930f-22d785f9c17e
 		summarizeBy: none
 		sourceColumn: TuketilenMiktarLvl5
@@ -1022,8 +1011,8 @@ table UretimZinciri
 
 	column TuketilenMiktarLvl6
 		dataType: double
-		formatString: #,0.###
 		isHidden
+		formatString: #,0.###
 		lineageTag: a24e89e3-266f-4fec-9e73-767e234658cb
 		summarizeBy: none
 		sourceColumn: TuketilenMiktarLvl6
@@ -1032,8 +1021,8 @@ table UretimZinciri
 
 	column TuketilenMiktarLvl7
 		dataType: double
-		formatString: #,0.###
 		isHidden
+		formatString: #,0.###
 		lineageTag: 9e86e4bf-b442-4396-8c17-07baa9cabe79
 		summarizeBy: none
 		sourceColumn: TuketilenMiktarLvl7
@@ -1042,8 +1031,8 @@ table UretimZinciri
 
 	column TuketilenMiktarLvl8
 		dataType: double
-		formatString: #,0.###
 		isHidden
+		formatString: #,0.###
 		lineageTag: 9d294163-0bbf-4869-b5af-ed21062f534b
 		summarizeBy: none
 		sourceColumn: TuketilenMiktarLvl8
@@ -1052,8 +1041,8 @@ table UretimZinciri
 
 	column TuketilenMiktarLvl9
 		dataType: double
-		formatString: #,0.###
 		isHidden
+		formatString: #,0.###
 		lineageTag: b855d075-aa2d-4ab4-b2b9-e07c039d242b
 		summarizeBy: none
 		sourceColumn: TuketilenMiktarLvl9
@@ -1062,8 +1051,8 @@ table UretimZinciri
 
 	column TuketilenMiktarLvl10
 		dataType: double
-		formatString: #,0.###
 		isHidden
+		formatString: #,0.###
 		lineageTag: 35556bc3-a863-499a-bc4d-7867944cdb2a
 		summarizeBy: none
 		sourceColumn: TuketilenMiktarLvl10
@@ -1072,8 +1061,8 @@ table UretimZinciri
 
 	column TuketilenMiktarLvl11
 		dataType: double
-		formatString: #,0.###
 		isHidden
+		formatString: #,0.###
 		lineageTag: bcdbd4c1-caef-4721-a204-986145f3f2ff
 		summarizeBy: none
 		sourceColumn: TuketilenMiktarLvl11
@@ -1082,8 +1071,8 @@ table UretimZinciri
 
 	column TuketilenMiktarLvl12
 		dataType: double
-		formatString: #,0.###
 		isHidden
+		formatString: #,0.###
 		lineageTag: 93c50aca-e099-4cd9-901e-1ebd41141e7e
 		summarizeBy: none
 		sourceColumn: TuketilenMiktarLvl12
@@ -1092,8 +1081,8 @@ table UretimZinciri
 
 	column TuketilenMiktarLvl13
 		dataType: double
-		formatString: #,0.###
 		isHidden
+		formatString: #,0.###
 		lineageTag: 96df277a-7600-409f-a96f-8d2a557e7f4c
 		summarizeBy: none
 		sourceColumn: TuketilenMiktarLvl13
@@ -1102,8 +1091,8 @@ table UretimZinciri
 
 	column TuketilenMiktarLvl14
 		dataType: double
-		formatString: #,0.###
 		isHidden
+		formatString: #,0.###
 		lineageTag: 217a2b98-92f1-469d-9e87-7618f62e4a77
 		summarizeBy: none
 		sourceColumn: TuketilenMiktarLvl14
@@ -1112,8 +1101,8 @@ table UretimZinciri
 
 	column TuketilenMiktarLvl15
 		dataType: double
-		formatString: #,0.###
 		isHidden
+		formatString: #,0.###
 		lineageTag: c4ddcf3d-a249-4444-b5e6-94f139a64c46
 		summarizeBy: none
 		sourceColumn: TuketilenMiktarLvl15
@@ -1122,8 +1111,8 @@ table UretimZinciri
 
 	column TuketilenMiktarLvl16
 		dataType: double
-		formatString: #,0.###
 		isHidden
+		formatString: #,0.###
 		lineageTag: 18464aba-ec5a-45fe-a3f9-60e5bba5b26b
 		summarizeBy: none
 		sourceColumn: TuketilenMiktarLvl16
@@ -1132,8 +1121,8 @@ table UretimZinciri
 
 	column TuketilenMiktarLvl17
 		dataType: double
-		formatString: #,0.###
 		isHidden
+		formatString: #,0.###
 		lineageTag: e1fd1cf3-1a3a-4563-9054-83e0e8a66134
 		summarizeBy: none
 		sourceColumn: TuketilenMiktarLvl17
@@ -1142,8 +1131,8 @@ table UretimZinciri
 
 	column TuketilenMiktarLvl18
 		dataType: double
-		formatString: #,0.###
 		isHidden
+		formatString: #,0.###
 		lineageTag: 8384d33c-d28f-4582-8403-1fab203da248
 		summarizeBy: none
 		sourceColumn: TuketilenMiktarLvl18
@@ -1152,8 +1141,8 @@ table UretimZinciri
 
 	column TuketilenMiktarLvl19
 		dataType: double
-		formatString: #,0.###
 		isHidden
+		formatString: #,0.###
 		lineageTag: b2e9d950-0a23-470f-94ea-bd46ffcc8993
 		summarizeBy: none
 		sourceColumn: TuketilenMiktarLvl19
@@ -1162,8 +1151,8 @@ table UretimZinciri
 
 	column TuketilenMiktarLvl20
 		dataType: double
-		formatString: #,0.###
 		isHidden
+		formatString: #,0.###
 		lineageTag: 40f4c1cc-6be6-4f14-90b5-12e999635814
 		summarizeBy: none
 		sourceColumn: TuketilenMiktarLvl20
@@ -1172,8 +1161,8 @@ table UretimZinciri
 
 	column UretilenMiktarLvl1
 		dataType: double
-		formatString: #,0.###
 		isHidden
+		formatString: #,0.###
 		lineageTag: 0427fa84-8a23-4f27-a3f2-9e4af2a6a763
 		summarizeBy: none
 		sourceColumn: UretilenMiktarLvl1
@@ -1182,8 +1171,8 @@ table UretimZinciri
 
 	column UretilenMiktarLvl2
 		dataType: double
-		formatString: #,0.###
 		isHidden
+		formatString: #,0.###
 		lineageTag: 422d466e-2527-4dff-96f9-5836764b9426
 		summarizeBy: none
 		sourceColumn: UretilenMiktarLvl2
@@ -1192,8 +1181,8 @@ table UretimZinciri
 
 	column UretilenMiktarLvl3
 		dataType: double
-		formatString: #,0.###
 		isHidden
+		formatString: #,0.###
 		lineageTag: fc73169c-fcf9-4c9d-a840-bfaa91de014d
 		summarizeBy: none
 		sourceColumn: UretilenMiktarLvl3
@@ -1202,8 +1191,8 @@ table UretimZinciri
 
 	column UretilenMiktarLvl4
 		dataType: double
-		formatString: #,0.###
 		isHidden
+		formatString: #,0.###
 		lineageTag: 001dcb3d-0736-4a8d-ab93-6e7b6e0b9195
 		summarizeBy: none
 		sourceColumn: UretilenMiktarLvl4
@@ -1212,8 +1201,8 @@ table UretimZinciri
 
 	column UretilenMiktarLvl5
 		dataType: double
-		formatString: #,0.###
 		isHidden
+		formatString: #,0.###
 		lineageTag: 199393b8-6ed8-42e5-a7c3-5407894f58c7
 		summarizeBy: none
 		sourceColumn: UretilenMiktarLvl5
@@ -1222,8 +1211,8 @@ table UretimZinciri
 
 	column UretilenMiktarLvl6
 		dataType: double
-		formatString: #,0.###
 		isHidden
+		formatString: #,0.###
 		lineageTag: 60a55039-559e-41c8-aae3-641444399d19
 		summarizeBy: none
 		sourceColumn: UretilenMiktarLvl6
@@ -1232,8 +1221,8 @@ table UretimZinciri
 
 	column UretilenMiktarLvl7
 		dataType: double
-		formatString: #,0.###
 		isHidden
+		formatString: #,0.###
 		lineageTag: 53b301ab-86ac-4696-8f7d-d7951c7c8025
 		summarizeBy: none
 		sourceColumn: UretilenMiktarLvl7
@@ -1242,8 +1231,8 @@ table UretimZinciri
 
 	column UretilenMiktarLvl8
 		dataType: double
-		formatString: #,0.###
 		isHidden
+		formatString: #,0.###
 		lineageTag: 52e243d7-98e5-483d-8b59-c3195d1c9c19
 		summarizeBy: none
 		sourceColumn: UretilenMiktarLvl8
@@ -1252,8 +1241,8 @@ table UretimZinciri
 
 	column UretilenMiktarLvl9
 		dataType: double
-		formatString: #,0.###
 		isHidden
+		formatString: #,0.###
 		lineageTag: 02e41e30-76d1-40d7-b988-328919c75084
 		summarizeBy: none
 		sourceColumn: UretilenMiktarLvl9
@@ -1262,8 +1251,8 @@ table UretimZinciri
 
 	column UretilenMiktarLvl10
 		dataType: double
-		formatString: #,0.###
 		isHidden
+		formatString: #,0.###
 		lineageTag: b97618ac-ff8b-460c-ab7e-c7b27c552768
 		summarizeBy: none
 		sourceColumn: UretilenMiktarLvl10
@@ -1272,8 +1261,8 @@ table UretimZinciri
 
 	column UretilenMiktarLvl11
 		dataType: double
-		formatString: #,0.###
 		isHidden
+		formatString: #,0.###
 		lineageTag: 19c287d9-1f7f-40e9-a755-da55ec646af1
 		summarizeBy: none
 		sourceColumn: UretilenMiktarLvl11
@@ -1282,8 +1271,8 @@ table UretimZinciri
 
 	column UretilenMiktarLvl12
 		dataType: double
-		formatString: #,0.###
 		isHidden
+		formatString: #,0.###
 		lineageTag: 6ea1aecb-e217-4c06-b7b8-01a7869c4930
 		summarizeBy: none
 		sourceColumn: UretilenMiktarLvl12
@@ -1292,8 +1281,8 @@ table UretimZinciri
 
 	column UretilenMiktarLvl13
 		dataType: double
-		formatString: #,0.###
 		isHidden
+		formatString: #,0.###
 		lineageTag: 1ccfa079-59eb-48b0-a68a-d3ad8980d553
 		summarizeBy: none
 		sourceColumn: UretilenMiktarLvl13
@@ -1302,8 +1291,8 @@ table UretimZinciri
 
 	column UretilenMiktarLvl14
 		dataType: double
-		formatString: #,0.###
 		isHidden
+		formatString: #,0.###
 		lineageTag: f488653d-7043-47b0-8b1b-9683bb24a2ae
 		summarizeBy: none
 		sourceColumn: UretilenMiktarLvl14
@@ -1312,8 +1301,8 @@ table UretimZinciri
 
 	column UretilenMiktarLvl15
 		dataType: double
-		formatString: #,0.###
 		isHidden
+		formatString: #,0.###
 		lineageTag: 6e301418-b2c1-4b35-aec2-10217e7a825c
 		summarizeBy: none
 		sourceColumn: UretilenMiktarLvl15
@@ -1322,8 +1311,8 @@ table UretimZinciri
 
 	column UretilenMiktarLvl16
 		dataType: double
-		formatString: #,0.###
 		isHidden
+		formatString: #,0.###
 		lineageTag: 26fbf083-8110-4f9f-b203-ad96cd922ed0
 		summarizeBy: none
 		sourceColumn: UretilenMiktarLvl16
@@ -1332,8 +1321,8 @@ table UretimZinciri
 
 	column UretilenMiktarLvl17
 		dataType: double
-		formatString: #,0.###
 		isHidden
+		formatString: #,0.###
 		lineageTag: 94fc3ccf-77f1-4f7f-a44a-9fb66700b539
 		summarizeBy: none
 		sourceColumn: UretilenMiktarLvl17
@@ -1342,8 +1331,8 @@ table UretimZinciri
 
 	column UretilenMiktarLvl18
 		dataType: double
-		formatString: #,0.###
 		isHidden
+		formatString: #,0.###
 		lineageTag: 6b90d789-00e7-45b9-879a-62780258637e
 		summarizeBy: none
 		sourceColumn: UretilenMiktarLvl18
@@ -1352,8 +1341,8 @@ table UretimZinciri
 
 	column UretilenMiktarLvl19
 		dataType: double
-		formatString: #,0.###
 		isHidden
+		formatString: #,0.###
 		lineageTag: d73924c4-3264-4521-9c59-90d7e24a2220
 		summarizeBy: none
 		sourceColumn: UretilenMiktarLvl19
@@ -1362,8 +1351,8 @@ table UretimZinciri
 
 	column UretilenMiktarLvl20
 		dataType: double
-		formatString: #,0.###
 		isHidden
+		formatString: #,0.###
 		lineageTag: 0ce8a3a6-8853-45c6-b9ca-e8113af9c6f1
 		summarizeBy: none
 		sourceColumn: UretilenMiktarLvl20
@@ -1383,3 +1372,4 @@ table UretimZinciri
 				    Kaynak
 
 	annotation PBI_ResultType = Table
+
