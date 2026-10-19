@@ -77,6 +77,31 @@ table UretimZinciri
 				BLANK())
 		lineageTag: df68532b-0e6c-480c-8799-8e18517b373c
 
+	measure OlcuKontrolNo =
+			SWITCH(TRUE(),
+				ISINSCOPE(UretimZinciri[Lvl20]), MAX(UretimZinciri[OlcuKontrolNoLvl20]),
+				ISINSCOPE(UretimZinciri[Lvl19]), MAX(UretimZinciri[OlcuKontrolNoLvl19]),
+				ISINSCOPE(UretimZinciri[Lvl18]), MAX(UretimZinciri[OlcuKontrolNoLvl18]),
+				ISINSCOPE(UretimZinciri[Lvl17]), MAX(UretimZinciri[OlcuKontrolNoLvl17]),
+				ISINSCOPE(UretimZinciri[Lvl16]), MAX(UretimZinciri[OlcuKontrolNoLvl16]),
+				ISINSCOPE(UretimZinciri[Lvl15]), MAX(UretimZinciri[OlcuKontrolNoLvl15]),
+				ISINSCOPE(UretimZinciri[Lvl14]), MAX(UretimZinciri[OlcuKontrolNoLvl14]),
+				ISINSCOPE(UretimZinciri[Lvl13]), MAX(UretimZinciri[OlcuKontrolNoLvl13]),
+				ISINSCOPE(UretimZinciri[Lvl12]), MAX(UretimZinciri[OlcuKontrolNoLvl12]),
+				ISINSCOPE(UretimZinciri[Lvl11]), MAX(UretimZinciri[OlcuKontrolNoLvl11]),
+				ISINSCOPE(UretimZinciri[Lvl10]), MAX(UretimZinciri[OlcuKontrolNoLvl10]),
+				ISINSCOPE(UretimZinciri[Lvl9]), MAX(UretimZinciri[OlcuKontrolNoLvl9]),
+				ISINSCOPE(UretimZinciri[Lvl8]), MAX(UretimZinciri[OlcuKontrolNoLvl8]),
+				ISINSCOPE(UretimZinciri[Lvl7]), MAX(UretimZinciri[OlcuKontrolNoLvl7]),
+				ISINSCOPE(UretimZinciri[Lvl6]), MAX(UretimZinciri[OlcuKontrolNoLvl6]),
+				ISINSCOPE(UretimZinciri[Lvl5]), MAX(UretimZinciri[OlcuKontrolNoLvl5]),
+				ISINSCOPE(UretimZinciri[Lvl4]), MAX(UretimZinciri[OlcuKontrolNoLvl4]),
+				ISINSCOPE(UretimZinciri[Lvl3]), MAX(UretimZinciri[OlcuKontrolNoLvl3]),
+				ISINSCOPE(UretimZinciri[Lvl2]), MAX(UretimZinciri[OlcuKontrolNoLvl2]),
+				ISINSCOPE(UretimZinciri[Lvl1]), MAX(UretimZinciri[OlcuKontrolNoLvl1]),
+				BLANK())
+		lineageTag: 75d81a33-5afd-4b84-9cb6-853afbf2717b
+
 	measure Tip =
 			SWITCH(TRUE(),
 				ISINSCOPE(UretimZinciri[Lvl20]), MAX(UretimZinciri[TipLvl20]),
@@ -776,6 +801,186 @@ table UretimZinciri
 		lineageTag: 174dec38-d17d-4e9c-9e07-5d9e6123fd4f
 		summarizeBy: none
 		sourceColumn: UretimNoLvl20
+
+		annotation SummarizationSetBy = User
+
+	column OlcuKontrolNoLvl1
+		dataType: string
+		isHidden
+		lineageTag: e6b89114-b5fe-4c7e-a200-b2c921c4781e
+		summarizeBy: none
+		sourceColumn: OlcuKontrolNoLvl1
+
+		annotation SummarizationSetBy = User
+
+	column OlcuKontrolNoLvl2
+		dataType: string
+		isHidden
+		lineageTag: c52b77a9-7d3b-4bda-8ac3-1a0335d169ca
+		summarizeBy: none
+		sourceColumn: OlcuKontrolNoLvl2
+
+		annotation SummarizationSetBy = User
+
+	column OlcuKontrolNoLvl3
+		dataType: string
+		isHidden
+		lineageTag: 56226a4b-6449-4d00-803e-ffd7aeca7fb8
+		summarizeBy: none
+		sourceColumn: OlcuKontrolNoLvl3
+
+		annotation SummarizationSetBy = User
+
+	column OlcuKontrolNoLvl4
+		dataType: string
+		isHidden
+		lineageTag: 530c7b53-1d2e-4ed9-be33-dd1cd5b31506
+		summarizeBy: none
+		sourceColumn: OlcuKontrolNoLvl4
+
+		annotation SummarizationSetBy = User
+
+	column OlcuKontrolNoLvl5
+		dataType: string
+		isHidden
+		lineageTag: 350dd86f-082d-4b78-8219-6523a34f10f9
+		summarizeBy: none
+		sourceColumn: OlcuKontrolNoLvl5
+
+		annotation SummarizationSetBy = User
+
+	column OlcuKontrolNoLvl6
+		dataType: string
+		isHidden
+		lineageTag: 60780b22-fc1b-43a1-b5da-ac652f75e534
+		summarizeBy: none
+		sourceColumn: OlcuKontrolNoLvl6
+
+		annotation SummarizationSetBy = User
+
+	column OlcuKontrolNoLvl7
+		dataType: string
+		isHidden
+		lineageTag: 2ec739a4-da14-45b3-bfe5-530da7bb2673
+		summarizeBy: none
+		sourceColumn: OlcuKontrolNoLvl7
+
+		annotation SummarizationSetBy = User
+
+	column OlcuKontrolNoLvl8
+		dataType: string
+		isHidden
+		lineageTag: cf990132-a8a9-4f8d-bc0a-1772437795b6
+		summarizeBy: none
+		sourceColumn: OlcuKontrolNoLvl8
+
+		annotation SummarizationSetBy = User
+
+	column OlcuKontrolNoLvl9
+		dataType: string
+		isHidden
+		lineageTag: 932be038-af6e-4174-9bab-62e1134f2e67
+		summarizeBy: none
+		sourceColumn: OlcuKontrolNoLvl9
+
+		annotation SummarizationSetBy = User
+
+	column OlcuKontrolNoLvl10
+		dataType: string
+		isHidden
+		lineageTag: ed5c4ba1-a192-42be-a9de-47ca2c10e523
+		summarizeBy: none
+		sourceColumn: OlcuKontrolNoLvl10
+
+		annotation SummarizationSetBy = User
+
+	column OlcuKontrolNoLvl11
+		dataType: string
+		isHidden
+		lineageTag: e1c65443-d0cf-460c-b839-1816dcce86b5
+		summarizeBy: none
+		sourceColumn: OlcuKontrolNoLvl11
+
+		annotation SummarizationSetBy = User
+
+	column OlcuKontrolNoLvl12
+		dataType: string
+		isHidden
+		lineageTag: 37ffdf78-7be9-45b5-92aa-376ea476c6ee
+		summarizeBy: none
+		sourceColumn: OlcuKontrolNoLvl12
+
+		annotation SummarizationSetBy = User
+
+	column OlcuKontrolNoLvl13
+		dataType: string
+		isHidden
+		lineageTag: ef95fce3-2518-4ffc-a365-f38bfa875952
+		summarizeBy: none
+		sourceColumn: OlcuKontrolNoLvl13
+
+		annotation SummarizationSetBy = User
+
+	column OlcuKontrolNoLvl14
+		dataType: string
+		isHidden
+		lineageTag: 26dca8b0-679e-4881-980d-cba6984c53c1
+		summarizeBy: none
+		sourceColumn: OlcuKontrolNoLvl14
+
+		annotation SummarizationSetBy = User
+
+	column OlcuKontrolNoLvl15
+		dataType: string
+		isHidden
+		lineageTag: d64cb2cc-da36-4a8c-9f71-8a03969460ad
+		summarizeBy: none
+		sourceColumn: OlcuKontrolNoLvl15
+
+		annotation SummarizationSetBy = User
+
+	column OlcuKontrolNoLvl16
+		dataType: string
+		isHidden
+		lineageTag: 8cc8cd56-e6bc-48eb-a4be-679c3a364624
+		summarizeBy: none
+		sourceColumn: OlcuKontrolNoLvl16
+
+		annotation SummarizationSetBy = User
+
+	column OlcuKontrolNoLvl17
+		dataType: string
+		isHidden
+		lineageTag: d02b2451-8274-4818-961d-8948937644ee
+		summarizeBy: none
+		sourceColumn: OlcuKontrolNoLvl17
+
+		annotation SummarizationSetBy = User
+
+	column OlcuKontrolNoLvl18
+		dataType: string
+		isHidden
+		lineageTag: 8b7e9311-55a5-4623-b4a7-4c6405ac1ce1
+		summarizeBy: none
+		sourceColumn: OlcuKontrolNoLvl18
+
+		annotation SummarizationSetBy = User
+
+	column OlcuKontrolNoLvl19
+		dataType: string
+		isHidden
+		lineageTag: 9c5c2564-9f2c-4ae8-b77c-b8ed091dab10
+		summarizeBy: none
+		sourceColumn: OlcuKontrolNoLvl19
+
+		annotation SummarizationSetBy = User
+
+	column OlcuKontrolNoLvl20
+		dataType: string
+		isHidden
+		lineageTag: 8e9c8ab1-7576-4cef-92af-bf1ad76e5f60
+		summarizeBy: none
+		sourceColumn: OlcuKontrolNoLvl20
 
 		annotation SummarizationSetBy = User
 

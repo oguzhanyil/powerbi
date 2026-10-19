@@ -355,6 +355,20 @@
                       "Entity": "UretimZinciri"
                     }
                   },
+                  "Property": "OlcuKontrolNo"
+                }
+              },
+              "queryRef": "UretimZinciri.OlcuKontrolNo",
+              "nativeQueryRef": "OlcuKontrolNo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimZinciri"
+                    }
+                  },
                   "Property": "Tip"
                 }
               },

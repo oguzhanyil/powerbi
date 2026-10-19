@@ -50,12 +50,16 @@ expression pPartiler = "__TUMU__" meta [IsParameterQuery=true, Type="Text", IsPa
 "@
 
 # ---------------- ortak yardimcilar ----------------
-function Add-Col($n, $t, [switch]$Hidden, $fmt = $null, $sum = 'none', [switch]$ParamBound) {
+function Add-Col($n, $t, [switch]$Hidden, $fmt = $null, $sum = 'none', [switch]$ParamBound, $SelectAll = $null) {
     $s = "`tcolumn $n`n`t`tdataType: $t`n"
     if ($fmt) { $s += "`t`tformatString: $fmt`n" }
     if ($Hidden) { $s += "`t`tisHidden`n" }
     $s += "`t`tlineageTag: $(G)`n`t`tsummarizeBy: $sum`n`t`tsourceColumn: $n`n`n"
-    if ($ParamBound) { $s += "`t`textendedProperty ParameterMetadata =`n`t`t`t`t{`n`t`t`t`t  `"version`": 2,`n`t`t`t`t  `"kind`": 1`n`t`t`t`t}`n`n" }
+    if ($ParamBound) {
+        # Desktop'in "Parametreye bagla" ciktisi; SelectAll verilirse coklu secim + "Tumunu sec" (slicer temizlenebilir)
+        $multi = if ($SelectAll) { ",`n`t`t`t`t  `"supportsMultipleValues`": true,`n`t`t`t`t  `"selectAllValue`": `"$SelectAll`"" } else { '' }
+        $s += "`t`textendedProperty ParameterMetadata =`n`t`t`t`t{`n`t`t`t`t  `"version`": 2,`n`t`t`t`t  `"kind`": 1$multi`n`t`t`t`t}`n`n"
+    }
     $s + "`t`tannotation SummarizationSetBy = User`n`n"
 }
 function Add-Measure($n, $expr, $fmt = $null, [switch]$Hidden) {
@@ -71,7 +75,7 @@ $pl = "table $TL`n`tlineageTag: $(G)`n`n"
 $pl += Add-Col 'Kalem' 'string' -ParamBound      # "KOD | AD": slicer'da kod ya da adla aranabilsin
 $pl += Add-Col 'KalemKodu' 'string'
 $pl += Add-Col 'KalemAdi' 'string'
-$pl += Add-Col 'Parti' 'string' -ParamBound
+$pl += Add-Col 'Parti' 'string' -ParamBound -SelectAll '__TUMU__'
 $pl += Add-Col 'Tip' 'string'
 $pl += @"
 	partition $TL = m
@@ -101,6 +105,7 @@ $z = "table $T`n`tlineageTag: $(G)`n`n"
 $z += Add-Measure '_Seviye' $seviye -Hidden
 $z += Add-Measure 'KalemAdi' (LvlSwitch 'KalemAdiLvl')
 $z += Add-Measure 'UretimNo' (LvlSwitch 'UretimNoLvl')
+$z += Add-Measure 'OlcuKontrolNo' (LvlSwitch 'OlcuKontrolNoLvl')    # [@HS_MSRMNTCONTFORM].DocEntry
 $z += Add-Measure 'Tip' (LvlSwitch 'TipLvl')
 $z += Add-Measure 'TuketilenMiktar' (LvlSwitch 'TuketilenMiktarLvl') '#,0.###'
 $z += Add-Measure 'UretilenMiktar' (LvlSwitch 'UretilenMiktarLvl') '#,0.###'
@@ -119,7 +124,7 @@ $z += Add-Col 'KokenBelgeNo' 'int64' -Hidden
 $z += Add-Col 'KokenTedarikci' 'string' -Hidden
 $z += Add-Col 'KokenTarih' 'dateTime' -Hidden 'dd.MM.yyyy'
 foreach ($k in $L) { $z += Add-Col "Lvl$k" 'string' }
-foreach ($p in 'KalemAdiLvl', 'UretimNoLvl', 'TipLvl') { foreach ($k in $L) { $z += Add-Col "$p$k" 'string' -Hidden } }
+foreach ($p in 'KalemAdiLvl', 'UretimNoLvl', 'OlcuKontrolNoLvl', 'TipLvl') { foreach ($k in $L) { $z += Add-Col "$p$k" 'string' -Hidden } }
 foreach ($p in 'TuketilenMiktarLvl', 'UretilenMiktarLvl') { foreach ($k in $L) { $z += Add-Col "$p$k" 'double' -Hidden '#,0.###' } }
 $z += @"
 	partition $T = m
@@ -180,7 +185,7 @@ function Slicer($name, $col, $x, $w, $mode, [switch]$Single) {
         }
     }
 }
-$meas = 'KalemAdi', 'UretimNo', 'Tip', 'TuketilenMiktar', 'UretilenMiktar', 'KokenTedarikciListesi', 'KokenBelgeTuruListesi', 'KokenBelgeNoListesi', 'KokenTarihi'
+$meas = 'KalemAdi', 'UretimNo', 'OlcuKontrolNo', 'Tip', 'TuketilenMiktar', 'UretilenMiktar', 'KokenTedarikciListesi', 'KokenBelgeTuruListesi', 'KokenBelgeNoListesi', 'KokenTarihi'
 $matrix = [ordered]@{
     '$schema' = $schema; name = 'matrixZincir'
     position = [ordered]@{ x = 20; y = 160; z = 1000; height = 900; width = 1880; tabOrder = 1000 }

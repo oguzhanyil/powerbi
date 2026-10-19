@@ -34,7 +34,7 @@ table PartiListesi
 				  "version": 2,
 				  "kind": 1,
 				  "supportsMultipleValues": true,
-				  "selectAllValue": "_TUMU_"
+				  "selectAllValue": "__TUMU__"
 				}
 
 		annotation SummarizationSetBy = User
