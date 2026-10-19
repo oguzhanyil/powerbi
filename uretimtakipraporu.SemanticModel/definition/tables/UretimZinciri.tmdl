@@ -27,6 +27,33 @@ table UretimZinciri
 		isHidden
 		lineageTag: 013ed8c2-d5be-4e5b-8185-5bf216dbd945
 
+	measure Z_SeciliParti = MAX(UretimZinciri[SecilenDistNumber])
+		lineageTag: 1fab2ea5-4f56-42ee-bbed-f0828e79ba9d
+
+	measure Z_Derinlik = MAX(UretimZinciri[Derinlik])
+		formatString: 0
+		lineageTag: 74845618-b086-44f3-bee5-291b68798f94
+
+	measure Z_Dal = COUNTROWS(UretimZinciri) + 0
+		formatString: #,0
+		lineageTag: d80d6fb6-b987-4ea6-9e48-8b71ad5e4411
+
+	measure Z_HammaddeDali = CALCULATE(COUNTROWS(UretimZinciri), NOT ISBLANK(UretimZinciri[KokenBelgeTuru])) + 0
+		formatString: #,0
+		lineageTag: dba85a81-03dc-4c20-886c-4d5263928d99
+
+	measure Z_Tedarikci = CALCULATE(DISTINCTCOUNT(UretimZinciri[KokenTedarikci]), NOT ISBLANK(UretimZinciri[KokenTedarikci])) + 0
+		formatString: #,0
+		lineageTag: 427b8984-1cd6-4f2d-90f8-14be323dd725
+
+	measure Z_Tekrar = CALCULATE(COUNTROWS(UretimZinciri), UretimZinciri[Tekrar] = TRUE()) + 0
+		formatString: #,0
+		lineageTag: 6db8f176-719c-4d33-a802-49d789472161
+
+	measure TipRenk = SWITCH([Tip], "H", "#059669", "YM", "#2563EB", "M", "#7C3AED", "#334155")
+		isHidden
+		lineageTag: 8c2d34ab-26a6-4038-abdb-9cdb9ff28587
+
 	measure KalemAdi =
 			SWITCH(TRUE(),
 				ISINSCOPE(UretimZinciri[Lvl20]), MAX(UretimZinciri[KalemAdiLvl20]),
