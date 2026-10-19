@@ -1,2 +1,74 @@
 cultureInfo tr-TR
 
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "partilistesi.kalemsayisi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "PartiListesi",
+			          "ConceptualProperty": "KalemSayisi"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Kalem": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "partilistesi.mamulparti": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "PartiListesi",
+			          "ConceptualProperty": "MamulParti"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Mamul partisi": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "partilistesi.yarimamulparti": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "PartiListesi",
+			          "ConceptualProperty": "YariMamulParti"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Yarı mamul partisi": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

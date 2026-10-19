@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "txtRehber",
   "position": {
-    "x": 1000,
-    "y": 300,
+    "x": 1000.0051670240525,
+    "y": 330.35884982044593,
     "z": 510,
-    "height": 460,
-    "width": 770,
+    "height": 430.35936652285113,
+    "width": 769.64683390601181,
     "tabOrder": 510
   },
   "visual": {
@@ -21,10 +21,10 @@
                   {
                     "value": "Nasıl kullanılır",
                     "textStyle": {
-                      "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
+                      "fontWeight": "bold",
+                      "fontFamily": "Segoe UI Semibold",
                       "fontSize": "18pt",
-                      "color": "#FFFFFF",
-                      "fontWeight": "bold"
+                      "color": "#ffffff"
                     }
                   }
                 ]
@@ -34,9 +34,9 @@
                   {
                     "value": " ",
                     "textStyle": {
-                      "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
+                      "fontFamily": "Segoe UI",
                       "fontSize": "8pt",
-                      "color": "#94A3B8"
+                      "color": "#94a3b8"
                     }
                   }
                 ]
@@ -46,19 +46,19 @@
                   {
                     "value": "1  ",
                     "textStyle": {
-                      "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
+                      "fontWeight": "bold",
+                      "fontFamily": "Segoe UI Semibold",
                       "fontSize": "20pt",
-                      "color": "#A78BFA",
-                      "fontWeight": "bold"
+                      "color": "#a78bfa"
                     }
                   },
                   {
                     "value": "Kalem seçin",
                     "textStyle": {
-                      "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
+                      "fontWeight": "bold",
+                      "fontFamily": "Segoe UI Semibold",
                       "fontSize": "15pt",
-                      "color": "#FFFFFF",
-                      "fontWeight": "bold"
+                      "color": "#ffffff"
                     }
                   }
                 ]
@@ -68,9 +68,9 @@
                   {
                     "value": "Kalem kutusunda kod ya da ad yazarak arayın.",
                     "textStyle": {
-                      "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
+                      "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
-                      "color": "#94A3B8"
+                      "color": "#94a3b8"
                     }
                   }
                 ]
@@ -80,9 +80,9 @@
                   {
                     "value": " ",
                     "textStyle": {
-                      "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
+                      "fontFamily": "Segoe UI",
                       "fontSize": "8pt",
-                      "color": "#94A3B8"
+                      "color": "#94a3b8"
                     }
                   }
                 ]
@@ -92,19 +92,19 @@
                   {
                     "value": "2  ",
                     "textStyle": {
-                      "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
+                      "fontWeight": "bold",
+                      "fontFamily": "Segoe UI Semibold",
                       "fontSize": "20pt",
-                      "color": "#A78BFA",
-                      "fontWeight": "bold"
+                      "color": "#a78bfa"
                     }
                   },
                   {
                     "value": "Parti seçin (isteğe bağlı)",
                     "textStyle": {
-                      "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
+                      "fontWeight": "bold",
+                      "fontFamily": "Segoe UI Semibold",
                       "fontSize": "15pt",
-                      "color": "#FFFFFF",
-                      "fontWeight": "bold"
+                      "color": "#ffffff"
                     }
                   }
                 ]
@@ -114,9 +114,9 @@
                   {
                     "value": "Seçmezseniz kalemin en yeni partisi gösterilir.",
                     "textStyle": {
-                      "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
+                      "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
-                      "color": "#94A3B8"
+                      "color": "#94a3b8"
                     }
                   }
                 ]
@@ -126,9 +126,9 @@
                   {
                     "value": " ",
                     "textStyle": {
-                      "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
+                      "fontFamily": "Segoe UI",
                       "fontSize": "8pt",
-                      "color": "#94A3B8"
+                      "color": "#94a3b8"
                     }
                   }
                 ]
@@ -138,19 +138,19 @@
                   {
                     "value": "3  ",
                     "textStyle": {
-                      "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
+                      "fontWeight": "bold",
+                      "fontFamily": "Segoe UI Semibold",
                       "fontSize": "20pt",
-                      "color": "#A78BFA",
-                      "fontWeight": "bold"
+                      "color": "#a78bfa"
                     }
                   },
                   {
                     "value": "Zinciri açın",
                     "textStyle": {
-                      "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
+                      "fontWeight": "bold",
+                      "fontFamily": "Segoe UI Semibold",
                       "fontSize": "15pt",
-                      "color": "#FFFFFF",
-                      "fontWeight": "bold"
+                      "color": "#ffffff"
                     }
                   }
                 ]
@@ -160,9 +160,9 @@
                   {
                     "value": "Matrix'te ▶ ile hammaddeye doğru inin; ↻ aynı partinin zincirde tekrar geçtiğini gösterir.",
                     "textStyle": {
-                      "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
+                      "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
-                      "color": "#94A3B8"
+                      "color": "#94a3b8"
                     }
                   }
                 ]
@@ -172,9 +172,9 @@
                   {
                     "value": " ",
                     "textStyle": {
-                      "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
+                      "fontFamily": "Segoe UI",
                       "fontSize": "8pt",
-                      "color": "#94A3B8"
+                      "color": "#94a3b8"
                     }
                   }
                 ]
@@ -184,19 +184,19 @@
                   {
                     "value": "4  ",
                     "textStyle": {
-                      "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
+                      "fontWeight": "bold",
+                      "fontFamily": "Segoe UI Semibold",
                       "fontSize": "20pt",
-                      "color": "#A78BFA",
-                      "fontWeight": "bold"
+                      "color": "#a78bfa"
                     }
                   },
                   {
                     "value": "Yeni arama",
                     "textStyle": {
-                      "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
+                      "fontWeight": "bold",
+                      "fontFamily": "Segoe UI Semibold",
                       "fontSize": "15pt",
-                      "color": "#FFFFFF",
-                      "fontWeight": "bold"
+                      "color": "#ffffff"
                     }
                   }
                 ]
@@ -206,9 +206,9 @@
                   {
                     "value": "\"Seçimleri temizle\" ile iki seçimi birlikte sıfırlayın.",
                     "textStyle": {
-                      "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
+                      "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
-                      "color": "#94A3B8"
+                      "color": "#94a3b8"
                     }
                   }
                 ]
@@ -218,9 +218,9 @@
                   {
                     "value": " ",
                     "textStyle": {
-                      "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
+                      "fontFamily": "Segoe UI",
                       "fontSize": "8pt",
-                      "color": "#94A3B8"
+                      "color": "#94a3b8"
                     }
                   }
                 ]
