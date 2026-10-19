@@ -32,7 +32,9 @@ table PartiListesi
 		extendedProperty ParameterMetadata =
 				{
 				  "version": 2,
-				  "kind": 1
+				  "kind": 1,
+				  "supportsMultipleValues": true,
+				  "selectAllValue": "_TUMU_"
 				}
 
 		annotation SummarizationSetBy = User
