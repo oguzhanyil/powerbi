@@ -18,7 +18,13 @@ BEGIN
         , KokenBelgeNo      INT             NULL
         , KokenTedarikci    NVARCHAR(100)   NULL
         , KokenTarih        DATE            NULL
+        , OlcuKontrolNo     NVARCHAR(200)   NULL     -- [@HS_MSRMNTCONTFORM].DocEntry (bu partiyi ureten OWOR + parti)
         , CONSTRAINT PK_rpt_UretimParti PRIMARY KEY CLUSTERED (ItemCode, DistNumber)
     );
 END
+GO
+
+-- Sonradan eklenen kolonlar (tablo onceki bir surumle kurulduysa)
+IF COL_LENGTH('rpt.UretimParti', 'OlcuKontrolNo') IS NULL
+    ALTER TABLE rpt.UretimParti ADD OlcuKontrolNo NVARCHAR(200) NULL;
 GO

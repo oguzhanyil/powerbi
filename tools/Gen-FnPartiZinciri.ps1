@@ -7,6 +7,7 @@ $attrs = @(
     @{p='Lvl';               t='NVARCHAR(330)'; e='D.Etiket + CASE WHEN N.Tekrar = 1 THEN NCHAR(32) + NCHAR(8635) ELSE N'''' END'},
     @{p='KalemAdiLvl';       t='NVARCHAR(200)'; e='D.ItemName'},
     @{p='UretimNoLvl';       t='NVARCHAR(200)'; e='D.UretenOwor'},
+    @{p='OlcuKontrolNoLvl';  t='NVARCHAR(200)'; e='D.OlcuKontrolNo'},
     @{p='TipLvl';            t='NVARCHAR(2)';   e='D.Tip'},
     @{p='TuketilenMiktarLvl';t='FLOAT';         e='CAST(D.TuketilenMiktar AS FLOAT)'},
     @{p='UretilenMiktarLvl'; t='FLOAT';         e='CAST(D.UretilenMiktar AS FLOAT)'}

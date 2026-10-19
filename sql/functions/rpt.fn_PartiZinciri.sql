@@ -83,6 +83,26 @@ RETURNS @R TABLE (
         , UretimNoLvl18 NVARCHAR(200) NULL
         , UretimNoLvl19 NVARCHAR(200) NULL
         , UretimNoLvl20 NVARCHAR(200) NULL
+        , OlcuKontrolNoLvl1 NVARCHAR(200) NULL
+        , OlcuKontrolNoLvl2 NVARCHAR(200) NULL
+        , OlcuKontrolNoLvl3 NVARCHAR(200) NULL
+        , OlcuKontrolNoLvl4 NVARCHAR(200) NULL
+        , OlcuKontrolNoLvl5 NVARCHAR(200) NULL
+        , OlcuKontrolNoLvl6 NVARCHAR(200) NULL
+        , OlcuKontrolNoLvl7 NVARCHAR(200) NULL
+        , OlcuKontrolNoLvl8 NVARCHAR(200) NULL
+        , OlcuKontrolNoLvl9 NVARCHAR(200) NULL
+        , OlcuKontrolNoLvl10 NVARCHAR(200) NULL
+        , OlcuKontrolNoLvl11 NVARCHAR(200) NULL
+        , OlcuKontrolNoLvl12 NVARCHAR(200) NULL
+        , OlcuKontrolNoLvl13 NVARCHAR(200) NULL
+        , OlcuKontrolNoLvl14 NVARCHAR(200) NULL
+        , OlcuKontrolNoLvl15 NVARCHAR(200) NULL
+        , OlcuKontrolNoLvl16 NVARCHAR(200) NULL
+        , OlcuKontrolNoLvl17 NVARCHAR(200) NULL
+        , OlcuKontrolNoLvl18 NVARCHAR(200) NULL
+        , OlcuKontrolNoLvl19 NVARCHAR(200) NULL
+        , OlcuKontrolNoLvl20 NVARCHAR(200) NULL
         , TipLvl1 NVARCHAR(2) NULL
         , TipLvl2 NVARCHAR(2) NULL
         , TipLvl3 NVARCHAR(2) NULL
@@ -240,6 +260,7 @@ BEGIN
                     Lvl1, Lvl2, Lvl3, Lvl4, Lvl5, Lvl6, Lvl7, Lvl8, Lvl9, Lvl10, Lvl11, Lvl12, Lvl13, Lvl14, Lvl15, Lvl16, Lvl17, Lvl18, Lvl19, Lvl20,
                     KalemAdiLvl1, KalemAdiLvl2, KalemAdiLvl3, KalemAdiLvl4, KalemAdiLvl5, KalemAdiLvl6, KalemAdiLvl7, KalemAdiLvl8, KalemAdiLvl9, KalemAdiLvl10, KalemAdiLvl11, KalemAdiLvl12, KalemAdiLvl13, KalemAdiLvl14, KalemAdiLvl15, KalemAdiLvl16, KalemAdiLvl17, KalemAdiLvl18, KalemAdiLvl19, KalemAdiLvl20,
                     UretimNoLvl1, UretimNoLvl2, UretimNoLvl3, UretimNoLvl4, UretimNoLvl5, UretimNoLvl6, UretimNoLvl7, UretimNoLvl8, UretimNoLvl9, UretimNoLvl10, UretimNoLvl11, UretimNoLvl12, UretimNoLvl13, UretimNoLvl14, UretimNoLvl15, UretimNoLvl16, UretimNoLvl17, UretimNoLvl18, UretimNoLvl19, UretimNoLvl20,
+                    OlcuKontrolNoLvl1, OlcuKontrolNoLvl2, OlcuKontrolNoLvl3, OlcuKontrolNoLvl4, OlcuKontrolNoLvl5, OlcuKontrolNoLvl6, OlcuKontrolNoLvl7, OlcuKontrolNoLvl8, OlcuKontrolNoLvl9, OlcuKontrolNoLvl10, OlcuKontrolNoLvl11, OlcuKontrolNoLvl12, OlcuKontrolNoLvl13, OlcuKontrolNoLvl14, OlcuKontrolNoLvl15, OlcuKontrolNoLvl16, OlcuKontrolNoLvl17, OlcuKontrolNoLvl18, OlcuKontrolNoLvl19, OlcuKontrolNoLvl20,
                     TipLvl1, TipLvl2, TipLvl3, TipLvl4, TipLvl5, TipLvl6, TipLvl7, TipLvl8, TipLvl9, TipLvl10, TipLvl11, TipLvl12, TipLvl13, TipLvl14, TipLvl15, TipLvl16, TipLvl17, TipLvl18, TipLvl19, TipLvl20,
                     TuketilenMiktarLvl1, TuketilenMiktarLvl2, TuketilenMiktarLvl3, TuketilenMiktarLvl4, TuketilenMiktarLvl5, TuketilenMiktarLvl6, TuketilenMiktarLvl7, TuketilenMiktarLvl8, TuketilenMiktarLvl9, TuketilenMiktarLvl10, TuketilenMiktarLvl11, TuketilenMiktarLvl12, TuketilenMiktarLvl13, TuketilenMiktarLvl14, TuketilenMiktarLvl15, TuketilenMiktarLvl16, TuketilenMiktarLvl17, TuketilenMiktarLvl18, TuketilenMiktarLvl19, TuketilenMiktarLvl20,
                     UretilenMiktarLvl1, UretilenMiktarLvl2, UretilenMiktarLvl3, UretilenMiktarLvl4, UretilenMiktarLvl5, UretilenMiktarLvl6, UretilenMiktarLvl7, UretilenMiktarLvl8, UretilenMiktarLvl9, UretilenMiktarLvl10, UretilenMiktarLvl11, UretilenMiktarLvl12, UretilenMiktarLvl13, UretilenMiktarLvl14, UretilenMiktarLvl15, UretilenMiktarLvl16, UretilenMiktarLvl17, UretilenMiktarLvl18, UretilenMiktarLvl19, UretilenMiktarLvl20)
@@ -314,6 +335,26 @@ BEGIN
         , MAX(CASE WHEN N.Lvl = 18 THEN D.UretenOwor END)
         , MAX(CASE WHEN N.Lvl = 19 THEN D.UretenOwor END)
         , MAX(CASE WHEN N.Lvl = 20 THEN D.UretenOwor END)
+        , MAX(CASE WHEN N.Lvl = 1 THEN D.OlcuKontrolNo END)
+        , MAX(CASE WHEN N.Lvl = 2 THEN D.OlcuKontrolNo END)
+        , MAX(CASE WHEN N.Lvl = 3 THEN D.OlcuKontrolNo END)
+        , MAX(CASE WHEN N.Lvl = 4 THEN D.OlcuKontrolNo END)
+        , MAX(CASE WHEN N.Lvl = 5 THEN D.OlcuKontrolNo END)
+        , MAX(CASE WHEN N.Lvl = 6 THEN D.OlcuKontrolNo END)
+        , MAX(CASE WHEN N.Lvl = 7 THEN D.OlcuKontrolNo END)
+        , MAX(CASE WHEN N.Lvl = 8 THEN D.OlcuKontrolNo END)
+        , MAX(CASE WHEN N.Lvl = 9 THEN D.OlcuKontrolNo END)
+        , MAX(CASE WHEN N.Lvl = 10 THEN D.OlcuKontrolNo END)
+        , MAX(CASE WHEN N.Lvl = 11 THEN D.OlcuKontrolNo END)
+        , MAX(CASE WHEN N.Lvl = 12 THEN D.OlcuKontrolNo END)
+        , MAX(CASE WHEN N.Lvl = 13 THEN D.OlcuKontrolNo END)
+        , MAX(CASE WHEN N.Lvl = 14 THEN D.OlcuKontrolNo END)
+        , MAX(CASE WHEN N.Lvl = 15 THEN D.OlcuKontrolNo END)
+        , MAX(CASE WHEN N.Lvl = 16 THEN D.OlcuKontrolNo END)
+        , MAX(CASE WHEN N.Lvl = 17 THEN D.OlcuKontrolNo END)
+        , MAX(CASE WHEN N.Lvl = 18 THEN D.OlcuKontrolNo END)
+        , MAX(CASE WHEN N.Lvl = 19 THEN D.OlcuKontrolNo END)
+        , MAX(CASE WHEN N.Lvl = 20 THEN D.OlcuKontrolNo END)
         , MAX(CASE WHEN N.Lvl = 1 THEN D.Tip END)
         , MAX(CASE WHEN N.Lvl = 2 THEN D.Tip END)
         , MAX(CASE WHEN N.Lvl = 3 THEN D.Tip END)

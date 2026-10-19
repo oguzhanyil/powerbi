@@ -96,6 +96,24 @@ BEGIN
     LEFT JOIN OPDN D20 ON KH.TransType = 20 AND D20.DocEntry = KH.DocEntry
     WHERE KH.rn = 1;
 
+    -- Olcu Kontrol Formu (bizim gelistirdigimiz ekran): uretim siparisi formlari, U_DocEntry = OWOR.DocEntry
+    -- ve U_Batch = uretilen parti. Parti bazinda eslestirilir; sadece OWOR ile eslestirmek o emrin
+    -- urettigi her partiye emrin tum formlarini (ornegin 36 tane) yazardi.
+    IF OBJECT_ID('tempdb..#Olcu') IS NOT NULL DROP TABLE #Olcu;
+    SELECT x.ItemCode, x.DistNumber,
+           STRING_AGG(CAST(x.FormNo AS NVARCHAR(20)), N', ') WITHIN GROUP (ORDER BY x.FormNo) AS OlcuKontrolNo
+    INTO #Olcu
+    FROM (
+        SELECT DISTINCT K.ChildItemCode AS ItemCode, K.ChildDistNumber AS DistNumber, F.DocEntry AS FormNo
+        FROM [@HS_MSRMNTCONTFORM] F
+        JOIN #K K ON K.OwrDocEntry = TRY_CAST(F.U_DocEntry AS INT)
+                 AND K.ChildDistNumber = F.U_Batch COLLATE DATABASE_DEFAULT
+                 AND K.ChildItemCode = F.U_ItemCode COLLATE DATABASE_DEFAULT
+        WHERE F.U_Doctype = N'Üretim Siparişi'
+          AND ISNULL(F.Canceled, 'N') <> 'Y'
+    ) x
+    GROUP BY x.ItemCode, x.DistNumber;
+
     BEGIN TRAN;
 
     DELETE FROM rpt.UretimKenar;
@@ -107,19 +125,20 @@ BEGIN
 
     DELETE FROM rpt.UretimParti;
     INSERT INTO rpt.UretimParti (ItemCode, DistNumber, ItemName, TakipTipi, Tip, TuketilenMiktar, UretilenMiktar,
-                                 UretenOwor, Etiket, KokenBelgeTuru, KokenBelgeNo, KokenTedarikci, KokenTarih)
+                                 UretenOwor, Etiket, KokenBelgeTuru, KokenBelgeNo, KokenTedarikci, KokenTarih, OlcuKontrolNo)
     SELECT P.ItemCode, P.DistNumber, P.ItemName, P.TakipTipi,
            CASE WHEN U.ItemCode IS NULL THEN N'H' WHEN T.ItemCode IS NULL THEN N'M' ELSE N'YM' END,
            T.TuketilenMiktar, U.UretilenMiktar, U.UretenOwor,
            LEFT(P.ItemCode + N'::' + P.DistNumber + ISNULL(N' (OWOR ' + U.UretenOwor + N')', N''), 320),
-           KK.KokenBelgeTuru, KK.KokenBelgeNo, KK.KokenTedarikci, KK.KokenTarih
+           KK.KokenBelgeTuru, KK.KokenBelgeNo, KK.KokenTedarikci, KK.KokenTarih, O.OlcuKontrolNo
     FROM #P P
     LEFT JOIN #Tuk T  ON T.ItemCode  = P.ItemCode AND T.DistNumber  = P.DistNumber
     LEFT JOIN #Ure U  ON U.ItemCode  = P.ItemCode AND U.DistNumber  = P.DistNumber
-    LEFT JOIN #Koken KK ON KK.ItemCode = P.ItemCode AND KK.DistNumber = P.DistNumber;
+    LEFT JOIN #Koken KK ON KK.ItemCode = P.ItemCode AND KK.DistNumber = P.DistNumber
+    LEFT JOIN #Olcu O ON O.ItemCode  = P.ItemCode AND O.DistNumber  = P.DistNumber;
 
     COMMIT;
 
-    DROP TABLE #K, #P, #Tuk, #Ure, #Koken;
+    DROP TABLE #K, #P, #Tuk, #Ure, #Koken, #Olcu;
 END
 GO
