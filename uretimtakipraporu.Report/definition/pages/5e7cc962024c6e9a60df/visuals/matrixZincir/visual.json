@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "matrixZincir",
   "position": {
-    "x": 19.642958637972459,
-    "y": 396.43061978453511,
+    "x": 19.64295863797246,
+    "y": 396.4306197845351,
     "z": 1000,
-    "height": 667.86059369106363,
+    "height": 667.8605936910636,
     "width": 1880.3668587077273,
     "tabOrder": 1000
   },
@@ -909,6 +909,53 @@
             "type": {
               "expr": {
                 "Literal": {
+                  "Value": "'Default'"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "100D"
+                }
+              }
+            },
+            "titleFontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "valueFontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "type": {
+              "expr": {
+                "Literal": {
                   "Value": "'Canvas'"
                 }
               }
@@ -919,7 +966,17 @@
                   "Value": "'OlcuKontrolIpucu'"
                 }
               }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
             }
+          },
+          "selector": {
+            "metadata": "UretimZinciri.OlcuKontrolNo"
           }
         }
       ],
