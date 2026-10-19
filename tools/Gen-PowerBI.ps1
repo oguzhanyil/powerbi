@@ -196,10 +196,30 @@ $matrix = [ordered]@{
 W (Join-Path $vis 'slicerKalem\visual.json')  ((Slicer 'slicerKalem' 'Kalem' 20 500 'Dropdown' -Single) | ConvertTo-Json -Depth 30)
 W (Join-Path $vis 'slicerParti\visual.json')  ((Slicer 'slicerParti' 'Parti' 540 500 'Dropdown' -Single) | ConvertTo-Json -Depth 30)
 W (Join-Path $vis 'matrixZincir\visual.json') ($matrix | ConvertTo-Json -Depth 30)
+# "Secimleri temizle": yerlesik ClearAllSlicers eylemi (kalem degisince eski parti secimi kalmasin diye).
+# Basindaki virgul: PowerShell tek elemanli diziyi donuste acmasin (nesne kartlari dizi olmali).
+function Varsayilan($props) { , @( [ordered]@{ properties = $props; selector = @{ id = 'default' } } ) }
+$btn = [ordered]@{
+    '$schema' = $schema; name = 'btnTemizle'
+    position = [ordered]@{ x = 1060; y = 50; z = 2000; height = 60; width = 240; tabOrder = 2000 }
+    visual = [ordered]@{
+        visualType = 'actionButton'
+        objects = [ordered]@{
+            icon    = Varsayilan @{ shapeType = (Lit "'blank'") }
+            text    = Varsayilan ([ordered]@{ show = (Lit 'true'); text = (Lit ("'Se" + [char]0xE7 + 'imleri temizle' + "'")); fontSize = (Lit '12D'); horizontalAlignment = (Lit "'center'") })
+            fill    = Varsayilan @{ show = (Lit 'true') }
+            outline = Varsayilan @{ show = (Lit 'true') }
+        }
+        visualContainerObjects = @{ visualLink = @( @{ properties = [ordered]@{ show = (Lit 'true'); type = (Lit "'ClearAllSlicers'") } } ) }
+        drillFilterOtherVisuals = $true
+    }
+    howCreated = 'InsertVisualButton'
+}
+W (Join-Path $vis 'btnTemizle\visual.json') ($btn | ConvertTo-Json -Depth 30)
 $pg = [IO.File]::ReadAllText((Join-Path $page 'page.json'), $utf8) | ConvertFrom-Json
 $pg.displayName = 'Parti Zinciri'
 # Parti secimi Kalem listesini daraltmasin (yoksa kalem degistirilemez); Kalem -> Parti filtresi kalir.
 $pg | Add-Member -Force -NotePropertyName visualInteractions -NotePropertyValue @(
     [ordered]@{ source = 'slicerParti'; target = 'slicerKalem'; type = 'NoFilter' })
 W (Join-Path $page 'page.json') ($pg | ConvertTo-Json -Depth 10)
-"ok: $T ($MaxLvl seviye), $TL, 3 gorsel"
+"ok: $T ($MaxLvl seviye), $TL, 4 gorsel"
