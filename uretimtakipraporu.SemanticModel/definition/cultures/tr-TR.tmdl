@@ -843,6 +843,132 @@ cultureInfo tr-TR
 			          }
 			        }
 			      ]
+			    },
+			    "uretimzinciri.z_seciliparti": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UretimZinciri",
+			          "ConceptualProperty": "Z_SeciliParti"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Seçili parti": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "uretimzinciri.z_derinlik": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UretimZinciri",
+			          "ConceptualProperty": "Z_Derinlik"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Zincir derinliği": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "uretimzinciri.z_dal": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UretimZinciri",
+			          "ConceptualProperty": "Z_Dal"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Dal sayısı": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "uretimzinciri.z_hammaddedali": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UretimZinciri",
+			          "ConceptualProperty": "Z_HammaddeDali"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Hammadde dalı": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "uretimzinciri.z_tedarikci": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UretimZinciri",
+			          "ConceptualProperty": "Z_Tedarikci"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tedarikçi": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "uretimzinciri.z_tekrar": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UretimZinciri",
+			          "ConceptualProperty": "Z_Tekrar"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tekrar eden (↻)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
 			    }
 			  }
 			}

@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "mrcOzet",
   "position": {
-    "x": 20,
-    "y": 258,
+    "x": 19.642958637972459,
+    "y": 257.14418580618491,
     "z": 300,
-    "height": 92,
-    "width": 1880,
+    "height": 125.00064587800657,
+    "width": 1880.3668587077273,
     "tabOrder": 300
   },
   "visual": {
