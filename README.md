@@ -52,7 +52,8 @@ $env:SQLCMDPASSWORD = '...'                              # isteğe bağlı; yoks
 - Bağlantı `SqlServer` / `SqlDatabase` parametreleriyle; seçim `pKalem` / `pPartiler` parametreleriyle gider.
 - **Slicer → parametre bağlama (Desktop'ta bir kez):** Model görünümü → `PartiListesi[Kalem]` → Gelişmiş → *Parametreye bağla* → `pKalem`. Aynısı `PartiListesi[Parti]` → `pPartiler`; *Çoklu seçim* açık, *Tümünü seç* değeri `__TUMU__`.
 - Parti seçilmezse kalemin en yeni 10 partisi gösterilir.
-- **Model/rapor dosyalarının kaynağı Desktop'ın kaydettiği hâldir.** `tools/Gen-PowerBI.ps1` yalnızca ilk iskelet içindir; yeniden çalıştırmak Desktop'ta yapılan biçim/ayar değişikliklerini ezer. Sonraki değişiklikler `tools/patch-*.js` yamalarıyla (Desktop kapalıyken, tekrar çalıştırılabilir) uygulanır: `patch-slicer-arama`, `patch-temizle-dugmesi`, `patch-olcu-kontrol`, `patch-ana-sayfa`.
+- **Model/rapor dosyalarının kaynağı Desktop'ın kaydettiği hâldir.** `tools/Gen-PowerBI.ps1` yalnızca ilk iskelet içindir; yeniden çalıştırmak Desktop'ta yapılan biçim/ayar değişikliklerini ezer. Sonraki değişiklikler `tools/patch-*.js` yamalarıyla (Desktop kapalıyken, tekrar çalıştırılabilir) uygulanır: `patch-slicer-arama`, `patch-temizle-dugmesi`, `patch-olcu-kontrol`, `patch-ana-sayfa`, `patch-olcu-ipucu`.
+- **Ölçü Kontrol ipucu:** Parti Zinciri Matrix'inde bir satırın üzerine gelince o partinin Ölçü Kontrol Formu (başlık + ölçüm satırları) gizli "Ölçü Kontrol İpucu" sayfasında gösterilir. Kaynak: `rpt.OlcuKontrolFormu`, `rpt.OlcuKontrolSatir` (Import — Service'te zamanlanmış yenileme gerekir). Kodlu alanların metinleri `rpt.KodMetin` tablosundan gelir; karşılığı olmayan kod olduğu gibi görünür.
 - Desktop açıkken dosyalar dışarıdan düzenlenmez — kapanırken kendi hâlini diske yazar.
 - Rapor **Ana Sayfa** ile açılır (modül kartı → Parti Zinciri; ikon: `tools/assets/UretimTarihceIkon.svg`).
 - Service'te DirectQuery için **on-premises data gateway** gerekir.

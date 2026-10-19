@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "OlcuKontrolIpucu",
+  "displayName": "Ölçü Kontrol İpucu",
+  "displayOption": "FitToPage",
+  "height": 600,
+  "width": 960,
+  "type": "Tooltip",
+  "pageBinding": {
+    "name": "OlcuKontrolIpucuBaglanti",
+    "type": "Tooltip"
+  },
+  "visibility": "HiddenInViewMode",
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#FFFFFF'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

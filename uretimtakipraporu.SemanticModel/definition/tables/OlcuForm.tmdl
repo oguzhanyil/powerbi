@@ -1,0 +1,312 @@
+table OlcuForm
+	lineageTag: 3112ad8a-693f-485f-80fa-11c5796ac81b
+
+	measure F_Baslik =
+			VAR f = [AktifFormNo]
+			RETURN IF(ISBLANK(f), "Bu satırdaki parti için ölçü kontrol formu yok", "Ölçü Kontrol Formu  ·  Rapor No " & FORMAT(f, "0"))
+		lineageTag: 11fb996a-b04e-4a0d-9bf5-85d8433a7674
+
+	measure F_Kalem =
+			VAR f = [AktifFormNo]
+			RETURN IF(NOT ISBLANK(f), CALCULATE(MAX(OlcuForm[Kalem]), OlcuForm[FormNo] = f))
+		lineageTag: 18b2aeaf-17d7-4a55-8a75-b61b2af0ff9b
+
+	measure F_KalemAdi =
+			VAR f = [AktifFormNo]
+			RETURN IF(NOT ISBLANK(f), CALCULATE(MAX(OlcuForm[KalemAdi]), OlcuForm[FormNo] = f))
+		lineageTag: 70417782-ab3e-41d6-bf11-d81f9b35cb7c
+
+	measure F_Parti =
+			VAR f = [AktifFormNo]
+			RETURN IF(NOT ISBLANK(f), CALCULATE(MAX(OlcuForm[Parti]), OlcuForm[FormNo] = f))
+		lineageTag: f521c932-f036-4a9b-a75a-ea1b5147dd61
+
+	measure F_BelgeNo =
+			VAR f = [AktifFormNo]
+			RETURN IF(NOT ISBLANK(f), CALCULATE(MAX(OlcuForm[BelgeNo]), OlcuForm[FormNo] = f))
+		lineageTag: cf460dcc-a71a-4967-ab57-258fd8faa50c
+
+	measure F_GirisTuru =
+			VAR f = [AktifFormNo]
+			RETURN IF(NOT ISBLANK(f), CALCULATE(MAX(OlcuForm[GirisTuru]), OlcuForm[FormNo] = f))
+		lineageTag: 02deec79-89a2-459f-8206-9ce770d8af54
+
+	measure F_Durum =
+			VAR f = [AktifFormNo]
+			RETURN IF(NOT ISBLANK(f), CALCULATE(MAX(OlcuForm[Durum]), OlcuForm[FormNo] = f))
+		lineageTag: 85b31768-d79f-4913-9382-990108a59c2a
+
+	measure F_Karar =
+			VAR f = [AktifFormNo]
+			RETURN IF(NOT ISBLANK(f), CALCULATE(MAX(OlcuForm[Karar]), OlcuForm[FormNo] = f))
+		lineageTag: 4710be3f-dd3a-48a3-ab97-ac1bb3949841
+
+	measure F_KararNedeni =
+			VAR f = [AktifFormNo]
+			RETURN IF(NOT ISBLANK(f), CALCULATE(MAX(OlcuForm[KararNedeni]), OlcuForm[FormNo] = f))
+		lineageTag: fa4db70a-cd59-4e02-a61d-299cb9e1bc15
+
+	measure F_KontrolSeviye =
+			VAR f = [AktifFormNo]
+			RETURN IF(NOT ISBLANK(f), CALCULATE(MAX(OlcuForm[KontrolSeviye]), OlcuForm[FormNo] = f))
+		lineageTag: 83be14db-229b-4ae7-bb62-6152df15cc7d
+
+	measure F_KNS =
+			VAR f = [AktifFormNo]
+			RETURN IF(NOT ISBLANK(f), CALCULATE(MAX(OlcuForm[KNS]), OlcuForm[FormNo] = f))
+		lineageTag: 6baf8852-6579-48f8-a32d-dca257b6cd32
+
+	measure F_NumuneSayisi =
+			VAR f = [AktifFormNo]
+			RETURN IF(NOT ISBLANK(f), CALCULATE(MAX(OlcuForm[NumuneSayisi]), OlcuForm[FormNo] = f))
+		formatString: #,0
+		lineageTag: dc30a674-c5a0-4cb8-8ae8-c42d8de02251
+
+	measure F_KabulSayisi =
+			VAR f = [AktifFormNo]
+			RETURN IF(NOT ISBLANK(f), CALCULATE(MAX(OlcuForm[KabulSayisi]), OlcuForm[FormNo] = f))
+		formatString: #,0.##
+		lineageTag: ea18656e-e2a9-4fa6-9f08-11fedfcc9cda
+
+	measure F_RedSayisi =
+			VAR f = [AktifFormNo]
+			RETURN IF(NOT ISBLANK(f), CALCULATE(MAX(OlcuForm[RedSayisi]), OlcuForm[FormNo] = f))
+		formatString: #,0.##
+		lineageTag: a7061419-21e4-4c40-b46e-3ba576e492f6
+
+	measure F_Olusturan =
+			VAR f = [AktifFormNo]
+			RETURN IF(NOT ISBLANK(f), CALCULATE(MAX(OlcuForm[Olusturan]), OlcuForm[FormNo] = f))
+		lineageTag: 8db868a7-8b07-46e3-85b1-c55f7a26485c
+
+	measure F_UretimSefi =
+			VAR f = [AktifFormNo]
+			RETURN IF(NOT ISBLANK(f), CALCULATE(MAX(OlcuForm[UretimSefi]), OlcuForm[FormNo] = f))
+		lineageTag: ddc178cb-a893-46c8-975b-1910ddb407bd
+
+	measure F_TeslimEden =
+			VAR f = [AktifFormNo]
+			RETURN IF(NOT ISBLANK(f), CALCULATE(MAX(OlcuForm[TeslimEden]), OlcuForm[FormNo] = f))
+		lineageTag: ab68088c-f75a-47df-8764-9d77192b0d32
+
+	measure F_DuzenlemeTarihi =
+			VAR f = [AktifFormNo]
+			RETURN IF(NOT ISBLANK(f), CALCULATE(MAX(OlcuForm[DuzenlemeTarihi]), OlcuForm[FormNo] = f))
+		formatString: dd.MM.yyyy
+		lineageTag: 67cf10ff-29bb-477c-b837-e72d98a08af0
+
+	column FormNo
+		dataType: int64
+		lineageTag: 1c30801d-d7f4-453a-8b79-5f5c2818a6bf
+		summarizeBy: none
+		sourceColumn: FormNo
+
+		annotation SummarizationSetBy = User
+
+	column Kalem
+		dataType: string
+		lineageTag: fbd93a58-189c-4b04-b147-97189115aaed
+		summarizeBy: none
+		sourceColumn: Kalem
+
+		annotation SummarizationSetBy = User
+
+	column KalemAdi
+		dataType: string
+		lineageTag: 09c2ba6a-4289-43f0-a236-698173edabc7
+		summarizeBy: none
+		sourceColumn: KalemAdi
+
+		annotation SummarizationSetBy = User
+
+	column Parti
+		dataType: string
+		lineageTag: a261e6f7-7f58-4887-9fcd-e98d9b49f395
+		summarizeBy: none
+		sourceColumn: Parti
+
+		annotation SummarizationSetBy = User
+
+	column BelgeTuru
+		dataType: string
+		lineageTag: b4211cbb-463e-42eb-b086-8f7ea08e07d4
+		summarizeBy: none
+		sourceColumn: BelgeTuru
+
+		annotation SummarizationSetBy = User
+
+	column BelgeNo
+		dataType: string
+		lineageTag: f7a368bc-b79d-4cbc-a767-42ce7a52baf3
+		summarizeBy: none
+		sourceColumn: BelgeNo
+
+		annotation SummarizationSetBy = User
+
+	column DuzenlemeTarihi
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		lineageTag: 1baa8f88-74be-48d0-9473-529898fa3b55
+		summarizeBy: none
+		sourceColumn: DuzenlemeTarihi
+
+		annotation SummarizationSetBy = User
+
+	column Durum
+		dataType: string
+		lineageTag: db2725e2-d7dd-4b77-bc34-9d6f42338cd4
+		summarizeBy: none
+		sourceColumn: Durum
+
+		annotation SummarizationSetBy = User
+
+	column GirisTuru
+		dataType: string
+		lineageTag: 25e3e711-ca3c-438c-af36-033b645c9986
+		summarizeBy: none
+		sourceColumn: GirisTuru
+
+		annotation SummarizationSetBy = User
+
+	column Karar
+		dataType: string
+		lineageTag: 37024cf5-22b3-4413-8bde-738fdbe57b24
+		summarizeBy: none
+		sourceColumn: Karar
+
+		annotation SummarizationSetBy = User
+
+	column KararNedeni
+		dataType: string
+		lineageTag: 1655e450-7422-42b6-8e68-e0291187cce4
+		summarizeBy: none
+		sourceColumn: KararNedeni
+
+		annotation SummarizationSetBy = User
+
+	column Onay
+		dataType: string
+		lineageTag: 6b6710b1-8123-4f0e-82f1-53c0a8872030
+		summarizeBy: none
+		sourceColumn: Onay
+
+		annotation SummarizationSetBy = User
+
+	column KontrolSeviye
+		dataType: string
+		lineageTag: b44e1120-7fdd-4bab-8937-33d72bf962b4
+		summarizeBy: none
+		sourceColumn: KontrolSeviye
+
+		annotation SummarizationSetBy = User
+
+	column KNS
+		dataType: string
+		lineageTag: 919c0c35-2250-42b5-bba9-485eaf2d76d0
+		summarizeBy: none
+		sourceColumn: KNS
+
+		annotation SummarizationSetBy = User
+
+	column NumuneSayisi
+		dataType: int64
+		lineageTag: 1985a230-3969-4e88-a5e9-f49593b222e1
+		summarizeBy: none
+		sourceColumn: NumuneSayisi
+
+		annotation SummarizationSetBy = User
+
+	column KabulSayisi
+		dataType: double
+		formatString: #,0.##
+		lineageTag: 755a79b6-b81c-4688-a1c4-36a6b12e617b
+		summarizeBy: none
+		sourceColumn: KabulSayisi
+
+		annotation SummarizationSetBy = User
+
+	column RedSayisi
+		dataType: double
+		formatString: #,0.##
+		lineageTag: 68c9fc02-3977-4ee4-ada5-99e334b761bf
+		summarizeBy: none
+		sourceColumn: RedSayisi
+
+		annotation SummarizationSetBy = User
+
+	column KabulMiktari
+		dataType: double
+		formatString: #,0.##
+		lineageTag: b32459e2-d766-4546-9a1d-0628a5f8f8c1
+		summarizeBy: none
+		sourceColumn: KabulMiktari
+
+		annotation SummarizationSetBy = User
+
+	column TamirMiktari
+		dataType: double
+		formatString: #,0.##
+		lineageTag: dc1ee1aa-19f7-464a-9a68-fdfdcce5d1fa
+		summarizeBy: none
+		sourceColumn: TamirMiktari
+
+		annotation SummarizationSetBy = User
+
+	column HataMiktari
+		dataType: double
+		formatString: #,0.##
+		lineageTag: 5f698aa3-8cdf-4420-87f1-6e1bd53f8d10
+		summarizeBy: none
+		sourceColumn: HataMiktari
+
+		annotation SummarizationSetBy = User
+
+	column Olusturan
+		dataType: string
+		lineageTag: 0606bb4a-7feb-45dd-bf70-7bfbd85c023b
+		summarizeBy: none
+		sourceColumn: Olusturan
+
+		annotation SummarizationSetBy = User
+
+	column UretimSefi
+		dataType: string
+		lineageTag: 18ca3329-278c-45bd-a66e-61438c17b2f4
+		summarizeBy: none
+		sourceColumn: UretimSefi
+
+		annotation SummarizationSetBy = User
+
+	column TeslimEden
+		dataType: string
+		lineageTag: a1918fa7-4f49-4cb9-a786-b2815437b8b1
+		summarizeBy: none
+		sourceColumn: TeslimEden
+
+		annotation SummarizationSetBy = User
+
+	column Tedarikci
+		dataType: string
+		lineageTag: ff200bb0-49db-4aa7-baea-333d88d7fa2e
+		summarizeBy: none
+		sourceColumn: Tedarikci
+
+		annotation SummarizationSetBy = User
+
+	column Aciklama
+		dataType: string
+		lineageTag: a41b795a-44cb-407b-9186-3d1cf6a30cef
+		summarizeBy: none
+		sourceColumn: Aciklama
+
+		annotation SummarizationSetBy = User
+
+	partition OlcuForm = m
+		mode: import
+		source =
+				let
+				    Kaynak = Sql.Database(SqlServer, SqlDatabase, [Query = "SELECT * FROM rpt.OlcuKontrolFormu"])
+				in
+				    Kaynak
+
+	annotation PBI_ResultType = Table

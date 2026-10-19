@@ -27,6 +27,62 @@ table UretimZinciri
 		isHidden
 		lineageTag: 013ed8c2-d5be-4e5b-8185-5bf216dbd945
 
+	measure _IpucuSeviye =
+			SWITCH(TRUE(),
+				ISFILTERED(UretimZinciri[Lvl20]), 20,
+				ISFILTERED(UretimZinciri[Lvl19]), 19,
+				ISFILTERED(UretimZinciri[Lvl18]), 18,
+				ISFILTERED(UretimZinciri[Lvl17]), 17,
+				ISFILTERED(UretimZinciri[Lvl16]), 16,
+				ISFILTERED(UretimZinciri[Lvl15]), 15,
+				ISFILTERED(UretimZinciri[Lvl14]), 14,
+				ISFILTERED(UretimZinciri[Lvl13]), 13,
+				ISFILTERED(UretimZinciri[Lvl12]), 12,
+				ISFILTERED(UretimZinciri[Lvl11]), 11,
+				ISFILTERED(UretimZinciri[Lvl10]), 10,
+				ISFILTERED(UretimZinciri[Lvl9]), 9,
+				ISFILTERED(UretimZinciri[Lvl8]), 8,
+				ISFILTERED(UretimZinciri[Lvl7]), 7,
+				ISFILTERED(UretimZinciri[Lvl6]), 6,
+				ISFILTERED(UretimZinciri[Lvl5]), 5,
+				ISFILTERED(UretimZinciri[Lvl4]), 4,
+				ISFILTERED(UretimZinciri[Lvl3]), 3,
+				ISFILTERED(UretimZinciri[Lvl2]), 2,
+				ISFILTERED(UretimZinciri[Lvl1]), 1,
+				BLANK())
+		isHidden
+		lineageTag: 253d734f-3c3d-4e0c-b7fc-7c7b77b60fcd
+
+	measure AktifFormNo =
+			VAR s = [_IpucuSeviye]
+			VAR t = SWITCH(s,
+				1, MAX(UretimZinciri[OlcuKontrolNoLvl1]),
+				2, MAX(UretimZinciri[OlcuKontrolNoLvl2]),
+				3, MAX(UretimZinciri[OlcuKontrolNoLvl3]),
+				4, MAX(UretimZinciri[OlcuKontrolNoLvl4]),
+				5, MAX(UretimZinciri[OlcuKontrolNoLvl5]),
+				6, MAX(UretimZinciri[OlcuKontrolNoLvl6]),
+				7, MAX(UretimZinciri[OlcuKontrolNoLvl7]),
+				8, MAX(UretimZinciri[OlcuKontrolNoLvl8]),
+				9, MAX(UretimZinciri[OlcuKontrolNoLvl9]),
+				10, MAX(UretimZinciri[OlcuKontrolNoLvl10]),
+				11, MAX(UretimZinciri[OlcuKontrolNoLvl11]),
+				12, MAX(UretimZinciri[OlcuKontrolNoLvl12]),
+				13, MAX(UretimZinciri[OlcuKontrolNoLvl13]),
+				14, MAX(UretimZinciri[OlcuKontrolNoLvl14]),
+				15, MAX(UretimZinciri[OlcuKontrolNoLvl15]),
+				16, MAX(UretimZinciri[OlcuKontrolNoLvl16]),
+				17, MAX(UretimZinciri[OlcuKontrolNoLvl17]),
+				18, MAX(UretimZinciri[OlcuKontrolNoLvl18]),
+				19, MAX(UretimZinciri[OlcuKontrolNoLvl19]),
+				20, MAX(UretimZinciri[OlcuKontrolNoLvl20]),
+				BLANK())
+			VAR ilk = IF(CONTAINSSTRING(t, ","), LEFT(t, SEARCH(",", t) - 1), t)
+			RETURN IF(NOT ISBLANK(t) && TRIM(ilk) <> "", VALUE(TRIM(ilk)))
+		formatString: 0
+		isHidden
+		lineageTag: 0e78a786-1e70-4807-9fb1-8f91b9980b2b
+
 	measure KalemAdi =
 			SWITCH(TRUE(),
 				ISINSCOPE(UretimZinciri[Lvl20]), MAX(UretimZinciri[KalemAdiLvl20]),

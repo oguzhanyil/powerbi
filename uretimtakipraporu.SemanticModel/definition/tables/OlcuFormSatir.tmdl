@@ -1,0 +1,204 @@
+table OlcuFormSatir
+	lineageTag: 77a1a200-47c6-4d24-ab1f-763bb319d4bc
+
+	measure S_KontrolAlani =
+			VAR f = [AktifFormNo]
+			RETURN IF(NOT ISBLANK(f), CALCULATE(MAX(OlcuFormSatir[KontrolAlani]), OlcuFormSatir[FormNo] = f))
+		lineageTag: f5bd68ce-2964-4cab-a304-e229d50503d3
+
+	measure S_MakineTakimi =
+			VAR f = [AktifFormNo]
+			RETURN IF(NOT ISBLANK(f), CALCULATE(MAX(OlcuFormSatir[MakineTakimi]), OlcuFormSatir[FormNo] = f))
+		lineageTag: c8acb8a4-c270-40e9-98c3-1f292859e7c9
+
+	measure S_Nominal =
+			VAR f = [AktifFormNo]
+			RETURN IF(NOT ISBLANK(f), CALCULATE(MAX(OlcuFormSatir[NominalDeger]), OlcuFormSatir[FormNo] = f))
+		formatString: #,0.00##
+		lineageTag: 3c0dfde4-0a7a-45b0-ae01-ef7bb137c445
+
+	measure S_ToleransArti =
+			VAR f = [AktifFormNo]
+			RETURN IF(NOT ISBLANK(f), CALCULATE(MAX(OlcuFormSatir[ToleransArti]), OlcuFormSatir[FormNo] = f))
+		formatString: #,0.00##
+		lineageTag: 260944c8-376d-46b8-b7f0-172d734d7237
+
+	measure S_ToleransEksi =
+			VAR f = [AktifFormNo]
+			RETURN IF(NOT ISBLANK(f), CALCULATE(MAX(OlcuFormSatir[ToleransEksi]), OlcuFormSatir[FormNo] = f))
+		formatString: #,0.00##
+		lineageTag: 2d0917bb-8141-4547-94bd-f67f0dd063b7
+
+	measure S_Birim =
+			VAR f = [AktifFormNo]
+			RETURN IF(NOT ISBLANK(f), CALCULATE(MAX(OlcuFormSatir[Birim]), OlcuFormSatir[FormNo] = f))
+		lineageTag: a4655335-9b0a-4269-9c7c-9f34999fac18
+
+	measure S_Olcu1 =
+			VAR f = [AktifFormNo]
+			RETURN IF(NOT ISBLANK(f), CALCULATE(MAX(OlcuFormSatir[Olcu1]), OlcuFormSatir[FormNo] = f))
+		formatString: #,0.00##
+		lineageTag: c7eda28e-6f09-4c9c-87db-c4f153d2c859
+
+	measure S_KR1 =
+			VAR f = [AktifFormNo]
+			RETURN IF(NOT ISBLANK(f), CALCULATE(MAX(OlcuFormSatir[KR1]), OlcuFormSatir[FormNo] = f))
+		lineageTag: 4198ff87-a9ec-417f-b005-96be5b5e02bf
+
+	measure S_Olcu2 =
+			VAR f = [AktifFormNo]
+			RETURN IF(NOT ISBLANK(f), CALCULATE(MAX(OlcuFormSatir[Olcu2]), OlcuFormSatir[FormNo] = f))
+		formatString: #,0.00##
+		lineageTag: b7c8365e-3c04-44f3-b086-f8bb2c500257
+
+	measure S_KR2 =
+			VAR f = [AktifFormNo]
+			RETURN IF(NOT ISBLANK(f), CALCULATE(MAX(OlcuFormSatir[KR2]), OlcuFormSatir[FormNo] = f))
+		lineageTag: 91a0469c-2359-4213-ae01-a0367cd916e8
+
+	measure S_Olcu3 =
+			VAR f = [AktifFormNo]
+			RETURN IF(NOT ISBLANK(f), CALCULATE(MAX(OlcuFormSatir[Olcu3]), OlcuFormSatir[FormNo] = f))
+		formatString: #,0.00##
+		lineageTag: fb33615f-93be-4bc5-990c-b77ac65d6463
+
+	measure S_KR3 =
+			VAR f = [AktifFormNo]
+			RETURN IF(NOT ISBLANK(f), CALCULATE(MAX(OlcuFormSatir[KR3]), OlcuFormSatir[FormNo] = f))
+		lineageTag: 20755d78-d01b-4831-a815-e0c0c9c4c4e2
+
+	column FormNo
+		dataType: int64
+		lineageTag: 55dce83b-f69f-49c4-a229-86a41acc8730
+		summarizeBy: none
+		sourceColumn: FormNo
+
+		annotation SummarizationSetBy = User
+
+	column Sira
+		dataType: int64
+		lineageTag: 83d15239-4a80-48c0-8f2c-08bb3ae0fbf5
+		summarizeBy: none
+		sourceColumn: Sira
+
+		annotation SummarizationSetBy = User
+
+	column KontrolAlani
+		dataType: string
+		lineageTag: 270b0dc2-f43c-4e1f-9da6-6874958c71d5
+		summarizeBy: none
+		sourceColumn: KontrolAlani
+
+		annotation SummarizationSetBy = User
+
+	column MakineTakimi
+		dataType: string
+		lineageTag: 8fb90dec-956c-4c63-b26b-d578a1d35834
+		summarizeBy: none
+		sourceColumn: MakineTakimi
+
+		annotation SummarizationSetBy = User
+
+	column NominalDeger
+		dataType: double
+		formatString: #,0.00##
+		lineageTag: 0e68ed67-915e-4ca6-b932-314010dda9de
+		summarizeBy: none
+		sourceColumn: NominalDeger
+
+		annotation SummarizationSetBy = User
+
+	column ToleransArti
+		dataType: double
+		formatString: #,0.00##
+		lineageTag: 2d0ef9b7-16b1-4a22-93fa-1008bba46870
+		summarizeBy: none
+		sourceColumn: ToleransArti
+
+		annotation SummarizationSetBy = User
+
+	column ToleransEksi
+		dataType: double
+		formatString: #,0.00##
+		lineageTag: ffdd9971-7fe2-4940-86be-ca60687f109d
+		summarizeBy: none
+		sourceColumn: ToleransEksi
+
+		annotation SummarizationSetBy = User
+
+	column Birim
+		dataType: string
+		lineageTag: da844d84-434f-4d95-9dc6-e09463670ee0
+		summarizeBy: none
+		sourceColumn: Birim
+
+		annotation SummarizationSetBy = User
+
+	column Olcu1
+		dataType: double
+		formatString: #,0.00##
+		lineageTag: e9cd1f98-c677-4c04-a4e1-d062f9ebd8ff
+		summarizeBy: none
+		sourceColumn: Olcu1
+
+		annotation SummarizationSetBy = User
+
+	column KR1
+		dataType: string
+		lineageTag: 3b2cc1c7-6f39-4fc8-805f-cab2db1900c1
+		summarizeBy: none
+		sourceColumn: KR1
+
+		annotation SummarizationSetBy = User
+
+	column Olcu2
+		dataType: double
+		formatString: #,0.00##
+		lineageTag: b22f8737-6b6e-4cb5-b843-6abde382e2df
+		summarizeBy: none
+		sourceColumn: Olcu2
+
+		annotation SummarizationSetBy = User
+
+	column KR2
+		dataType: string
+		lineageTag: 2258b4c9-40c4-4e39-90c9-4765b49e550f
+		summarizeBy: none
+		sourceColumn: KR2
+
+		annotation SummarizationSetBy = User
+
+	column Olcu3
+		dataType: double
+		formatString: #,0.00##
+		lineageTag: 5d7ba07d-d029-4944-9044-2385aa8ff7e8
+		summarizeBy: none
+		sourceColumn: Olcu3
+
+		annotation SummarizationSetBy = User
+
+	column KR3
+		dataType: string
+		lineageTag: 550365b2-daab-4803-af20-fa6d372d1942
+		summarizeBy: none
+		sourceColumn: KR3
+
+		annotation SummarizationSetBy = User
+
+	column KNS
+		dataType: string
+		lineageTag: f4160180-5d6e-44cb-bb5e-5b3300950773
+		summarizeBy: none
+		sourceColumn: KNS
+
+		annotation SummarizationSetBy = User
+
+	partition OlcuFormSatir = m
+		mode: import
+		source =
+				let
+				    Kaynak = Sql.Database(SqlServer, SqlDatabase, [Query = "SELECT * FROM rpt.OlcuKontrolSatir"])
+				in
+				    Kaynak
+
+	annotation PBI_ResultType = Table
