@@ -46,9 +46,20 @@ const renk = hex => ({ solid: { color: lit(`'${hex}'`) } });
   const dir = path.join(def, 'pages', SAYFA);
   fs.rmSync(path.join(dir, 'visuals'), { recursive: true, force: true });
   const pj = path.join(dir, 'page.json');
-  // Desktop'ta Detaya git alani eklendiyse (pageBinding/filterConfig/type) korunur.
+  // Detaya git alani: UretimZinciri[Lvl1]. Bicim Desktop 2.159'un kaydettigi halden alindi;
+  // "Tum filtreleri koru" acikken ayrica bir alan yazilmiyor (varsayilan). Desktop'ta farkli
+  // tanimlandiysa (eski filterConfig/pageBinding) o korunur.
   const eski = fs.existsSync(pj) ? readJson(pj) : {};
+  const lvl1 = { Column: { Expression: { SourceRef: { Entity: 'UretimZinciri' } }, Property: 'Lvl1' } };
+  const detayaGit = {
+    filterConfig: { filters: [{ name: 'detayaGitLvl1', field: lvl1, type: 'Categorical', howCreated: 'Drillthrough' }] },
+    pageBinding: {
+      name: 'OlcuKontrolDetayBaglanti', type: 'Drillthrough',
+      parameters: [{ name: 'detayaGitLvl1Param', boundFilter: 'detayaGitLvl1', asAggregation: false, qnaSingleSelectRequired: false, fieldExpr: lvl1 }],
+    },
+  };
   writeJson(pj, {
+    ...detayaGit,
     ...eski,
     $schema: 'https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json',
     name: SAYFA, displayName: 'Ölçü Kontrol Formu', displayOption: 'FitToPage', height: 1080, width: 1920,
