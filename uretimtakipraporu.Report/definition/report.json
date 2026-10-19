@@ -50,6 +50,17 @@
           "type": "BaseTheme"
         }
       ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "UretimTarihceIkon.svg",
+          "path": "UretimTarihceIkon.svg",
+          "type": "Image"
+        }
+      ]
     }
   ],
   "settings": {

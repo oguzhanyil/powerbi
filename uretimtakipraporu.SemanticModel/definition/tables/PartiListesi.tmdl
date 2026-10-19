@@ -1,6 +1,18 @@
 table PartiListesi
 	lineageTag: 95563371-e4cb-485b-835d-6140b1cea897
 
+	measure KalemSayisi = DISTINCTCOUNT(PartiListesi[KalemKodu])
+		formatString: #,0
+		lineageTag: 7d70bdfd-d9c4-4683-a683-9d0cc7b7e399
+
+	measure MamulParti = CALCULATE(COUNTROWS(PartiListesi), PartiListesi[Tip] = "M")
+		formatString: #,0
+		lineageTag: 2e8497fc-3eeb-4101-9e11-c73b7da3c3dc
+
+	measure YariMamulParti = CALCULATE(COUNTROWS(PartiListesi), PartiListesi[Tip] = "YM")
+		formatString: #,0
+		lineageTag: eb34ade7-6376-44a1-8592-9bf9d7fe0e2e
+
 	column Kalem
 		dataType: string
 		lineageTag: dc17002c-083b-4aa0-bf55-69f156680f3a
