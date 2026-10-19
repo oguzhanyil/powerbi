@@ -15,14 +15,6 @@ table PartiListesi
 
 		annotation SummarizationSetBy = User
 
-	column KalemKodu
-		dataType: string
-		lineageTag: 92cfd418-1065-46cb-a090-c0f809324b28
-		summarizeBy: none
-		sourceColumn: KalemKodu
-
-		annotation SummarizationSetBy = User
-
 	column KalemAdi
 		dataType: string
 		lineageTag: 349d82c8-972d-48e3-9340-ccac0815c5f2
@@ -50,6 +42,14 @@ table PartiListesi
 		lineageTag: cac09580-5c13-4f0b-a7f0-65e7438228b1
 		summarizeBy: none
 		sourceColumn: Tip
+
+		annotation SummarizationSetBy = User
+
+	column KalemKodu
+		dataType: string
+		lineageTag: 92cfd418-1065-46cb-a090-c0f809324b28
+		summarizeBy: none
+		sourceColumn: KalemKodu
 
 		annotation SummarizationSetBy = User
 
