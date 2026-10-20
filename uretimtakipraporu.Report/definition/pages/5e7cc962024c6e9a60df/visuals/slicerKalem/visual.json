@@ -101,7 +101,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'PVT.B95A2 | Pvt Boron 95 Elemantal Boron Powder'"
+                                "Value": "'HM.001 | AMORF BOR OKSİT'"
                               }
                             }
                           ]
@@ -116,7 +116,6 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "title": [
         {
@@ -183,7 +182,8 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   },
   "filterConfig": {
     "filters": [

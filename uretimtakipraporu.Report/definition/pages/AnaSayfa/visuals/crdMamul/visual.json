@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "crdMamul",
   "position": {
-    "x": 387,
-    "y": 630,
+    "x": 387.50200222182036,
+    "y": 630.36039992766166,
     "z": 410,
-    "height": 150,
-    "width": 246,
+    "height": 150.00077505360787,
+    "width": 244.64412121838427,
     "tabOrder": 410
   },
   "visual": {

@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "crdKalem",
   "position": {
-    "x": 120,
-    "y": 630,
+    "x": 119.64347534037771,
+    "y": 630.36039992766166,
     "z": 400,
-    "height": 150,
-    "width": 245,
+    "height": 150.00077505360787,
+    "width": 244.64412121838427,
     "tabOrder": 400
   },
   "visual": {
