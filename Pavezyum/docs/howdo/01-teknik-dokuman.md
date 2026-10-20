@@ -86,10 +86,11 @@ flowchart TB
 
 ## 3. Proje yapısı
 
+Depo firma bazlıdır; bu proje `Pavezyum/` klasöründedir. Depo kökünde yalnız firma listesi (`README.md`), `.gitignore` ve `.mcp.json` (powerbi-modeling MCP sunucusu, Claude Code için) bulunur. Komutlar `Pavezyum/` içinden çalıştırılır.
+
 ```
-powerbi/
+Pavezyum/
 ├─ README.md                      Kısa kullanım + deploy
-├─ .mcp.json                      powerbi-modeling MCP sunucusu (Claude Code için, sürüm sabit)
 ├─ sql/
 │  ├─ 000_schema.sql              rpt şeması
 │  ├─ 001_schema_version.sql      deploy geçmişi tablosu
