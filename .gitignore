@@ -7,3 +7,7 @@
 
 # Indirilen gateway kurulum dosyalari
 on-premises data gateway installer/
+
+# Node bagimliliklari (tools/docs-pdf)
+node_modules/
+package-lock.json

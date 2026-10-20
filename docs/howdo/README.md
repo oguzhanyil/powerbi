@@ -19,4 +19,5 @@
 | Data Flow Diagram | 01 §5.2 verinin kaynaktan rapora yolu |
 
 Diyagramlar Mermaid ile yazıldı; GitHub/Azure DevOps ve VS Code (Markdown Preview Mermaid Support) doğrudan gösterir.
+PDF sürümleri `pdf/` klasöründe; doküman değişince yeniden üretmek için: `cd tools/docs-pdf && npm install && node build.mjs`.
 Örneklerdeki sayılar 20.10.2026 tarihli PAV-CANLI verisinden alınmıştır.

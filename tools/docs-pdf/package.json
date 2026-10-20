@@ -1,0 +1,11 @@
+{
+  "name": "docs-pdf",
+  "private": true,
+  "description": "docs/howdo/*.md -> PDF (Mermaid diyagramlari cizilmis). Kullanim: npm install && node build.mjs",
+  "type": "module",
+  "dependencies": {
+    "marked": "14.1.4",
+    "mermaid": "11.4.1",
+    "puppeteer-core": "23.11.1"
+  }
+}

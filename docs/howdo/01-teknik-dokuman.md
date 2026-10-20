@@ -25,9 +25,9 @@
 ## 2. Mimari (Architecture Diagram)
 
 ```mermaid
-flowchart LR
-  subgraph SAP["SAP-SERVER · PAV-CANLI (SAP B1)"]
-    direction TB
+flowchart TB
+  subgraph SAP["SAP B1 · SAP-SERVER / PAV-CANLI"]
+    direction LR
     T1[("OWOR<br/>Üretim emirleri")]
     T2[("IGE1 / IGN1<br/>Çıkış / Giriş satırları")]
     T3[("OBVL · OIVL · IVL1 · OILM · ILM1<br/>Stok / parti hareketleri")]
@@ -37,7 +37,7 @@ flowchart LR
   end
 
   subgraph RPT["rpt şeması (bu repo)"]
-    direction TB
+    direction LR
     V1["VIEW<br/>rpt.HS_URETIM_PARTI_KENARLARI"]
     P1["PROC<br/>rpt.UretimKenar_Yenile"]
     K1[("TABLE<br/>rpt.UretimKenar")]
@@ -51,7 +51,7 @@ flowchart LR
   GW{{"On-premises data gateway<br/>PAVEZYUM · West Europe"}}
 
   subgraph PBI["Power BI Service"]
-    direction TB
+    direction LR
     SM["Semantik model<br/>uretimtakipraporu"]
     R["Rapor + Uygulama"]
   end
@@ -106,11 +106,12 @@ powerbi/
 │  ├─ Gen-FnPartiZinciri.ps1      fonksiyonu üretir (20 seviye × 7 kolon tekrarlı)
 │  ├─ Gen-PowerBI.ps1             PBIP'in ilk iskeleti (artık yalnız sıfırdan kurulumda)
 │  ├─ patch-*.js                  Desktop'ın kaydettiği dosyalara uygulanan, tekrar çalıştırılabilir yamalar
-│  └─ assets/UretimTarihceIkon.svg Ana Sayfa ikonu
+│  ├─ assets/UretimTarihceIkon.svg Ana Sayfa ikonu
+│  └─ docs-pdf/                   docs/howdo/*.md → PDF (npm install && node build.mjs)
 ├─ uretimtakipraporu.pbip
 ├─ uretimtakipraporu.SemanticModel/   TMDL (tablolar, ölçüler, parametreler)
 ├─ uretimtakipraporu.Report/          PBIR (sayfalar, görseller)
-└─ docs/                          tarihçe + bu dokümanlar (howdo/)
+└─ docs/                          tarihçe + bu dokümanlar (howdo/, PDF'leri howdo/pdf/)
 ```
 
 **Bileşen bağımlılıkları (Component Diagram)**
