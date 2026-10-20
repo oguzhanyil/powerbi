@@ -4,3 +4,6 @@
 *.pbix
 # Deploy loglari
 *.log
+
+# Indirilen gateway kurulum dosyalari
+on-premises data gateway installer/

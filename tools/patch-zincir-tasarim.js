@@ -180,7 +180,9 @@ writeJson(vis('txtFormuAc'), metin('txtFormuAc', konum(1394, 150, 470, 66, 235),
         { properties: { fontColor: renk(C.mavi) }, selector: { metadata: `${T}.OlcuKontrolNo` } },
       ],
       grid: [{ properties: { gridVertical: lit('false'), gridHorizontal: lit('true'), gridHorizontalColor: renk(C.cizgi), outlineColor: renk(C.cizgi), rowPadding: lit('4D') } }],
-      subTotals: [{ properties: { rowSubtotals: lit('false'), columnSubtotals: lit('false') } }],
+      // Satir ara toplamlari ACIK kalmali: kapaliyken kademeli gorunumde ust seviyelerin degerleri
+      // gizleniyor ve kisa zincirlerde Matrix bos gorunuyordu (bkz. patch-matris-acilim).
+      subTotals: [{ properties: { rowSubtotals: lit('true'), columnSubtotals: lit('false') } }],
     },
     vco: { ...kap({ zemin: C.kart, yaricap: 16, golge: false }), visualTooltip: readJson(vis('matrixZincir')).visual.visualContainerObjects.visualTooltip },
   });
