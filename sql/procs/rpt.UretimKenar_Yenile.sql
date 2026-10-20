@@ -36,9 +36,10 @@ BEGIN
 
     IF OBJECT_ID('tempdb..#Ure') IS NOT NULL DROP TABLE #Ure;
     SELECT ItemCode, DistNumber, SUM(m) AS UretilenMiktar,
-           STRING_AGG(CAST(OwrDocNum AS NVARCHAR(20)), N', ') WITHIN GROUP (ORDER BY OwrDocNum) AS UretenOwor
+           STRING_AGG(CAST(OwrDocNum AS NVARCHAR(20)), N', ') WITHIN GROUP (ORDER BY OwrDocNum) AS UretenOwor,
+           CAST(MAX(t) AS DATE) AS UretimTarihi
     INTO #Ure
-    FROM (SELECT ChildItemCode ItemCode, ChildDistNumber DistNumber, OwrDocNum, MAX(UretilenMiktar) m
+    FROM (SELECT ChildItemCode ItemCode, ChildDistNumber DistNumber, OwrDocNum, MAX(UretilenMiktar) m, MAX(OwrPostDate) t
           FROM #K GROUP BY ChildItemCode, ChildDistNumber, OwrDocNum) x
     GROUP BY ItemCode, DistNumber;
 
@@ -139,12 +140,12 @@ BEGIN
 
     DELETE FROM rpt.UretimParti;
     INSERT INTO rpt.UretimParti (ItemCode, DistNumber, ItemName, TakipTipi, Tip, TuketilenMiktar, UretilenMiktar,
-                                 UretenOwor, Etiket, KokenBelgeTuru, KokenBelgeNo, KokenTedarikci, KokenTarih, OlcuKontrolNo)
+                                 UretenOwor, Etiket, KokenBelgeTuru, KokenBelgeNo, KokenTedarikci, KokenTarih, OlcuKontrolNo, UretimTarihi)
     SELECT P.ItemCode, P.DistNumber, P.ItemName, P.TakipTipi,
            CASE WHEN U.ItemCode IS NULL THEN N'H' WHEN T.ItemCode IS NULL THEN N'M' ELSE N'YM' END,
            T.TuketilenMiktar, U.UretilenMiktar, U.UretenOwor,
            LEFT(P.ItemCode + N'::' + P.DistNumber + ISNULL(N' (OWOR ' + U.UretenOwor + N')', N''), 320),
-           KK.KokenBelgeTuru, KK.KokenBelgeNo, KK.KokenTedarikci, KK.KokenTarih, O.OlcuKontrolNo
+           KK.KokenBelgeTuru, KK.KokenBelgeNo, KK.KokenTedarikci, KK.KokenTarih, O.OlcuKontrolNo, U.UretimTarihi
     FROM #P P
     LEFT JOIN #Tuk T  ON T.ItemCode  = P.ItemCode AND T.DistNumber  = P.DistNumber
     LEFT JOIN #Ure U  ON U.ItemCode  = P.ItemCode AND U.DistNumber  = P.DistNumber

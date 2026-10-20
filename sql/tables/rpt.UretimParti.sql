@@ -29,3 +29,9 @@ GO
 IF COL_LENGTH('rpt.UretimParti', 'OlcuKontrolNo') IS NULL
     ALTER TABLE rpt.UretimParti ADD OlcuKontrolNo NVARCHAR(200) NULL;
 GO
+-- UretimTarihi: partiyi ureten OWOR'larin en son PostDate'i (hammaddede bos). rpt.fn_PartiZinciri
+-- "parti secilmezse en yeni parti" kuralinda kullanir (alfabetik DistNumber 'YOK', 'numune' gibi
+-- yer tutuculari seciyordu).
+IF COL_LENGTH('rpt.UretimParti', 'UretimTarihi') IS NULL
+    ALTER TABLE rpt.UretimParti ADD UretimTarihi DATE NULL;
+GO

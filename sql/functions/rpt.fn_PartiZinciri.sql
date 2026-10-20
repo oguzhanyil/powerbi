@@ -196,7 +196,7 @@ BEGIN
     WHERE P.ItemCode = @ItemCode
       AND (NULLIF(@Partiler, N'') IS NULL OR @Partiler = N'__TUMU__'
            OR P.DistNumber IN (SELECT LTRIM(RTRIM(value)) FROM STRING_SPLIT(@Partiler, N'|')))
-    ORDER BY P.DistNumber DESC;
+    ORDER BY CASE WHEN P.Tip = N'H' THEN 1 ELSE 0 END, COALESCE(P.UretimTarihi, P.KokenTarih) DESC, P.DistNumber DESC;
 
     -- Secili parti(ler) bu kaleme ait degilse (raporda kalem degisti, parti slicer'inda eski secim
     -- kaldi) bos zincir yerine kalemin en yeni partisi gosterilir.
@@ -205,7 +205,7 @@ BEGIN
         SELECT TOP (1) 0, 1, P.ItemCode, P.DistNumber, 1
         FROM rpt.UretimParti P
         WHERE P.ItemCode = @ItemCode
-        ORDER BY P.DistNumber DESC;
+        ORDER BY CASE WHEN P.Tip = N'H' THEN 1 ELSE 0 END, COALESCE(P.UretimTarihi, P.KokenTarih) DESC, P.DistNumber DESC;
 
     UPDATE @N SET SeedID = NodeID;
     INSERT INTO @Gor (SeedID, ItemCode, DistNumber) SELECT SeedID, ItemCode, DistNumber FROM @N;
