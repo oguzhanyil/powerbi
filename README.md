@@ -31,6 +31,7 @@ Power BI slicer (Kalem, Parti) ──► rpt.fn_PartiZinciri(@Kalem, @Partiler) 
 | `deploy/` | `environments.json` (şifre yok), `Deploy-Sql.ps1` |
 | `tools/` | `Gen-FnPartiZinciri.ps1` (SQL fonksiyonu), `Gen-PowerBI.ps1` (model + rapor dosyaları) |
 | `uretimtakipraporu.pbip` (+ `.SemanticModel/`, `.Report/`) | Power BI projesi (TMDL + PBIR) |
+| `docs/howdo/` | **Teknik, süreç ve kullanıcı dokümanları** (Mermaid diyagramlı) |
 | `docs/` | Eski tasarımın tarihçesi ve kaynak kod dökümleri |
 
 ## Deploy
