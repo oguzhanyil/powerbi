@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "matrixZincir",
   "position": {
-    "x": 19.642958637972459,
-    "y": 396.43061978453511,
+    "x": 19.64295863797246,
+    "y": 396.4306197845351,
     "z": 1000,
-    "height": 667.86059369106363,
+    "height": 667.8605936910636,
     "width": 1880.3668587077273,
     "tabOrder": 1000
   },
@@ -503,7 +503,8 @@
                 }
               }
             ],
-            "isPinned": true
+            "isPinned": true,
+            "isCollapsed": true
           },
           {
             "queryRefs": [
@@ -521,7 +522,8 @@
                 }
               }
             ],
-            "isPinned": true
+            "isPinned": true,
+            "isCollapsed": true
           },
           {
             "queryRefs": [
@@ -539,13 +541,15 @@
                 }
               }
             ],
-            "isPinned": true
+            "isPinned": true,
+            "isCollapsed": true
           },
           {
             "queryRefs": [
               "UretimZinciri.Lvl5"
             ],
-            "isPinned": true
+            "isPinned": true,
+            "isCollapsed": true
           },
           {
             "queryRefs": [
@@ -639,7 +643,9 @@
             "isCollapsed": true
           }
         ],
-        "root": {}
+        "root": {
+          "children": []
+        }
       }
     ],
     "objects": {
@@ -880,7 +886,7 @@
             "rowSubtotals": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
