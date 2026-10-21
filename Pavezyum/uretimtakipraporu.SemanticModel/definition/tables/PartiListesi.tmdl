@@ -69,10 +69,10 @@ table PartiListesi
 
 	column Yil
 		dataType: string
-		sortByColumn: YilSira
 		lineageTag: 5406278e-6062-4751-baf6-58194ad10c74
 		summarizeBy: none
 		sourceColumn: Yil
+		sortByColumn: YilSira
 
 		extendedProperty ParameterMetadata =
 				{

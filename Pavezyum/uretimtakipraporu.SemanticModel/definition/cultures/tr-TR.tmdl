@@ -969,6 +969,27 @@ cultureInfo tr-TR
 			          }
 			        }
 			      ]
+			    },
+			    "partilistesi.yil": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "PartiListesi",
+			          "ConceptualProperty": "Yil"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Yıl": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
 			    }
 			  }
 			}
