@@ -86,9 +86,10 @@ BEGIN
     SELECT TOP (@MaxParti) 0, 1, P.ItemCode, P.DistNumber, 1
     FROM rpt.UretimParti P
     WHERE P.ItemCode = @ItemCode
-      AND (   (@PartiYok = 1 AND (@Yil IS NULL OR YEAR(COALESCE(P.OlusturmaTarihi, P.UretimTarihi, P.KokenTarih)) = @Yil))
+      -- Yil: partinin SAP parti tablosundaki olusturma tarihi (OBTN/OSRN.CreateDate -> rpt.UretimParti.OlusturmaTarihi).
+      AND (   (@PartiYok = 1 AND (@Yil IS NULL OR YEAR(P.OlusturmaTarihi) = @Yil))
            OR (@PartiYok = 0 AND P.DistNumber IN (SELECT LTRIM(RTRIM(value)) FROM STRING_SPLIT(@Partiler, N'|'))))
-    ORDER BY CASE WHEN P.Tip = N'H' THEN 1 ELSE 0 END, COALESCE(P.OlusturmaTarihi, P.UretimTarihi, P.KokenTarih) DESC, P.DistNumber DESC;
+    ORDER BY CASE WHEN P.Tip = N'H' THEN 1 ELSE 0 END, P.OlusturmaTarihi DESC, P.DistNumber DESC;
 
     -- Secili parti(ler) bu kaleme ait degilse (raporda kalem degisti, parti slicer'inda eski secim
     -- kaldi) ya da kalemin secilen yilda partisi yoksa, bos zincir yerine kalemin en yeni partisi.
@@ -97,7 +98,7 @@ BEGIN
         SELECT TOP (1) 0, 1, P.ItemCode, P.DistNumber, 1
         FROM rpt.UretimParti P
         WHERE P.ItemCode = @ItemCode
-        ORDER BY CASE WHEN P.Tip = N'H' THEN 1 ELSE 0 END, COALESCE(P.OlusturmaTarihi, P.UretimTarihi, P.KokenTarih) DESC, P.DistNumber DESC;
+        ORDER BY CASE WHEN P.Tip = N'H' THEN 1 ELSE 0 END, P.OlusturmaTarihi DESC, P.DistNumber DESC;
 
     UPDATE @N SET SeedID = NodeID;
     INSERT INTO @Gor (SeedID, ItemCode, DistNumber) SELECT SeedID, ItemCode, DistNumber FROM @N;

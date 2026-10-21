@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "matrixZincir",
   "position": {
-    "x": 19.64295863797246,
-    "y": 396.4306197845351,
+    "x": 19.642958637972459,
+    "y": 396.43061978453511,
     "z": 1000,
-    "height": 667.8605936910636,
+    "height": 667.86059369106363,
     "width": 1150,
     "tabOrder": 1000
   },
@@ -493,6 +493,18 @@
               "UretimZinciri.Lvl5"
             ],
             "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimZinciri"
+                    }
+                  },
+                  "Property": "Lvl5"
+                }
+              }
+            ],
             "isPinned": true
           },
           {
@@ -662,6 +674,108 @@
                         }
                       ],
                       "isToggled": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "'PVT Tab2::20260810 (OWOR 3491)'"
+                  }
+                }
+              ],
+              "children": [
+                {
+                  "identityValues": [
+                    {
+                      "Literal": {
+                        "Value": "'YM.TaB2.001::20260810 (OWOR 3490)'"
+                      }
+                    }
+                  ],
+                  "isToggled": true,
+                  "children": [
+                    {
+                      "identityValues": [
+                        {
+                          "Literal": {
+                            "Value": "'YM.NB.006::YM.NB.006.260701 (OWOR 3460)'"
+                          }
+                        }
+                      ],
+                      "isToggled": true,
+                      "children": [
+                        {
+                          "identityValues": [
+                            {
+                              "Literal": {
+                                "Value": "'YM.NB.001::YM.NB.001.260701 (OWOR 3459)'"
+                              }
+                            }
+                          ],
+                          "isToggled": true,
+                          "children": [
+                            {
+                              "identityValues": [
+                                {
+                                  "Literal": {
+                                    "Value": "'HM.004::20260303'"
+                                  }
+                                }
+                              ],
+                              "isToggled": true
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "'PVT.B95::26092 (OWOR 3616)'"
+                  }
+                }
+              ],
+              "children": [
+                {
+                  "identityValues": [
+                    {
+                      "Literal": {
+                        "Value": "'YM.95.008::YM.95.008.26092_RS (OWOR 3614)'"
+                      }
+                    }
+                  ],
+                  "isToggled": true,
+                  "children": [
+                    {
+                      "identityValues": [
+                        {
+                          "Literal": {
+                            "Value": "'YM.95.005::YM.95.005.26081 (OWOR 3558)'"
+                          }
+                        }
+                      ],
+                      "isToggled": true,
+                      "children": [
+                        {
+                          "identityValues": [
+                            {
+                              "Literal": {
+                                "Value": "'YM.95.003::YM.95.003.26081 (OWOR 3557)'"
+                              }
+                            }
+                          ],
+                          "isToggled": true
+                        }
+                      ]
                     }
                   ]
                 }

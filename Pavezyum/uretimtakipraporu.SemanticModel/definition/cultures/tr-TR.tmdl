@@ -904,6 +904,16 @@ cultureInfo tr-TR
 			            },
 			            "Weight": 0.9
 			          }
+			        },
+			        {
+			          "Dal": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },
@@ -981,6 +991,153 @@ cultureInfo tr-TR
 			      "Terms": [
 			        {
 			          "Yıl": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "uretimzinciri.yaprakitemcode": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UretimZinciri",
+			          "ConceptualProperty": "YaprakItemCode"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Hammadde": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "uretimzinciri.yaprakdistnumber": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UretimZinciri",
+			          "ConceptualProperty": "YaprakDistNumber"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Parti": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "uretimzinciri.yaprakitemname": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UretimZinciri",
+			          "ConceptualProperty": "YaprakItemName"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Ad": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "uretimzinciri.kokentedarikci": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UretimZinciri",
+			          "ConceptualProperty": "KokenTedarikci"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tedarikçi": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "uretimzinciri.kokenbelgeturu": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UretimZinciri",
+			          "ConceptualProperty": "KokenBelgeTuru"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Belge Türü": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "uretimzinciri.kokenbelgeno": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UretimZinciri",
+			          "ConceptualProperty": "KokenBelgeNo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Belge No": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "uretimzinciri.kokentarih": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UretimZinciri",
+			          "ConceptualProperty": "KokenTarih"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tarih": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",

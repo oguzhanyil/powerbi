@@ -101,12 +101,50 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'PVT Tab2 | Tib'"
+                                "Value": "'PVT.B95 | Pvt Boron 95 Elemantal Boron Powder'"
                               }
                             }
                           ]
                         ]
                       }
+                    }
+                  }
+                ]
+              }
+            },
+            "selfFilter": {
+              "filter": {
+                "Version": 2,
+                "From": [
+                  {
+                    "Name": "p",
+                    "Entity": "PartiListesi",
+                    "Type": 0
+                  }
+                ],
+                "Where": [
+                  {
+                    "Condition": {
+                      "Contains": {
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "p"
+                              }
+                            },
+                            "Property": "Kalem"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'PVT.'"
+                          }
+                        }
+                      }
+                    },
+                    "Annotations": {
+                      "PowerBI.MParameterBehavior": 1
                     }
                   }
                 ]

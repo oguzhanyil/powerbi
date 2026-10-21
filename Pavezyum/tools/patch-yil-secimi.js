@@ -26,7 +26,7 @@ const nlOf = t => (t.includes('\r\n') ? '\r\n' : '\n');
   const p = path.join(sm, 'tables/PartiListesi.tmdl');
   let t = fs.readFileSync(p, 'utf8');
   const nl = nlOf(t);
-  const tarih = 'COALESCE(OlusturmaTarihi, UretimTarihi)';
+  const tarih = 'OlusturmaTarihi';   // SAP parti tablosu CreateDate (OBTN/OSRN) - yedek tarih yok
   const yeniSorgu = `[Query = "SELECT ItemCode + N' | ' + ISNULL(ItemName, N'') AS Kalem, ItemCode AS KalemKodu, ItemName AS KalemAdi, DistNumber AS Parti, Tip, ` +
     `CAST(${tarih} AS DATE) AS OlusturmaTarihi, ` +
     `CAST(YEAR(${tarih}) AS NVARCHAR(4)) AS Yil, ` +
