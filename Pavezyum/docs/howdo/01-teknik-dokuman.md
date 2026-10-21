@@ -236,6 +236,7 @@ View, bir üretim emrinin her girdisini her çıktısına bağladığı için ay
 | **Katmanlı düğme** (şekil + metin + şeffaf düğme) | "Detaya git" düğmesinin metni görünsün | Düğmenin kendi metni Desktop'ta görünmüyordu; Ana Sayfa kartı da aynı yöntemle |
 | **Seçimleri temizle** (ClearAllSlicers) | İki slicer'ı birlikte sıfırlamak | Kalem değişince eski parti seçimi kalıyordu |
 | **Koşullu biçim** `TipRenk` | Tip sütununu renklendirmek (H yeşil, YM mavi, M mor) | Alan değerine göre yazı rengi |
+| **Hammaddeler tablosu** (`Yaprak*` kolonları, `YaprakTip = H`) | Hammaddelere zinciri açmadan ulaşmak; tedarikçi/belge/tarih | Fonksiyon her dalın ucundaki partiyi ayrı kolonlarda döndürür → tek DQ sorgusu. Köken sütunları Matrix'ten çıkarıldı: `CONCATENATEX` + `HASONEVALUE` içeren bu ölçüler katlanamıyor, ekran başına 4 ayrı 389 KB / 960 parametreli sorgu üretiyordu. Tablo ↔ Matrix varsayılan çapraz filtre: hammadde seçilince Matrix o yola daralır |
 | **Canlı özet şeridi** (tek çok satırlı kart) | Seçili parti, derinlik, dal, hammadde dalı, tedarikçi, tekrar | Tek görsel = seçim başına tek DQ sorgusu; Matrix'te satır seçilince o dala daralır |
 | **PBIP (TMDL + PBIR) + git + yamalar** | Değişikliklerin izlenmesi ve tekrar üretilebilirliği | Dosyalar metin; Desktop'ın kaydettiği hâl esas alınır, değişiklikler `tools/patch-*.js` ile tekrar çalıştırılabilir uygulanır |
 

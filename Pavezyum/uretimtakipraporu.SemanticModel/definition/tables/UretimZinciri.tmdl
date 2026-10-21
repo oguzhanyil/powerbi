@@ -1647,6 +1647,38 @@ table UretimZinciri
 
 		annotation SummarizationSetBy = User
 
+	column YaprakItemCode
+		dataType: string
+		lineageTag: 8d4b6a72-913e-416d-a706-0f2d6ca927d4
+		summarizeBy: none
+		sourceColumn: YaprakItemCode
+
+		annotation SummarizationSetBy = User
+
+	column YaprakDistNumber
+		dataType: string
+		lineageTag: 12530912-e1de-4565-8ea0-15a06d4ebca1
+		summarizeBy: none
+		sourceColumn: YaprakDistNumber
+
+		annotation SummarizationSetBy = User
+
+	column YaprakItemName
+		dataType: string
+		lineageTag: a60198bc-1dbd-49dc-be26-9913f19c71e3
+		summarizeBy: none
+		sourceColumn: YaprakItemName
+
+		annotation SummarizationSetBy = User
+
+	column YaprakTip
+		dataType: string
+		lineageTag: f5a3a937-117d-42ec-a702-e9027d8884d0
+		summarizeBy: none
+		sourceColumn: YaprakTip
+
+		annotation SummarizationSetBy = User
+
 	partition UretimZinciri = m
 		mode: directQuery
 		source =

@@ -45,9 +45,12 @@ flowchart LR
 ├──────────────────────────────────────────────────────────────────────────┤
 │ Seçili parti │ Zincir derinliği │ Dal │ Hammadde dalı │ Tedarikçi │ ↻   │
 ├──────────────────────────────────────────────────────────────────────────┤
-│ Matrix: Lvl1 (seçilen parti) → Lvl2 → … → hammadde                      │
+│ Matrix: Lvl1 → Lvl2 → … (zincir)         │ Hammaddeler (tüm hammadde      │
+│                                          │ partileri + tedarikçi, belge)  │
 └──────────────────────────────────────────────────────────────────────────┘
 ```
+
+**Hammaddeler tablosu:** Seçilen partinin **bütün hammadde girişlerini** zinciri açmadan tek listede gösterir: hammadde, parti, ad, tedarikçi, belge türü/no, tarih ve kaç dalda kullanıldığı. Bir satıra tıklayınca Matrix **o hammaddeye giden yollara** daralır; tekrar tıklayınca eski hâline döner. Matrix'te bir satır seçerseniz tablo da o dalın hammaddelerine daralır.
 
 ---
 
@@ -62,7 +65,7 @@ flowchart TD
   P -- Hayır --> P2["Boş bırakın:<br/>kalemin seçilen yıldaki<br/>en son oluşturulan partisi gelir"]
   P1 & P2 --> M["Matrix'te ▶ ile dalları açın<br/>(hammaddeye doğru iner)"]
   M --> Q{"Ne görmek istiyorsunuz?"}
-  Q -- "Tedarikçi" --> T["Hammadde satırında<br/>Tedarikçi · Belge · Köken Tarihi"]
+  Q -- "Hammadde / tedarikçi" --> T["Sağdaki Hammaddeler tablosu<br/>(açmadan, tek listede)<br/>satıra tıkla → yolu Matrix'te gör"]
   Q -- "Kalite özeti" --> O["Ölçü Kontrol No hücresinin<br/>üzerine gelin"]
   Q -- "Formun tamamı" --> D["Satırı seçin →<br/>'Detaya git: Ölçü Kontrol Formu'"]
   Q -- "Başka kalem" --> C["'Seçimleri temizle' → baştan"]

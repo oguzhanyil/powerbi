@@ -6,7 +6,7 @@
     "y": 396.4306197845351,
     "z": 1000,
     "height": 667.8605936910636,
-    "width": 1880.3668587077273,
+    "width": 1150,
     "tabOrder": 1000
   },
   "visual": {
@@ -402,62 +402,6 @@
               },
               "queryRef": "UretimZinciri.UretilenMiktar",
               "nativeQueryRef": "UretilenMiktar"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "UretimZinciri"
-                    }
-                  },
-                  "Property": "KokenTedarikciListesi"
-                }
-              },
-              "queryRef": "UretimZinciri.KokenTedarikciListesi",
-              "nativeQueryRef": "KokenTedarikciListesi"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "UretimZinciri"
-                    }
-                  },
-                  "Property": "KokenBelgeTuruListesi"
-                }
-              },
-              "queryRef": "UretimZinciri.KokenBelgeTuruListesi",
-              "nativeQueryRef": "KokenBelgeTuruListesi"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "UretimZinciri"
-                    }
-                  },
-                  "Property": "KokenBelgeNoListesi"
-                }
-              },
-              "queryRef": "UretimZinciri.KokenBelgeNoListesi",
-              "nativeQueryRef": "KokenBelgeNoListesi"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "UretimZinciri"
-                    }
-                  },
-                  "Property": "KokenTarihi"
-                }
-              },
-              "queryRef": "UretimZinciri.KokenTarihi",
-              "nativeQueryRef": "KokenTarihi"
             }
           ]
         }
