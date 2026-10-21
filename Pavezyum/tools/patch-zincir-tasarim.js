@@ -185,7 +185,9 @@ writeJson(vis('txtFormuAc'), metin('txtFormuAc', konum(1394, 150, 470, 66, 235),
       // gizleniyor ve kisa zincirlerde Matrix bos gorunuyordu (bkz. patch-matris-acilim).
       subTotals: [{ properties: { rowSubtotals: lit('true'), columnSubtotals: lit('false') } }],
     },
-    vco: { ...kap({ zemin: C.kart, yaricap: 16, golge: false }), visualTooltip: readJson(vis('matrixZincir')).visual.visualContainerObjects.visualTooltip },
+    // Baslik cubugu ACIK: uygulamada drill dugmeleri (cift ok vb.) ancak boyle gorunur (bkz. patch-matris-baslik).
+    vco: { ...kap({ zemin: C.kart, yaricap: 16, golge: false }), visualHeader: [{ properties: { show: lit('true') } }],
+           visualTooltip: readJson(vis('matrixZincir')).visual.visualContainerObjects.visualTooltip },
   });
 }
 console.log('ok');
