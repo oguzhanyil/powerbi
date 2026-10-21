@@ -16,21 +16,7 @@ $colDefs = foreach ($a in $attrs) { ($L | % { "        , $($a.p)$_ $($a.t) NULL"
 $colList = foreach ($a in $attrs) { ($L | % { "$($a.p)$_" }) -join ', ' }
 $pivot   = foreach ($a in $attrs) { ($L | % { "        , MAX(CASE WHEN N.Lvl = $_ THEN $($a.e) END)" }) -join "`n" }
 
-$sql = @"
--- rpt.fn_PartiZinciri
--- Secilen kalemin (ve istenirse belirli partilerinin) uretim zincirini GERIYE dogru (urunden
--- hammaddeye) kurar. Power BI DirectQuery'den slicer secimine bagli parametrelerle cagrilir:
---     SELECT * FROM rpt.fn_PartiZinciri(N'YM.95.005', N'YM.95.005.26047|YM.95.005.26048')
---     @Partiler: '|' ile ayrilmis DistNumber listesi; NULL, '' veya '__TUMU__' = kalemin en yeni partisi.
---
--- Tekrar kurali: bir parti, ayni secilen parti (Lvl1) altinda birden fazla yerde gecerse HER yerde
--- gosterilir; ama alt agaci sadece ILK gectigi yerde acilir, sonrakiler etiketin sonunda isaretlenir
--- (Tekrar = 1). Tam acilim PAV-CANLI'de parti basina milyarlarca satira cikiyordu (bkz. docs).
---
--- Cikti: agacin her YAPRAGI icin bir satir; Lvl1..Lvl$MaxLvl yapragin yolu (Lvl1 = secilen parti), *Lvl<k>
--- kolonlari o yoldaki k. dugumun ozellikleri (Power BI'da ISINSCOPE olculeri bunlari okur).
--- Kaynak tablolar: rpt.UretimKenar, rpt.UretimParti (rpt.UretimKenar_Yenile ile tazelenir).
-CREATE OR ALTER FUNCTION rpt.fn_PartiZinciri (@ItemCode NVARCHAR(50), @Partiler NVARCHAR(MAX))
+$returns = @"
 RETURNS @R TABLE (
           SatirID INT NOT NULL PRIMARY KEY
         , SecilenItemCode NVARCHAR(50) NULL
@@ -44,9 +30,30 @@ RETURNS @R TABLE (
         , KokenTarih DATE NULL
 $($colDefs -join "`n")
 )
+"@
+
+$sql = @"
+-- rpt.fn_PartiZinciriYil
+-- Secilen kalemin (ve istenirse belirli partilerinin) uretim zincirini GERIYE dogru (urunden
+-- hammaddeye) kurar. Power BI DirectQuery'den slicer secimine bagli parametrelerle cagrilir:
+--     SELECT * FROM rpt.fn_PartiZinciriYil(N'YM.95.005', N'YM.95.005.26047|YM.95.005.26048', 2026)
+--     @Partiler: '|' ile ayrilmis DistNumber listesi; NULL, '' veya '__TUMU__' = kalemin en yeni partisi.
+--     @Yil: parti secilmediginde "en yeni parti" bu yil OLUSTURULAN partiler arasindan secilir (NULL = tum yillar).
+--           Yil ZINCIRI suzmez: secilen partinin atalari hangi yilda olusmus olursa olsun gosterilir.
+--
+-- Tekrar kurali: bir parti, ayni secilen parti (Lvl1) altinda birden fazla yerde gecerse HER yerde
+-- gosterilir; ama alt agaci sadece ILK gectigi yerde acilir, sonrakiler etiketin sonunda isaretlenir
+-- (Tekrar = 1). Tam acilim PAV-CANLI'de parti basina milyarlarca satira cikiyordu (bkz. docs).
+--
+-- Cikti: agacin her YAPRAGI icin bir satir; Lvl1..Lvl$MaxLvl yapragin yolu (Lvl1 = secilen parti), *Lvl<k>
+-- kolonlari o yoldaki k. dugumun ozellikleri (Power BI'da ISINSCOPE olculeri bunlari okur).
+-- Kaynak tablolar: rpt.UretimKenar, rpt.UretimParti (rpt.UretimKenar_Yenile ile tazelenir).
+CREATE OR ALTER FUNCTION rpt.fn_PartiZinciriYil (@ItemCode NVARCHAR(50), @Partiler NVARCHAR(MAX), @Yil INT)
+$returns
 AS
 BEGIN
     DECLARE @MaxLvl INT = $MaxLvl;
+    DECLARE @PartiYok BIT = CASE WHEN NULLIF(@Partiler, N'') IS NULL OR @Partiler = N'__TUMU__' THEN 1 ELSE 0 END;
     DECLARE @MaxDugum INT = 200000;   -- tek secimde ust sinir (DirectQuery'yi korumak icin)
     DECLARE @MaxParti INT = 1;        -- parti secilmeden sadece kalem secilirse en yeni parti (10 parti ~20 sn suruyordu)
 
@@ -74,18 +81,18 @@ BEGIN
     SELECT TOP (@MaxParti) 0, 1, P.ItemCode, P.DistNumber, 1
     FROM rpt.UretimParti P
     WHERE P.ItemCode = @ItemCode
-      AND (NULLIF(@Partiler, N'') IS NULL OR @Partiler = N'__TUMU__'
-           OR P.DistNumber IN (SELECT LTRIM(RTRIM(value)) FROM STRING_SPLIT(@Partiler, N'|')))
-    ORDER BY CASE WHEN P.Tip = N'H' THEN 1 ELSE 0 END, COALESCE(P.UretimTarihi, P.KokenTarih) DESC, P.DistNumber DESC;
+      AND (   (@PartiYok = 1 AND (@Yil IS NULL OR YEAR(COALESCE(P.OlusturmaTarihi, P.UretimTarihi, P.KokenTarih)) = @Yil))
+           OR (@PartiYok = 0 AND P.DistNumber IN (SELECT LTRIM(RTRIM(value)) FROM STRING_SPLIT(@Partiler, N'|'))))
+    ORDER BY CASE WHEN P.Tip = N'H' THEN 1 ELSE 0 END, COALESCE(P.OlusturmaTarihi, P.UretimTarihi, P.KokenTarih) DESC, P.DistNumber DESC;
 
     -- Secili parti(ler) bu kaleme ait degilse (raporda kalem degisti, parti slicer'inda eski secim
-    -- kaldi) bos zincir yerine kalemin en yeni partisi gosterilir.
+    -- kaldi) ya da kalemin secilen yilda partisi yoksa, bos zincir yerine kalemin en yeni partisi.
     IF NOT EXISTS (SELECT 1 FROM @N)
         INSERT INTO @N (SeedID, Lvl, ItemCode, DistNumber, Acilacak)
         SELECT TOP (1) 0, 1, P.ItemCode, P.DistNumber, 1
         FROM rpt.UretimParti P
         WHERE P.ItemCode = @ItemCode
-        ORDER BY CASE WHEN P.Tip = N'H' THEN 1 ELSE 0 END, COALESCE(P.UretimTarihi, P.KokenTarih) DESC, P.DistNumber DESC;
+        ORDER BY CASE WHEN P.Tip = N'H' THEN 1 ELSE 0 END, COALESCE(P.OlusturmaTarihi, P.UretimTarihi, P.KokenTarih) DESC, P.DistNumber DESC;
 
     UPDATE @N SET SeedID = NodeID;
     INSERT INTO @Gor (SeedID, ItemCode, DistNumber) SELECT SeedID, ItemCode, DistNumber FROM @N;
@@ -155,6 +162,17 @@ $($pivot -join "`n")
     JOIN rpt.UretimParti D ON D.ItemCode = N.ItemCode AND D.DistNumber = N.DistNumber
     GROUP BY A.LeafID;
 
+    RETURN;
+END
+GO
+
+-- rpt.fn_PartiZinciri: geriye uyumlu iki parametreli cagri (yil filtresi yok). Yayindaki rapor
+-- yil parametreli surume (rpt.fn_PartiZinciriYil) gecene kadar calismaya devam etsin diye tutulur.
+CREATE OR ALTER FUNCTION rpt.fn_PartiZinciri (@ItemCode NVARCHAR(50), @Partiler NVARCHAR(MAX))
+$returns
+AS
+BEGIN
+    INSERT INTO @R SELECT * FROM rpt.fn_PartiZinciriYil(@ItemCode, @Partiler, NULL);
     RETURN;
 END
 GO

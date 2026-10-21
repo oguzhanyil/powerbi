@@ -129,6 +129,16 @@ BEGIN
     ) x
     GROUP BY x.ItemCode, x.DistNumber;
 
+    -- Partinin SAP'de olusturuldugu tarih (parti: OBTN, seri: OSRN).
+    IF OBJECT_ID('tempdb..#Olus') IS NOT NULL DROP TABLE #Olus;
+    SELECT x.ItemCode, x.DistNumber, CAST(MIN(x.CreateDate) AS DATE) AS OlusturmaTarihi
+    INTO #Olus
+    FROM (SELECT ItemCode, DistNumber, CreateDate FROM OBTN
+          UNION ALL
+          SELECT ItemCode, DistNumber, CreateDate FROM OSRN) x
+    WHERE EXISTS (SELECT 1 FROM #P P WHERE P.ItemCode = x.ItemCode COLLATE DATABASE_DEFAULT AND P.DistNumber = x.DistNumber COLLATE DATABASE_DEFAULT)
+    GROUP BY x.ItemCode, x.DistNumber;
+
     BEGIN TRAN;
 
     DELETE FROM rpt.UretimKenar;
@@ -140,20 +150,21 @@ BEGIN
 
     DELETE FROM rpt.UretimParti;
     INSERT INTO rpt.UretimParti (ItemCode, DistNumber, ItemName, TakipTipi, Tip, TuketilenMiktar, UretilenMiktar,
-                                 UretenOwor, Etiket, KokenBelgeTuru, KokenBelgeNo, KokenTedarikci, KokenTarih, OlcuKontrolNo, UretimTarihi)
+                                 UretenOwor, Etiket, KokenBelgeTuru, KokenBelgeNo, KokenTedarikci, KokenTarih, OlcuKontrolNo, UretimTarihi, OlusturmaTarihi)
     SELECT P.ItemCode, P.DistNumber, P.ItemName, P.TakipTipi,
            CASE WHEN U.ItemCode IS NULL THEN N'H' WHEN T.ItemCode IS NULL THEN N'M' ELSE N'YM' END,
            T.TuketilenMiktar, U.UretilenMiktar, U.UretenOwor,
            LEFT(P.ItemCode + N'::' + P.DistNumber + ISNULL(N' (OWOR ' + U.UretenOwor + N')', N''), 320),
-           KK.KokenBelgeTuru, KK.KokenBelgeNo, KK.KokenTedarikci, KK.KokenTarih, O.OlcuKontrolNo, U.UretimTarihi
+           KK.KokenBelgeTuru, KK.KokenBelgeNo, KK.KokenTedarikci, KK.KokenTarih, O.OlcuKontrolNo, U.UretimTarihi, OL.OlusturmaTarihi
     FROM #P P
     LEFT JOIN #Tuk T  ON T.ItemCode  = P.ItemCode AND T.DistNumber  = P.DistNumber
     LEFT JOIN #Ure U  ON U.ItemCode  = P.ItemCode AND U.DistNumber  = P.DistNumber
     LEFT JOIN #Koken KK ON KK.ItemCode = P.ItemCode AND KK.DistNumber = P.DistNumber
-    LEFT JOIN #Olcu O ON O.ItemCode  = P.ItemCode AND O.DistNumber  = P.DistNumber;
+    LEFT JOIN #Olcu O ON O.ItemCode  = P.ItemCode AND O.DistNumber  = P.DistNumber
+    LEFT JOIN #Olus OL ON OL.ItemCode = P.ItemCode AND OL.DistNumber = P.DistNumber;
 
     COMMIT;
 
-    DROP TABLE #K, #P, #Tuk, #Ure, #Koken, #Olcu;
+    DROP TABLE #K, #P, #Tuk, #Ure, #Koken, #Olcu, #Olus;
 END
 GO

@@ -35,3 +35,8 @@ GO
 IF COL_LENGTH('rpt.UretimParti', 'UretimTarihi') IS NULL
     ALTER TABLE rpt.UretimParti ADD UretimTarihi DATE NULL;
 GO
+-- OlusturmaTarihi: partinin SAP'de olusturuldugu tarih (OBTN/OSRN.CreateDate). Rapordaki Yil secimi
+-- ve "en yeni parti" kurali bunu kullanir.
+IF COL_LENGTH('rpt.UretimParti', 'OlusturmaTarihi') IS NULL
+    ALTER TABLE rpt.UretimParti ADD OlusturmaTarihi DATE NULL;
+GO
