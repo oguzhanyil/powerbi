@@ -25,6 +25,11 @@ RETURNS @R TABLE (
         , KokenBelgeNo INT NULL
         , KokenTedarikci NVARCHAR(100) NULL
         , KokenTarih DATE NULL
+        -- Yaprak: bu satirin (dalin) ucundaki parti. Hammaddeler tablosu zinciri acmadan bunu listeler.
+        , YaprakItemCode NVARCHAR(50) NULL
+        , YaprakDistNumber NVARCHAR(36) NULL
+        , YaprakItemName NVARCHAR(200) NULL
+        , YaprakTip NVARCHAR(2) NULL
         , Lvl1 NVARCHAR(330) NULL
         , Lvl2 NVARCHAR(330) NULL
         , Lvl3 NVARCHAR(330) NULL
@@ -260,6 +265,7 @@ BEGIN
     )
     INSERT INTO @R (SatirID, SecilenItemCode, SecilenDistNumber, Derinlik, Tekrar, KesildiMi,
                     KokenBelgeTuru, KokenBelgeNo, KokenTedarikci, KokenTarih,
+                    YaprakItemCode, YaprakDistNumber, YaprakItemName, YaprakTip,
                     Lvl1, Lvl2, Lvl3, Lvl4, Lvl5, Lvl6, Lvl7, Lvl8, Lvl9, Lvl10, Lvl11, Lvl12, Lvl13, Lvl14, Lvl15, Lvl16, Lvl17, Lvl18, Lvl19, Lvl20,
                     KalemAdiLvl1, KalemAdiLvl2, KalemAdiLvl3, KalemAdiLvl4, KalemAdiLvl5, KalemAdiLvl6, KalemAdiLvl7, KalemAdiLvl8, KalemAdiLvl9, KalemAdiLvl10, KalemAdiLvl11, KalemAdiLvl12, KalemAdiLvl13, KalemAdiLvl14, KalemAdiLvl15, KalemAdiLvl16, KalemAdiLvl17, KalemAdiLvl18, KalemAdiLvl19, KalemAdiLvl20,
                     UretimNoLvl1, UretimNoLvl2, UretimNoLvl3, UretimNoLvl4, UretimNoLvl5, UretimNoLvl6, UretimNoLvl7, UretimNoLvl8, UretimNoLvl9, UretimNoLvl10, UretimNoLvl11, UretimNoLvl12, UretimNoLvl13, UretimNoLvl14, UretimNoLvl15, UretimNoLvl16, UretimNoLvl17, UretimNoLvl18, UretimNoLvl19, UretimNoLvl20,
@@ -278,6 +284,10 @@ BEGIN
         , MAX(CASE WHEN N.NodeID = A.LeafID THEN D.KokenBelgeNo END)
         , MAX(CASE WHEN N.NodeID = A.LeafID THEN D.KokenTedarikci END)
         , MAX(CASE WHEN N.NodeID = A.LeafID THEN D.KokenTarih END)
+        , MAX(CASE WHEN N.NodeID = A.LeafID THEN D.ItemCode END)
+        , MAX(CASE WHEN N.NodeID = A.LeafID THEN D.DistNumber END)
+        , MAX(CASE WHEN N.NodeID = A.LeafID THEN D.ItemName END)
+        , MAX(CASE WHEN N.NodeID = A.LeafID THEN D.Tip END)
         , MAX(CASE WHEN N.Lvl = 1 THEN D.Etiket + CASE WHEN N.Tekrar = 1 THEN NCHAR(32) + NCHAR(8635) ELSE N'' END END)
         , MAX(CASE WHEN N.Lvl = 2 THEN D.Etiket + CASE WHEN N.Tekrar = 1 THEN NCHAR(32) + NCHAR(8635) ELSE N'' END END)
         , MAX(CASE WHEN N.Lvl = 3 THEN D.Etiket + CASE WHEN N.Tekrar = 1 THEN NCHAR(32) + NCHAR(8635) ELSE N'' END END)
@@ -441,6 +451,11 @@ RETURNS @R TABLE (
         , KokenBelgeNo INT NULL
         , KokenTedarikci NVARCHAR(100) NULL
         , KokenTarih DATE NULL
+        -- Yaprak: bu satirin (dalin) ucundaki parti. Hammaddeler tablosu zinciri acmadan bunu listeler.
+        , YaprakItemCode NVARCHAR(50) NULL
+        , YaprakDistNumber NVARCHAR(36) NULL
+        , YaprakItemName NVARCHAR(200) NULL
+        , YaprakTip NVARCHAR(2) NULL
         , Lvl1 NVARCHAR(330) NULL
         , Lvl2 NVARCHAR(330) NULL
         , Lvl3 NVARCHAR(330) NULL

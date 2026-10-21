@@ -28,6 +28,11 @@ RETURNS @R TABLE (
         , KokenBelgeNo INT NULL
         , KokenTedarikci NVARCHAR(100) NULL
         , KokenTarih DATE NULL
+        -- Yaprak: bu satirin (dalin) ucundaki parti. Hammaddeler tablosu zinciri acmadan bunu listeler.
+        , YaprakItemCode NVARCHAR(50) NULL
+        , YaprakDistNumber NVARCHAR(36) NULL
+        , YaprakItemName NVARCHAR(200) NULL
+        , YaprakTip NVARCHAR(2) NULL
 $($colDefs -join "`n")
 )
 "@
@@ -144,6 +149,7 @@ BEGIN
     )
     INSERT INTO @R (SatirID, SecilenItemCode, SecilenDistNumber, Derinlik, Tekrar, KesildiMi,
                     KokenBelgeTuru, KokenBelgeNo, KokenTedarikci, KokenTarih,
+                    YaprakItemCode, YaprakDistNumber, YaprakItemName, YaprakTip,
                     $($colList -join ",`n                    "))
     SELECT A.LeafID
         , MAX(CASE WHEN N.Lvl = 1 THEN N.ItemCode END)
@@ -156,6 +162,10 @@ BEGIN
         , MAX(CASE WHEN N.NodeID = A.LeafID THEN D.KokenBelgeNo END)
         , MAX(CASE WHEN N.NodeID = A.LeafID THEN D.KokenTedarikci END)
         , MAX(CASE WHEN N.NodeID = A.LeafID THEN D.KokenTarih END)
+        , MAX(CASE WHEN N.NodeID = A.LeafID THEN D.ItemCode END)
+        , MAX(CASE WHEN N.NodeID = A.LeafID THEN D.DistNumber END)
+        , MAX(CASE WHEN N.NodeID = A.LeafID THEN D.ItemName END)
+        , MAX(CASE WHEN N.NodeID = A.LeafID THEN D.Tip END)
 $($pivot -join "`n")
     FROM Ata A
     JOIN @N N ON N.NodeID = A.NodeID
