@@ -106,7 +106,7 @@ table PartiListesi
 		mode: import
 		source =
 				let
-				    Kaynak = Sql.Database(SqlServer, SqlDatabase, [Query = "SELECT ItemCode + N' | ' + ISNULL(ItemName, N'') AS Kalem, ItemCode AS KalemKodu, ItemName AS KalemAdi, DistNumber AS Parti, Tip, CAST(COALESCE(OlusturmaTarihi, UretimTarihi) AS DATE) AS OlusturmaTarihi, CASE WHEN YEAR(COALESCE(OlusturmaTarihi, UretimTarihi)) = YEAR(GETDATE()) THEN N'Güncel yıl' ELSE CAST(YEAR(COALESCE(OlusturmaTarihi, UretimTarihi)) AS NVARCHAR(4)) END AS Yil, -YEAR(COALESCE(OlusturmaTarihi, UretimTarihi)) AS YilSira FROM rpt.UretimParti WHERE Tip <> N'H'"])
+				    Kaynak = Sql.Database(SqlServer, SqlDatabase, [Query = "SELECT ItemCode + N' | ' + ISNULL(ItemName, N'') AS Kalem, ItemCode AS KalemKodu, ItemName AS KalemAdi, DistNumber AS Parti, Tip, CAST(COALESCE(OlusturmaTarihi, UretimTarihi) AS DATE) AS OlusturmaTarihi, CAST(YEAR(COALESCE(OlusturmaTarihi, UretimTarihi)) AS NVARCHAR(4)) AS Yil, -YEAR(COALESCE(OlusturmaTarihi, UretimTarihi)) AS YilSira FROM rpt.UretimParti WHERE Tip <> N'H'"])
 				in
 				    Kaynak
 

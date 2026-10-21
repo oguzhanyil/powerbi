@@ -1,7 +1,9 @@
 // Yama (2026-10-21): Parti Zinciri sayfasina Yil secimi.
-//  - PartiListesi: Yil ("Güncel yıl" / "2025" / "2024" …, partinin SAP'de olusturuldugu yil), YilSira (gizli, siralama),
-//    OlusturmaTarihi. Kalem ve Parti listeleri secilen yila gore daralir (ayni tablo).
-//  - "Güncel yıl" sabit bir deger: slicer'da kayitli secim her yil kendiliginden yeni yili gosterir.
+//  - PartiListesi: Yil ("2026" / "2025" / "2024" …, partinin SAP'de olusturuldugu yil), YilSira (gizli, yeni->eski
+//    siralama), OlusturmaTarihi. Kalem ve Parti listeleri secilen yila gore daralir (ayni tablo).
+//  - Varsayilan yil: slicer'da kayitli secim YOK; "zorunlu tek secim" (strictSingleSelect) listenin ilk ogesini,
+//    yani en yeni yili kendisi secer -> yil donumunde bakim gerektirmez. (Ilk surumdeki "Güncel yıl" etiketi
+//    kullanici istegiyle kaldirildi; yama o kurulumu da bu hale cevirir.)
 //  - pYil dinamik M parametresi (PartiListesi[Yil]'e bagli, coklu secim + Tumunu sec = __TUMU__) ->
 //    rpt.fn_PartiZinciriYil(@Kalem, @Partiler, @Yil). Yil yalniz "parti secilmezse en yeni parti"yi etkiler;
 //    Matrix'teki zincir suzulmez (atalar hangi yilda olusmus olursa olsun gorunur).
@@ -27,13 +29,12 @@ const nlOf = t => (t.includes('\r\n') ? '\r\n' : '\n');
   const tarih = 'COALESCE(OlusturmaTarihi, UretimTarihi)';
   const yeniSorgu = `[Query = "SELECT ItemCode + N' | ' + ISNULL(ItemName, N'') AS Kalem, ItemCode AS KalemKodu, ItemName AS KalemAdi, DistNumber AS Parti, Tip, ` +
     `CAST(${tarih} AS DATE) AS OlusturmaTarihi, ` +
-    `CASE WHEN YEAR(${tarih}) = YEAR(GETDATE()) THEN N'${GUNCEL}' ELSE CAST(YEAR(${tarih}) AS NVARCHAR(4)) END AS Yil, ` +
+    `CAST(YEAR(${tarih}) AS NVARCHAR(4)) AS Yil, ` +
     `-YEAR(${tarih}) AS YilSira FROM rpt.UretimParti WHERE Tip <> N'H'"]`;
-  if (!t.includes('AS YilSira')) {
-    const re = /\[Query = "SELECT ItemCode \+ N' \| ' [^\]]*?FROM rpt\.UretimParti WHERE Tip <> N'H'"\]/;
-    if (!re.test(t)) throw new Error('PartiListesi sorgusu beklenen halde degil');
-    t = t.replace(re, yeniSorgu);
-  }
+  // Sorgunun onceki surumleri (yilsiz ya da "Güncel yıl" etiketli) bu hale getirilir.
+  const re = /\[Query = "SELECT ItemCode \+ N' \| ' [^\]]*?FROM rpt\.UretimParti WHERE Tip <> N'H'"\]/;
+  if (!re.test(t)) throw new Error('PartiListesi sorgusu beklenen halde degil');
+  t = t.replace(re, yeniSorgu);
   const kolon = (n, satirlar) => [`\tcolumn ${n}`, ...satirlar, `\t\tlineageTag: ${randomUUID()}`, '\t\tsummarizeBy: none', `\t\tsourceColumn: ${n}`, '', '\t\tannotation SummarizationSetBy = User', '', ''].join(nl);
   const ekle = [];
   if (!t.includes('\tcolumn Yil' + nl)) ekle.push(kolon('Yil', ['\t\tdataType: string', '\t\tsortByColumn: YilSira']).replace(
@@ -80,7 +81,7 @@ const nlOf = t => (t.includes('\r\n') ? '\r\n' : '\n');
     if (!t.includes(eski)) throw new Error('UretimZinciri M sorgusu beklenen halde degil');
     const g = '\t\t\t\t    ';
     t = t.replace(eski, [
-      `// Yil slicer'i: "${GUNCEL}" -> bu yil, "__TUMU__" (temizlendi) -> tum yillar (NULL), "2025" -> 2025.`,
+      `// Yil slicer'i: "2025" -> 2025, "__TUMU__" (temizlendi) -> tum yillar (NULL), "${GUNCEL}" (parametre varsayilani) -> bu yil.`,
       `${g}YilMetin = if Value.Is(pYil, type list) then (if List.IsEmpty(pYil) then "__TUMU__" else Text.From(pYil{0})) else pYil,`,
       `${g}YilSql = if YilMetin = "__TUMU__" or YilMetin = "" then "NULL" else if YilMetin = "${GUNCEL}" then Text.From(Date.Year(DateTime.LocalNow())) else Text.From(Number.From(YilMetin)),`,
       `${g}Sorgu = "SELECT * FROM rpt.fn_PartiZinciriYil(N'" & Esc(KalemKodu) & "', N'" & Esc(Partiler) & "', " & YilSql & ")",`,
@@ -108,20 +109,21 @@ const nlOf = t => (t.includes('\r\n') ? '\r\n' : '\n');
     visual: {
       visualType: 'slicer',
       query: { queryState: { Values: { projections: [yilProj] } } },
-      objects: {
-        data: [{ properties: { mode: lit("'Dropdown'") } }],
-        selection: [{ properties: { singleSelect: lit('true') } }],
-        general: [{ properties: { filter: { filter: {
-          Version: 2, From: [{ Name: 'p', Entity: 'PartiListesi', Type: 0 }],
-          Where: [{ Condition: { In: { Expressions: [{ Column: { Expression: { SourceRef: { Source: 'p' } }, Property: 'Yil' } }], Values: [[{ Literal: { Value: `'${GUNCEL}'` } }]] } } }],
-        } } } }],
-      },
+      objects: { data: [{ properties: { mode: lit("'Dropdown'") } }] },
       visualContainerObjects: kalem.visual.visualContainerObjects || {},
       drillFilterOtherVisuals: true,
     },
   };
   const py = path.join(page, 'visuals/slicerYil/visual.json');
-  if (!fs.existsSync(py)) writeJson(py, yil);
+  const v = fs.existsSync(py) ? readJson(py) : yil;
+  v.visual.objects = v.visual.objects || {};
+  // Zorunlu tek secim: her zaman bir yil secili; kayitli secim yoksa listenin ilki (en yeni yil).
+  v.visual.objects.selection = [{ properties: { singleSelect: lit('true'), strictSingleSelect: lit('true') } }];
+  // Kayitli secimi kaldir (varsa) - aksi halde yil donumunde eski yil secili kalir.
+  for (const g of v.visual.objects.general || []) if (g.properties) delete g.properties.filter;
+  v.visual.objects.general = (v.visual.objects.general || []).filter(g => g.properties && Object.keys(g.properties).length);
+  if (!v.visual.objects.general.length) delete v.visual.objects.general;
+  writeJson(py, v);
 
   const pp = path.join(page, 'page.json');
   const pg = readJson(pp);

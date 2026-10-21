@@ -55,7 +55,7 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-  S(["Başla"]) --> Y["Yıl seçin<br/>(varsayılan: Güncel yıl)"]
+  S(["Başla"]) --> Y["Yıl seçin<br/>(varsayılan: en yeni yıl)"]
   Y --> K["Kalem kutusunda kod ya da ad yazın<br/>ör. 'parlatıcı' veya 'PVT.Pr67'"]
   K --> P{"Belirli bir parti mi<br/>arıyorsunuz?"}
   P -- Evet --> P1["Parti kutusundan partiyi seçin"]
@@ -71,7 +71,7 @@ flowchart TD
 
 **İpuçları**
 
-- **Yıl** kutusu, partinin SAP'de **oluşturulduğu yıla** göre Kalem ve Parti listelerini daraltır. Rapor her açılışta **Güncel yıl** ile gelir; yıl değişince kendiliğinden yeni yıla geçer.
+- **Yıl** kutusu, partinin SAP'de **oluşturulduğu yıla** göre Kalem ve Parti listelerini daraltır. Her zaman bir yıl seçilidir; rapor **en yeni yıl** seçili açılır (yıl değişince kendiliğinden yeni yıla geçer).
 - Yıl **zinciri süzmez**: seçtiğiniz partinin hammaddeleri önceki yıllarda alınmış olsa da Matrix'te görünür.
 - Kalem kutusu **kodu ve adı birlikte** gösterir (`YM.95.005 | B95 …`); ikisiyle de arayabilirsiniz.
 - Başka kaleme geçerken önce **Seçimleri temizle**'ye basın. Basmazsanız ve eski parti yeni kaleme ait değilse rapor yeni kalemin en son partisini gösterir.
