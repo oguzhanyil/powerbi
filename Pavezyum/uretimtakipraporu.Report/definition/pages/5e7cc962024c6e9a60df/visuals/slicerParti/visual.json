@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "slicerParti",
   "position": {
-    "x": 580,
+    "x": 682,
     "y": 122,
     "z": 210,
     "height": 112,
-    "width": 520,
+    "width": 430,
     "tabOrder": 210
   },
   "visual": {

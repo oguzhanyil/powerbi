@@ -67,11 +67,46 @@ table PartiListesi
 
 		annotation SummarizationSetBy = User
 
+	column Yil
+		dataType: string
+		sortByColumn: YilSira
+		lineageTag: 5406278e-6062-4751-baf6-58194ad10c74
+		summarizeBy: none
+		sourceColumn: Yil
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 2,
+				  "kind": 1,
+				  "supportsMultipleValues": true,
+				  "selectAllValue": "__TUMU__"
+				}
+
+		annotation SummarizationSetBy = User
+
+	column YilSira
+		dataType: int64
+		isHidden
+		lineageTag: b014e108-951a-4976-a357-2db553fd1605
+		summarizeBy: none
+		sourceColumn: YilSira
+
+		annotation SummarizationSetBy = User
+
+	column OlusturmaTarihi
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		lineageTag: b04b4618-f24d-47d2-8c4d-1ad19dee51b4
+		summarizeBy: none
+		sourceColumn: OlusturmaTarihi
+
+		annotation SummarizationSetBy = User
+
 	partition PartiListesi = m
 		mode: import
 		source =
 				let
-				    Kaynak = Sql.Database(SqlServer, SqlDatabase, [Query = "SELECT ItemCode + N' | ' + ISNULL(ItemName, N'') AS Kalem, ItemCode AS KalemKodu, ItemName AS KalemAdi, DistNumber AS Parti, Tip FROM rpt.UretimParti WHERE Tip <> N'H'"])
+				    Kaynak = Sql.Database(SqlServer, SqlDatabase, [Query = "SELECT ItemCode + N' | ' + ISNULL(ItemName, N'') AS Kalem, ItemCode AS KalemKodu, ItemName AS KalemAdi, DistNumber AS Parti, Tip, CAST(COALESCE(OlusturmaTarihi, UretimTarihi) AS DATE) AS OlusturmaTarihi, CASE WHEN YEAR(COALESCE(OlusturmaTarihi, UretimTarihi)) = YEAR(GETDATE()) THEN N'Güncel yıl' ELSE CAST(YEAR(COALESCE(OlusturmaTarihi, UretimTarihi)) AS NVARCHAR(4)) END AS Yil, -YEAR(COALESCE(OlusturmaTarihi, UretimTarihi)) AS YilSira FROM rpt.UretimParti WHERE Tip <> N'H'"])
 				in
 				    Kaynak
 

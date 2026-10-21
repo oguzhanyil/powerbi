@@ -41,7 +41,7 @@ flowchart LR
 ┌──────────────────────────────────────────────────────────────────────────┐
 │ Parti Zinciri                                              [← Ana Sayfa] │
 ├──────────────────────────────────────────────────────────────────────────┤
-│ [Kalem 🔍▾]   [Parti 🔍▾]   [Seçimleri temizle]  [▸ Detaya git: Ölçü …] │
+│ [Yıl▾] [Kalem 🔍▾] [Parti 🔍▾] [Seçimleri temizle] [▸ Detaya git: Ölçü …]│
 ├──────────────────────────────────────────────────────────────────────────┤
 │ Seçili parti │ Zincir derinliği │ Dal │ Hammadde dalı │ Tedarikçi │ ↻   │
 ├──────────────────────────────────────────────────────────────────────────┤
@@ -55,10 +55,11 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-  S(["Başla"]) --> K["Kalem kutusunda kod ya da ad yazın<br/>ör. 'parlatıcı' veya 'PVT.Pr67'"]
+  S(["Başla"]) --> Y["Yıl seçin<br/>(varsayılan: Güncel yıl)"]
+  Y --> K["Kalem kutusunda kod ya da ad yazın<br/>ör. 'parlatıcı' veya 'PVT.Pr67'"]
   K --> P{"Belirli bir parti mi<br/>arıyorsunuz?"}
   P -- Evet --> P1["Parti kutusundan partiyi seçin"]
-  P -- Hayır --> P2["Boş bırakın:<br/>kalemin en son üretilen partisi gelir"]
+  P -- Hayır --> P2["Boş bırakın:<br/>kalemin seçilen yıldaki<br/>en son oluşturulan partisi gelir"]
   P1 & P2 --> M["Matrix'te ▶ ile dalları açın<br/>(hammaddeye doğru iner)"]
   M --> Q{"Ne görmek istiyorsunuz?"}
   Q -- "Tedarikçi" --> T["Hammadde satırında<br/>Tedarikçi · Belge · Köken Tarihi"]
@@ -70,6 +71,8 @@ flowchart TD
 
 **İpuçları**
 
+- **Yıl** kutusu, partinin SAP'de **oluşturulduğu yıla** göre Kalem ve Parti listelerini daraltır. Rapor her açılışta **Güncel yıl** ile gelir; yıl değişince kendiliğinden yeni yıla geçer.
+- Yıl **zinciri süzmez**: seçtiğiniz partinin hammaddeleri önceki yıllarda alınmış olsa da Matrix'te görünür.
 - Kalem kutusu **kodu ve adı birlikte** gösterir (`YM.95.005 | B95 …`); ikisiyle de arayabilirsiniz.
 - Başka kaleme geçerken önce **Seçimleri temizle**'ye basın. Basmazsanız ve eski parti yeni kaleme ait değilse rapor yeni kalemin en son partisini gösterir.
 - Matrix ilk açıldığında **iki seviye** görünür. Daha derini ▶ ile açın; her açılım kısa bir yükleme yapar (genelde 0,5 sn'nin altında).

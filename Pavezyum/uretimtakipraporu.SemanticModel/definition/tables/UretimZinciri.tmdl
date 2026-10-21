@@ -1656,7 +1656,10 @@ table UretimZinciri
 				    Esc = (t as text) as text => Text.Replace(t, "'", "''"),
 				    // Kalem slicer'i "KOD | AD" gosterir; fonksiyona sadece KOD gider.
 				    KalemKodu = Text.Trim(if Text.Contains(pKalem, " | ") then Text.BeforeDelimiter(pKalem, " | ") else pKalem),
-				    Sorgu = "SELECT * FROM rpt.fn_PartiZinciri(N'" & Esc(KalemKodu) & "', N'" & Esc(Partiler) & "')",
+				    // Yil slicer'i: "Güncel yıl" -> bu yil, "__TUMU__" (temizlendi) -> tum yillar (NULL), "2025" -> 2025.
+				    YilMetin = if Value.Is(pYil, type list) then (if List.IsEmpty(pYil) then "__TUMU__" else Text.From(pYil{0})) else pYil,
+				    YilSql = if YilMetin = "__TUMU__" or YilMetin = "" then "NULL" else if YilMetin = "Güncel yıl" then Text.From(Date.Year(DateTime.LocalNow())) else Text.From(Number.From(YilMetin)),
+				    Sorgu = "SELECT * FROM rpt.fn_PartiZinciriYil(N'" & Esc(KalemKodu) & "', N'" & Esc(Partiler) & "', " & YilSql & ")",
 				    Kaynak = Sql.Database(SqlServer, SqlDatabase, [Query = Sorgu])
 				in
 				    Kaynak

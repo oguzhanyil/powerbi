@@ -148,10 +148,15 @@ flowchart TD
   C --> D{"En az bir parti<br/>bu kaleme ait mi?"}
   D -- Evet --> OK["Seçilen partiler Lvl1"]
   D -- "Hayır (slicer'da eski seçim kaldı)" --> E
-  B -- Evet --> E["Kalemin EN YENİ partisi"]
-  E --> F["Sıralama:<br/>1) Üretilmiş partiler önce (Tip ≠ H)<br/>2) UretimTarihi / KokenTarih yeni → eski<br/>3) Parti no"]
-  F --> OK
+  B -- Evet --> E["Kalemin EN YENİ partisi<br/>(@Yil verilmişse o yıl oluşturulanlar arasından)"]
+  E --> F["Sıralama:<br/>1) Üretilmiş partiler önce (Tip ≠ H)<br/>2) OlusturmaTarihi yeni → eski<br/>3) Parti no"]
+  F --> Y{"Bu yılda parti<br/>bulundu mu?"}
+  Y -- "Hayır" --> E2["Yıl dikkate alınmadan<br/>kalemin en yeni partisi"]
+  E2 --> OK
+  Y -- Evet --> OK
 ```
+
+> Fonksiyon `rpt.fn_PartiZinciriYil(@ItemCode, @Partiler, @Yil)`. Eski iki parametreli `rpt.fn_PartiZinciri` bunu `@Yil = NULL` ile çağıran bir sarmalayıcıdır (yayındaki eski rapor sürümü için); rapor yeni sürümle yayımlandıktan sonra kaldırılabilir.
 
 > Parti seçilmeden yalnız kalem seçildiğinde **1 parti** getirilir (`@MaxParti = 1`): 10 partide sorgu ~20 sn sürüyordu. Eski kural alfabetik parti no'ya bakıyordu ve `DVR`, `YOK`, `numune` gibi yer tutucu partileri seçiyordu (düzeltildi).
 
@@ -218,6 +223,7 @@ View, bir üretim emrinin her girdisini her çıktısına bağladığı için ay
 |---|---|---|
 | **Bileşik model** (DirectQuery + Import) | Zincir canlı, listeler hızlı | Zincir her seçimde SQL'de kurulur (DQ); slicer listesi ve form tabloları küçük ve sık değişmez (Import) |
 | **Dinamik M parametreleri** `pKalem`, `pPartiler` | Slicer seçimini SQL fonksiyonuna taşımak | Matrix'in ihtiyacı olan veri ancak seçime göre üretilebilir; TMDL'de `parameterValuesColumn` + kolonda `extendedProperty ParameterMetadata` |
+| **Yıl seçimi** `PartiListesi[Yil]` → `pYil` | Kalem/Parti listelerini partinin oluşturulduğu yıla göre daraltmak; parti seçilmezse "en yeni parti"yi o yıldan seçmek | Değerler "Güncel yıl" / "2025" / …: sabit "Güncel yıl" değeri kayıtlı slicer seçiminin her yıl kendiliğinden yeni yılı göstermesini sağlar. **Zincir yıla göre süzülmez** — atalar başka yıllarda oluşmuş olabilir; süzmek izlenebilirliği keser |
 | `PartiListesi[Kalem]` = `KOD \| AD` | Slicer'da kod **ya da** adla arama | Slicer araması görünen metinde arar; M tarafı `Text.BeforeDelimiter` ile yalnız kodu fonksiyona gönderir |
 | Parti parametresi **çoklu seçim + Tümünü seç** (`__TUMU__`) | Slicer'ın temizlenebilmesi | Tek seçimli ve zorunlu parametrede Power BI temizlemeyi uygulamıyordu; "boş" seçim artık `__TUMU__` olarak gider |
 | Görsel etkileşimi **Parti → Kalem: NoFilter** | Kalem değiştirilebilsin | Aynı tablodaki slicer'lar birbirini daraltıyordu; Kalem → Parti filtresi korunur |

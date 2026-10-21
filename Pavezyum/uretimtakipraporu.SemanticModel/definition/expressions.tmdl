@@ -20,3 +20,9 @@ expression pPartiler = "__TUMU__" meta [IsParameterQuery=true, Type="Text", IsPa
 
 	annotation PBI_ResultType = Text
 
+expression pYil = "Güncel yıl" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 7d59b56e-9d74-4cf5-a2d8-b5edc2ddaca3
+	parameterValuesColumn: PartiListesi.Yil
+
+	annotation PBI_ResultType = Text
+

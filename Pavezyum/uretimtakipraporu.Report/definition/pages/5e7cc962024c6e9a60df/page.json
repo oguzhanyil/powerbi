@@ -10,6 +10,16 @@
       "source": "slicerParti",
       "target": "slicerKalem",
       "type": "NoFilter"
+    },
+    {
+      "source": "slicerKalem",
+      "target": "slicerYil",
+      "type": "NoFilter"
+    },
+    {
+      "source": "slicerParti",
+      "target": "slicerYil",
+      "type": "NoFilter"
     }
   ],
   "objects": {

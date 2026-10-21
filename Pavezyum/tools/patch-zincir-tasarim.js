@@ -111,8 +111,9 @@ guncelle('btnAnaSayfa', konum(1700, 24, 190, 48, 30), {
 
 // ---------- 4) filtre karti ----------
 writeJson(vis('shpFiltreKart'), sekil('shpFiltreKart', konum(20, 112, 1880, 132, 100), C.kart, 16, true));
-guncelle('slicerKalem', konum(40, 122, 520, 112, 200), { vco: kap() });
-guncelle('slicerParti', konum(580, 122, 520, 112, 210), { vco: kap() });
+// Yil slicer'i (patch-yil-secimi) x 40-220'de; Kalem ve Parti onun sagina.
+guncelle('slicerKalem', konum(236, 122, 430, 112, 200), { vco: kap() });
+guncelle('slicerParti', konum(682, 122, 430, 112, 210), { vco: kap() });
 guncelle('btnTemizle', konum(1124, 152, 230, 60, 220), {
   objects: { fill: [{ properties: { show: lit('true'), fillColor: renk('#F1F5F9'), transparency: lit('0D') }, selector: { id: 'default' } },
                     { properties: { show: lit('true'), fillColor: renk(C.cizgi), transparency: lit('0D') }, selector: { id: 'hover' } }],
