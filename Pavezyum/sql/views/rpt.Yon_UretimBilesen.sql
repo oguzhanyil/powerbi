@@ -1,4 +1,5 @@
 -- rpt.Yon_UretimBilesen: rpt.Yon_UretimEmri emirlerinin bilesen satirlari (WOR1) (Yonetici Paneli).
+-- O view'a baglanmaz (deploy dosya adi sirasiyla calisir; Bilesen once olusur).
 -- Kullanilabilir: bilesen deposundaki OnHand - IsCommited.
 -- Eksik = 1: kalan cikis ihtiyaci (Planlanan - Cikilan) kullanilabilir stoktan fazla.
 CREATE OR ALTER VIEW rpt.Yon_UretimBilesen
@@ -20,7 +21,7 @@ SELECT
     , L.wareHouse                                                         AS DepoKodu
     , CASE L.IssueType WHEN 'M' THEN N'Manuel' WHEN 'B' THEN N'Geri bildirim' ELSE L.IssueType END AS CikisYontemi
 FROM WOR1 L
-JOIN rpt.Yon_UretimEmri E ON E.DocEntry = L.DocEntry
+JOIN OWOR O ON O.DocEntry = L.DocEntry AND O.Warehouse = '04' AND O.Status IN ('P', 'R')   -- rpt.Yon_UretimEmri ile ayni kosul
 LEFT JOIN OITW W ON W.ItemCode = L.ItemCode AND W.WhsCode = L.wareHouse
 LEFT JOIN OUOM U ON U.UomEntry = L.UomEntry;
 GO
