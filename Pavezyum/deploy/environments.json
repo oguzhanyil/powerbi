@@ -5,6 +5,12 @@
     "user": "sa",
     "production": true
   },
+  "PAV-TEST": {
+    "server": "SAP-SERVER",
+    "database": "ZZ_KK_TEST2",
+    "user": "sa",
+    "production": false
+  },
   "Test_Berrmak": {
     "server": "HITSOFTDEVSQL",
     "database": "Test_Berrmak",
