@@ -1,0 +1,255 @@
+table AcikSatinAlma
+	lineageTag: d5030079-53f5-4fe2-ba18-48b9e5b072a6
+
+	measure A_AcikSatir = COUNTROWS(AcikSatinAlma) + 0
+		formatString: #,0
+		lineageTag: 2e41d926-56d8-4563-a0c4-11b2f7c6881e
+
+	measure A_AcikBelge = DISTINCTCOUNT(AcikSatinAlma[DocEntry]) + 0
+		formatString: #,0
+		lineageTag: 10a37cc3-5c7d-4695-ba1d-83bd614b12bb
+
+	measure A_AcikTutar = SUM(AcikSatinAlma[AcikTutar]) + 0
+		formatString: #,0
+		lineageTag: 44bc2765-87d0-4108-8532-32ee6fecc78e
+
+	measure A_GecikmisSatir = CALCULATE(COUNTROWS(AcikSatinAlma), AcikSatinAlma[GecikmeGun] > 0) + 0
+		formatString: #,0
+		lineageTag: 268d22ef-0940-4fb6-b0fe-5e3a3801330e
+
+	measure A_GecikmisTutar = CALCULATE(SUM(AcikSatinAlma[AcikTutar]), AcikSatinAlma[GecikmeGun] > 0) + 0
+		formatString: #,0
+		lineageTag: 293ceceb-de6c-4fc8-866d-36511ffee473
+
+	measure A_OrtGecikmeGun = AVERAGEX(FILTER(AcikSatinAlma, AcikSatinAlma[GecikmeGun] > 0), AcikSatinAlma[GecikmeGun])
+		formatString: #,0
+		lineageTag: e609789b-a45f-4c60-9794-15340845a346
+
+	measure A_Durum = IF(ISEMPTY(AcikSatinAlma), "Açık satın alma siparişi yok — SAP'de satın alma siparişi (OPOR) kullanıldıkça burada görünür.", "")
+		lineageTag: 0ef7edfa-ecad-443a-92a2-a394e6e8c960
+
+	column DocEntry
+		dataType: int64
+		isHidden
+		lineageTag: 93f79bbf-8972-4c18-95b9-ff5959ce52c7
+		summarizeBy: none
+		sourceColumn: DocEntry
+
+		annotation SummarizationSetBy = User
+
+	column BelgeNo
+		dataType: int64
+		formatString: 0
+		lineageTag: 893fdf14-ca70-4cc5-a3ec-c5075b122ca2
+		summarizeBy: none
+		sourceColumn: BelgeNo
+
+		annotation SummarizationSetBy = User
+
+	column MuhatapKodu
+		dataType: string
+		lineageTag: d513b4ff-a167-4d71-973f-107ecde3cdac
+		summarizeBy: none
+		sourceColumn: MuhatapKodu
+
+		annotation SummarizationSetBy = User
+
+	column MuhatapAdi
+		dataType: string
+		lineageTag: 52a79006-6150-4b00-b152-9bf3b334c1e6
+		summarizeBy: none
+		sourceColumn: MuhatapAdi
+
+		annotation SummarizationSetBy = User
+
+	column BelgeTarihi
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		lineageTag: 09dc1cc0-9e7b-4f73-b275-5d0bd5e23849
+		summarizeBy: none
+		sourceColumn: BelgeTarihi
+
+		annotation SummarizationSetBy = User
+
+	column BelgeTeslimTarihi
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		lineageTag: 264f3897-2fa9-4d0d-8d19-465c1069409b
+		summarizeBy: none
+		sourceColumn: BelgeTeslimTarihi
+
+		annotation SummarizationSetBy = User
+
+	column BelgeToplami
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 331b847c-b22a-4021-ae65-fd7065c635bc
+		summarizeBy: none
+		sourceColumn: BelgeToplami
+
+		annotation SummarizationSetBy = User
+
+	column ParaBirimi
+		dataType: string
+		lineageTag: df550298-43f0-409e-9e22-8a48d7c0ca04
+		summarizeBy: none
+		sourceColumn: ParaBirimi
+
+		annotation SummarizationSetBy = User
+
+	column SatirNo
+		dataType: int64
+		isHidden
+		lineageTag: 269aa025-d760-4ce3-9541-6e1ebe82aafd
+		summarizeBy: none
+		sourceColumn: SatirNo
+
+		annotation SummarizationSetBy = User
+
+	column KalemKodu
+		dataType: string
+		lineageTag: 779a4f61-feb9-4952-b0b7-2f2011df17f4
+		summarizeBy: none
+		sourceColumn: KalemKodu
+
+		annotation SummarizationSetBy = User
+
+	column KalemAdi
+		dataType: string
+		lineageTag: 92fbd1cd-4bf5-4c86-9eb1-3a5b93edd60e
+		summarizeBy: none
+		sourceColumn: KalemAdi
+
+		annotation SummarizationSetBy = User
+
+	column Miktar
+		dataType: double
+		formatString: #,0.###
+		lineageTag: 4dcb0178-c3eb-4365-906a-592a17a18214
+		summarizeBy: none
+		sourceColumn: Miktar
+
+		annotation SummarizationSetBy = User
+
+	column AcikMiktar
+		dataType: double
+		formatString: #,0.###
+		lineageTag: 82e34137-92b5-4cd7-aafb-fb0d26755aac
+		summarizeBy: none
+		sourceColumn: AcikMiktar
+
+		annotation SummarizationSetBy = User
+
+	column KarsilananMiktar
+		dataType: double
+		formatString: #,0.###
+		lineageTag: 74ef2709-b51c-45fc-be68-3d2bc68ce3f5
+		summarizeBy: none
+		sourceColumn: KarsilananMiktar
+
+		annotation SummarizationSetBy = User
+
+	column Birim
+		dataType: string
+		lineageTag: 9cc77beb-524a-43ef-8615-49ba52e31159
+		summarizeBy: none
+		sourceColumn: Birim
+
+		annotation SummarizationSetBy = User
+
+	column IndirimYuzde
+		dataType: double
+		formatString: 0.##
+		lineageTag: 1e4c377c-4535-4f28-98af-8415a32b7d06
+		summarizeBy: none
+		sourceColumn: IndirimYuzde
+
+		annotation SummarizationSetBy = User
+
+	column BirimFiyat
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3df89ff1-9fe3-4379-b2d0-3a74594e3214
+		summarizeBy: none
+		sourceColumn: BirimFiyat
+
+		annotation SummarizationSetBy = User
+
+	column SatirParaBirimi
+		dataType: string
+		lineageTag: 88d49b05-65c0-4d18-b2ae-713c6932a2e5
+		summarizeBy: none
+		sourceColumn: SatirParaBirimi
+
+		annotation SummarizationSetBy = User
+
+	column SatirToplami
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ad69cb21-e4d9-4894-9fd8-481e356d3f63
+		summarizeBy: none
+		sourceColumn: SatirToplami
+
+		annotation SummarizationSetBy = User
+
+	column AcikTutar
+		dataType: double
+		formatString: #,0.00
+		lineageTag: df1aba9c-a89e-4a35-8723-d86b190e49cf
+		summarizeBy: none
+		sourceColumn: AcikTutar
+
+		annotation SummarizationSetBy = User
+
+	column DepoKodu
+		dataType: string
+		lineageTag: e8cb38a6-ef0f-4726-9bba-26dbf97733bb
+		summarizeBy: none
+		sourceColumn: DepoKodu
+
+		annotation SummarizationSetBy = User
+
+	column TeslimTarihi
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		lineageTag: ec4f09b4-6233-4e6f-a20c-d31be91ec22c
+		summarizeBy: none
+		sourceColumn: TeslimTarihi
+
+		annotation SummarizationSetBy = User
+
+	column GecikmeGun
+		dataType: int64
+		formatString: 0
+		lineageTag: c3640b58-c59e-4bad-883d-511d5bc2480d
+		summarizeBy: none
+		sourceColumn: GecikmeGun
+
+		annotation SummarizationSetBy = User
+
+	column GecikmeAraligi
+		dataType: string
+		lineageTag: e6a7a1a5-0946-4c3d-9ea8-e8e557c6e7d9
+		summarizeBy: none
+		sourceColumn: GecikmeAraligi
+		sortByColumn: GecikmeSira
+
+		annotation SummarizationSetBy = User
+
+	column GecikmeSira = SWITCH([GecikmeAraligi], "Zamanında", 1, "1-7 gün", 2, "8-30 gün", 3, 4)
+		dataType: int64
+		isHidden
+		lineageTag: e79bfede-ec50-49e9-955d-41f3319c8cbc
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	partition AcikSatinAlma = m
+		mode: import
+		source =
+				let
+				    Kaynak = Sql.Database(SqlServer, SqlDatabase, [Query = "SELECT * FROM rpt.Yon_AcikSatinAlma"])
+				in
+				    Kaynak
+
+	annotation PBI_ResultType = Table

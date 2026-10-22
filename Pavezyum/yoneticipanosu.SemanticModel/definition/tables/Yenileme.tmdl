@@ -1,0 +1,26 @@
+table Yenileme
+	lineageTag: 4b2ec1e3-fd37-4737-a143-4d0ed772b4ba
+
+	measure Y_SonYenileme = "Son yenileme: " & FORMAT(MAX(Yenileme[Zaman]), "dd.MM.yyyy HH:mm")
+		lineageTag: 96d13e3e-f850-4675-bc3b-6036cce95bf9
+
+	column Zaman
+		dataType: dateTime
+		formatString: dd.MM.yyyy HH:mm
+		isHidden
+		lineageTag: 810f2a08-5a94-407e-853e-72413479c5a6
+		summarizeBy: none
+		sourceColumn: Zaman
+
+		annotation SummarizationSetBy = User
+
+	partition Yenileme = m
+		mode: import
+		source =
+				let
+				    Zaman = DateTimeZone.RemoveZone(DateTimeZone.SwitchZone(DateTimeZone.UtcNow(), 3)),
+				    Kaynak = #table(type table [Zaman = datetime], {{Zaman}})
+				in
+				    Kaynak
+
+	annotation PBI_ResultType = Table

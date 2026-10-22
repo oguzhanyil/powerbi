@@ -1,0 +1,509 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "tblBilesen",
+  "position": {
+    "x": 20,
+    "y": 654,
+    "z": 270,
+    "height": 406,
+    "width": 1240,
+    "tabOrder": 270
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimBilesen"
+                    }
+                  },
+                  "Property": "BilesenTuru"
+                }
+              },
+              "queryRef": "UretimBilesen.BilesenTuru",
+              "nativeQueryRef": "BilesenTuru",
+              "displayName": "Tür"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimBilesen"
+                    }
+                  },
+                  "Property": "KalemKodu"
+                }
+              },
+              "queryRef": "UretimBilesen.KalemKodu",
+              "nativeQueryRef": "KalemKodu",
+              "displayName": "Kalem"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimBilesen"
+                    }
+                  },
+                  "Property": "KalemAdi"
+                }
+              },
+              "queryRef": "UretimBilesen.KalemAdi",
+              "nativeQueryRef": "KalemAdi",
+              "displayName": "Kalem Adı"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimBilesen"
+                    }
+                  },
+                  "Property": "TemelMiktar"
+                }
+              },
+              "queryRef": "UretimBilesen.TemelMiktar",
+              "nativeQueryRef": "TemelMiktar",
+              "displayName": "Temel Miktar"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimBilesen"
+                    }
+                  },
+                  "Property": "PlanlananMiktar"
+                }
+              },
+              "queryRef": "UretimBilesen.PlanlananMiktar",
+              "nativeQueryRef": "PlanlananMiktar",
+              "displayName": "Planlanan"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimBilesen"
+                    }
+                  },
+                  "Property": "CikilanMiktar"
+                }
+              },
+              "queryRef": "UretimBilesen.CikilanMiktar",
+              "nativeQueryRef": "CikilanMiktar",
+              "displayName": "Çıkılan"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimBilesen"
+                    }
+                  },
+                  "Property": "KalanMiktar"
+                }
+              },
+              "queryRef": "UretimBilesen.KalanMiktar",
+              "nativeQueryRef": "KalanMiktar",
+              "displayName": "Kalan"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimBilesen"
+                    }
+                  },
+                  "Property": "Kullanilabilir"
+                }
+              },
+              "queryRef": "UretimBilesen.Kullanilabilir",
+              "nativeQueryRef": "Kullanilabilir",
+              "displayName": "Kullanılabilir"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimBilesen"
+                    }
+                  },
+                  "Property": "Eksik"
+                }
+              },
+              "queryRef": "UretimBilesen.Eksik",
+              "nativeQueryRef": "Eksik"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimBilesen"
+                    }
+                  },
+                  "Property": "BirimKodu"
+                }
+              },
+              "queryRef": "UretimBilesen.BirimKodu",
+              "nativeQueryRef": "BirimKodu",
+              "displayName": "Birim"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimBilesen"
+                    }
+                  },
+                  "Property": "BirimAdi"
+                }
+              },
+              "queryRef": "UretimBilesen.BirimAdi",
+              "nativeQueryRef": "BirimAdi",
+              "displayName": "Birim Adı"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimBilesen"
+                    }
+                  },
+                  "Property": "DepoKodu"
+                }
+              },
+              "queryRef": "UretimBilesen.DepoKodu",
+              "nativeQueryRef": "DepoKodu",
+              "displayName": "Depo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimBilesen"
+                    }
+                  },
+                  "Property": "CikisYontemi"
+                }
+              },
+              "queryRef": "UretimBilesen.CikisYontemi",
+              "nativeQueryRef": "CikisYontemi",
+              "displayName": "Çıkış Yöntemi"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1A2747'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontColorPrimary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#334155'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColorPrimary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#334155'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F8FAFC'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "gridHorizontal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridHorizontalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E2E8F0'"
+                    }
+                  }
+                }
+              }
+            },
+            "outlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E2E8F0'"
+                    }
+                  }
+                }
+              }
+            },
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Bileşenler (Eksik = 1: kalan ihtiyaç kullanılabilir stoktan fazla)'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1A2747'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E2E8F0'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

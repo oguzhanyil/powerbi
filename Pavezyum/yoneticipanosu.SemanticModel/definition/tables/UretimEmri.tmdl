@@ -1,0 +1,176 @@
+table UretimEmri
+	lineageTag: 6085ebec-c338-43cf-a3c8-c1fce0993076
+
+	measure U_AcikEmir = COUNTROWS(UretimEmri) + 0
+		formatString: #,0
+		lineageTag: 4bac3e10-937f-4085-9e14-a7a3996fefa8
+
+	measure U_GecikmisEmir = CALCULATE(COUNTROWS(UretimEmri), UretimEmri[GecikmeGun] > 0) + 0
+		formatString: #,0
+		lineageTag: ab134298-30dd-484d-906e-fe0691a2c99f
+
+	measure U_UretimiBitmisAcikEmir = CALCULATE(COUNTROWS(UretimEmri), UretimEmri[KalanMiktar] <= 0) + 0
+		formatString: #,0
+		lineageTag: 5717e0ab-c8ce-48a7-bd62-e094bec896e2
+
+	measure U_EksikBilesenliEmir = CALCULATE(DISTINCTCOUNT(UretimBilesen[DocEntry]), UretimBilesen[Eksik] = 1) + 0
+		formatString: #,0
+		lineageTag: ae893279-5c1a-41d8-912f-105d644ed6f1
+
+	measure U_Durum = IF(ISEMPTY(UretimEmri), "04 Yarı Mamul deposunda açık üretim emri yok.", "")
+		lineageTag: c051e6b6-f26c-492f-aacd-6083c97b49ad
+
+	column DocEntry
+		dataType: int64
+		isHidden
+		lineageTag: 346ebf82-2341-44ca-8e40-6ae1f325b461
+		summarizeBy: none
+		sourceColumn: DocEntry
+
+		annotation SummarizationSetBy = User
+
+	column UretimNo
+		dataType: int64
+		formatString: 0
+		lineageTag: 1b5a40fb-9044-49cc-a71b-ce86e3199774
+		summarizeBy: none
+		sourceColumn: UretimNo
+
+		annotation SummarizationSetBy = User
+
+	column Durum
+		dataType: string
+		lineageTag: e7dfd2f8-e690-48df-8fd8-6ad1aea0564f
+		summarizeBy: none
+		sourceColumn: Durum
+
+		annotation SummarizationSetBy = User
+
+	column Tur
+		dataType: string
+		lineageTag: 80341c76-086f-49fd-8139-532ee39115fd
+		summarizeBy: none
+		sourceColumn: Tur
+
+		annotation SummarizationSetBy = User
+
+	column KalemKodu
+		dataType: string
+		lineageTag: ebda1294-7066-49ed-8c11-33dc6be06829
+		summarizeBy: none
+		sourceColumn: KalemKodu
+
+		annotation SummarizationSetBy = User
+
+	column KalemAdi
+		dataType: string
+		lineageTag: 53444657-df63-4fc0-afe4-ab1e50447b8d
+		summarizeBy: none
+		sourceColumn: KalemAdi
+
+		annotation SummarizationSetBy = User
+
+	column PlanlananMiktar
+		dataType: double
+		formatString: #,0.###
+		lineageTag: f606e87c-95f2-4bf6-94d7-41db470efc69
+		summarizeBy: none
+		sourceColumn: PlanlananMiktar
+
+		annotation SummarizationSetBy = User
+
+	column TamamlananMiktar
+		dataType: double
+		formatString: #,0.###
+		lineageTag: 28c3d31d-5fad-4766-a944-8aebe67536e0
+		summarizeBy: none
+		sourceColumn: TamamlananMiktar
+
+		annotation SummarizationSetBy = User
+
+	column KalanMiktar
+		dataType: double
+		formatString: #,0.###
+		lineageTag: 39a35451-4108-47ef-89b9-f9d6673159f0
+		summarizeBy: none
+		sourceColumn: KalanMiktar
+
+		annotation SummarizationSetBy = User
+
+	column Birim
+		dataType: string
+		lineageTag: 36865484-89b9-49fc-abe3-1c4fd953900b
+		summarizeBy: none
+		sourceColumn: Birim
+
+		annotation SummarizationSetBy = User
+
+	column SiparisTarihi
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		lineageTag: 9a415236-a427-4173-bff1-8a384920d2aa
+		summarizeBy: none
+		sourceColumn: SiparisTarihi
+
+		annotation SummarizationSetBy = User
+
+	column BitisTarihi
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		lineageTag: c4e5787e-b5f4-468b-a3e4-62b95c70b8ec
+		summarizeBy: none
+		sourceColumn: BitisTarihi
+
+		annotation SummarizationSetBy = User
+
+	column GecikmeGun
+		dataType: int64
+		formatString: 0
+		lineageTag: af6cb8ac-3e54-4c34-a167-b4fd4188a19e
+		summarizeBy: none
+		sourceColumn: GecikmeGun
+
+		annotation SummarizationSetBy = User
+
+	column BagliBelgeTuru
+		dataType: string
+		lineageTag: cbea1691-1cff-4a6f-abb6-d8abdec244f9
+		summarizeBy: none
+		sourceColumn: BagliBelgeTuru
+
+		annotation SummarizationSetBy = User
+
+	column BagliBelgeNo
+		dataType: int64
+		formatString: 0
+		lineageTag: 826752fb-6751-4cf4-aab1-010438ddc932
+		summarizeBy: none
+		sourceColumn: BagliBelgeNo
+
+		annotation SummarizationSetBy = User
+
+	column MuhatapKodu
+		dataType: string
+		lineageTag: 943d57a2-e206-41cb-ae7c-ba2d24082384
+		summarizeBy: none
+		sourceColumn: MuhatapKodu
+
+		annotation SummarizationSetBy = User
+
+	column DepoKodu
+		dataType: string
+		lineageTag: a8f2f667-1194-4449-8ba1-9e2c90b47f8e
+		summarizeBy: none
+		sourceColumn: DepoKodu
+
+		annotation SummarizationSetBy = User
+
+	partition UretimEmri = m
+		mode: import
+		source =
+				let
+				    Kaynak = Sql.Database(SqlServer, SqlDatabase, [Query = "SELECT * FROM rpt.Yon_UretimEmri"])
+				in
+				    Kaynak
+
+	annotation PBI_ResultType = Table

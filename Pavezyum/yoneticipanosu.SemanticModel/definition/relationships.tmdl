@@ -1,0 +1,3 @@
+relationship 6d06c9da-1cfc-4227-95db-1e6bd797f0f7
+	fromColumn: UretimBilesen.DocEntry
+	toColumn: UretimEmri.DocEntry

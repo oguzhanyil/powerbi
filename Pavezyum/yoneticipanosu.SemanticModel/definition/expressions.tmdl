@@ -1,0 +1,9 @@
+expression SqlServer = "SAP-SERVER" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: b45d280f-a812-4333-89ac-7b984e33b473
+
+	annotation PBI_ResultType = Text
+
+expression SqlDatabase = "PAV-CANLI" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: b20bfc81-186d-4c03-abf9-33099602dfa0
+
+	annotation PBI_ResultType = Text

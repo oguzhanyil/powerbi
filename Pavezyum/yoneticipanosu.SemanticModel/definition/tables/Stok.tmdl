@@ -1,0 +1,124 @@
+table Stok
+	lineageTag: 8110e4b8-343a-4775-b1c4-ef4b5cdfca60
+
+	measure K_KalemSayisi = DISTINCTCOUNT(Stok[KalemKodu]) + 0
+		formatString: #,0
+		lineageTag: 42bcc8a2-7899-4795-9b9f-18e763d3c50e
+
+	measure K_DepoSayisi = DISTINCTCOUNT(Stok[DepoKodu]) + 0
+		formatString: #,0
+		lineageTag: f93ff475-e5ae-4882-b653-27df073fe907
+
+	measure K_HmKalem = CALCULATE(DISTINCTCOUNT(Stok[KalemKodu]), Stok[KalemGrubu] = "Hammadde") + 0
+		formatString: #,0
+		lineageTag: e8647574-7988-4394-8375-21e08d24eb61
+
+	measure K_Depo04Kalem = CALCULATE(DISTINCTCOUNT(Stok[KalemKodu]), Stok[DepoKodu] = "04") + 0
+		formatString: #,0
+		lineageTag: 30b1b151-ef53-4db8-ad12-b689ae036868
+
+	measure K_EksiStok = CALCULATE(COUNTROWS(Stok), Stok[Kullanilabilir] < 0) + 0
+		formatString: #,0
+		lineageTag: 5d6c8f29-2fec-4a42-b7fa-217aa3192a10
+
+	column KalemKodu
+		dataType: string
+		lineageTag: bba3aac8-c53d-4312-88ed-ef372ad0878f
+		summarizeBy: none
+		sourceColumn: KalemKodu
+
+		annotation SummarizationSetBy = User
+
+	column KalemAdi
+		dataType: string
+		lineageTag: 818f335e-b862-4a28-97e9-9e1536089d15
+		summarizeBy: none
+		sourceColumn: KalemAdi
+
+		annotation SummarizationSetBy = User
+
+	column Kalem
+		dataType: string
+		lineageTag: 79a6d0f5-4ba3-442e-8e87-de72d6b5ed35
+		summarizeBy: none
+		sourceColumn: Kalem
+
+		annotation SummarizationSetBy = User
+
+	column KalemGrubu
+		dataType: string
+		lineageTag: 562ceb8b-104a-4ccb-8e28-5afaa1df8316
+		summarizeBy: none
+		sourceColumn: KalemGrubu
+
+		annotation SummarizationSetBy = User
+
+	column DepoKodu
+		dataType: string
+		lineageTag: 71df4b29-d96d-4915-85b4-c75c8b4edeea
+		summarizeBy: none
+		sourceColumn: DepoKodu
+
+		annotation SummarizationSetBy = User
+
+	column Depo
+		dataType: string
+		lineageTag: b018bc09-08e4-4988-822a-42593faaa7fd
+		summarizeBy: none
+		sourceColumn: Depo
+
+		annotation SummarizationSetBy = User
+
+	column Miktar
+		dataType: double
+		formatString: #,0.###
+		lineageTag: f6abfc49-6066-4915-9024-5f79aabf9e5d
+		summarizeBy: none
+		sourceColumn: Miktar
+
+		annotation SummarizationSetBy = User
+
+	column Rezerve
+		dataType: double
+		formatString: #,0.###
+		lineageTag: a0cca7da-6d74-47e8-8f8f-d5ba9d8dafa2
+		summarizeBy: none
+		sourceColumn: Rezerve
+
+		annotation SummarizationSetBy = User
+
+	column Sipariste
+		dataType: double
+		formatString: #,0.###
+		lineageTag: 9bd76a0f-851a-4ff4-afd7-945078e2f6ed
+		summarizeBy: none
+		sourceColumn: Sipariste
+
+		annotation SummarizationSetBy = User
+
+	column Kullanilabilir
+		dataType: double
+		formatString: #,0.###
+		lineageTag: e9768337-08f8-4b69-a51a-f80868bcff74
+		summarizeBy: none
+		sourceColumn: Kullanilabilir
+
+		annotation SummarizationSetBy = User
+
+	column Birim
+		dataType: string
+		lineageTag: 3b93462a-fa75-4a59-b13e-22ada1b1f5e1
+		summarizeBy: none
+		sourceColumn: Birim
+
+		annotation SummarizationSetBy = User
+
+	partition Stok = m
+		mode: import
+		source =
+				let
+				    Kaynak = Sql.Database(SqlServer, SqlDatabase, [Query = "SELECT * FROM rpt.Yon_Stok"])
+				in
+				    Kaynak
+
+	annotation PBI_ResultType = Table
