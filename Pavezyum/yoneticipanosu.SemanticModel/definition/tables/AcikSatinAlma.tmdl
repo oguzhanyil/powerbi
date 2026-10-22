@@ -236,11 +236,12 @@ table AcikSatinAlma
 
 		annotation SummarizationSetBy = User
 
-	column GecikmeSira = SWITCH([GecikmeAraligi], "Zamanında", 1, "1-7 gün", 2, "8-30 gün", 3, 4)
+	column GecikmeSira
 		dataType: int64
 		isHidden
 		lineageTag: e79bfede-ec50-49e9-955d-41f3319c8cbc
 		summarizeBy: none
+		sourceColumn: GecikmeSira
 
 		annotation SummarizationSetBy = User
 

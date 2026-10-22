@@ -31,6 +31,7 @@ SELECT
            WHEN G.GecikmeGun <= 7 THEN N'1-7 gün'
            WHEN G.GecikmeGun <= 30 THEN N'8-30 gün'
            ELSE N'30+ gün' END                                            AS GecikmeAraligi
+    , CASE WHEN G.GecikmeGun <= 0 THEN 1 WHEN G.GecikmeGun <= 7 THEN 2 WHEN G.GecikmeGun <= 30 THEN 3 ELSE 4 END AS GecikmeSira   -- GecikmeAraligi siralamasi
 FROM OPOR H
 JOIN POR1 L ON L.DocEntry = H.DocEntry
 CROSS APPLY (SELECT DATEDIFF(DAY, COALESCE(L.ShipDate, H.DocDueDate), CAST(GETDATE() AS DATE)) AS GecikmeGun) G

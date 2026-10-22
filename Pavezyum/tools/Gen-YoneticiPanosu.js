@@ -29,8 +29,9 @@ const SIPARIS_KOLON = [
   ['BirimFiyat', 'double', { fmt: '#,0.00' }], ['SatirParaBirimi', 'string'], ['SatirToplami', 'double', { fmt: '#,0.00' }],
   ['AcikTutar', 'double', { fmt: '#,0.00' }], ['DepoKodu', 'string'], ['TeslimTarihi', 'dateTime', { fmt: 'dd.MM.yyyy' }],
   ['GecikmeGun', 'int64', { fmt: '0' }], ['GecikmeAraligi', 'string', { sira: 'GecikmeSira' }],
+  // Siralama view'dan gelir: hesaplanan kolon GecikmeAraligi'ndan turetilirse "sirala" ile dongusel bagimlilik olur.
+  ['GecikmeSira', 'int64', { gizli: true }],
 ];
-const GECIKME_SIRA = 'SWITCH([GecikmeAraligi], "Zamanında", 1, "1-7 gün", 2, "8-30 gün", 3, 4)';
 // Siparis olculeri: on ek (A satin alma, S satis). Tutarlar SAP yerel para biriminde (OpenSum / LineTotal).
 const siparisOlcu = (T, o) => [
   [`${o}_AcikSatir`, `COUNTROWS(${T}) + 0`, '#,0'],
@@ -42,12 +43,12 @@ const siparisOlcu = (T, o) => [
 ];
 const TABLOLAR = [
   {
-    ad: 'AcikSatinAlma', view: 'rpt.Yon_AcikSatinAlma', kolon: SIPARIS_KOLON, hesap: [['GecikmeSira', GECIKME_SIRA, 'int64']],
+    ad: 'AcikSatinAlma', view: 'rpt.Yon_AcikSatinAlma', kolon: SIPARIS_KOLON,
     olcu: [...siparisOlcu('AcikSatinAlma', 'A'),
       ['A_Durum', 'IF(ISEMPTY(AcikSatinAlma), "Açık satın alma siparişi yok — SAP\'de satın alma siparişi (OPOR) kullanıldıkça burada görünür.", "")']],
   },
   {
-    ad: 'AcikSatis', view: 'rpt.Yon_AcikSatis', kolon: SIPARIS_KOLON, hesap: [['GecikmeSira', GECIKME_SIRA, 'int64']],
+    ad: 'AcikSatis', view: 'rpt.Yon_AcikSatis', kolon: SIPARIS_KOLON,
     olcu: [...siparisOlcu('AcikSatis', 'S'), ['S_Durum', 'IF(ISEMPTY(AcikSatis), "Açık satış siparişi yok.", "")']],
   },
   {
