@@ -1,0 +1,38 @@
+-- rpt.Yon_AcikSatinAlma: acik satin alma siparisi satirlari (OPOR/POR1) (Yonetici Paneli).
+-- Acik belge (DocStatus='O', iptal degil) + acik satir (LineStatus='O'). AcikMiktar = OpenCreQty (kalan miktar).
+-- GecikmeGun: satir teslim tarihi (yoksa belge teslim tarihi) ile bugun arasi gun; > 0 gecikmis.
+CREATE OR ALTER VIEW rpt.Yon_AcikSatinAlma
+AS
+SELECT
+      H.DocEntry                                                          AS DocEntry
+    , H.DocNum                                                            AS BelgeNo
+    , H.CardCode                                                          AS MuhatapKodu
+    , H.CardName                                                          AS MuhatapAdi
+    , CAST(H.TaxDate AS DATE)                                             AS BelgeTarihi
+    , CAST(H.DocDueDate AS DATE)                                          AS BelgeTeslimTarihi
+    , H.DocTotal                                                          AS BelgeToplami
+    , H.DocCur                                                            AS ParaBirimi
+    , L.LineNum                                                           AS SatirNo
+    , L.ItemCode                                                          AS KalemKodu
+    , L.Dscription                                                        AS KalemAdi
+    , L.Quantity                                                          AS Miktar
+    , L.OpenCreQty                                                        AS AcikMiktar
+    , L.Quantity - L.OpenCreQty                                           AS KarsilananMiktar
+    , L.unitMsr                                                           AS Birim
+    , L.DiscPrcnt                                                         AS IndirimYuzde
+    , L.Price                                                             AS BirimFiyat
+    , L.Currency                                                          AS SatirParaBirimi
+    , L.LineTotal                                                         AS SatirToplami
+    , L.OpenSum                                                           AS AcikTutar
+    , L.WhsCode                                                           AS DepoKodu
+    , CAST(COALESCE(L.ShipDate, H.DocDueDate) AS DATE)                    AS TeslimTarihi
+    , G.GecikmeGun                                                        AS GecikmeGun
+    , CASE WHEN G.GecikmeGun <= 0 THEN N'Zamanında'
+           WHEN G.GecikmeGun <= 7 THEN N'1-7 gün'
+           WHEN G.GecikmeGun <= 30 THEN N'8-30 gün'
+           ELSE N'30+ gün' END                                            AS GecikmeAraligi
+FROM OPOR H
+JOIN POR1 L ON L.DocEntry = H.DocEntry
+CROSS APPLY (SELECT DATEDIFF(DAY, COALESCE(L.ShipDate, H.DocDueDate), CAST(GETDATE() AS DATE)) AS GecikmeGun) G
+WHERE H.DocStatus = 'O' AND ISNULL(H.CANCELED, 'N') = 'N' AND L.LineStatus = 'O';
+GO
