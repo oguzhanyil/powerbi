@@ -7,3 +7,4 @@ expression SqlDatabase = "PAV-CANLI" meta [IsParameterQuery=true, Type="Text", I
 	lineageTag: b20bfc81-186d-4c03-abf9-33099602dfa0
 
 	annotation PBI_ResultType = Text
+

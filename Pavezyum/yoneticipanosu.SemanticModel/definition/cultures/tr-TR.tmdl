@@ -1,2 +1,1884 @@
 cultureInfo tr-TR
 
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "aciksatinalma.a_aciksatir": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "AcikSatinAlma",
+			          "ConceptualProperty": "A_AcikSatir"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Satır": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Açık satın alma satırı": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Açık satır": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aciksatinalma.a_acikbelge": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "AcikSatinAlma",
+			          "ConceptualProperty": "A_AcikBelge"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Açık belge": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aciksatinalma.a_aciktutar": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "AcikSatinAlma",
+			          "ConceptualProperty": "A_AcikTutar"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Açık tutar (yerel PB)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aciksatinalma.a_gecikmissatir": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "AcikSatinAlma",
+			          "ConceptualProperty": "A_GecikmisSatir"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Gecikmiş satır": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aciksatinalma.a_gecikmistutar": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "AcikSatinAlma",
+			          "ConceptualProperty": "A_GecikmisTutar"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Gecikmiş tutar (yerel PB)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aciksatinalma.a_ortgecikmegun": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "AcikSatinAlma",
+			          "ConceptualProperty": "A_OrtGecikmeGun"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Ort. gecikme (gün)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aciksatinalma.gecikmearaligi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "AcikSatinAlma",
+			          "ConceptualProperty": "GecikmeAraligi"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Gecikme": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aciksatinalma.kalemkodu": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "AcikSatinAlma",
+			          "ConceptualProperty": "KalemKodu"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Kalem": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aciksatinalma.muhatapadi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "AcikSatinAlma",
+			          "ConceptualProperty": "MuhatapAdi"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tedarikçi": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Muhatap Adı": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aciksatinalma.belgeno": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "AcikSatinAlma",
+			          "ConceptualProperty": "BelgeNo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Belge No": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aciksatinalma.muhatapkodu": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "AcikSatinAlma",
+			          "ConceptualProperty": "MuhatapKodu"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Muhatap": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aciksatinalma.belgetarihi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "AcikSatinAlma",
+			          "ConceptualProperty": "BelgeTarihi"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Belge Tarihi": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aciksatinalma.kalemadi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "AcikSatinAlma",
+			          "ConceptualProperty": "KalemAdi"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Kalem Adı": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aciksatinalma.acikmiktar": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "AcikSatinAlma",
+			          "ConceptualProperty": "AcikMiktar"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Açık Miktar": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aciksatinalma.birimfiyat": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "AcikSatinAlma",
+			          "ConceptualProperty": "BirimFiyat"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Birim Fiyat": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aciksatinalma.satirparabirimi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "AcikSatinAlma",
+			          "ConceptualProperty": "SatirParaBirimi"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "PB": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aciksatinalma.indirimyuzde": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "AcikSatinAlma",
+			          "ConceptualProperty": "IndirimYuzde"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "İnd. %": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aciksatinalma.satirtoplami": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "AcikSatinAlma",
+			          "ConceptualProperty": "SatirToplami"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Satır Toplamı": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aciksatinalma.aciktutar": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "AcikSatinAlma",
+			          "ConceptualProperty": "AcikTutar"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Açık Tutar": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aciksatinalma.teslimtarihi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "AcikSatinAlma",
+			          "ConceptualProperty": "TeslimTarihi"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Teslim": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aciksatinalma.gecikmegun": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "AcikSatinAlma",
+			          "ConceptualProperty": "GecikmeGun"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Gecikme (gün)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aciksatis.s_aciksatir": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "AcikSatis",
+			          "ConceptualProperty": "S_AcikSatir"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Satır": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Açık satış satırı": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Açık satır": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aciksatis.s_aciktutar": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "AcikSatis",
+			          "ConceptualProperty": "S_AcikTutar"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tutar": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Sevk edilmeyen tutar (yerel PB)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Açık tutar (yerel PB)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aciksatis.s_gecikmissatir": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "AcikSatis",
+			          "ConceptualProperty": "S_GecikmisSatir"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Gecikmiş satış satırı": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Gecikmiş satır": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aciksatis.s_acikbelge": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "AcikSatis",
+			          "ConceptualProperty": "S_AcikBelge"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Açık belge": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aciksatis.s_gecikmistutar": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "AcikSatis",
+			          "ConceptualProperty": "S_GecikmisTutar"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Gecikmiş tutar (yerel PB)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aciksatis.s_ortgecikmegun": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "AcikSatis",
+			          "ConceptualProperty": "S_OrtGecikmeGun"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Ort. gecikme (gün)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aciksatis.gecikmearaligi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "AcikSatis",
+			          "ConceptualProperty": "GecikmeAraligi"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Gecikme": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aciksatis.kalemkodu": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "AcikSatis",
+			          "ConceptualProperty": "KalemKodu"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Kalem": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aciksatis.muhatapadi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "AcikSatis",
+			          "ConceptualProperty": "MuhatapAdi"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Müşteri": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Muhatap Adı": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aciksatis.belgeno": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "AcikSatis",
+			          "ConceptualProperty": "BelgeNo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Belge No": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aciksatis.muhatapkodu": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "AcikSatis",
+			          "ConceptualProperty": "MuhatapKodu"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Muhatap": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aciksatis.belgetarihi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "AcikSatis",
+			          "ConceptualProperty": "BelgeTarihi"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Belge Tarihi": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aciksatis.kalemadi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "AcikSatis",
+			          "ConceptualProperty": "KalemAdi"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Kalem Adı": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aciksatis.acikmiktar": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "AcikSatis",
+			          "ConceptualProperty": "AcikMiktar"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Açık Miktar": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aciksatis.birimfiyat": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "AcikSatis",
+			          "ConceptualProperty": "BirimFiyat"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Birim Fiyat": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aciksatis.satirparabirimi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "AcikSatis",
+			          "ConceptualProperty": "SatirParaBirimi"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "PB": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aciksatis.indirimyuzde": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "AcikSatis",
+			          "ConceptualProperty": "IndirimYuzde"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "İnd. %": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aciksatis.satirtoplami": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "AcikSatis",
+			          "ConceptualProperty": "SatirToplami"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Satır Toplamı": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aciksatis.aciktutar": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "AcikSatis",
+			          "ConceptualProperty": "AcikTutar"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Açık Tutar": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aciksatis.teslimtarihi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "AcikSatis",
+			          "ConceptualProperty": "TeslimTarihi"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Teslim": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aciksatis.gecikmegun": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "AcikSatis",
+			          "ConceptualProperty": "GecikmeGun"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Gecikme (gün)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "stok.k_kalemsayisi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stok",
+			          "ConceptualProperty": "K_KalemSayisi"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Kalem": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Stokta kalem": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "stok.k_depo04kalem": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stok",
+			          "ConceptualProperty": "K_Depo04Kalem"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "04 deposunda kalem": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "stok.k_deposayisi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stok",
+			          "ConceptualProperty": "K_DepoSayisi"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Depo": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "stok.k_eksistok": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stok",
+			          "ConceptualProperty": "K_EksiStok"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Kullanılabilir < 0 (satır)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "stok.k_hmkalem": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stok",
+			          "ConceptualProperty": "K_HmKalem"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Hammadde kalemi": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "stok.depo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stok",
+			          "ConceptualProperty": "Depo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Depo": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Depo Adı": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "stok.kalemgrubu": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stok",
+			          "ConceptualProperty": "KalemGrubu"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Kalem Grubu": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "stok.kalem": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stok",
+			          "ConceptualProperty": "Kalem"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Kalem (kod veya ad yazın)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "stok.kalemkodu": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stok",
+			          "ConceptualProperty": "KalemKodu"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Kalem Kodu": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "stok.kalemadi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stok",
+			          "ConceptualProperty": "KalemAdi"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Kalem Adı": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "stok.depokodu": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stok",
+			          "ConceptualProperty": "DepoKodu"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Depo Kodu": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "stok.sipariste": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stok",
+			          "ConceptualProperty": "Sipariste"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Siparişte": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "stok.kullanilabilir": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stok",
+			          "ConceptualProperty": "Kullanilabilir"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Kullanılabilir": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "uretimemri.u_acikemir": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UretimEmri",
+			          "ConceptualProperty": "U_AcikEmir"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Açık üretim emri (04)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Açık üretim emri": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "uretimemri.u_eksikbilesenliemir": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UretimEmri",
+			          "ConceptualProperty": "U_EksikBilesenliEmir"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Bileşeni eksik emir": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "uretimemri.uretimno": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UretimEmri",
+			          "ConceptualProperty": "UretimNo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Üretim No": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "uretimemri.kalemkodu": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UretimEmri",
+			          "ConceptualProperty": "KalemKodu"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Kalem": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "uretimemri.kalemadi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UretimEmri",
+			          "ConceptualProperty": "KalemAdi"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Kalem Adı": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "uretimemri.planlananmiktar": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UretimEmri",
+			          "ConceptualProperty": "PlanlananMiktar"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Planlanan": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "uretimemri.tamamlananmiktar": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UretimEmri",
+			          "ConceptualProperty": "TamamlananMiktar"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tamamlanan": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "uretimemri.bitistarihi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UretimEmri",
+			          "ConceptualProperty": "BitisTarihi"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Bitiş": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Bitiş Tarihi": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "uretimemri.gecikmegun": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UretimEmri",
+			          "ConceptualProperty": "GecikmeGun"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Gecikme (gün)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "uretimemri.u_gecikmisemir": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UretimEmri",
+			          "ConceptualProperty": "U_GecikmisEmir"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Bitiş tarihi geçmiş": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "uretimemri.u_uretimibitmisacikemir": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UretimEmri",
+			          "ConceptualProperty": "U_UretimiBitmisAcikEmir"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Üretimi bitmiş, kapatılmamış": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "uretimemri.tur": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UretimEmri",
+			          "ConceptualProperty": "Tur"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tür": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "uretimemri.siparistarihi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UretimEmri",
+			          "ConceptualProperty": "SiparisTarihi"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Sipariş Tarihi": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "uretimemri.baglibelgeturu": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UretimEmri",
+			          "ConceptualProperty": "BagliBelgeTuru"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Bağlı Belge": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "uretimemri.baglibelgeno": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UretimEmri",
+			          "ConceptualProperty": "BagliBelgeNo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Bağlı No": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "uretimemri.muhatapkodu": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UretimEmri",
+			          "ConceptualProperty": "MuhatapKodu"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Muhatap": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "uretimbilesen.bilesenturu": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UretimBilesen",
+			          "ConceptualProperty": "BilesenTuru"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tür": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "uretimbilesen.kalemkodu": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UretimBilesen",
+			          "ConceptualProperty": "KalemKodu"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Kalem": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "uretimbilesen.kalemadi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UretimBilesen",
+			          "ConceptualProperty": "KalemAdi"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Kalem Adı": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "uretimbilesen.temelmiktar": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UretimBilesen",
+			          "ConceptualProperty": "TemelMiktar"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Temel Miktar": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "uretimbilesen.planlananmiktar": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UretimBilesen",
+			          "ConceptualProperty": "PlanlananMiktar"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Planlanan": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "uretimbilesen.cikilanmiktar": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UretimBilesen",
+			          "ConceptualProperty": "CikilanMiktar"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Çıkılan": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "uretimbilesen.kalanmiktar": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UretimBilesen",
+			          "ConceptualProperty": "KalanMiktar"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Kalan": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "uretimbilesen.kullanilabilir": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UretimBilesen",
+			          "ConceptualProperty": "Kullanilabilir"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Kullanılabilir": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "uretimbilesen.birimkodu": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UretimBilesen",
+			          "ConceptualProperty": "BirimKodu"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Birim": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "uretimbilesen.birimadi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UretimBilesen",
+			          "ConceptualProperty": "BirimAdi"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Birim Adı": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "uretimbilesen.depokodu": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UretimBilesen",
+			          "ConceptualProperty": "DepoKodu"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Depo": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "uretimbilesen.cikisyontemi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UretimBilesen",
+			          "ConceptualProperty": "CikisYontemi"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Çıkış Yöntemi": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

@@ -6,8 +6,8 @@ table Yenileme
 
 	column Zaman
 		dataType: dateTime
-		formatString: dd.MM.yyyy HH:mm
 		isHidden
+		formatString: dd.MM.yyyy HH:mm
 		lineageTag: 810f2a08-5a94-407e-853e-72413479c5a6
 		summarizeBy: none
 		sourceColumn: Zaman
@@ -24,3 +24,4 @@ table Yenileme
 				    Kaynak
 
 	annotation PBI_ResultType = Table
+

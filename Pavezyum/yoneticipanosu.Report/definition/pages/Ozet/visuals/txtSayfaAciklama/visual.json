@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "txtSayfaAciklama",
   "position": {
     "x": 52,
@@ -21,9 +21,9 @@
                   {
                     "value": "Açık siparişler, stok ve yarı mamul üretimin özeti  ·  Kartlara tıklayın: ilgili sayfa açılır",
                     "textStyle": {
-                      "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
+                      "fontFamily": "Segoe UI",
                       "fontSize": "11pt",
-                      "color": "#94A3B8"
+                      "color": "#94a3b8"
                     }
                   }
                 ]

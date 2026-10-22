@@ -138,3 +138,4 @@ table UretimBilesen
 				    Kaynak
 
 	annotation PBI_ResultType = Table
+

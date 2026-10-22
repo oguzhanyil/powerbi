@@ -118,7 +118,7 @@
               },
               "queryRef": "UretimZinciri.Lvl7",
               "nativeQueryRef": "Lvl7",
-              "active": false
+              "active": true
             },
             {
               "field": {
@@ -133,7 +133,7 @@
               },
               "queryRef": "UretimZinciri.Lvl8",
               "nativeQueryRef": "Lvl8",
-              "active": false
+              "active": true
             },
             {
               "field": {
@@ -148,7 +148,7 @@
               },
               "queryRef": "UretimZinciri.Lvl9",
               "nativeQueryRef": "Lvl9",
-              "active": false
+              "active": true
             },
             {
               "field": {
@@ -163,7 +163,7 @@
               },
               "queryRef": "UretimZinciri.Lvl10",
               "nativeQueryRef": "Lvl10",
-              "active": false
+              "active": true
             },
             {
               "field": {
@@ -178,7 +178,7 @@
               },
               "queryRef": "UretimZinciri.Lvl11",
               "nativeQueryRef": "Lvl11",
-              "active": false
+              "active": true
             },
             {
               "field": {
@@ -193,7 +193,7 @@
               },
               "queryRef": "UretimZinciri.Lvl12",
               "nativeQueryRef": "Lvl12",
-              "active": false
+              "active": true
             },
             {
               "field": {
@@ -208,7 +208,7 @@
               },
               "queryRef": "UretimZinciri.Lvl13",
               "nativeQueryRef": "Lvl13",
-              "active": false
+              "active": true
             },
             {
               "field": {
@@ -223,7 +223,7 @@
               },
               "queryRef": "UretimZinciri.Lvl14",
               "nativeQueryRef": "Lvl14",
-              "active": false
+              "active": true
             },
             {
               "field": {
@@ -238,7 +238,7 @@
               },
               "queryRef": "UretimZinciri.Lvl15",
               "nativeQueryRef": "Lvl15",
-              "active": false
+              "active": true
             },
             {
               "field": {
@@ -435,7 +435,6 @@
             "queryRefs": [
               "UretimZinciri.Lvl2"
             ],
-            "isCollapsed": true,
             "identityKeys": [
               {
                 "Column": {
@@ -454,7 +453,6 @@
             "queryRefs": [
               "UretimZinciri.Lvl3"
             ],
-            "isCollapsed": true,
             "identityKeys": [
               {
                 "Column": {
@@ -473,7 +471,6 @@
             "queryRefs": [
               "UretimZinciri.Lvl4"
             ],
-            "isCollapsed": true,
             "identityKeys": [
               {
                 "Column": {
@@ -492,7 +489,6 @@
             "queryRefs": [
               "UretimZinciri.Lvl5"
             ],
-            "isCollapsed": true,
             "identityKeys": [
               {
                 "Column": {
@@ -511,62 +507,174 @@
             "queryRefs": [
               "UretimZinciri.Lvl6"
             ],
-            "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimZinciri"
+                    }
+                  },
+                  "Property": "Lvl6"
+                }
+              }
+            ],
             "isPinned": true
           },
           {
             "queryRefs": [
               "UretimZinciri.Lvl7"
             ],
-            "isCollapsed": true
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimZinciri"
+                    }
+                  },
+                  "Property": "Lvl7"
+                }
+              }
+            ],
+            "isPinned": true
           },
           {
             "queryRefs": [
               "UretimZinciri.Lvl8"
             ],
-            "isCollapsed": true
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimZinciri"
+                    }
+                  },
+                  "Property": "Lvl8"
+                }
+              }
+            ],
+            "isPinned": true
           },
           {
             "queryRefs": [
               "UretimZinciri.Lvl9"
             ],
-            "isCollapsed": true
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimZinciri"
+                    }
+                  },
+                  "Property": "Lvl9"
+                }
+              }
+            ],
+            "isPinned": true
           },
           {
             "queryRefs": [
               "UretimZinciri.Lvl10"
             ],
-            "isCollapsed": true
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimZinciri"
+                    }
+                  },
+                  "Property": "Lvl10"
+                }
+              }
+            ],
+            "isPinned": true
           },
           {
             "queryRefs": [
               "UretimZinciri.Lvl11"
             ],
-            "isCollapsed": true
+            "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimZinciri"
+                    }
+                  },
+                  "Property": "Lvl11"
+                }
+              }
+            ],
+            "isPinned": true
           },
           {
             "queryRefs": [
               "UretimZinciri.Lvl12"
             ],
-            "isCollapsed": true
+            "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimZinciri"
+                    }
+                  },
+                  "Property": "Lvl12"
+                }
+              }
+            ],
+            "isPinned": true
           },
           {
             "queryRefs": [
               "UretimZinciri.Lvl13"
             ],
-            "isCollapsed": true
+            "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimZinciri"
+                    }
+                  },
+                  "Property": "Lvl13"
+                }
+              }
+            ],
+            "isPinned": true
           },
           {
             "queryRefs": [
               "UretimZinciri.Lvl14"
             ],
-            "isCollapsed": true
+            "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimZinciri"
+                    }
+                  },
+                  "Property": "Lvl14"
+                }
+              }
+            ],
+            "isPinned": true
           },
           {
             "queryRefs": [
               "UretimZinciri.Lvl15"
             ],
-            "isCollapsed": true
+            "isCollapsed": true,
+            "isPinned": true
           },
           {
             "queryRefs": [
@@ -605,7 +713,7 @@
               "identityValues": [
                 {
                   "Literal": {
-                    "Value": "'HM.001::2025-D-1 (OWOR 1613)'"
+                    "Value": "'PVT.B95::26071 (OWOR 3434)'"
                   }
                 }
               ],
@@ -614,166 +722,142 @@
                   "identityValues": [
                     {
                       "Literal": {
-                        "Value": "'YM.86.001::YM.86.001.2025-D-1 (OWOR 1612)'"
+                        "Value": "'YM.95.008::YM.95.008.26071_RS (OWOR 3432)'"
                       }
                     }
                   ],
-                  "isToggled": true,
                   "children": [
                     {
                       "identityValues": [
                         {
                           "Literal": {
-                            "Value": "'YM.86.003::YM.86.003.570 (OWOR 1610, 1615)'"
+                            "Value": "'YM.95.006::YM.95.006.26059 (OWOR 3350)'"
                           }
                         }
                       ],
-                      "isToggled": true,
                       "children": [
                         {
                           "identityValues": [
                             {
                               "Literal": {
-                                "Value": "'YM.86.001::YM.86.001.579 (OWOR 1609, 1614)'"
+                                "Value": "'YM.95.005::YM.95.005.26054 (OWOR 3349)'"
                               }
                             }
                           ],
-                          "isToggled": true
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "identityValues": [
-                {
-                  "Literal": {
-                    "Value": "'Pvt.B008::SB20260706 (OWOR 3365)'"
-                  }
-                }
-              ],
-              "children": [
-                {
-                  "identityValues": [
-                    {
-                      "Literal": {
-                        "Value": "'YM.86.008::YM.86.008.26199 (OWOR 3258)'"
-                      }
-                    }
-                  ],
-                  "isToggled": true,
-                  "children": [
-                    {
-                      "identityValues": [
-                        {
-                          "Literal": {
-                            "Value": "'YM.86.006::YM.86.006.26169 (OWOR 3257)'"
-                          }
-                        }
-                      ],
-                      "isToggled": true
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "identityValues": [
-                {
-                  "Literal": {
-                    "Value": "'PVT Tab2::20260810 (OWOR 3491)'"
-                  }
-                }
-              ],
-              "children": [
-                {
-                  "identityValues": [
-                    {
-                      "Literal": {
-                        "Value": "'YM.TaB2.001::20260810 (OWOR 3490)'"
-                      }
-                    }
-                  ],
-                  "isToggled": true,
-                  "children": [
-                    {
-                      "identityValues": [
-                        {
-                          "Literal": {
-                            "Value": "'YM.NB.006::YM.NB.006.260701 (OWOR 3460)'"
-                          }
-                        }
-                      ],
-                      "isToggled": true,
-                      "children": [
-                        {
-                          "identityValues": [
-                            {
-                              "Literal": {
-                                "Value": "'YM.NB.001::YM.NB.001.260701 (OWOR 3459)'"
-                              }
-                            }
-                          ],
-                          "isToggled": true,
                           "children": [
                             {
                               "identityValues": [
                                 {
                                   "Literal": {
-                                    "Value": "'HM.004::20260303'"
+                                    "Value": "'YM.95.004::YM.95.004.26054 (OWOR 3348)'"
                                   }
                                 }
                               ],
-                              "isToggled": true
+                              "children": [
+                                {
+                                  "identityValues": [
+                                    {
+                                      "Literal": {
+                                        "Value": "'YM.95.003::YM.95.003.26054 (OWOR 3347)'"
+                                      }
+                                    }
+                                  ],
+                                  "children": [
+                                    {
+                                      "identityValues": [
+                                        {
+                                          "Literal": {
+                                            "Value": "'YM.95.001::YM.95.001.1475 (OWOR 3346)'"
+                                          }
+                                        }
+                                      ],
+                                      "children": [
+                                        {
+                                          "identityValues": [
+                                            {
+                                              "Literal": {
+                                                "Value": "'YM.86.008::YM.86.008.26232 (OWOR 3337)'"
+                                              }
+                                            }
+                                          ],
+                                          "children": [
+                                            {
+                                              "identityValues": [
+                                                {
+                                                  "Literal": {
+                                                    "Value": "'YM.86.006::YM.86.008.26232 (OWOR 3336)'"
+                                                  }
+                                                }
+                                              ],
+                                              "children": [
+                                                {
+                                                  "identityValues": [
+                                                    {
+                                                      "Literal": {
+                                                        "Value": "'YM.86.010::YM.86.010.26232 (OWOR 3335)'"
+                                                      }
+                                                    }
+                                                  ],
+                                                  "children": [
+                                                    {
+                                                      "identityValues": [
+                                                        {
+                                                          "Literal": {
+                                                            "Value": "'YM.86.005::YM.86.005.26228 (OWOR 3307)'"
+                                                          }
+                                                        }
+                                                      ],
+                                                      "isToggled": true,
+                                                      "children": [
+                                                        {
+                                                          "identityValues": [
+                                                            {
+                                                              "Literal": {
+                                                                "Value": "'YM.86.004::YM.86.004.26228 (OWOR 3306)'"
+                                                              }
+                                                            }
+                                                          ],
+                                                          "isToggled": true,
+                                                          "children": [
+                                                            {
+                                                              "identityValues": [
+                                                                {
+                                                                  "Literal": {
+                                                                    "Value": "'YM.86.003::YM.86.003.1068 (OWOR 3304)'"
+                                                                  }
+                                                                }
+                                                              ],
+                                                              "isToggled": true,
+                                                              "children": [
+                                                                {
+                                                                  "identityValues": [
+                                                                    {
+                                                                      "Literal": {
+                                                                        "Value": "'YM.86.001::YM.86.001.1079 (OWOR 3303)'"
+                                                                      }
+                                                                    }
+                                                                  ],
+                                                                  "isToggled": true
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
                             }
                           ]
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "identityValues": [
-                {
-                  "Literal": {
-                    "Value": "'PVT.B95::26092 (OWOR 3616)'"
-                  }
-                }
-              ],
-              "children": [
-                {
-                  "identityValues": [
-                    {
-                      "Literal": {
-                        "Value": "'YM.95.008::YM.95.008.26092_RS (OWOR 3614)'"
-                      }
-                    }
-                  ],
-                  "isToggled": true,
-                  "children": [
-                    {
-                      "identityValues": [
-                        {
-                          "Literal": {
-                            "Value": "'YM.95.005::YM.95.005.26081 (OWOR 3558)'"
-                          }
-                        }
-                      ],
-                      "isToggled": true,
-                      "children": [
-                        {
-                          "identityValues": [
-                            {
-                              "Literal": {
-                                "Value": "'YM.95.003::YM.95.003.26081 (OWOR 3557)'"
-                              }
-                            }
-                          ],
-                          "isToggled": true
                         }
                       ]
                     }

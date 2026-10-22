@@ -122,3 +122,4 @@ table Stok
 				    Kaynak
 
 	annotation PBI_ResultType = Table
+

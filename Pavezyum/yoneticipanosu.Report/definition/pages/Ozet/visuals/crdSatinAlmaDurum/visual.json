@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "crdSatinAlmaDurum",
   "position": {
-    "x": 1310,
-    "y": 600,
+    "x": 1310.7210582065259,
+    "y": 585.71731211408792,
     "z": 390,
-    "height": 40,
-    "width": 580,
+    "height": 53.571705376288527,
+    "width": 578.574418063916,
     "tabOrder": 390
   },
   "visual": {
