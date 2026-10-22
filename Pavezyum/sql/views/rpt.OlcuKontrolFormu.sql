@@ -14,7 +14,7 @@ SELECT
     , COALESCE(KG.Metin, F.U_Entrance)                        AS GirisTuru
     , COALESCE(KA.Metin, F.U_Accept)                          AS Karar
     , COALESCE(KN.Metin, F.U_AcpReason)                       AS KararNedeni
-    , F.U_Onay                                                AS Onay
+    , O.Onay                                                  AS Onay
     , F.U_KntSeviye                                           AS KontrolSeviye
     , F.U_KNS                                                 AS KNS
     , F.U_Numune                                              AS NumuneSayisi
@@ -28,7 +28,11 @@ SELECT
     , COALESCE(NULLIF(F.U_TslmEdnAd, N''), F.U_TslmEdn)       AS TeslimEden
     , F.U_SupplyName                                          AS Tedarikci
     , CAST(F.U_Comment AS NVARCHAR(1000))                     AS Aciklama
-FROM [@HS_MSRMNTCONTFORM] F
+FROM (SELECT CAST(NULL AS NVARCHAR(10)) AS U_Onay) Yok          -- U_Onay alani olmayan sirketler icin yedek
+CROSS JOIN [@HS_MSRMNTCONTFORM] F
+-- U_Onay addon surumune gore yok olabilir (ZZ_KK_TEST2). Ic sorguda nitelemesiz U_Onay once F2'de aranir,
+-- F2'de kolon yoksa dis kapsamdaki Yok.U_Onay (NULL) kullanilir; view iki veritabaninda da derlenir.
+OUTER APPLY (SELECT TOP 1 U_Onay AS Onay FROM [@HS_MSRMNTCONTFORM] F2 WHERE F2.DocEntry = F.DocEntry) O
 LEFT JOIN OHEM E ON E.empID = TRY_CAST(F.U_Owner AS INT)
 LEFT JOIN rpt.KodMetin KS ON KS.Alan = N'U_Status'    AND KS.Kod = F.U_Status    COLLATE DATABASE_DEFAULT
 LEFT JOIN rpt.KodMetin KG ON KG.Alan = N'U_Entrance'  AND KG.Kod = F.U_Entrance  COLLATE DATABASE_DEFAULT
