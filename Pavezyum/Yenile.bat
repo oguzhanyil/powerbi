@@ -29,21 +29,25 @@ echo    2  CANLI  (PAV-CANLI)
 echo.
 set "SECIM="
 set /p "SECIM=  Seçiminiz [1/2]: "
+rem Yalniz ilk karakter (fazladan yazilan / bosluk dikkate alinmaz)
+if defined SECIM set "SECIM=%SECIM:~0,1%"
 if "%SECIM%"=="1" set "DB=ZZ_KK_TEST2"
 if "%SECIM%"=="2" set "DB=PAV-CANLI"
-if not defined DB (
-    echo  Geçersiz seçim.
-    goto :son
-)
-if "%DB%"=="PAV-CANLI" (
-    set "ONAY="
-    set /p "ONAY=  CANLI veritabanı yenilenecek. Emin misiniz? [E/H]: "
-)
-if "%DB%"=="PAV-CANLI" if /i not "%ONAY%"=="E" (
-    echo  İptal edildi.
-    goto :son
-)
+if not defined DB goto :gecersiz
+if not "%DB%"=="PAV-CANLI" goto :calistir
+rem CANLI icin ek onay (parantezli blok kullanilmaz: cmd icinde set /p + %degisken% guvenilmez)
+set "ONAY="
+set /p "ONAY=  CANLI veritabani yenilenecek. Emin misiniz [E/H]: "
+if defined ONAY set "ONAY=%ONAY:~0,1%"
+if /i "%ONAY%"=="E" goto :calistir
+echo  İptal edildi.
+goto :son
 
+:gecersiz
+echo  Geçersiz seçim.
+goto :son
+
+:calistir
 echo.
 echo  %SUNUCU% / %DB% yenileniyor... (birkaç saniye)
 echo.
