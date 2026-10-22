@@ -1,0 +1,273 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "tblOlcumler",
+  "position": {
+    "x": 12,
+    "y": 310,
+    "z": 200,
+    "width": 936,
+    "height": 280,
+    "tabOrder": 200
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OlcuFormSatir"
+                    }
+                  },
+                  "Property": "Sira"
+                }
+              },
+              "queryRef": "OlcuFormSatir.Sira",
+              "nativeQueryRef": "Sira",
+              "displayName": "#"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OlcuFormSatir"
+                    }
+                  },
+                  "Property": "S_KontrolAlani"
+                }
+              },
+              "queryRef": "OlcuFormSatir.S_KontrolAlani",
+              "nativeQueryRef": "S_KontrolAlani",
+              "displayName": "Kont. Alanı"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OlcuFormSatir"
+                    }
+                  },
+                  "Property": "S_MakineTakimi"
+                }
+              },
+              "queryRef": "OlcuFormSatir.S_MakineTakimi",
+              "nativeQueryRef": "S_MakineTakimi",
+              "displayName": "Makine Takımı"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OlcuFormSatir"
+                    }
+                  },
+                  "Property": "S_Nominal"
+                }
+              },
+              "queryRef": "OlcuFormSatir.S_Nominal",
+              "nativeQueryRef": "S_Nominal",
+              "displayName": "Nom. Değeri"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OlcuFormSatir"
+                    }
+                  },
+                  "Property": "S_ToleransArti"
+                }
+              },
+              "queryRef": "OlcuFormSatir.S_ToleransArti",
+              "nativeQueryRef": "S_ToleransArti",
+              "displayName": "Tolerans(+)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OlcuFormSatir"
+                    }
+                  },
+                  "Property": "S_ToleransEksi"
+                }
+              },
+              "queryRef": "OlcuFormSatir.S_ToleransEksi",
+              "nativeQueryRef": "S_ToleransEksi",
+              "displayName": "Tolerans(-)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OlcuFormSatir"
+                    }
+                  },
+                  "Property": "S_Birim"
+                }
+              },
+              "queryRef": "OlcuFormSatir.S_Birim",
+              "nativeQueryRef": "S_Birim",
+              "displayName": "Birim"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OlcuFormSatir"
+                    }
+                  },
+                  "Property": "S_Olcu1"
+                }
+              },
+              "queryRef": "OlcuFormSatir.S_Olcu1",
+              "nativeQueryRef": "S_Olcu1",
+              "displayName": "Ölçü 1"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OlcuFormSatir"
+                    }
+                  },
+                  "Property": "S_KR1"
+                }
+              },
+              "queryRef": "OlcuFormSatir.S_KR1",
+              "nativeQueryRef": "S_KR1",
+              "displayName": "K/R"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OlcuFormSatir"
+                    }
+                  },
+                  "Property": "S_Olcu2"
+                }
+              },
+              "queryRef": "OlcuFormSatir.S_Olcu2",
+              "nativeQueryRef": "S_Olcu2",
+              "displayName": "Ölçü 2"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OlcuFormSatir"
+                    }
+                  },
+                  "Property": "S_KR2"
+                }
+              },
+              "queryRef": "OlcuFormSatir.S_KR2",
+              "nativeQueryRef": "S_KR2",
+              "displayName": "K/R 2"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OlcuFormSatir"
+                    }
+                  },
+                  "Property": "S_Olcu3"
+                }
+              },
+              "queryRef": "OlcuFormSatir.S_Olcu3",
+              "nativeQueryRef": "S_Olcu3",
+              "displayName": "Ölçü 3"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OlcuFormSatir"
+                    }
+                  },
+                  "Property": "S_KR3"
+                }
+              },
+              "queryRef": "OlcuFormSatir.S_KR3",
+              "nativeQueryRef": "S_KR3",
+              "displayName": "K/R 3"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

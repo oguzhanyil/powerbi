@@ -1,0 +1,141 @@
+table UretimBilesen
+	lineageTag: 034c5e82-61bb-4277-bedf-5dca2803b34c
+
+	column DocEntry
+		dataType: int64
+		isHidden
+		lineageTag: 794f19f7-3c72-439f-9493-4de537f07a68
+		summarizeBy: none
+		sourceColumn: DocEntry
+
+		annotation SummarizationSetBy = User
+
+	column SatirNo
+		dataType: int64
+		isHidden
+		lineageTag: bd09d3b4-ced3-40b7-ab20-1047f487c95d
+		summarizeBy: none
+		sourceColumn: SatirNo
+
+		annotation SummarizationSetBy = User
+
+	column BilesenTuru
+		dataType: string
+		lineageTag: 3e4f3cb5-bbac-4b7b-b3a9-903ee6148482
+		summarizeBy: none
+		sourceColumn: BilesenTuru
+
+		annotation SummarizationSetBy = User
+
+	column KalemKodu
+		dataType: string
+		lineageTag: 80eff80f-5d73-4d1c-8e79-0b32a0c9a482
+		summarizeBy: none
+		sourceColumn: KalemKodu
+
+		annotation SummarizationSetBy = User
+
+	column KalemAdi
+		dataType: string
+		lineageTag: b29595f1-5d65-4355-a212-971686bae190
+		summarizeBy: none
+		sourceColumn: KalemAdi
+
+		annotation SummarizationSetBy = User
+
+	column TemelMiktar
+		dataType: double
+		formatString: #,0.######
+		lineageTag: c75c98be-353c-4173-85db-be594df867b1
+		summarizeBy: none
+		sourceColumn: TemelMiktar
+
+		annotation SummarizationSetBy = User
+
+	column PlanlananMiktar
+		dataType: double
+		formatString: #,0.###
+		lineageTag: 7b6f039e-bf2b-4fe9-b7b5-6835499343cf
+		summarizeBy: none
+		sourceColumn: PlanlananMiktar
+
+		annotation SummarizationSetBy = User
+
+	column CikilanMiktar
+		dataType: double
+		formatString: #,0.###
+		lineageTag: a73051d3-2805-4ba0-a72e-a05c31a89454
+		summarizeBy: none
+		sourceColumn: CikilanMiktar
+
+		annotation SummarizationSetBy = User
+
+	column KalanMiktar
+		dataType: double
+		formatString: #,0.###
+		lineageTag: ef2d7ebe-17cc-457e-9186-26a930af7320
+		summarizeBy: none
+		sourceColumn: KalanMiktar
+
+		annotation SummarizationSetBy = User
+
+	column Kullanilabilir
+		dataType: double
+		formatString: #,0.###
+		lineageTag: 089d2d33-b6b6-4516-9a02-b2122cb90e21
+		summarizeBy: none
+		sourceColumn: Kullanilabilir
+
+		annotation SummarizationSetBy = User
+
+	column Eksik
+		dataType: int64
+		formatString: 0
+		lineageTag: 29924883-c74a-4542-8fde-bdf122a6dec1
+		summarizeBy: none
+		sourceColumn: Eksik
+
+		annotation SummarizationSetBy = User
+
+	column BirimKodu
+		dataType: string
+		lineageTag: f5691f92-cead-4b49-89d3-44e1a7beda81
+		summarizeBy: none
+		sourceColumn: BirimKodu
+
+		annotation SummarizationSetBy = User
+
+	column BirimAdi
+		dataType: string
+		lineageTag: c0244642-e671-4418-b48c-23196b3d6e10
+		summarizeBy: none
+		sourceColumn: BirimAdi
+
+		annotation SummarizationSetBy = User
+
+	column DepoKodu
+		dataType: string
+		lineageTag: 88603c44-b91e-4650-a80d-baa244e9f585
+		summarizeBy: none
+		sourceColumn: DepoKodu
+
+		annotation SummarizationSetBy = User
+
+	column CikisYontemi
+		dataType: string
+		lineageTag: 765b8a8d-0771-4f8b-8661-2e20baaf9927
+		summarizeBy: none
+		sourceColumn: CikisYontemi
+
+		annotation SummarizationSetBy = User
+
+	partition UretimBilesen = m
+		mode: import
+		source =
+				let
+				    Kaynak = Sql.Database(SqlServer, SqlDatabase, [Query = "SELECT * FROM rpt.Yon_UretimBilesen"])
+				in
+				    Kaynak
+
+	annotation PBI_ResultType = Table
+

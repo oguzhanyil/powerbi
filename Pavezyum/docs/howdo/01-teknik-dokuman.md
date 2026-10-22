@@ -333,7 +333,37 @@ $env:SQLCMDPASSWORD = '...'
 3. Yamalar (`tools/patch-*.js`) tekrar çalıştırılabilir ve Desktop'ın kaydettiği görselleri korur (yalnız konum/biçim birleştirir).
 4. Desktop raporu kaydederken **açık olan sayfayı açılış sayfası** yapar — yayımlamadan önce Ana Sayfa'da kaydedin.
 
-### 6.4 Gateway ve güvenlik
+### 6.4 Test ortamı ve canlıya aktarma
+
+Geliştirmeler önce raporların **TEST kopyalarında** yapılır. TEST kopyası `ZZ_KK_TEST2`'ye bağlanır ve **yalnız Power BI Desktop'ta** kullanılır: yayımlanmaz, gateway gerekmez.
+
+| | CANLI | TEST |
+|---|---|---|
+| Rapor | `uretimtakipraporu.pbip`, `yoneticipanosu.pbip` | `test/uretimtakipraporu_TEST.pbip`, `test/yoneticipanosu_TEST.pbip` |
+| Veritabanı | `PAV-CANLI` | `ZZ_KK_TEST2` |
+| SQL deploy ortamı | `-Env PAV-CANLI` | `-Env PAV-TEST` |
+| Kullanım | Service (uygulama) | Desktop |
+
+```mermaid
+flowchart LR
+  C["CANLI rapor"] -->|"Test-Kopya.ps1 -Islem Olustur"| T["TEST kopyası<br/>(ZZ_KK_TEST2)"]
+  T -->|"Desktop'ta geliştir + dene<br/>SQL: Deploy-Sql -Env PAV-TEST"| T
+  T -->|"Test-Kopya.ps1 -Islem CanliyaAktar"| C2["CANLI rapor"]
+  C2 -->|"Desktop'ta kontrol → commit<br/>SQL: Deploy-Sql -Env PAV-CANLI<br/>→ Yayımla"| S["Power BI Service"]
+```
+
+```powershell
+.\tools\Test-Kopya.ps1 -Islem Olustur                                # TEST kopyalarını canlıdan oluştur (varsa atlar)
+.\tools\Test-Kopya.ps1 -Islem Olustur -Rapor yoneticipanosu -Force   # TEST'i canlıdan yeniden al (TEST'teki iş kaybolur)
+.\tools\Test-Kopya.ps1 -Islem CanliyaAktar -Rapor uretimtakipraporu  # TEST'teki geliştirmeyi canlıya aktar
+```
+
+- İki kopya arasındaki **tek fark veritabanı adıdır** (`SqlDatabase` parametresi ve Ana Sayfa alt bilgisi). Betik bu adı çevirir. Kimlik (`.platform`) ve Desktop önbelleği (`.pbi`) kopyalanmaz.
+- Aktarma **aynalamadır**: TEST'te silinen görsel canlıdan da silinir. Canlıda commit'lenmemiş değişiklik varsa betik durur; böylece her aktarma `git` ile geri alınabilir.
+- SQL değişiklikleri betikle taşınmaz. Sıra: `sql/` dosyasını değiştir → commit → `Deploy-Sql -Env PAV-TEST` → TEST raporunda dene → aktarırken `Deploy-Sql -Env PAV-CANLI`.
+- **Şema farkı:** `ZZ_KK_TEST2`'deki Ölçü Kontrol Formu tablosunda `U_Onay`, `U_AnalizEdn`, `U_SupplyLot` alanları yok (addon sürümü farklı). `rpt.OlcuKontrolFormu` iki veritabanında da derlenecek biçimde yazıldı; TEST'te `Onay` boş gelir. Yeni SQL yazarken iki veritabanında da deploy edilmesi gerekir.
+
+### 6.5 Gateway ve güvenlik
 
 - Gateway `PAVEZYUM`, SAP-SERVER üzerinde, **West Europe**. Bağlantı: SQL Server, `SAP-SERVER` / `PAV-CANLI`, **Temel** kimlik doğrulama, **SSO kapalı** (açıkken `DM_GWPipeline_Gateway_ImpersonationError`), gizlilik **Kuruluş**.
 - Bağlantıda şu an `sa` kullanılıyor; şifre Microsoft bulutunda saklanır. **Öneri:** yalnız `rpt` şemasını okuyabilen ayrı bir SQL kullanıcısı.

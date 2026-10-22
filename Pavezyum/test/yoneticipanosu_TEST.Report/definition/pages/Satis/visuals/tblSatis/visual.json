@@ -1,0 +1,568 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "tblSatis",
+  "position": {
+    "x": 20,
+    "y": 370,
+    "z": 310,
+    "height": 690,
+    "width": 1500,
+    "tabOrder": 310
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AcikSatis"
+                    }
+                  },
+                  "Property": "BelgeNo"
+                }
+              },
+              "queryRef": "AcikSatis.BelgeNo",
+              "nativeQueryRef": "BelgeNo",
+              "displayName": "Belge No"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AcikSatis"
+                    }
+                  },
+                  "Property": "MuhatapKodu"
+                }
+              },
+              "queryRef": "AcikSatis.MuhatapKodu",
+              "nativeQueryRef": "MuhatapKodu",
+              "displayName": "Muhatap"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AcikSatis"
+                    }
+                  },
+                  "Property": "MuhatapAdi"
+                }
+              },
+              "queryRef": "AcikSatis.MuhatapAdi",
+              "nativeQueryRef": "MuhatapAdi",
+              "displayName": "Muhatap Adı"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AcikSatis"
+                    }
+                  },
+                  "Property": "BelgeTarihi"
+                }
+              },
+              "queryRef": "AcikSatis.BelgeTarihi",
+              "nativeQueryRef": "BelgeTarihi",
+              "displayName": "Belge Tarihi"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AcikSatis"
+                    }
+                  },
+                  "Property": "KalemKodu"
+                }
+              },
+              "queryRef": "AcikSatis.KalemKodu",
+              "nativeQueryRef": "KalemKodu",
+              "displayName": "Kalem"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AcikSatis"
+                    }
+                  },
+                  "Property": "KalemAdi"
+                }
+              },
+              "queryRef": "AcikSatis.KalemAdi",
+              "nativeQueryRef": "KalemAdi",
+              "displayName": "Kalem Adı"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AcikSatis"
+                    }
+                  },
+                  "Property": "Miktar"
+                }
+              },
+              "queryRef": "AcikSatis.Miktar",
+              "nativeQueryRef": "Miktar"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AcikSatis"
+                    }
+                  },
+                  "Property": "AcikMiktar"
+                }
+              },
+              "queryRef": "AcikSatis.AcikMiktar",
+              "nativeQueryRef": "AcikMiktar",
+              "displayName": "Açık Miktar"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AcikSatis"
+                    }
+                  },
+                  "Property": "Birim"
+                }
+              },
+              "queryRef": "AcikSatis.Birim",
+              "nativeQueryRef": "Birim"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AcikSatis"
+                    }
+                  },
+                  "Property": "BirimFiyat"
+                }
+              },
+              "queryRef": "AcikSatis.BirimFiyat",
+              "nativeQueryRef": "BirimFiyat",
+              "displayName": "Birim Fiyat"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AcikSatis"
+                    }
+                  },
+                  "Property": "SatirParaBirimi"
+                }
+              },
+              "queryRef": "AcikSatis.SatirParaBirimi",
+              "nativeQueryRef": "SatirParaBirimi",
+              "displayName": "PB"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AcikSatis"
+                    }
+                  },
+                  "Property": "IndirimYuzde"
+                }
+              },
+              "queryRef": "AcikSatis.IndirimYuzde",
+              "nativeQueryRef": "IndirimYuzde",
+              "displayName": "İnd. %"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AcikSatis"
+                    }
+                  },
+                  "Property": "SatirToplami"
+                }
+              },
+              "queryRef": "AcikSatis.SatirToplami",
+              "nativeQueryRef": "SatirToplami",
+              "displayName": "Satır Toplamı"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AcikSatis"
+                    }
+                  },
+                  "Property": "AcikTutar"
+                }
+              },
+              "queryRef": "AcikSatis.AcikTutar",
+              "nativeQueryRef": "AcikTutar",
+              "displayName": "Açık Tutar"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AcikSatis"
+                    }
+                  },
+                  "Property": "TeslimTarihi"
+                }
+              },
+              "queryRef": "AcikSatis.TeslimTarihi",
+              "nativeQueryRef": "TeslimTarihi",
+              "displayName": "Teslim"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AcikSatis"
+                    }
+                  },
+                  "Property": "GecikmeGun"
+                }
+              },
+              "queryRef": "AcikSatis.GecikmeGun",
+              "nativeQueryRef": "GecikmeGun",
+              "displayName": "Gecikme (gün)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AcikSatis"
+                    }
+                  },
+                  "Property": "GecikmeAraligi"
+                }
+              },
+              "queryRef": "AcikSatis.GecikmeAraligi",
+              "nativeQueryRef": "GecikmeAraligi",
+              "displayName": "Gecikme"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1A2747'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontColorPrimary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#334155'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColorPrimary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#334155'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F8FAFC'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "gridHorizontal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridHorizontalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E2E8F0'"
+                    }
+                  }
+                }
+              }
+            },
+            "outlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E2E8F0'"
+                    }
+                  }
+                }
+              }
+            },
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Açık satırlar — teslim tarihine göre gecikme'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1A2747'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E2E8F0'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,24 @@
+model Model
+	culture: tr-TR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: tr-TR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["SqlServer","SqlDatabase","AcikSatinAlma","AcikSatis","Stok","UretimEmri","UretimBilesen","Yenileme"]
+
+ref table AcikSatinAlma
+ref table AcikSatis
+ref table Stok
+ref table UretimEmri
+ref table UretimBilesen
+ref table Yenileme
+
+ref cultureInfo tr-TR
+

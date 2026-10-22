@@ -1,0 +1,1700 @@
+table UretimZinciri
+	lineageTag: b7ba7242-b7f3-4191-b46e-703414710e3a
+
+	measure _Seviye =
+			SWITCH(TRUE(),
+				ISINSCOPE(UretimZinciri[Lvl20]), 20,
+				ISINSCOPE(UretimZinciri[Lvl19]), 19,
+				ISINSCOPE(UretimZinciri[Lvl18]), 18,
+				ISINSCOPE(UretimZinciri[Lvl17]), 17,
+				ISINSCOPE(UretimZinciri[Lvl16]), 16,
+				ISINSCOPE(UretimZinciri[Lvl15]), 15,
+				ISINSCOPE(UretimZinciri[Lvl14]), 14,
+				ISINSCOPE(UretimZinciri[Lvl13]), 13,
+				ISINSCOPE(UretimZinciri[Lvl12]), 12,
+				ISINSCOPE(UretimZinciri[Lvl11]), 11,
+				ISINSCOPE(UretimZinciri[Lvl10]), 10,
+				ISINSCOPE(UretimZinciri[Lvl9]), 9,
+				ISINSCOPE(UretimZinciri[Lvl8]), 8,
+				ISINSCOPE(UretimZinciri[Lvl7]), 7,
+				ISINSCOPE(UretimZinciri[Lvl6]), 6,
+				ISINSCOPE(UretimZinciri[Lvl5]), 5,
+				ISINSCOPE(UretimZinciri[Lvl4]), 4,
+				ISINSCOPE(UretimZinciri[Lvl3]), 3,
+				ISINSCOPE(UretimZinciri[Lvl2]), 2,
+				ISINSCOPE(UretimZinciri[Lvl1]), 1,
+				BLANK())
+		isHidden
+		lineageTag: 013ed8c2-d5be-4e5b-8185-5bf216dbd945
+
+	measure KalemAdi =
+			SWITCH(TRUE(),
+				ISINSCOPE(UretimZinciri[Lvl20]), MAX(UretimZinciri[KalemAdiLvl20]),
+				ISINSCOPE(UretimZinciri[Lvl19]), MAX(UretimZinciri[KalemAdiLvl19]),
+				ISINSCOPE(UretimZinciri[Lvl18]), MAX(UretimZinciri[KalemAdiLvl18]),
+				ISINSCOPE(UretimZinciri[Lvl17]), MAX(UretimZinciri[KalemAdiLvl17]),
+				ISINSCOPE(UretimZinciri[Lvl16]), MAX(UretimZinciri[KalemAdiLvl16]),
+				ISINSCOPE(UretimZinciri[Lvl15]), MAX(UretimZinciri[KalemAdiLvl15]),
+				ISINSCOPE(UretimZinciri[Lvl14]), MAX(UretimZinciri[KalemAdiLvl14]),
+				ISINSCOPE(UretimZinciri[Lvl13]), MAX(UretimZinciri[KalemAdiLvl13]),
+				ISINSCOPE(UretimZinciri[Lvl12]), MAX(UretimZinciri[KalemAdiLvl12]),
+				ISINSCOPE(UretimZinciri[Lvl11]), MAX(UretimZinciri[KalemAdiLvl11]),
+				ISINSCOPE(UretimZinciri[Lvl10]), MAX(UretimZinciri[KalemAdiLvl10]),
+				ISINSCOPE(UretimZinciri[Lvl9]), MAX(UretimZinciri[KalemAdiLvl9]),
+				ISINSCOPE(UretimZinciri[Lvl8]), MAX(UretimZinciri[KalemAdiLvl8]),
+				ISINSCOPE(UretimZinciri[Lvl7]), MAX(UretimZinciri[KalemAdiLvl7]),
+				ISINSCOPE(UretimZinciri[Lvl6]), MAX(UretimZinciri[KalemAdiLvl6]),
+				ISINSCOPE(UretimZinciri[Lvl5]), MAX(UretimZinciri[KalemAdiLvl5]),
+				ISINSCOPE(UretimZinciri[Lvl4]), MAX(UretimZinciri[KalemAdiLvl4]),
+				ISINSCOPE(UretimZinciri[Lvl3]), MAX(UretimZinciri[KalemAdiLvl3]),
+				ISINSCOPE(UretimZinciri[Lvl2]), MAX(UretimZinciri[KalemAdiLvl2]),
+				ISINSCOPE(UretimZinciri[Lvl1]), MAX(UretimZinciri[KalemAdiLvl1]),
+				BLANK())
+		lineageTag: 867f3a55-7d23-4f02-9a38-23f9138477a7
+
+	measure UretimNo =
+			SWITCH(TRUE(),
+				ISINSCOPE(UretimZinciri[Lvl20]), MAX(UretimZinciri[UretimNoLvl20]),
+				ISINSCOPE(UretimZinciri[Lvl19]), MAX(UretimZinciri[UretimNoLvl19]),
+				ISINSCOPE(UretimZinciri[Lvl18]), MAX(UretimZinciri[UretimNoLvl18]),
+				ISINSCOPE(UretimZinciri[Lvl17]), MAX(UretimZinciri[UretimNoLvl17]),
+				ISINSCOPE(UretimZinciri[Lvl16]), MAX(UretimZinciri[UretimNoLvl16]),
+				ISINSCOPE(UretimZinciri[Lvl15]), MAX(UretimZinciri[UretimNoLvl15]),
+				ISINSCOPE(UretimZinciri[Lvl14]), MAX(UretimZinciri[UretimNoLvl14]),
+				ISINSCOPE(UretimZinciri[Lvl13]), MAX(UretimZinciri[UretimNoLvl13]),
+				ISINSCOPE(UretimZinciri[Lvl12]), MAX(UretimZinciri[UretimNoLvl12]),
+				ISINSCOPE(UretimZinciri[Lvl11]), MAX(UretimZinciri[UretimNoLvl11]),
+				ISINSCOPE(UretimZinciri[Lvl10]), MAX(UretimZinciri[UretimNoLvl10]),
+				ISINSCOPE(UretimZinciri[Lvl9]), MAX(UretimZinciri[UretimNoLvl9]),
+				ISINSCOPE(UretimZinciri[Lvl8]), MAX(UretimZinciri[UretimNoLvl8]),
+				ISINSCOPE(UretimZinciri[Lvl7]), MAX(UretimZinciri[UretimNoLvl7]),
+				ISINSCOPE(UretimZinciri[Lvl6]), MAX(UretimZinciri[UretimNoLvl6]),
+				ISINSCOPE(UretimZinciri[Lvl5]), MAX(UretimZinciri[UretimNoLvl5]),
+				ISINSCOPE(UretimZinciri[Lvl4]), MAX(UretimZinciri[UretimNoLvl4]),
+				ISINSCOPE(UretimZinciri[Lvl3]), MAX(UretimZinciri[UretimNoLvl3]),
+				ISINSCOPE(UretimZinciri[Lvl2]), MAX(UretimZinciri[UretimNoLvl2]),
+				ISINSCOPE(UretimZinciri[Lvl1]), MAX(UretimZinciri[UretimNoLvl1]),
+				BLANK())
+		lineageTag: df68532b-0e6c-480c-8799-8e18517b373c
+
+	measure Tip =
+			SWITCH(TRUE(),
+				ISINSCOPE(UretimZinciri[Lvl20]), MAX(UretimZinciri[TipLvl20]),
+				ISINSCOPE(UretimZinciri[Lvl19]), MAX(UretimZinciri[TipLvl19]),
+				ISINSCOPE(UretimZinciri[Lvl18]), MAX(UretimZinciri[TipLvl18]),
+				ISINSCOPE(UretimZinciri[Lvl17]), MAX(UretimZinciri[TipLvl17]),
+				ISINSCOPE(UretimZinciri[Lvl16]), MAX(UretimZinciri[TipLvl16]),
+				ISINSCOPE(UretimZinciri[Lvl15]), MAX(UretimZinciri[TipLvl15]),
+				ISINSCOPE(UretimZinciri[Lvl14]), MAX(UretimZinciri[TipLvl14]),
+				ISINSCOPE(UretimZinciri[Lvl13]), MAX(UretimZinciri[TipLvl13]),
+				ISINSCOPE(UretimZinciri[Lvl12]), MAX(UretimZinciri[TipLvl12]),
+				ISINSCOPE(UretimZinciri[Lvl11]), MAX(UretimZinciri[TipLvl11]),
+				ISINSCOPE(UretimZinciri[Lvl10]), MAX(UretimZinciri[TipLvl10]),
+				ISINSCOPE(UretimZinciri[Lvl9]), MAX(UretimZinciri[TipLvl9]),
+				ISINSCOPE(UretimZinciri[Lvl8]), MAX(UretimZinciri[TipLvl8]),
+				ISINSCOPE(UretimZinciri[Lvl7]), MAX(UretimZinciri[TipLvl7]),
+				ISINSCOPE(UretimZinciri[Lvl6]), MAX(UretimZinciri[TipLvl6]),
+				ISINSCOPE(UretimZinciri[Lvl5]), MAX(UretimZinciri[TipLvl5]),
+				ISINSCOPE(UretimZinciri[Lvl4]), MAX(UretimZinciri[TipLvl4]),
+				ISINSCOPE(UretimZinciri[Lvl3]), MAX(UretimZinciri[TipLvl3]),
+				ISINSCOPE(UretimZinciri[Lvl2]), MAX(UretimZinciri[TipLvl2]),
+				ISINSCOPE(UretimZinciri[Lvl1]), MAX(UretimZinciri[TipLvl1]),
+				BLANK())
+		lineageTag: a405b006-140b-4f14-85c2-0ff1164a07b4
+
+	measure TuketilenMiktar =
+			SWITCH(TRUE(),
+				ISINSCOPE(UretimZinciri[Lvl20]), MAX(UretimZinciri[TuketilenMiktarLvl20]),
+				ISINSCOPE(UretimZinciri[Lvl19]), MAX(UretimZinciri[TuketilenMiktarLvl19]),
+				ISINSCOPE(UretimZinciri[Lvl18]), MAX(UretimZinciri[TuketilenMiktarLvl18]),
+				ISINSCOPE(UretimZinciri[Lvl17]), MAX(UretimZinciri[TuketilenMiktarLvl17]),
+				ISINSCOPE(UretimZinciri[Lvl16]), MAX(UretimZinciri[TuketilenMiktarLvl16]),
+				ISINSCOPE(UretimZinciri[Lvl15]), MAX(UretimZinciri[TuketilenMiktarLvl15]),
+				ISINSCOPE(UretimZinciri[Lvl14]), MAX(UretimZinciri[TuketilenMiktarLvl14]),
+				ISINSCOPE(UretimZinciri[Lvl13]), MAX(UretimZinciri[TuketilenMiktarLvl13]),
+				ISINSCOPE(UretimZinciri[Lvl12]), MAX(UretimZinciri[TuketilenMiktarLvl12]),
+				ISINSCOPE(UretimZinciri[Lvl11]), MAX(UretimZinciri[TuketilenMiktarLvl11]),
+				ISINSCOPE(UretimZinciri[Lvl10]), MAX(UretimZinciri[TuketilenMiktarLvl10]),
+				ISINSCOPE(UretimZinciri[Lvl9]), MAX(UretimZinciri[TuketilenMiktarLvl9]),
+				ISINSCOPE(UretimZinciri[Lvl8]), MAX(UretimZinciri[TuketilenMiktarLvl8]),
+				ISINSCOPE(UretimZinciri[Lvl7]), MAX(UretimZinciri[TuketilenMiktarLvl7]),
+				ISINSCOPE(UretimZinciri[Lvl6]), MAX(UretimZinciri[TuketilenMiktarLvl6]),
+				ISINSCOPE(UretimZinciri[Lvl5]), MAX(UretimZinciri[TuketilenMiktarLvl5]),
+				ISINSCOPE(UretimZinciri[Lvl4]), MAX(UretimZinciri[TuketilenMiktarLvl4]),
+				ISINSCOPE(UretimZinciri[Lvl3]), MAX(UretimZinciri[TuketilenMiktarLvl3]),
+				ISINSCOPE(UretimZinciri[Lvl2]), MAX(UretimZinciri[TuketilenMiktarLvl2]),
+				ISINSCOPE(UretimZinciri[Lvl1]), MAX(UretimZinciri[TuketilenMiktarLvl1]),
+				BLANK())
+		formatString: #,0.###
+		lineageTag: 03e3894d-7621-4f66-b68d-76bd7746c957
+
+	measure UretilenMiktar =
+			SWITCH(TRUE(),
+				ISINSCOPE(UretimZinciri[Lvl20]), MAX(UretimZinciri[UretilenMiktarLvl20]),
+				ISINSCOPE(UretimZinciri[Lvl19]), MAX(UretimZinciri[UretilenMiktarLvl19]),
+				ISINSCOPE(UretimZinciri[Lvl18]), MAX(UretimZinciri[UretilenMiktarLvl18]),
+				ISINSCOPE(UretimZinciri[Lvl17]), MAX(UretimZinciri[UretilenMiktarLvl17]),
+				ISINSCOPE(UretimZinciri[Lvl16]), MAX(UretimZinciri[UretilenMiktarLvl16]),
+				ISINSCOPE(UretimZinciri[Lvl15]), MAX(UretimZinciri[UretilenMiktarLvl15]),
+				ISINSCOPE(UretimZinciri[Lvl14]), MAX(UretimZinciri[UretilenMiktarLvl14]),
+				ISINSCOPE(UretimZinciri[Lvl13]), MAX(UretimZinciri[UretilenMiktarLvl13]),
+				ISINSCOPE(UretimZinciri[Lvl12]), MAX(UretimZinciri[UretilenMiktarLvl12]),
+				ISINSCOPE(UretimZinciri[Lvl11]), MAX(UretimZinciri[UretilenMiktarLvl11]),
+				ISINSCOPE(UretimZinciri[Lvl10]), MAX(UretimZinciri[UretilenMiktarLvl10]),
+				ISINSCOPE(UretimZinciri[Lvl9]), MAX(UretimZinciri[UretilenMiktarLvl9]),
+				ISINSCOPE(UretimZinciri[Lvl8]), MAX(UretimZinciri[UretilenMiktarLvl8]),
+				ISINSCOPE(UretimZinciri[Lvl7]), MAX(UretimZinciri[UretilenMiktarLvl7]),
+				ISINSCOPE(UretimZinciri[Lvl6]), MAX(UretimZinciri[UretilenMiktarLvl6]),
+				ISINSCOPE(UretimZinciri[Lvl5]), MAX(UretimZinciri[UretilenMiktarLvl5]),
+				ISINSCOPE(UretimZinciri[Lvl4]), MAX(UretimZinciri[UretilenMiktarLvl4]),
+				ISINSCOPE(UretimZinciri[Lvl3]), MAX(UretimZinciri[UretilenMiktarLvl3]),
+				ISINSCOPE(UretimZinciri[Lvl2]), MAX(UretimZinciri[UretilenMiktarLvl2]),
+				ISINSCOPE(UretimZinciri[Lvl1]), MAX(UretimZinciri[UretilenMiktarLvl1]),
+				BLANK())
+		formatString: #,0.###
+		lineageTag: 0f5e7978-7ec6-4982-b8ea-aebb447dbd00
+
+	measure KokenTedarikciListesi =
+			IF(HASONEVALUE(UretimZinciri[SatirID]) && MAX(UretimZinciri[Derinlik]) = [_Seviye],
+				CONCATENATEX(FILTER(DISTINCT(UretimZinciri[KokenTedarikci]), NOT ISBLANK(UretimZinciri[KokenTedarikci])), UretimZinciri[KokenTedarikci], ", "))
+		lineageTag: 324dedf1-1849-4421-94fe-9498a7d8eee9
+
+	measure KokenBelgeNoListesi =
+			IF(HASONEVALUE(UretimZinciri[SatirID]) && MAX(UretimZinciri[Derinlik]) = [_Seviye],
+				CONCATENATEX(FILTER(DISTINCT(UretimZinciri[KokenBelgeNo]), NOT ISBLANK(UretimZinciri[KokenBelgeNo])), UretimZinciri[KokenBelgeNo], ", "))
+		lineageTag: 7bc8d03a-f38b-44fb-9daa-436908e075b0
+
+	measure KokenBelgeTuruListesi =
+			IF(HASONEVALUE(UretimZinciri[SatirID]) && MAX(UretimZinciri[Derinlik]) = [_Seviye],
+				CONCATENATEX(FILTER(DISTINCT(UretimZinciri[KokenBelgeTuru]), NOT ISBLANK(UretimZinciri[KokenBelgeTuru])), UretimZinciri[KokenBelgeTuru], ", "))
+		lineageTag: 05c44eb4-7f5c-4772-8942-0c4359de4107
+
+	measure KokenTarihi = IF(HASONEVALUE(UretimZinciri[SatirID]) && MAX(UretimZinciri[Derinlik]) = [_Seviye], MAX(UretimZinciri[KokenTarih]))
+		formatString: dd.MM.yyyy
+		lineageTag: 55829500-7020-4399-85c3-c72ed37fac5e
+
+	measure OlcuKontrolNo =
+			SWITCH(TRUE(),
+				ISINSCOPE(UretimZinciri[Lvl20]), MAX(UretimZinciri[OlcuKontrolNoLvl20]),
+				ISINSCOPE(UretimZinciri[Lvl19]), MAX(UretimZinciri[OlcuKontrolNoLvl19]),
+				ISINSCOPE(UretimZinciri[Lvl18]), MAX(UretimZinciri[OlcuKontrolNoLvl18]),
+				ISINSCOPE(UretimZinciri[Lvl17]), MAX(UretimZinciri[OlcuKontrolNoLvl17]),
+				ISINSCOPE(UretimZinciri[Lvl16]), MAX(UretimZinciri[OlcuKontrolNoLvl16]),
+				ISINSCOPE(UretimZinciri[Lvl15]), MAX(UretimZinciri[OlcuKontrolNoLvl15]),
+				ISINSCOPE(UretimZinciri[Lvl14]), MAX(UretimZinciri[OlcuKontrolNoLvl14]),
+				ISINSCOPE(UretimZinciri[Lvl13]), MAX(UretimZinciri[OlcuKontrolNoLvl13]),
+				ISINSCOPE(UretimZinciri[Lvl12]), MAX(UretimZinciri[OlcuKontrolNoLvl12]),
+				ISINSCOPE(UretimZinciri[Lvl11]), MAX(UretimZinciri[OlcuKontrolNoLvl11]),
+				ISINSCOPE(UretimZinciri[Lvl10]), MAX(UretimZinciri[OlcuKontrolNoLvl10]),
+				ISINSCOPE(UretimZinciri[Lvl9]), MAX(UretimZinciri[OlcuKontrolNoLvl9]),
+				ISINSCOPE(UretimZinciri[Lvl8]), MAX(UretimZinciri[OlcuKontrolNoLvl8]),
+				ISINSCOPE(UretimZinciri[Lvl7]), MAX(UretimZinciri[OlcuKontrolNoLvl7]),
+				ISINSCOPE(UretimZinciri[Lvl6]), MAX(UretimZinciri[OlcuKontrolNoLvl6]),
+				ISINSCOPE(UretimZinciri[Lvl5]), MAX(UretimZinciri[OlcuKontrolNoLvl5]),
+				ISINSCOPE(UretimZinciri[Lvl4]), MAX(UretimZinciri[OlcuKontrolNoLvl4]),
+				ISINSCOPE(UretimZinciri[Lvl3]), MAX(UretimZinciri[OlcuKontrolNoLvl3]),
+				ISINSCOPE(UretimZinciri[Lvl2]), MAX(UretimZinciri[OlcuKontrolNoLvl2]),
+				ISINSCOPE(UretimZinciri[Lvl1]), MAX(UretimZinciri[OlcuKontrolNoLvl1]),
+				BLANK())
+		lineageTag: 75d81a33-5afd-4b84-9cb6-853afbf2717b
+
+	measure _IpucuSeviye =
+			SWITCH(TRUE(),
+				ISFILTERED(UretimZinciri[Lvl20]), 20,
+				ISFILTERED(UretimZinciri[Lvl19]), 19,
+				ISFILTERED(UretimZinciri[Lvl18]), 18,
+				ISFILTERED(UretimZinciri[Lvl17]), 17,
+				ISFILTERED(UretimZinciri[Lvl16]), 16,
+				ISFILTERED(UretimZinciri[Lvl15]), 15,
+				ISFILTERED(UretimZinciri[Lvl14]), 14,
+				ISFILTERED(UretimZinciri[Lvl13]), 13,
+				ISFILTERED(UretimZinciri[Lvl12]), 12,
+				ISFILTERED(UretimZinciri[Lvl11]), 11,
+				ISFILTERED(UretimZinciri[Lvl10]), 10,
+				ISFILTERED(UretimZinciri[Lvl9]), 9,
+				ISFILTERED(UretimZinciri[Lvl8]), 8,
+				ISFILTERED(UretimZinciri[Lvl7]), 7,
+				ISFILTERED(UretimZinciri[Lvl6]), 6,
+				ISFILTERED(UretimZinciri[Lvl5]), 5,
+				ISFILTERED(UretimZinciri[Lvl4]), 4,
+				ISFILTERED(UretimZinciri[Lvl3]), 3,
+				ISFILTERED(UretimZinciri[Lvl2]), 2,
+				ISFILTERED(UretimZinciri[Lvl1]), 1,
+				BLANK())
+		isHidden
+		lineageTag: 253d734f-3c3d-4e0c-b7fc-7c7b77b60fcd
+
+	measure AktifFormNo =
+			VAR s = [_IpucuSeviye]
+			VAR t = SWITCH(s,
+				1, MAX(UretimZinciri[OlcuKontrolNoLvl1]),
+				2, MAX(UretimZinciri[OlcuKontrolNoLvl2]),
+				3, MAX(UretimZinciri[OlcuKontrolNoLvl3]),
+				4, MAX(UretimZinciri[OlcuKontrolNoLvl4]),
+				5, MAX(UretimZinciri[OlcuKontrolNoLvl5]),
+				6, MAX(UretimZinciri[OlcuKontrolNoLvl6]),
+				7, MAX(UretimZinciri[OlcuKontrolNoLvl7]),
+				8, MAX(UretimZinciri[OlcuKontrolNoLvl8]),
+				9, MAX(UretimZinciri[OlcuKontrolNoLvl9]),
+				10, MAX(UretimZinciri[OlcuKontrolNoLvl10]),
+				11, MAX(UretimZinciri[OlcuKontrolNoLvl11]),
+				12, MAX(UretimZinciri[OlcuKontrolNoLvl12]),
+				13, MAX(UretimZinciri[OlcuKontrolNoLvl13]),
+				14, MAX(UretimZinciri[OlcuKontrolNoLvl14]),
+				15, MAX(UretimZinciri[OlcuKontrolNoLvl15]),
+				16, MAX(UretimZinciri[OlcuKontrolNoLvl16]),
+				17, MAX(UretimZinciri[OlcuKontrolNoLvl17]),
+				18, MAX(UretimZinciri[OlcuKontrolNoLvl18]),
+				19, MAX(UretimZinciri[OlcuKontrolNoLvl19]),
+				20, MAX(UretimZinciri[OlcuKontrolNoLvl20]),
+				BLANK())
+			VAR ilk = IF(CONTAINSSTRING(t, ","), LEFT(t, SEARCH(",", t) - 1), t)
+			RETURN IF(NOT ISBLANK(t) && TRIM(ilk) <> "", VALUE(TRIM(ilk)))
+		formatString: 0
+		isHidden
+		lineageTag: 0e78a786-1e70-4807-9fb1-8f91b9980b2b
+
+	measure Z_SeciliParti = MAX(UretimZinciri[SecilenDistNumber])
+		lineageTag: 1fab2ea5-4f56-42ee-bbed-f0828e79ba9d
+
+	measure Z_Derinlik = MAX(UretimZinciri[Derinlik])
+		formatString: 0
+		lineageTag: 74845618-b086-44f3-bee5-291b68798f94
+
+	measure Z_Dal = COUNTROWS(UretimZinciri) + 0
+		formatString: #,0
+		lineageTag: d80d6fb6-b987-4ea6-9e48-8b71ad5e4411
+
+	measure Z_HammaddeDali = CALCULATE(COUNTROWS(UretimZinciri), NOT ISBLANK(UretimZinciri[KokenBelgeTuru])) + 0
+		formatString: #,0
+		lineageTag: dba85a81-03dc-4c20-886c-4d5263928d99
+
+	measure Z_Tedarikci = CALCULATE(DISTINCTCOUNT(UretimZinciri[KokenTedarikci]), NOT ISBLANK(UretimZinciri[KokenTedarikci])) + 0
+		formatString: #,0
+		lineageTag: 427b8984-1cd6-4f2d-90f8-14be323dd725
+
+	measure Z_Tekrar = CALCULATE(COUNTROWS(UretimZinciri), UretimZinciri[Tekrar] = TRUE()) + 0
+		formatString: #,0
+		lineageTag: 6db8f176-719c-4d33-a802-49d789472161
+
+	measure TipRenk = SWITCH([Tip], "H", "#059669", "YM", "#2563EB", "M", "#7C3AED", "#334155")
+		isHidden
+		lineageTag: 8c2d34ab-26a6-4038-abdb-9cdb9ff28587
+
+	column SatirID
+		dataType: int64
+		isHidden
+		lineageTag: 05115cd7-3f0c-4c76-a4d9-163aba51ae53
+		summarizeBy: none
+		sourceColumn: SatirID
+
+		annotation SummarizationSetBy = User
+
+	column SecilenItemCode
+		dataType: string
+		lineageTag: c7576369-77ef-4ccb-8afc-7bdfc3bb6cc1
+		summarizeBy: none
+		sourceColumn: SecilenItemCode
+
+		annotation SummarizationSetBy = User
+
+	column SecilenDistNumber
+		dataType: string
+		lineageTag: 079ece9c-9908-4cd7-afaa-d61de3d8fd60
+		summarizeBy: none
+		sourceColumn: SecilenDistNumber
+
+		annotation SummarizationSetBy = User
+
+	column Derinlik
+		dataType: int64
+		lineageTag: 51459877-de95-4240-9246-ade24b873e0a
+		summarizeBy: none
+		sourceColumn: Derinlik
+
+		annotation SummarizationSetBy = User
+
+	column Tekrar
+		dataType: boolean
+		lineageTag: a6cc324a-68f3-4947-a322-c6ad47fdf99d
+		summarizeBy: none
+		sourceColumn: Tekrar
+
+		annotation SummarizationSetBy = User
+
+	column KesildiMi
+		dataType: boolean
+		lineageTag: 367e7f23-67d1-499c-92e9-a1f099785290
+		summarizeBy: none
+		sourceColumn: KesildiMi
+
+		annotation SummarizationSetBy = User
+
+	column KokenBelgeTuru
+		dataType: string
+		isHidden
+		lineageTag: 6a30f6e8-b336-4b10-9608-1ab776a47572
+		summarizeBy: none
+		sourceColumn: KokenBelgeTuru
+
+		annotation SummarizationSetBy = User
+
+	column KokenBelgeNo
+		dataType: int64
+		isHidden
+		lineageTag: 33407a1a-435c-43b9-b3f6-c68d388a4695
+		summarizeBy: none
+		sourceColumn: KokenBelgeNo
+
+		annotation SummarizationSetBy = User
+
+	column KokenTedarikci
+		dataType: string
+		isHidden
+		lineageTag: 9054a1f9-408e-4437-be56-eda845958192
+		summarizeBy: none
+		sourceColumn: KokenTedarikci
+
+		annotation SummarizationSetBy = User
+
+	column KokenTarih
+		dataType: dateTime
+		isHidden
+		formatString: dd.MM.yyyy
+		lineageTag: 14513fa2-aa14-43f9-af2f-89b757221ba5
+		summarizeBy: none
+		sourceColumn: KokenTarih
+
+		annotation SummarizationSetBy = User
+
+	column Lvl1
+		dataType: string
+		lineageTag: 354c525a-fe2a-4d2c-a7ea-bd19bdb4e4b9
+		summarizeBy: none
+		sourceColumn: Lvl1
+
+		annotation SummarizationSetBy = User
+
+	column Lvl2
+		dataType: string
+		lineageTag: 3fa421c4-787c-454f-99f9-2ef4297ee9eb
+		summarizeBy: none
+		sourceColumn: Lvl2
+
+		annotation SummarizationSetBy = User
+
+	column Lvl3
+		dataType: string
+		lineageTag: ab9c2b1b-fc0b-44c8-9a15-1d700fc0f1c4
+		summarizeBy: none
+		sourceColumn: Lvl3
+
+		annotation SummarizationSetBy = User
+
+	column Lvl4
+		dataType: string
+		lineageTag: e217f5c7-9200-412e-be44-bcb20c5bbed4
+		summarizeBy: none
+		sourceColumn: Lvl4
+
+		annotation SummarizationSetBy = User
+
+	column Lvl5
+		dataType: string
+		lineageTag: 51191362-bb51-4733-989d-fcd7c95e8851
+		summarizeBy: none
+		sourceColumn: Lvl5
+
+		annotation SummarizationSetBy = User
+
+	column Lvl6
+		dataType: string
+		lineageTag: 03a92923-f12b-4b53-a6fe-1e1c094a9e5a
+		summarizeBy: none
+		sourceColumn: Lvl6
+
+		annotation SummarizationSetBy = User
+
+	column Lvl7
+		dataType: string
+		lineageTag: cbb35cc5-8566-45cd-8740-f7769749dcbe
+		summarizeBy: none
+		sourceColumn: Lvl7
+
+		annotation SummarizationSetBy = User
+
+	column Lvl8
+		dataType: string
+		lineageTag: baeeba31-4fff-4883-99bc-f1999fda306e
+		summarizeBy: none
+		sourceColumn: Lvl8
+
+		annotation SummarizationSetBy = User
+
+	column Lvl9
+		dataType: string
+		lineageTag: a16ee8e8-462e-4d79-bd17-7a2737950794
+		summarizeBy: none
+		sourceColumn: Lvl9
+
+		annotation SummarizationSetBy = User
+
+	column Lvl10
+		dataType: string
+		lineageTag: 6ff37898-4785-48af-9460-9cebb76cb8e2
+		summarizeBy: none
+		sourceColumn: Lvl10
+
+		annotation SummarizationSetBy = User
+
+	column Lvl11
+		dataType: string
+		lineageTag: 80f95850-61b0-4ab4-bbc4-5909dff5cb6f
+		summarizeBy: none
+		sourceColumn: Lvl11
+
+		annotation SummarizationSetBy = User
+
+	column Lvl12
+		dataType: string
+		lineageTag: a5c26142-7134-42bd-812e-e4871ebbb24f
+		summarizeBy: none
+		sourceColumn: Lvl12
+
+		annotation SummarizationSetBy = User
+
+	column Lvl13
+		dataType: string
+		lineageTag: f703758d-fd6d-401c-8dac-faff857b80ad
+		summarizeBy: none
+		sourceColumn: Lvl13
+
+		annotation SummarizationSetBy = User
+
+	column Lvl14
+		dataType: string
+		lineageTag: 4c980231-3a37-4f55-a3f2-e6751d159310
+		summarizeBy: none
+		sourceColumn: Lvl14
+
+		annotation SummarizationSetBy = User
+
+	column Lvl15
+		dataType: string
+		lineageTag: 460b2a36-2ac1-40f1-8279-412b6f44025d
+		summarizeBy: none
+		sourceColumn: Lvl15
+
+		annotation SummarizationSetBy = User
+
+	column Lvl16
+		dataType: string
+		lineageTag: 021e0564-07f7-417d-a48b-bc851d613030
+		summarizeBy: none
+		sourceColumn: Lvl16
+
+		annotation SummarizationSetBy = User
+
+	column Lvl17
+		dataType: string
+		lineageTag: 0085258a-eb5d-4e76-ab66-43df2bdb92e9
+		summarizeBy: none
+		sourceColumn: Lvl17
+
+		annotation SummarizationSetBy = User
+
+	column Lvl18
+		dataType: string
+		lineageTag: b8920290-0228-4e4c-a51d-094826d512a0
+		summarizeBy: none
+		sourceColumn: Lvl18
+
+		annotation SummarizationSetBy = User
+
+	column Lvl19
+		dataType: string
+		lineageTag: 836dffe7-1e9c-48d2-a75d-fbd7012b349a
+		summarizeBy: none
+		sourceColumn: Lvl19
+
+		annotation SummarizationSetBy = User
+
+	column Lvl20
+		dataType: string
+		lineageTag: deff8042-4117-401f-a1e9-4738c00481a4
+		summarizeBy: none
+		sourceColumn: Lvl20
+
+		annotation SummarizationSetBy = User
+
+	column KalemAdiLvl1
+		dataType: string
+		isHidden
+		lineageTag: 012cacdc-ae4f-4c31-a2be-d371bea026e2
+		summarizeBy: none
+		sourceColumn: KalemAdiLvl1
+
+		annotation SummarizationSetBy = User
+
+	column KalemAdiLvl2
+		dataType: string
+		isHidden
+		lineageTag: 105b5470-e551-4aed-b605-bb1413a039c2
+		summarizeBy: none
+		sourceColumn: KalemAdiLvl2
+
+		annotation SummarizationSetBy = User
+
+	column KalemAdiLvl3
+		dataType: string
+		isHidden
+		lineageTag: 1380952c-f486-4c28-9b38-4754c3e9c457
+		summarizeBy: none
+		sourceColumn: KalemAdiLvl3
+
+		annotation SummarizationSetBy = User
+
+	column KalemAdiLvl4
+		dataType: string
+		isHidden
+		lineageTag: 3b3fd906-ccdd-4e69-a3ab-570c9348c107
+		summarizeBy: none
+		sourceColumn: KalemAdiLvl4
+
+		annotation SummarizationSetBy = User
+
+	column KalemAdiLvl5
+		dataType: string
+		isHidden
+		lineageTag: be341adc-d7cb-423c-a990-c62608944de1
+		summarizeBy: none
+		sourceColumn: KalemAdiLvl5
+
+		annotation SummarizationSetBy = User
+
+	column KalemAdiLvl6
+		dataType: string
+		isHidden
+		lineageTag: 23f22c38-3e36-46fb-a06e-a1527c11a581
+		summarizeBy: none
+		sourceColumn: KalemAdiLvl6
+
+		annotation SummarizationSetBy = User
+
+	column KalemAdiLvl7
+		dataType: string
+		isHidden
+		lineageTag: e9709fef-4bb2-4ab9-9a30-179a14ea286c
+		summarizeBy: none
+		sourceColumn: KalemAdiLvl7
+
+		annotation SummarizationSetBy = User
+
+	column KalemAdiLvl8
+		dataType: string
+		isHidden
+		lineageTag: e16aa255-72f9-4475-b661-119e55227541
+		summarizeBy: none
+		sourceColumn: KalemAdiLvl8
+
+		annotation SummarizationSetBy = User
+
+	column KalemAdiLvl9
+		dataType: string
+		isHidden
+		lineageTag: 16572c43-fbb0-4de6-813d-7d581bc242d3
+		summarizeBy: none
+		sourceColumn: KalemAdiLvl9
+
+		annotation SummarizationSetBy = User
+
+	column KalemAdiLvl10
+		dataType: string
+		isHidden
+		lineageTag: d466c5c9-6003-477f-8693-57c0f4bd8209
+		summarizeBy: none
+		sourceColumn: KalemAdiLvl10
+
+		annotation SummarizationSetBy = User
+
+	column KalemAdiLvl11
+		dataType: string
+		isHidden
+		lineageTag: 530273b8-420f-443c-8f46-91031018a1f8
+		summarizeBy: none
+		sourceColumn: KalemAdiLvl11
+
+		annotation SummarizationSetBy = User
+
+	column KalemAdiLvl12
+		dataType: string
+		isHidden
+		lineageTag: 15714002-6429-4305-9ae4-c518c433d2fc
+		summarizeBy: none
+		sourceColumn: KalemAdiLvl12
+
+		annotation SummarizationSetBy = User
+
+	column KalemAdiLvl13
+		dataType: string
+		isHidden
+		lineageTag: 230b54ab-61bf-42ad-8f93-94a6876fe802
+		summarizeBy: none
+		sourceColumn: KalemAdiLvl13
+
+		annotation SummarizationSetBy = User
+
+	column KalemAdiLvl14
+		dataType: string
+		isHidden
+		lineageTag: c58047da-370f-44a3-8c27-9b933278f72d
+		summarizeBy: none
+		sourceColumn: KalemAdiLvl14
+
+		annotation SummarizationSetBy = User
+
+	column KalemAdiLvl15
+		dataType: string
+		isHidden
+		lineageTag: 306a1f55-5e15-436b-81dd-c4460ed1a838
+		summarizeBy: none
+		sourceColumn: KalemAdiLvl15
+
+		annotation SummarizationSetBy = User
+
+	column KalemAdiLvl16
+		dataType: string
+		isHidden
+		lineageTag: 50c8ee50-c412-4ec1-ba29-6aac51fb1aad
+		summarizeBy: none
+		sourceColumn: KalemAdiLvl16
+
+		annotation SummarizationSetBy = User
+
+	column KalemAdiLvl17
+		dataType: string
+		isHidden
+		lineageTag: d1e2f881-b009-4c57-9ccd-285855033f7f
+		summarizeBy: none
+		sourceColumn: KalemAdiLvl17
+
+		annotation SummarizationSetBy = User
+
+	column KalemAdiLvl18
+		dataType: string
+		isHidden
+		lineageTag: 6fcd70d4-c386-4117-933c-f47d9b738751
+		summarizeBy: none
+		sourceColumn: KalemAdiLvl18
+
+		annotation SummarizationSetBy = User
+
+	column KalemAdiLvl19
+		dataType: string
+		isHidden
+		lineageTag: a95f767f-7920-4c38-9a4e-6524a237f088
+		summarizeBy: none
+		sourceColumn: KalemAdiLvl19
+
+		annotation SummarizationSetBy = User
+
+	column KalemAdiLvl20
+		dataType: string
+		isHidden
+		lineageTag: d091b6d6-37bf-4761-bdc4-28d04e2c73fe
+		summarizeBy: none
+		sourceColumn: KalemAdiLvl20
+
+		annotation SummarizationSetBy = User
+
+	column UretimNoLvl1
+		dataType: string
+		isHidden
+		lineageTag: 3fc48727-b670-467e-8d02-1faa69694fe6
+		summarizeBy: none
+		sourceColumn: UretimNoLvl1
+
+		annotation SummarizationSetBy = User
+
+	column UretimNoLvl2
+		dataType: string
+		isHidden
+		lineageTag: fb3350fa-dc70-4afc-92cf-32daedb0e54e
+		summarizeBy: none
+		sourceColumn: UretimNoLvl2
+
+		annotation SummarizationSetBy = User
+
+	column UretimNoLvl3
+		dataType: string
+		isHidden
+		lineageTag: 522524c5-7015-4bf6-a28c-9c38e2e86bf2
+		summarizeBy: none
+		sourceColumn: UretimNoLvl3
+
+		annotation SummarizationSetBy = User
+
+	column UretimNoLvl4
+		dataType: string
+		isHidden
+		lineageTag: e9ac8abc-baed-48f9-a047-b5522d56be69
+		summarizeBy: none
+		sourceColumn: UretimNoLvl4
+
+		annotation SummarizationSetBy = User
+
+	column UretimNoLvl5
+		dataType: string
+		isHidden
+		lineageTag: 69bf425a-870f-42e0-997a-238676aba8ce
+		summarizeBy: none
+		sourceColumn: UretimNoLvl5
+
+		annotation SummarizationSetBy = User
+
+	column UretimNoLvl6
+		dataType: string
+		isHidden
+		lineageTag: f51c3552-2714-43b4-a813-f0c53c761ffe
+		summarizeBy: none
+		sourceColumn: UretimNoLvl6
+
+		annotation SummarizationSetBy = User
+
+	column UretimNoLvl7
+		dataType: string
+		isHidden
+		lineageTag: ab861486-8eec-4a1a-be33-2172f4abdc2e
+		summarizeBy: none
+		sourceColumn: UretimNoLvl7
+
+		annotation SummarizationSetBy = User
+
+	column UretimNoLvl8
+		dataType: string
+		isHidden
+		lineageTag: 3d5f4037-3f9b-4b1a-adf2-1283c7b0d0c1
+		summarizeBy: none
+		sourceColumn: UretimNoLvl8
+
+		annotation SummarizationSetBy = User
+
+	column UretimNoLvl9
+		dataType: string
+		isHidden
+		lineageTag: ec341607-d657-4967-ba09-669b678127d1
+		summarizeBy: none
+		sourceColumn: UretimNoLvl9
+
+		annotation SummarizationSetBy = User
+
+	column UretimNoLvl10
+		dataType: string
+		isHidden
+		lineageTag: b4247d8d-ccea-4450-93a5-77ad51df02bf
+		summarizeBy: none
+		sourceColumn: UretimNoLvl10
+
+		annotation SummarizationSetBy = User
+
+	column UretimNoLvl11
+		dataType: string
+		isHidden
+		lineageTag: 17f8ba95-6201-4d59-913a-2c85065c1b6b
+		summarizeBy: none
+		sourceColumn: UretimNoLvl11
+
+		annotation SummarizationSetBy = User
+
+	column UretimNoLvl12
+		dataType: string
+		isHidden
+		lineageTag: bab77591-3f20-420e-9875-23ea9fa8e3f7
+		summarizeBy: none
+		sourceColumn: UretimNoLvl12
+
+		annotation SummarizationSetBy = User
+
+	column UretimNoLvl13
+		dataType: string
+		isHidden
+		lineageTag: 148c575c-d487-449e-95bd-ea05290b3b6d
+		summarizeBy: none
+		sourceColumn: UretimNoLvl13
+
+		annotation SummarizationSetBy = User
+
+	column UretimNoLvl14
+		dataType: string
+		isHidden
+		lineageTag: e677dc15-9bf1-41ea-9275-4db0dcbf095d
+		summarizeBy: none
+		sourceColumn: UretimNoLvl14
+
+		annotation SummarizationSetBy = User
+
+	column UretimNoLvl15
+		dataType: string
+		isHidden
+		lineageTag: de6a1917-9113-4032-8ea0-4993d41e1c23
+		summarizeBy: none
+		sourceColumn: UretimNoLvl15
+
+		annotation SummarizationSetBy = User
+
+	column UretimNoLvl16
+		dataType: string
+		isHidden
+		lineageTag: 61e7b2c3-bb63-445a-a67c-7d1ce5cd02fa
+		summarizeBy: none
+		sourceColumn: UretimNoLvl16
+
+		annotation SummarizationSetBy = User
+
+	column UretimNoLvl17
+		dataType: string
+		isHidden
+		lineageTag: 39abb801-db22-4b49-94e2-6c76d072bee0
+		summarizeBy: none
+		sourceColumn: UretimNoLvl17
+
+		annotation SummarizationSetBy = User
+
+	column UretimNoLvl18
+		dataType: string
+		isHidden
+		lineageTag: 0dd7a881-048e-432b-a286-9c937dcbea61
+		summarizeBy: none
+		sourceColumn: UretimNoLvl18
+
+		annotation SummarizationSetBy = User
+
+	column UretimNoLvl19
+		dataType: string
+		isHidden
+		lineageTag: a4c6ab55-6b39-489f-8998-0d9f70be29cb
+		summarizeBy: none
+		sourceColumn: UretimNoLvl19
+
+		annotation SummarizationSetBy = User
+
+	column UretimNoLvl20
+		dataType: string
+		isHidden
+		lineageTag: 174dec38-d17d-4e9c-9e07-5d9e6123fd4f
+		summarizeBy: none
+		sourceColumn: UretimNoLvl20
+
+		annotation SummarizationSetBy = User
+
+	column TipLvl1
+		dataType: string
+		isHidden
+		lineageTag: 556ad60c-be0b-456d-821f-f5fb3e19a440
+		summarizeBy: none
+		sourceColumn: TipLvl1
+
+		annotation SummarizationSetBy = User
+
+	column TipLvl2
+		dataType: string
+		isHidden
+		lineageTag: 356b968d-3758-4bff-bf33-43420029b034
+		summarizeBy: none
+		sourceColumn: TipLvl2
+
+		annotation SummarizationSetBy = User
+
+	column TipLvl3
+		dataType: string
+		isHidden
+		lineageTag: 0ade5cea-4314-4a6e-8789-a7c38a02b728
+		summarizeBy: none
+		sourceColumn: TipLvl3
+
+		annotation SummarizationSetBy = User
+
+	column TipLvl4
+		dataType: string
+		isHidden
+		lineageTag: e4fcb42f-7ec9-465b-b3f6-c8a7153ad5d6
+		summarizeBy: none
+		sourceColumn: TipLvl4
+
+		annotation SummarizationSetBy = User
+
+	column TipLvl5
+		dataType: string
+		isHidden
+		lineageTag: 40f250ab-ef47-4cd6-a2d9-b8b532d93a29
+		summarizeBy: none
+		sourceColumn: TipLvl5
+
+		annotation SummarizationSetBy = User
+
+	column TipLvl6
+		dataType: string
+		isHidden
+		lineageTag: 02f7499a-68d4-428a-9a34-a36f0274d576
+		summarizeBy: none
+		sourceColumn: TipLvl6
+
+		annotation SummarizationSetBy = User
+
+	column TipLvl7
+		dataType: string
+		isHidden
+		lineageTag: 4635ffc7-0d9e-4d1d-8b17-ffe114ead39f
+		summarizeBy: none
+		sourceColumn: TipLvl7
+
+		annotation SummarizationSetBy = User
+
+	column TipLvl8
+		dataType: string
+		isHidden
+		lineageTag: 565555b2-906b-48b2-95b9-9d7200ae680f
+		summarizeBy: none
+		sourceColumn: TipLvl8
+
+		annotation SummarizationSetBy = User
+
+	column TipLvl9
+		dataType: string
+		isHidden
+		lineageTag: 608779ae-8ff8-4949-a38e-f7de54b14425
+		summarizeBy: none
+		sourceColumn: TipLvl9
+
+		annotation SummarizationSetBy = User
+
+	column TipLvl10
+		dataType: string
+		isHidden
+		lineageTag: c035968e-ba0a-4dbb-ad37-6653eb8d6558
+		summarizeBy: none
+		sourceColumn: TipLvl10
+
+		annotation SummarizationSetBy = User
+
+	column TipLvl11
+		dataType: string
+		isHidden
+		lineageTag: 6db8ee23-9e10-4506-b934-26d37487fb04
+		summarizeBy: none
+		sourceColumn: TipLvl11
+
+		annotation SummarizationSetBy = User
+
+	column TipLvl12
+		dataType: string
+		isHidden
+		lineageTag: 19ffb382-5fba-4346-886a-c84934fdc16a
+		summarizeBy: none
+		sourceColumn: TipLvl12
+
+		annotation SummarizationSetBy = User
+
+	column TipLvl13
+		dataType: string
+		isHidden
+		lineageTag: 3bc6b7c6-eeeb-47a1-857d-383a4e65784d
+		summarizeBy: none
+		sourceColumn: TipLvl13
+
+		annotation SummarizationSetBy = User
+
+	column TipLvl14
+		dataType: string
+		isHidden
+		lineageTag: 90ab4be4-2505-442f-bc6a-48e2a7a9fb15
+		summarizeBy: none
+		sourceColumn: TipLvl14
+
+		annotation SummarizationSetBy = User
+
+	column TipLvl15
+		dataType: string
+		isHidden
+		lineageTag: b013795b-1dd7-4cef-b63a-fe314d97d235
+		summarizeBy: none
+		sourceColumn: TipLvl15
+
+		annotation SummarizationSetBy = User
+
+	column TipLvl16
+		dataType: string
+		isHidden
+		lineageTag: b44bec52-34ee-47ab-9a4b-74c312a0befd
+		summarizeBy: none
+		sourceColumn: TipLvl16
+
+		annotation SummarizationSetBy = User
+
+	column TipLvl17
+		dataType: string
+		isHidden
+		lineageTag: a80df42a-afd9-4e43-8876-706c6eb275f0
+		summarizeBy: none
+		sourceColumn: TipLvl17
+
+		annotation SummarizationSetBy = User
+
+	column TipLvl18
+		dataType: string
+		isHidden
+		lineageTag: 6b2bae94-3bb1-49a0-99a7-05429f49ceb2
+		summarizeBy: none
+		sourceColumn: TipLvl18
+
+		annotation SummarizationSetBy = User
+
+	column TipLvl19
+		dataType: string
+		isHidden
+		lineageTag: a2942d0d-4cc9-4821-9f14-60c8b3d920f0
+		summarizeBy: none
+		sourceColumn: TipLvl19
+
+		annotation SummarizationSetBy = User
+
+	column TipLvl20
+		dataType: string
+		isHidden
+		lineageTag: affb4bc3-4dc2-4a0f-a87f-f5cb62e40366
+		summarizeBy: none
+		sourceColumn: TipLvl20
+
+		annotation SummarizationSetBy = User
+
+	column TuketilenMiktarLvl1
+		dataType: double
+		isHidden
+		formatString: #,0.###
+		lineageTag: f1708b63-c7ed-459f-b5c4-19080545aa69
+		summarizeBy: none
+		sourceColumn: TuketilenMiktarLvl1
+
+		annotation SummarizationSetBy = User
+
+	column TuketilenMiktarLvl2
+		dataType: double
+		isHidden
+		formatString: #,0.###
+		lineageTag: 93d28828-7ddb-45de-bdcc-396a92db19bf
+		summarizeBy: none
+		sourceColumn: TuketilenMiktarLvl2
+
+		annotation SummarizationSetBy = User
+
+	column TuketilenMiktarLvl3
+		dataType: double
+		isHidden
+		formatString: #,0.###
+		lineageTag: dd7d897e-4e05-4471-a226-ab713087d24b
+		summarizeBy: none
+		sourceColumn: TuketilenMiktarLvl3
+
+		annotation SummarizationSetBy = User
+
+	column TuketilenMiktarLvl4
+		dataType: double
+		isHidden
+		formatString: #,0.###
+		lineageTag: bb7d95ea-07af-40ee-ba26-8300c0783bf8
+		summarizeBy: none
+		sourceColumn: TuketilenMiktarLvl4
+
+		annotation SummarizationSetBy = User
+
+	column TuketilenMiktarLvl5
+		dataType: double
+		isHidden
+		formatString: #,0.###
+		lineageTag: f8ca6b5b-676c-483e-930f-22d785f9c17e
+		summarizeBy: none
+		sourceColumn: TuketilenMiktarLvl5
+
+		annotation SummarizationSetBy = User
+
+	column TuketilenMiktarLvl6
+		dataType: double
+		isHidden
+		formatString: #,0.###
+		lineageTag: a24e89e3-266f-4fec-9e73-767e234658cb
+		summarizeBy: none
+		sourceColumn: TuketilenMiktarLvl6
+
+		annotation SummarizationSetBy = User
+
+	column TuketilenMiktarLvl7
+		dataType: double
+		isHidden
+		formatString: #,0.###
+		lineageTag: 9e86e4bf-b442-4396-8c17-07baa9cabe79
+		summarizeBy: none
+		sourceColumn: TuketilenMiktarLvl7
+
+		annotation SummarizationSetBy = User
+
+	column TuketilenMiktarLvl8
+		dataType: double
+		isHidden
+		formatString: #,0.###
+		lineageTag: 9d294163-0bbf-4869-b5af-ed21062f534b
+		summarizeBy: none
+		sourceColumn: TuketilenMiktarLvl8
+
+		annotation SummarizationSetBy = User
+
+	column TuketilenMiktarLvl9
+		dataType: double
+		isHidden
+		formatString: #,0.###
+		lineageTag: b855d075-aa2d-4ab4-b2b9-e07c039d242b
+		summarizeBy: none
+		sourceColumn: TuketilenMiktarLvl9
+
+		annotation SummarizationSetBy = User
+
+	column TuketilenMiktarLvl10
+		dataType: double
+		isHidden
+		formatString: #,0.###
+		lineageTag: 35556bc3-a863-499a-bc4d-7867944cdb2a
+		summarizeBy: none
+		sourceColumn: TuketilenMiktarLvl10
+
+		annotation SummarizationSetBy = User
+
+	column TuketilenMiktarLvl11
+		dataType: double
+		isHidden
+		formatString: #,0.###
+		lineageTag: bcdbd4c1-caef-4721-a204-986145f3f2ff
+		summarizeBy: none
+		sourceColumn: TuketilenMiktarLvl11
+
+		annotation SummarizationSetBy = User
+
+	column TuketilenMiktarLvl12
+		dataType: double
+		isHidden
+		formatString: #,0.###
+		lineageTag: 93c50aca-e099-4cd9-901e-1ebd41141e7e
+		summarizeBy: none
+		sourceColumn: TuketilenMiktarLvl12
+
+		annotation SummarizationSetBy = User
+
+	column TuketilenMiktarLvl13
+		dataType: double
+		isHidden
+		formatString: #,0.###
+		lineageTag: 96df277a-7600-409f-a96f-8d2a557e7f4c
+		summarizeBy: none
+		sourceColumn: TuketilenMiktarLvl13
+
+		annotation SummarizationSetBy = User
+
+	column TuketilenMiktarLvl14
+		dataType: double
+		isHidden
+		formatString: #,0.###
+		lineageTag: 217a2b98-92f1-469d-9e87-7618f62e4a77
+		summarizeBy: none
+		sourceColumn: TuketilenMiktarLvl14
+
+		annotation SummarizationSetBy = User
+
+	column TuketilenMiktarLvl15
+		dataType: double
+		isHidden
+		formatString: #,0.###
+		lineageTag: c4ddcf3d-a249-4444-b5e6-94f139a64c46
+		summarizeBy: none
+		sourceColumn: TuketilenMiktarLvl15
+
+		annotation SummarizationSetBy = User
+
+	column TuketilenMiktarLvl16
+		dataType: double
+		isHidden
+		formatString: #,0.###
+		lineageTag: 18464aba-ec5a-45fe-a3f9-60e5bba5b26b
+		summarizeBy: none
+		sourceColumn: TuketilenMiktarLvl16
+
+		annotation SummarizationSetBy = User
+
+	column TuketilenMiktarLvl17
+		dataType: double
+		isHidden
+		formatString: #,0.###
+		lineageTag: e1fd1cf3-1a3a-4563-9054-83e0e8a66134
+		summarizeBy: none
+		sourceColumn: TuketilenMiktarLvl17
+
+		annotation SummarizationSetBy = User
+
+	column TuketilenMiktarLvl18
+		dataType: double
+		isHidden
+		formatString: #,0.###
+		lineageTag: 8384d33c-d28f-4582-8403-1fab203da248
+		summarizeBy: none
+		sourceColumn: TuketilenMiktarLvl18
+
+		annotation SummarizationSetBy = User
+
+	column TuketilenMiktarLvl19
+		dataType: double
+		isHidden
+		formatString: #,0.###
+		lineageTag: b2e9d950-0a23-470f-94ea-bd46ffcc8993
+		summarizeBy: none
+		sourceColumn: TuketilenMiktarLvl19
+
+		annotation SummarizationSetBy = User
+
+	column TuketilenMiktarLvl20
+		dataType: double
+		isHidden
+		formatString: #,0.###
+		lineageTag: 40f4c1cc-6be6-4f14-90b5-12e999635814
+		summarizeBy: none
+		sourceColumn: TuketilenMiktarLvl20
+
+		annotation SummarizationSetBy = User
+
+	column UretilenMiktarLvl1
+		dataType: double
+		isHidden
+		formatString: #,0.###
+		lineageTag: 0427fa84-8a23-4f27-a3f2-9e4af2a6a763
+		summarizeBy: none
+		sourceColumn: UretilenMiktarLvl1
+
+		annotation SummarizationSetBy = User
+
+	column UretilenMiktarLvl2
+		dataType: double
+		isHidden
+		formatString: #,0.###
+		lineageTag: 422d466e-2527-4dff-96f9-5836764b9426
+		summarizeBy: none
+		sourceColumn: UretilenMiktarLvl2
+
+		annotation SummarizationSetBy = User
+
+	column UretilenMiktarLvl3
+		dataType: double
+		isHidden
+		formatString: #,0.###
+		lineageTag: fc73169c-fcf9-4c9d-a840-bfaa91de014d
+		summarizeBy: none
+		sourceColumn: UretilenMiktarLvl3
+
+		annotation SummarizationSetBy = User
+
+	column UretilenMiktarLvl4
+		dataType: double
+		isHidden
+		formatString: #,0.###
+		lineageTag: 001dcb3d-0736-4a8d-ab93-6e7b6e0b9195
+		summarizeBy: none
+		sourceColumn: UretilenMiktarLvl4
+
+		annotation SummarizationSetBy = User
+
+	column UretilenMiktarLvl5
+		dataType: double
+		isHidden
+		formatString: #,0.###
+		lineageTag: 199393b8-6ed8-42e5-a7c3-5407894f58c7
+		summarizeBy: none
+		sourceColumn: UretilenMiktarLvl5
+
+		annotation SummarizationSetBy = User
+
+	column UretilenMiktarLvl6
+		dataType: double
+		isHidden
+		formatString: #,0.###
+		lineageTag: 60a55039-559e-41c8-aae3-641444399d19
+		summarizeBy: none
+		sourceColumn: UretilenMiktarLvl6
+
+		annotation SummarizationSetBy = User
+
+	column UretilenMiktarLvl7
+		dataType: double
+		isHidden
+		formatString: #,0.###
+		lineageTag: 53b301ab-86ac-4696-8f7d-d7951c7c8025
+		summarizeBy: none
+		sourceColumn: UretilenMiktarLvl7
+
+		annotation SummarizationSetBy = User
+
+	column UretilenMiktarLvl8
+		dataType: double
+		isHidden
+		formatString: #,0.###
+		lineageTag: 52e243d7-98e5-483d-8b59-c3195d1c9c19
+		summarizeBy: none
+		sourceColumn: UretilenMiktarLvl8
+
+		annotation SummarizationSetBy = User
+
+	column UretilenMiktarLvl9
+		dataType: double
+		isHidden
+		formatString: #,0.###
+		lineageTag: 02e41e30-76d1-40d7-b988-328919c75084
+		summarizeBy: none
+		sourceColumn: UretilenMiktarLvl9
+
+		annotation SummarizationSetBy = User
+
+	column UretilenMiktarLvl10
+		dataType: double
+		isHidden
+		formatString: #,0.###
+		lineageTag: b97618ac-ff8b-460c-ab7e-c7b27c552768
+		summarizeBy: none
+		sourceColumn: UretilenMiktarLvl10
+
+		annotation SummarizationSetBy = User
+
+	column UretilenMiktarLvl11
+		dataType: double
+		isHidden
+		formatString: #,0.###
+		lineageTag: 19c287d9-1f7f-40e9-a755-da55ec646af1
+		summarizeBy: none
+		sourceColumn: UretilenMiktarLvl11
+
+		annotation SummarizationSetBy = User
+
+	column UretilenMiktarLvl12
+		dataType: double
+		isHidden
+		formatString: #,0.###
+		lineageTag: 6ea1aecb-e217-4c06-b7b8-01a7869c4930
+		summarizeBy: none
+		sourceColumn: UretilenMiktarLvl12
+
+		annotation SummarizationSetBy = User
+
+	column UretilenMiktarLvl13
+		dataType: double
+		isHidden
+		formatString: #,0.###
+		lineageTag: 1ccfa079-59eb-48b0-a68a-d3ad8980d553
+		summarizeBy: none
+		sourceColumn: UretilenMiktarLvl13
+
+		annotation SummarizationSetBy = User
+
+	column UretilenMiktarLvl14
+		dataType: double
+		isHidden
+		formatString: #,0.###
+		lineageTag: f488653d-7043-47b0-8b1b-9683bb24a2ae
+		summarizeBy: none
+		sourceColumn: UretilenMiktarLvl14
+
+		annotation SummarizationSetBy = User
+
+	column UretilenMiktarLvl15
+		dataType: double
+		isHidden
+		formatString: #,0.###
+		lineageTag: 6e301418-b2c1-4b35-aec2-10217e7a825c
+		summarizeBy: none
+		sourceColumn: UretilenMiktarLvl15
+
+		annotation SummarizationSetBy = User
+
+	column UretilenMiktarLvl16
+		dataType: double
+		isHidden
+		formatString: #,0.###
+		lineageTag: 26fbf083-8110-4f9f-b203-ad96cd922ed0
+		summarizeBy: none
+		sourceColumn: UretilenMiktarLvl16
+
+		annotation SummarizationSetBy = User
+
+	column UretilenMiktarLvl17
+		dataType: double
+		isHidden
+		formatString: #,0.###
+		lineageTag: 94fc3ccf-77f1-4f7f-a44a-9fb66700b539
+		summarizeBy: none
+		sourceColumn: UretilenMiktarLvl17
+
+		annotation SummarizationSetBy = User
+
+	column UretilenMiktarLvl18
+		dataType: double
+		isHidden
+		formatString: #,0.###
+		lineageTag: 6b90d789-00e7-45b9-879a-62780258637e
+		summarizeBy: none
+		sourceColumn: UretilenMiktarLvl18
+
+		annotation SummarizationSetBy = User
+
+	column UretilenMiktarLvl19
+		dataType: double
+		isHidden
+		formatString: #,0.###
+		lineageTag: d73924c4-3264-4521-9c59-90d7e24a2220
+		summarizeBy: none
+		sourceColumn: UretilenMiktarLvl19
+
+		annotation SummarizationSetBy = User
+
+	column UretilenMiktarLvl20
+		dataType: double
+		isHidden
+		formatString: #,0.###
+		lineageTag: 0ce8a3a6-8853-45c6-b9ca-e8113af9c6f1
+		summarizeBy: none
+		sourceColumn: UretilenMiktarLvl20
+
+		annotation SummarizationSetBy = User
+
+	column OlcuKontrolNoLvl1
+		dataType: string
+		isHidden
+		lineageTag: e6b89114-b5fe-4c7e-a200-b2c921c4781e
+		summarizeBy: none
+		sourceColumn: OlcuKontrolNoLvl1
+
+		annotation SummarizationSetBy = User
+
+	column OlcuKontrolNoLvl2
+		dataType: string
+		isHidden
+		lineageTag: c52b77a9-7d3b-4bda-8ac3-1a0335d169ca
+		summarizeBy: none
+		sourceColumn: OlcuKontrolNoLvl2
+
+		annotation SummarizationSetBy = User
+
+	column OlcuKontrolNoLvl3
+		dataType: string
+		isHidden
+		lineageTag: 56226a4b-6449-4d00-803e-ffd7aeca7fb8
+		summarizeBy: none
+		sourceColumn: OlcuKontrolNoLvl3
+
+		annotation SummarizationSetBy = User
+
+	column OlcuKontrolNoLvl4
+		dataType: string
+		isHidden
+		lineageTag: 530c7b53-1d2e-4ed9-be33-dd1cd5b31506
+		summarizeBy: none
+		sourceColumn: OlcuKontrolNoLvl4
+
+		annotation SummarizationSetBy = User
+
+	column OlcuKontrolNoLvl5
+		dataType: string
+		isHidden
+		lineageTag: 350dd86f-082d-4b78-8219-6523a34f10f9
+		summarizeBy: none
+		sourceColumn: OlcuKontrolNoLvl5
+
+		annotation SummarizationSetBy = User
+
+	column OlcuKontrolNoLvl6
+		dataType: string
+		isHidden
+		lineageTag: 60780b22-fc1b-43a1-b5da-ac652f75e534
+		summarizeBy: none
+		sourceColumn: OlcuKontrolNoLvl6
+
+		annotation SummarizationSetBy = User
+
+	column OlcuKontrolNoLvl7
+		dataType: string
+		isHidden
+		lineageTag: 2ec739a4-da14-45b3-bfe5-530da7bb2673
+		summarizeBy: none
+		sourceColumn: OlcuKontrolNoLvl7
+
+		annotation SummarizationSetBy = User
+
+	column OlcuKontrolNoLvl8
+		dataType: string
+		isHidden
+		lineageTag: cf990132-a8a9-4f8d-bc0a-1772437795b6
+		summarizeBy: none
+		sourceColumn: OlcuKontrolNoLvl8
+
+		annotation SummarizationSetBy = User
+
+	column OlcuKontrolNoLvl9
+		dataType: string
+		isHidden
+		lineageTag: 932be038-af6e-4174-9bab-62e1134f2e67
+		summarizeBy: none
+		sourceColumn: OlcuKontrolNoLvl9
+
+		annotation SummarizationSetBy = User
+
+	column OlcuKontrolNoLvl10
+		dataType: string
+		isHidden
+		lineageTag: ed5c4ba1-a192-42be-a9de-47ca2c10e523
+		summarizeBy: none
+		sourceColumn: OlcuKontrolNoLvl10
+
+		annotation SummarizationSetBy = User
+
+	column OlcuKontrolNoLvl11
+		dataType: string
+		isHidden
+		lineageTag: e1c65443-d0cf-460c-b839-1816dcce86b5
+		summarizeBy: none
+		sourceColumn: OlcuKontrolNoLvl11
+
+		annotation SummarizationSetBy = User
+
+	column OlcuKontrolNoLvl12
+		dataType: string
+		isHidden
+		lineageTag: 37ffdf78-7be9-45b5-92aa-376ea476c6ee
+		summarizeBy: none
+		sourceColumn: OlcuKontrolNoLvl12
+
+		annotation SummarizationSetBy = User
+
+	column OlcuKontrolNoLvl13
+		dataType: string
+		isHidden
+		lineageTag: ef95fce3-2518-4ffc-a365-f38bfa875952
+		summarizeBy: none
+		sourceColumn: OlcuKontrolNoLvl13
+
+		annotation SummarizationSetBy = User
+
+	column OlcuKontrolNoLvl14
+		dataType: string
+		isHidden
+		lineageTag: 26dca8b0-679e-4881-980d-cba6984c53c1
+		summarizeBy: none
+		sourceColumn: OlcuKontrolNoLvl14
+
+		annotation SummarizationSetBy = User
+
+	column OlcuKontrolNoLvl15
+		dataType: string
+		isHidden
+		lineageTag: d64cb2cc-da36-4a8c-9f71-8a03969460ad
+		summarizeBy: none
+		sourceColumn: OlcuKontrolNoLvl15
+
+		annotation SummarizationSetBy = User
+
+	column OlcuKontrolNoLvl16
+		dataType: string
+		isHidden
+		lineageTag: 8cc8cd56-e6bc-48eb-a4be-679c3a364624
+		summarizeBy: none
+		sourceColumn: OlcuKontrolNoLvl16
+
+		annotation SummarizationSetBy = User
+
+	column OlcuKontrolNoLvl17
+		dataType: string
+		isHidden
+		lineageTag: d02b2451-8274-4818-961d-8948937644ee
+		summarizeBy: none
+		sourceColumn: OlcuKontrolNoLvl17
+
+		annotation SummarizationSetBy = User
+
+	column OlcuKontrolNoLvl18
+		dataType: string
+		isHidden
+		lineageTag: 8b7e9311-55a5-4623-b4a7-4c6405ac1ce1
+		summarizeBy: none
+		sourceColumn: OlcuKontrolNoLvl18
+
+		annotation SummarizationSetBy = User
+
+	column OlcuKontrolNoLvl19
+		dataType: string
+		isHidden
+		lineageTag: 9c5c2564-9f2c-4ae8-b77c-b8ed091dab10
+		summarizeBy: none
+		sourceColumn: OlcuKontrolNoLvl19
+
+		annotation SummarizationSetBy = User
+
+	column OlcuKontrolNoLvl20
+		dataType: string
+		isHidden
+		lineageTag: 8e9c8ab1-7576-4cef-92af-bf1ad76e5f60
+		summarizeBy: none
+		sourceColumn: OlcuKontrolNoLvl20
+
+		annotation SummarizationSetBy = User
+
+	column YaprakItemCode
+		dataType: string
+		lineageTag: 8d4b6a72-913e-416d-a706-0f2d6ca927d4
+		summarizeBy: none
+		sourceColumn: YaprakItemCode
+
+		annotation SummarizationSetBy = User
+
+	column YaprakDistNumber
+		dataType: string
+		lineageTag: 12530912-e1de-4565-8ea0-15a06d4ebca1
+		summarizeBy: none
+		sourceColumn: YaprakDistNumber
+
+		annotation SummarizationSetBy = User
+
+	column YaprakItemName
+		dataType: string
+		lineageTag: a60198bc-1dbd-49dc-be26-9913f19c71e3
+		summarizeBy: none
+		sourceColumn: YaprakItemName
+
+		annotation SummarizationSetBy = User
+
+	column YaprakTip
+		dataType: string
+		lineageTag: f5a3a937-117d-42ec-a702-e9027d8884d0
+		summarizeBy: none
+		sourceColumn: YaprakTip
+
+		annotation SummarizationSetBy = User
+
+	partition UretimZinciri = m
+		mode: directQuery
+		source =
+				let
+				    // pPartiler slicer'a coklu secimle baglaninca liste gelir; '|' ile birlestirilir.
+				    Partiler = if Value.Is(pPartiler, type list) then Text.Combine(List.Transform(pPartiler, Text.From), "|") else pPartiler,
+				    Esc = (t as text) as text => Text.Replace(t, "'", "''"),
+				    // Kalem slicer'i "KOD | AD" gosterir; fonksiyona sadece KOD gider.
+				    KalemKodu = Text.Trim(if Text.Contains(pKalem, " | ") then Text.BeforeDelimiter(pKalem, " | ") else pKalem),
+				    // Yil slicer'i: "Güncel yıl" -> bu yil, "__TUMU__" (temizlendi) -> tum yillar (NULL), "2025" -> 2025.
+				    YilMetin = if Value.Is(pYil, type list) then (if List.IsEmpty(pYil) then "__TUMU__" else Text.From(pYil{0})) else pYil,
+				    YilSql = if YilMetin = "__TUMU__" or YilMetin = "" then "NULL" else if YilMetin = "Güncel yıl" then Text.From(Date.Year(DateTime.LocalNow())) else Text.From(Number.From(YilMetin)),
+				    Sorgu = "SELECT * FROM rpt.fn_PartiZinciriYil(N'" & Esc(KalemKodu) & "', N'" & Esc(Partiler) & "', " & YilSql & ")",
+				    Kaynak = Sql.Database(SqlServer, SqlDatabase, [Query = Sorgu])
+				in
+				    Kaynak
+
+	annotation PBI_ResultType = Table
+

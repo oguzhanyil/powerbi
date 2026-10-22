@@ -1,0 +1,114 @@
+table PartiListesi
+	lineageTag: 95563371-e4cb-485b-835d-6140b1cea897
+
+	measure KalemSayisi = DISTINCTCOUNT(PartiListesi[KalemKodu])
+		formatString: #,0
+		lineageTag: 7d70bdfd-d9c4-4683-a683-9d0cc7b7e399
+
+	measure MamulParti = CALCULATE(COUNTROWS(PartiListesi), PartiListesi[Tip] = "M")
+		formatString: #,0
+		lineageTag: 2e8497fc-3eeb-4101-9e11-c73b7da3c3dc
+
+	measure YariMamulParti = CALCULATE(COUNTROWS(PartiListesi), PartiListesi[Tip] = "YM")
+		formatString: #,0
+		lineageTag: eb34ade7-6376-44a1-8592-9bf9d7fe0e2e
+
+	column Kalem
+		dataType: string
+		lineageTag: dc17002c-083b-4aa0-bf55-69f156680f3a
+		summarizeBy: none
+		sourceColumn: Kalem
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 2,
+				  "kind": 1
+				}
+
+		annotation SummarizationSetBy = User
+
+	column KalemAdi
+		dataType: string
+		lineageTag: 349d82c8-972d-48e3-9340-ccac0815c5f2
+		summarizeBy: none
+		sourceColumn: KalemAdi
+
+		annotation SummarizationSetBy = User
+
+	column Parti
+		dataType: string
+		lineageTag: 1e483081-8eb4-4f7a-b225-8a0cdf7f1099
+		summarizeBy: none
+		sourceColumn: Parti
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 2,
+				  "kind": 1,
+				  "supportsMultipleValues": true,
+				  "selectAllValue": "__TUMU__"
+				}
+
+		annotation SummarizationSetBy = User
+
+	column Tip
+		dataType: string
+		lineageTag: cac09580-5c13-4f0b-a7f0-65e7438228b1
+		summarizeBy: none
+		sourceColumn: Tip
+
+		annotation SummarizationSetBy = User
+
+	column KalemKodu
+		dataType: string
+		lineageTag: 92cfd418-1065-46cb-a090-c0f809324b28
+		summarizeBy: none
+		sourceColumn: KalemKodu
+
+		annotation SummarizationSetBy = User
+
+	column Yil
+		dataType: string
+		lineageTag: 5406278e-6062-4751-baf6-58194ad10c74
+		summarizeBy: none
+		sourceColumn: Yil
+		sortByColumn: YilSira
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 2,
+				  "kind": 1,
+				  "supportsMultipleValues": true,
+				  "selectAllValue": "__TUMU__"
+				}
+
+		annotation SummarizationSetBy = User
+
+	column YilSira
+		dataType: int64
+		isHidden
+		lineageTag: b014e108-951a-4976-a357-2db553fd1605
+		summarizeBy: none
+		sourceColumn: YilSira
+
+		annotation SummarizationSetBy = User
+
+	column OlusturmaTarihi
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		lineageTag: b04b4618-f24d-47d2-8c4d-1ad19dee51b4
+		summarizeBy: none
+		sourceColumn: OlusturmaTarihi
+
+		annotation SummarizationSetBy = User
+
+	partition PartiListesi = m
+		mode: import
+		source =
+				let
+				    Kaynak = Sql.Database(SqlServer, SqlDatabase, [Query = "SELECT ItemCode + N' | ' + ISNULL(ItemName, N'') AS Kalem, ItemCode AS KalemKodu, ItemName AS KalemAdi, DistNumber AS Parti, Tip, CAST(OlusturmaTarihi AS DATE) AS OlusturmaTarihi, CAST(YEAR(OlusturmaTarihi) AS NVARCHAR(4)) AS Yil, -YEAR(OlusturmaTarihi) AS YilSira FROM rpt.UretimParti WHERE Tip <> N'H'"])
+				in
+				    Kaynak
+
+	annotation PBI_ResultType = Table
+
