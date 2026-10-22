@@ -11,3 +11,6 @@ on-premises data gateway installer/
 # Node bagimliliklari (tools/docs-pdf)
 node_modules/
 package-lock.json
+
+# Egitim ornegi ciktisi (node egitim/ornek-rapor.js ile uretilir)
+Pavezyum/egitim/OrnekStok.*
