@@ -5,6 +5,7 @@ Firma bazlı Power BI projeleri. Her firma kendi klasöründe; her projenin SQL 
 | Firma | Proje | Açıklama |
 |---|---|---|
 | [Pavezyum](Pavezyum/README.md) | Üretim Tarihçe Raporu (`uretimtakipraporu.pbip`) | SAP B1 (PAV-CANLI) parti/seri üretim zinciri, ölçü kontrol formları |
+| Kadoglu | Satış Kâr/Zarar Raporu (`KADOOGLU.pbip`) | SAP B1 HANA (KADOOGLU) fatura/iade bazlı ürün grubu kâr-zarar ve oran analizi; SMM farkı 620 hesabından dağıtılır. Veri doğrudan `Odbc.Query` ile (Import), `sql/`–`deploy/` katmanı yok |
 
 ## Kurallar
 

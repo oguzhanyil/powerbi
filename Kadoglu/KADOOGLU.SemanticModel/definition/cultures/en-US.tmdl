@@ -1,0 +1,2983 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "4.1.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "fatura": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fatura"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "fatura": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "fatura.typ": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fatura",
+			          "ConceptualProperty": "Typ"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "typ": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "fatura.item_code": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fatura",
+			          "ConceptualProperty": "ItemCode"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "item code": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "ItemCode": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "item id": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "item key": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "product code": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "element code": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "entry code": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "article code": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "object code": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "piece code": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "token code": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "fatura.item_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fatura",
+			          "ConceptualProperty": "ItemName"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "item name": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "ItemName": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "item": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "product": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "element": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "entry": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "item nickname": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "item title": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "item label": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "item tag": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "article": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        },
+			        {
+			          "object": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        },
+			        {
+			          "piece": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        }
+			      ]
+			    },
+			    "fatura.uom_code": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fatura",
+			          "ConceptualProperty": "UomCode"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "uom code": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "UomCode": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "uom id": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "uom key": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ]
+			    },
+			    "fatura.line_total": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fatura",
+			          "ConceptualProperty": "LineTotal"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "line total": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "LineTotal": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "line aggregate": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "line overall": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ]
+			    },
+			    "fatura.U_kod_3": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fatura",
+			          "ConceptualProperty": "U_Kod3"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "U kod 3": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "U_Kod3": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "fatura.U_kod_4": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fatura",
+			          "ConceptualProperty": "U_Kod4"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "U kod 4": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "U_Kod4": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "fatura.U_sahip": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fatura",
+			          "ConceptualProperty": "U_Sahip"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "U sahip": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "U_Sahip": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "fatura.compny_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fatura",
+			          "ConceptualProperty": "CompnyName"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "compny name": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "CompnyName": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "compny nickname": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "compny title": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "compny label": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "compny tag": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ]
+			    },
+			    "fatura.quantity": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fatura",
+			          "ConceptualProperty": "Quantity"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "quantity": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "extent": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "magnitude": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "measure": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "size": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "capacity": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "mass": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        }
+			      ]
+			    },
+			    "fatura.doc_date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fatura",
+			          "ConceptualProperty": "DocDate"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "doc date": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "DocDate": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "date": {
+			            "State": "Generated",
+			            "Weight": 0.7
+			          }
+			        },
+			        {
+			          "doc moment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "doc period": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "fatura.doc_date.date_hierarchy": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fatura",
+			          "VariationSource": "DocDate",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Date Hierarchy"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "doc date hierarchy": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date hierarchy": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "fatura.doc_date.year": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fatura",
+			          "VariationSource": "DocDate",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Date Hierarchy",
+			          "HierarchyLevel": "Year"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "doc year": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "year": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "doc date year": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date year": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "doc date yr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "doc yr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "date yr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "yr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "doc moment year": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "moment year": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "doc period year": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "period year": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "fatura.doc_date.quarter": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fatura",
+			          "VariationSource": "DocDate",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Date Hierarchy",
+			          "HierarchyLevel": "Quarter"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "doc quarter": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "quarter": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "doc date quarter": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date quarter": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "doc date qtr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.846
+			          }
+			        },
+			        {
+			          "doc qtr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.833
+			          }
+			        },
+			        {
+			          "date qtr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.833
+			          }
+			        },
+			        {
+			          "qtr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.818
+			          }
+			        },
+			        {
+			          "doc moment quarter": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "moment quarter": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "doc period quarter": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "period quarter": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "fatura.doc_date.month": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fatura",
+			          "VariationSource": "DocDate",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Date Hierarchy",
+			          "HierarchyLevel": "Month"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "doc month": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "month": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "doc date month": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date month": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "doc date mth": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "doc mth": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "date mth": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "mth": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "doc moment month": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "moment month": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "doc period month": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "period month": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "fatura.doc_date.day": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fatura",
+			          "VariationSource": "DocDate",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Date Hierarchy",
+			          "HierarchyLevel": "Day"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "doc day": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "day": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "doc date day": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date day": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "doc moment day": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "moment day": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "doc period day": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "period day": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "fatura.rapor_adı": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fatura",
+			          "ConceptualProperty": "Rapor Adı"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "rapor adı": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "fatura.itms_grp_cod": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fatura",
+			          "ConceptualProperty": "ItmsGrpCod"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "itms grp cod": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "itm grp cod": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "ItmsGrpCod": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "fatura.stock_value": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fatura",
+			          "ConceptualProperty": "StockValue"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "stock value": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "StockValue": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "value": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "inventory value": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "stock assessment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "assessment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "stock worth": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "stock price": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "stock cost": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "stock charge": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "stock rate": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "worth": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "price": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        }
+			      ]
+			    },
+			    "fatura.stok": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fatura",
+			          "ConceptualProperty": "Stok"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "stok": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "fatura.itms_grp_nam": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fatura",
+			          "ConceptualProperty": "ItmsGrpNam"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "itms grp nam": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "itm grp nam": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "ItmsGrpNam": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "fatura.U_kod_1": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fatura",
+			          "ConceptualProperty": "U_Kod1"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "U kod 1": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "U_Kod1": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "fatura.üst_başlık": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fatura",
+			          "ConceptualProperty": "Üst Başlık"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "üst başlık": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "fatura.satış_miktar": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fatura",
+			          "ConceptualProperty": "Satış Miktar"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "satış miktar": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "fatura.satış_tutar": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fatura",
+			          "ConceptualProperty": "Satış Tutar"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "satış tutar": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "fatura.matrix_değer": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fatura",
+			          "ConceptualProperty": "Matrix Değer"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "matrix değer": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "fatura.iade_miktar": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fatura",
+			          "ConceptualProperty": "İade Miktar"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "iade miktar": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "İade Miktar": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "fatura.iade_tutar": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fatura",
+			          "ConceptualProperty": "İade Tutar"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "iade tutar": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "İade Tutar": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "fatura.net_satış_miktar": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fatura",
+			          "ConceptualProperty": "Net Satış Miktar"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "net satış miktar": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "fatura.net_satış_tutar": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fatura",
+			          "ConceptualProperty": "Net Satış Tutar"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "net satış tutar": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "fatura.smm_tutar": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fatura",
+			          "ConceptualProperty": "dagitimtutar"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "smm tutar": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "fatura.kar_zarar_tutar": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fatura",
+			          "ConceptualProperty": "Kar Zarar Tutar"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "kar zarar tutar": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "fatura.kar_zarar_oran": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fatura",
+			          "ConceptualProperty": "Kar Zarar Oran (%)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "kar zarar oran": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "header": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Header"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "header": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "shot": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "pass": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "goal": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "slogan": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.466
+			          }
+			        },
+			        {
+			          "legend": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.466
+			          }
+			        },
+			        {
+			          "headpiece": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.466
+			          }
+			        },
+			        {
+			          "description": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.466
+			          }
+			        },
+			        {
+			          "heading": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        },
+			        {
+			          "title": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        },
+			        {
+			          "caption": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        }
+			      ]
+			    },
+			    "header.üst_başlık": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Header",
+			          "ConceptualProperty": "Üst Başlık"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "üst başlık": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "header.alt_başlık": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Header",
+			          "ConceptualProperty": "Alt Başlık"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "alt başlık": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "header.üst_sıra": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Header",
+			          "ConceptualProperty": "Üst Sıra"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "üst sıra": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "header.alt_sıra": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Header",
+			          "ConceptualProperty": "Alt Sıra"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "alt sıra": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    }
+			  },
+			  "Relationships": {
+			    "header_head": {
+			      "Binding": {
+			        "ConceptualEntity": "Header"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "header": {
+			          "Target": {
+			            "Entity": "header"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Verb": {
+			            "Subject": {
+			              "Role": "header"
+			            },
+			            "Verbs": [
+			              {
+			                "head": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ]
+			          },
+			          "State": "Generated",
+			          "Weight": 0.75,
+			          "ID": "headers_head"
+			        }
+			      ]
+			    },
+			    "fatura_has_typ": {
+			      "Binding": {
+			        "ConceptualEntity": "fatura"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fatura": {
+			          "Target": {
+			            "Entity": "fatura"
+			          }
+			        },
+			        "fatura.typ": {
+			          "Target": {
+			            "Entity": "fatura.typ"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fatura"
+			            },
+			            "Object": {
+			              "Role": "fatura.typ"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "faturas_have_typs"
+			        }
+			      ]
+			    },
+			    "fatura_has_item_code": {
+			      "Binding": {
+			        "ConceptualEntity": "fatura"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fatura": {
+			          "Target": {
+			            "Entity": "fatura"
+			          }
+			        },
+			        "fatura.item_code": {
+			          "Target": {
+			            "Entity": "fatura.item_code"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fatura"
+			            },
+			            "Object": {
+			              "Role": "fatura.item_code"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "faturas_have_item_codes"
+			        }
+			      ]
+			    },
+			    "fatura_has_item_name": {
+			      "Binding": {
+			        "ConceptualEntity": "fatura"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fatura": {
+			          "Target": {
+			            "Entity": "fatura"
+			          }
+			        },
+			        "fatura.item_name": {
+			          "Target": {
+			            "Entity": "fatura.item_name"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fatura"
+			            },
+			            "Object": {
+			              "Role": "fatura.item_name"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "faturas_have_item_names"
+			        }
+			      ]
+			    },
+			    "fatura_has_uom_code": {
+			      "Binding": {
+			        "ConceptualEntity": "fatura"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fatura": {
+			          "Target": {
+			            "Entity": "fatura"
+			          }
+			        },
+			        "fatura.uom_code": {
+			          "Target": {
+			            "Entity": "fatura.uom_code"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fatura"
+			            },
+			            "Object": {
+			              "Role": "fatura.uom_code"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "faturas_have_uom_codes"
+			        }
+			      ]
+			    },
+			    "fatura_has_line_total": {
+			      "Binding": {
+			        "ConceptualEntity": "fatura"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fatura": {
+			          "Target": {
+			            "Entity": "fatura"
+			          }
+			        },
+			        "fatura.line_total": {
+			          "Target": {
+			            "Entity": "fatura.line_total"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fatura"
+			            },
+			            "Object": {
+			              "Role": "fatura.line_total"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "faturas_have_line_totals"
+			        }
+			      ]
+			    },
+			    "fatura_has_U_kod_3": {
+			      "Binding": {
+			        "ConceptualEntity": "fatura"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fatura": {
+			          "Target": {
+			            "Entity": "fatura"
+			          }
+			        },
+			        "fatura.U_kod_3": {
+			          "Target": {
+			            "Entity": "fatura.U_kod_3"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fatura"
+			            },
+			            "Object": {
+			              "Role": "fatura.U_kod_3"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "faturas_have_U_kod_3"
+			        }
+			      ]
+			    },
+			    "fatura_has_U_kod_4": {
+			      "Binding": {
+			        "ConceptualEntity": "fatura"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fatura": {
+			          "Target": {
+			            "Entity": "fatura"
+			          }
+			        },
+			        "fatura.U_kod_4": {
+			          "Target": {
+			            "Entity": "fatura.U_kod_4"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fatura"
+			            },
+			            "Object": {
+			              "Role": "fatura.U_kod_4"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "faturas_have_U_kod_4"
+			        }
+			      ]
+			    },
+			    "fatura_has_U_sahip": {
+			      "Binding": {
+			        "ConceptualEntity": "fatura"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fatura": {
+			          "Target": {
+			            "Entity": "fatura"
+			          }
+			        },
+			        "fatura.U_sahip": {
+			          "Target": {
+			            "Entity": "fatura.U_sahip"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fatura"
+			            },
+			            "Object": {
+			              "Role": "fatura.U_sahip"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "faturas_have_U_sahips"
+			        }
+			      ]
+			    },
+			    "fatura_has_compny_name": {
+			      "Binding": {
+			        "ConceptualEntity": "fatura"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fatura": {
+			          "Target": {
+			            "Entity": "fatura"
+			          }
+			        },
+			        "fatura.compny_name": {
+			          "Target": {
+			            "Entity": "fatura.compny_name"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fatura"
+			            },
+			            "Object": {
+			              "Role": "fatura.compny_name"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "faturas_have_compny_names"
+			        }
+			      ]
+			    },
+			    "fatura_has_quantity": {
+			      "Binding": {
+			        "ConceptualEntity": "fatura"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fatura": {
+			          "Target": {
+			            "Entity": "fatura"
+			          }
+			        },
+			        "fatura.quantity": {
+			          "Target": {
+			            "Entity": "fatura.quantity"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fatura"
+			            },
+			            "Object": {
+			              "Role": "fatura.quantity"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "faturas_have_quantities"
+			        }
+			      ]
+			    },
+			    "fatura_has_doc_date": {
+			      "Binding": {
+			        "ConceptualEntity": "fatura"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fatura": {
+			          "Target": {
+			            "Entity": "fatura"
+			          }
+			        },
+			        "fatura.doc_date": {
+			          "Target": {
+			            "Entity": "fatura.doc_date"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fatura"
+			            },
+			            "Object": {
+			              "Role": "fatura.doc_date"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "faturas_have_doc_dates"
+			        }
+			      ]
+			    },
+			    "fatura_has_rapor_adı": {
+			      "Binding": {
+			        "ConceptualEntity": "fatura"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fatura": {
+			          "Target": {
+			            "Entity": "fatura"
+			          }
+			        },
+			        "fatura.rapor_adı": {
+			          "Target": {
+			            "Entity": "fatura.rapor_adı"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fatura"
+			            },
+			            "Object": {
+			              "Role": "fatura.rapor_adı"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "faturas_have_rapor_adı"
+			        }
+			      ]
+			    },
+			    "fatura_has_itms_grp_cod": {
+			      "Binding": {
+			        "ConceptualEntity": "fatura"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fatura": {
+			          "Target": {
+			            "Entity": "fatura"
+			          }
+			        },
+			        "fatura.itms_grp_cod": {
+			          "Target": {
+			            "Entity": "fatura.itms_grp_cod"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fatura"
+			            },
+			            "Object": {
+			              "Role": "fatura.itms_grp_cod"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "faturas_have_itms_grp_cods"
+			        }
+			      ]
+			    },
+			    "fatura_has_stock_value": {
+			      "Binding": {
+			        "ConceptualEntity": "fatura"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fatura": {
+			          "Target": {
+			            "Entity": "fatura"
+			          }
+			        },
+			        "fatura.stock_value": {
+			          "Target": {
+			            "Entity": "fatura.stock_value"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fatura"
+			            },
+			            "Object": {
+			              "Role": "fatura.stock_value"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "faturas_have_stock_values"
+			        }
+			      ]
+			    },
+			    "fatura_has_stok": {
+			      "Binding": {
+			        "ConceptualEntity": "fatura"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fatura": {
+			          "Target": {
+			            "Entity": "fatura"
+			          }
+			        },
+			        "fatura.stok": {
+			          "Target": {
+			            "Entity": "fatura.stok"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fatura"
+			            },
+			            "Object": {
+			              "Role": "fatura.stok"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "faturas_have_stoks"
+			        }
+			      ]
+			    },
+			    "fatura_has_itms_grp_nam": {
+			      "Binding": {
+			        "ConceptualEntity": "fatura"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fatura": {
+			          "Target": {
+			            "Entity": "fatura"
+			          }
+			        },
+			        "fatura.itms_grp_nam": {
+			          "Target": {
+			            "Entity": "fatura.itms_grp_nam"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fatura"
+			            },
+			            "Object": {
+			              "Role": "fatura.itms_grp_nam"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "faturas_have_itms_grp_nam"
+			        }
+			      ]
+			    },
+			    "fatura_has_U_kod_1": {
+			      "Binding": {
+			        "ConceptualEntity": "fatura"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fatura": {
+			          "Target": {
+			            "Entity": "fatura"
+			          }
+			        },
+			        "fatura.U_kod_1": {
+			          "Target": {
+			            "Entity": "fatura.U_kod_1"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fatura"
+			            },
+			            "Object": {
+			              "Role": "fatura.U_kod_1"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "faturas_have_U_kod_1"
+			        }
+			      ]
+			    },
+			    "fatura_has_üst_başlık": {
+			      "Binding": {
+			        "ConceptualEntity": "fatura"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fatura": {
+			          "Target": {
+			            "Entity": "fatura"
+			          }
+			        },
+			        "fatura.üst_başlık": {
+			          "Target": {
+			            "Entity": "fatura.üst_başlık"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fatura"
+			            },
+			            "Object": {
+			              "Role": "fatura.üst_başlık"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "faturas_have_üst_başlıks"
+			        }
+			      ]
+			    },
+			    "fatura_has_satış_miktar": {
+			      "Binding": {
+			        "ConceptualEntity": "fatura"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fatura": {
+			          "Target": {
+			            "Entity": "fatura"
+			          }
+			        },
+			        "fatura.satış_miktar": {
+			          "Target": {
+			            "Entity": "fatura.satış_miktar"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fatura"
+			            },
+			            "Object": {
+			              "Role": "fatura.satış_miktar"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "faturas_have_satış_miktar"
+			        }
+			      ]
+			    },
+			    "fatura_has_satış_tutar": {
+			      "Binding": {
+			        "ConceptualEntity": "fatura"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fatura": {
+			          "Target": {
+			            "Entity": "fatura"
+			          }
+			        },
+			        "fatura.satış_tutar": {
+			          "Target": {
+			            "Entity": "fatura.satış_tutar"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fatura"
+			            },
+			            "Object": {
+			              "Role": "fatura.satış_tutar"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "faturas_have_satış_tutar"
+			        }
+			      ]
+			    },
+			    "header_has_fatura_matrix_değer": {
+			      "Binding": {
+			        "ConceptualEntity": "Header"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "header": {
+			          "Target": {
+			            "Entity": "header"
+			          }
+			        },
+			        "fatura.matrix_değer": {
+			          "Target": {
+			            "Entity": "fatura.matrix_değer"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "header"
+			            },
+			            "Object": {
+			              "Role": "fatura.matrix_değer"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "headers_have_matrix_değer"
+			        }
+			      ]
+			    },
+			    "fatura_has_matrix_değer": {
+			      "Binding": {
+			        "ConceptualEntity": "fatura"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fatura": {
+			          "Target": {
+			            "Entity": "fatura"
+			          }
+			        },
+			        "fatura.matrix_değer": {
+			          "Target": {
+			            "Entity": "fatura.matrix_değer"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fatura"
+			            },
+			            "Object": {
+			              "Role": "fatura.matrix_değer"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "faturas_have_matrix_değer"
+			        }
+			      ]
+			    },
+			    "fatura_has_iade_miktar": {
+			      "Binding": {
+			        "ConceptualEntity": "fatura"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fatura": {
+			          "Target": {
+			            "Entity": "fatura"
+			          }
+			        },
+			        "fatura.iade_miktar": {
+			          "Target": {
+			            "Entity": "fatura.iade_miktar"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fatura"
+			            },
+			            "Object": {
+			              "Role": "fatura.iade_miktar"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "faturas_have_iade_miktar"
+			        }
+			      ]
+			    },
+			    "fatura_has_iade_tutar": {
+			      "Binding": {
+			        "ConceptualEntity": "fatura"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fatura": {
+			          "Target": {
+			            "Entity": "fatura"
+			          }
+			        },
+			        "fatura.iade_tutar": {
+			          "Target": {
+			            "Entity": "fatura.iade_tutar"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fatura"
+			            },
+			            "Object": {
+			              "Role": "fatura.iade_tutar"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "faturas_have_iade_tutar"
+			        }
+			      ]
+			    },
+			    "fatura_has_net_satış_miktar": {
+			      "Binding": {
+			        "ConceptualEntity": "fatura"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fatura": {
+			          "Target": {
+			            "Entity": "fatura"
+			          }
+			        },
+			        "fatura.net_satış_miktar": {
+			          "Target": {
+			            "Entity": "fatura.net_satış_miktar"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fatura"
+			            },
+			            "Object": {
+			              "Role": "fatura.net_satış_miktar"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "faturas_have_net_satış_miktar"
+			        }
+			      ]
+			    },
+			    "fatura_has_net_satış_tutar": {
+			      "Binding": {
+			        "ConceptualEntity": "fatura"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fatura": {
+			          "Target": {
+			            "Entity": "fatura"
+			          }
+			        },
+			        "fatura.net_satış_tutar": {
+			          "Target": {
+			            "Entity": "fatura.net_satış_tutar"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fatura"
+			            },
+			            "Object": {
+			              "Role": "fatura.net_satış_tutar"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "faturas_have_net_satış_tutar"
+			        }
+			      ]
+			    },
+			    "fatura_has_smm_tutar": {
+			      "Binding": {
+			        "ConceptualEntity": "fatura"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fatura": {
+			          "Target": {
+			            "Entity": "fatura"
+			          }
+			        },
+			        "fatura.smm_tutar": {
+			          "Target": {
+			            "Entity": "fatura.smm_tutar"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fatura"
+			            },
+			            "Object": {
+			              "Role": "fatura.smm_tutar"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "faturas_have_smm_tutar"
+			        }
+			      ]
+			    },
+			    "fatura_has_kar_zarar_tutar": {
+			      "Binding": {
+			        "ConceptualEntity": "fatura"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fatura": {
+			          "Target": {
+			            "Entity": "fatura"
+			          }
+			        },
+			        "fatura.kar_zarar_tutar": {
+			          "Target": {
+			            "Entity": "fatura.kar_zarar_tutar"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fatura"
+			            },
+			            "Object": {
+			              "Role": "fatura.kar_zarar_tutar"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "faturas_have_kar_zarar_tutar"
+			        }
+			      ]
+			    },
+			    "fatura_has_kar_zarar_oran": {
+			      "Binding": {
+			        "ConceptualEntity": "fatura"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fatura": {
+			          "Target": {
+			            "Entity": "fatura"
+			          }
+			        },
+			        "fatura.kar_zarar_oran": {
+			          "Target": {
+			            "Entity": "fatura.kar_zarar_oran"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fatura"
+			            },
+			            "Object": {
+			              "Role": "fatura.kar_zarar_oran"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "faturas_have_kar_zarar_oran"
+			        }
+			      ]
+			    },
+			    "header_has_üst_başlık": {
+			      "Binding": {
+			        "ConceptualEntity": "Header"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "header": {
+			          "Target": {
+			            "Entity": "header"
+			          }
+			        },
+			        "header.üst_başlık": {
+			          "Target": {
+			            "Entity": "header.üst_başlık"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "header"
+			            },
+			            "Object": {
+			              "Role": "header.üst_başlık"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "headers_have_üst_başlıks"
+			        }
+			      ]
+			    },
+			    "header_has_alt_başlık": {
+			      "Binding": {
+			        "ConceptualEntity": "Header"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "header": {
+			          "Target": {
+			            "Entity": "header"
+			          }
+			        },
+			        "header.alt_başlık": {
+			          "Target": {
+			            "Entity": "header.alt_başlık"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "header"
+			            },
+			            "Object": {
+			              "Role": "header.alt_başlık"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "headers_have_alt_başlıks"
+			        }
+			      ]
+			    },
+			    "header_has_üst_sıra": {
+			      "Binding": {
+			        "ConceptualEntity": "Header"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "header": {
+			          "Target": {
+			            "Entity": "header"
+			          }
+			        },
+			        "header.üst_sıra": {
+			          "Target": {
+			            "Entity": "header.üst_sıra"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "header"
+			            },
+			            "Object": {
+			              "Role": "header.üst_sıra"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "headers_have_üst_sıras"
+			        }
+			      ]
+			    },
+			    "header_has_alt_sıra": {
+			      "Binding": {
+			        "ConceptualEntity": "Header"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "header": {
+			          "Target": {
+			            "Entity": "header"
+			          }
+			        },
+			        "header.alt_sıra": {
+			          "Target": {
+			            "Entity": "header.alt_sıra"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "header"
+			            },
+			            "Object": {
+			              "Role": "header.alt_sıra"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "headers_have_alt_sıras"
+			        }
+			      ]
+			    },
+			    "fatura_doc_date_has_date_hierarchy": {
+			      "Binding": {
+			        "ConceptualEntity": "fatura"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fatura.doc_date": {
+			          "Target": {
+			            "Entity": "fatura.doc_date"
+			          }
+			        },
+			        "fatura.doc_date.date_hierarchy": {
+			          "Target": {
+			            "Entity": "fatura.doc_date.date_hierarchy"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fatura.doc_date"
+			            },
+			            "Object": {
+			              "Role": "fatura.doc_date.date_hierarchy"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "doc_dates_have_doc_date_hierarchies"
+			        }
+			      ]
+			    },
+			    "fatura_doc_date_date_hierarchy_has_fatura_doc_date_year": {
+			      "Binding": {
+			        "ConceptualEntity": "fatura"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fatura.doc_date.date_hierarchy": {
+			          "Target": {
+			            "Entity": "fatura.doc_date.date_hierarchy"
+			          }
+			        },
+			        "fatura.doc_date.year": {
+			          "Target": {
+			            "Entity": "fatura.doc_date.year"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fatura.doc_date.date_hierarchy"
+			            },
+			            "Object": {
+			              "Role": "fatura.doc_date.year"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "doc_date_hierarchies_have_doc_years"
+			        }
+			      ]
+			    },
+			    "fatura_doc_date_date_hierarchy_has_fatura_doc_date_quarter": {
+			      "Binding": {
+			        "ConceptualEntity": "fatura"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fatura.doc_date.date_hierarchy": {
+			          "Target": {
+			            "Entity": "fatura.doc_date.date_hierarchy"
+			          }
+			        },
+			        "fatura.doc_date.quarter": {
+			          "Target": {
+			            "Entity": "fatura.doc_date.quarter"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fatura.doc_date.date_hierarchy"
+			            },
+			            "Object": {
+			              "Role": "fatura.doc_date.quarter"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "doc_date_hierarchies_have_doc_quarters"
+			        }
+			      ]
+			    },
+			    "fatura_doc_date_date_hierarchy_has_fatura_doc_date_month": {
+			      "Binding": {
+			        "ConceptualEntity": "fatura"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fatura.doc_date.date_hierarchy": {
+			          "Target": {
+			            "Entity": "fatura.doc_date.date_hierarchy"
+			          }
+			        },
+			        "fatura.doc_date.month": {
+			          "Target": {
+			            "Entity": "fatura.doc_date.month"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fatura.doc_date.date_hierarchy"
+			            },
+			            "Object": {
+			              "Role": "fatura.doc_date.month"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "doc_date_hierarchies_have_doc_months"
+			        }
+			      ]
+			    },
+			    "fatura_doc_date_date_hierarchy_has_fatura_doc_date_day": {
+			      "Binding": {
+			        "ConceptualEntity": "fatura"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fatura.doc_date.date_hierarchy": {
+			          "Target": {
+			            "Entity": "fatura.doc_date.date_hierarchy"
+			          }
+			        },
+			        "fatura.doc_date.day": {
+			          "Target": {
+			            "Entity": "fatura.doc_date.day"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fatura.doc_date.date_hierarchy"
+			            },
+			            "Object": {
+			              "Role": "fatura.doc_date.day"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "doc_date_hierarchies_have_doc_days"
+			        }
+			      ]
+			    }
+			  },
+			  "Agents": {
+			    "Internal": {
+			      "Version": "1.1.0"
+			    }
+			  }
+			}
+		contentType: json
+

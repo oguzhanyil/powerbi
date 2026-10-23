@@ -1,0 +1,81 @@
+table Header
+	lineageTag: 294d07c4-c232-4adb-a7b7-0f5284dd0104
+
+	column 'Üst Başlık'
+		lineageTag: 75e3be4e-b009-4756-9f65-b7712c8548a7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Üst Başlık]
+		sortByColumn: 'Üst Sıra'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Alt Başlık'
+		lineageTag: 1f9fcbd4-1cd6-4a38-97b6-c5e76f7c84ec
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Alt Başlık]
+		sortByColumn: 'Alt Başlık Sıra'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Üst Sıra'
+		formatString: 0
+		lineageTag: b88bfb68-2537-41db-b8e9-e1d924233b0c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Üst Sıra]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Alt Sıra'
+		formatString: 0
+		lineageTag: 3acdf478-757c-4184-844f-04a317187ef3
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Alt Sıra]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Alt Başlık Sıra'
+		isHidden
+		formatString: 0
+		lineageTag: b76a1f19-430d-4c07-beab-d8cb2df58c91
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Alt Başlık Sıra]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Header = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Üst Başlık", STRING,
+				    "Üst Sıra", INTEGER,
+				    "Alt Başlık", STRING,
+				    "Alt Sıra", INTEGER,
+				    "Alt Başlık Sıra", INTEGER,
+				    {
+				        {"",      1, "Birim",  1,  1},
+				
+				        {"SATIŞ",      2, "Miktar", 2,  2},
+				        {"SATIŞ",      2, "Tutar",  3,  3},
+				
+				        {"İADE",       3, "Miktar", 4,  2},
+				        {"İADE",       3, "Tutar",  5,  3},
+				
+				        {"NET SATIŞ",  4, "Miktar", 6,  2},
+				        {"NET SATIŞ",  4, "Tutar",  7,  3},
+				
+				        {"SMM",        5, "Miktar", 8,  2},
+				        {"SMM",        5, "Tutar",  9,  3},
+				
+				        {"KAR/ZARAR",  6, "Tutar",  10, 3},
+				        {"KAR/ZARAR",  6, "Oran",   11, 4}
+				    }
+				)
+
+	annotation PBI_Id = 1f5a559b705c4c00b656d364c22fe209
+

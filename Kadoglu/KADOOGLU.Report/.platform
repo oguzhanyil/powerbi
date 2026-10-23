@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "KADOOGLU"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d24f44e6-8c37-4c0c-b6d6-23e1bd6d1d56"
+  }
+}
