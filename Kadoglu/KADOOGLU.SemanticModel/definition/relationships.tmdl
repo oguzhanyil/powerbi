@@ -1,0 +1,13 @@
+relationship 3dd7fe9a-605a-4d86-bdf2-a39fb317648d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DateTable.Date
+	toColumn: LocalDateTable_4e5640fa-bcc9-4a0a-8a5d-45430a72d324.Date
+
+relationship fcdf1f61-094d-a4ca-88e1-c96203dacc5a
+	fromColumn: yevmiye.RefDate
+	toColumn: DateTable.Date
+
+relationship 0dc02d18-931e-6442-3e12-a3818e5e4856
+	fromColumn: fatura.DocDate
+	toColumn: DateTable.Date
+

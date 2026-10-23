@@ -1,0 +1,39 @@
+table yevmiye
+	lineageTag: a74fbea0-ba97-40bc-8578-2a8ad85b0330
+
+	measure BalanceSUM = SUM(yevmiye[Balance])
+		lineageTag: b109b52c-4028-47d7-a88a-77065c64824b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RefDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1a3ece13-6575-448d-b76b-73b90134ba35
+		summarizeBy: none
+		sourceColumn: RefDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column Balance
+		dataType: double
+		lineageTag: a44ed8b7-8eb1-4bae-9994-6d17db1a15a1
+		summarizeBy: sum
+		sourceColumn: Balance
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition yevmiye = m
+		mode: import
+		source =
+				let
+				    Source = Odbc.Query("DRIVER={B1CRHPROXY};SERVERNODE=192.168.1.201:30015;", "SELECT #(lf)T0.""RefDate""#(lf),""Debit"" - ""Credit"" ""Balance""#(lf)FROM ""KADOOGLU"".OJDT T0#(lf)JOIN ""KADOOGLU"".JDT1 T1 ON T0.""TransId"" = T1.""TransId""#(lf)WHERE ""ShortName"" LIKE '620%' /* IN#(lf)(#(lf)'620-01-01-0001' #(lf),'620-01-01-0002' #(lf),'620-01-01-0003' #(lf),'620-01-01-0006' #(lf),'620-01-02-0001' #(lf),'620-01-02-0007' #(lf),'620-01-02-0009' #(lf),'620-02-01-0001' #(lf),'620-02-01-0002' #(lf),'620-01-01-0007' #(lf),'620-01-01-0008' #(lf),'620-01-01-0009' #(lf),'620-01-01-0011' #(lf),'620-01-01-0015' #(lf)) */ /*AND T0.""AdjTran"" = 'N'*/")
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

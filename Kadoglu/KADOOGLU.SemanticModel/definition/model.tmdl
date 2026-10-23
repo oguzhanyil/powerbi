@@ -1,0 +1,23 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: tr-TR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["fatura","yevmiye"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table fatura
+ref table DateTableTemplate_49b32e61-b031-4774-b777-b55ac82c3fe9
+ref table Header
+ref table DateTable
+ref table LocalDateTable_4e5640fa-bcc9-4a0a-8a5d-45430a72d324
+ref table yevmiye
+
+ref cultureInfo en-US
+

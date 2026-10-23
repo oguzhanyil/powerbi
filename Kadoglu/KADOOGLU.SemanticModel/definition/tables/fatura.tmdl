@@ -1,0 +1,601 @@
+table fatura
+	lineageTag: 15756245-18d6-4222-92d2-50e0629683cd
+
+	measure 'Satış Miktar' =
+			
+			CALCULATE(
+			    SUM('fatura'[Quantity]),
+			    'fatura'[Typ] = "Fatura"
+			)
+		displayFolder: dax
+		lineageTag: 64ebf506-9028-4a25-ba0c-a4fa1be7169b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Satış Tutar' =
+			
+			CALCULATE(
+			    SUM('fatura'[LineTotal]),
+			    'fatura'[Typ] = "Fatura"
+			)
+		displayFolder: dax
+		lineageTag: 289514d1-ae6a-4844-a6ee-df68d99ca814
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Matrix Değer' = ```
+			
+			VAR UstBaslik = SELECTEDVALUE(Header[Üst Başlık])
+			VAR AltBaslik = SELECTEDVALUE(Header[Alt Başlık])
+			RETURN
+			SWITCH(
+			    TRUE(),
+			
+			    AltBaslik = "Birim",
+			        MAX(fatura[UomCode]),
+			
+			         UstBaslik = "SATIŞ" && AltBaslik = "Miktar",
+			        [Satış Miktar],
+			
+			    UstBaslik = "SATIŞ" && AltBaslik = "Tutar",
+			        [Satış Tutar],
+			
+			    UstBaslik = "İADE" && AltBaslik = "Miktar",
+			        [İade Miktar],
+			
+			    UstBaslik = "İADE" && AltBaslik = "Tutar",
+			        [İade Tutar],
+			
+			    UstBaslik = "NET SATIŞ" && AltBaslik = "Miktar",
+			        [Net Satış Miktar],
+			
+			    UstBaslik = "NET SATIŞ" && AltBaslik = "Tutar",
+			        [Net Satış Tutar],
+			
+			    UstBaslik = "SMM" && AltBaslik = "Miktar",
+			        [Net Satış Miktar],
+			
+			    UstBaslik = "SMM" && AltBaslik = "Tutar",
+			       [Smm Tutar],
+			
+			    UstBaslik = "KAR/ZARAR" && AltBaslik = "Tutar",
+			       [Kar Zarar Tutar],
+			    UstBaslik = "KAR/ZARAR" && AltBaslik = "Oran",
+			       [Kar Zarar Oran (%)]    
+			        )
+			```
+		displayFolder: dax
+		lineageTag: 0c843128-0e8f-455b-aad3-40dc527bd56b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'İade Miktar' =
+			
+			CALCULATE(
+			    SUM('fatura'[Quantity]),
+			    'fatura'[Typ] = "iade"
+			)
+		displayFolder: dax
+		lineageTag: 458761a9-2d47-4d6a-887c-7bffabc00ab0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'İade Tutar' =
+			
+			CALCULATE(
+			    SUM('fatura'[LineTotal]),
+			    'fatura'[Typ] = "iade"
+			)
+		displayFolder: dax
+		lineageTag: 0206c2b2-e90a-449a-8995-89e178418572
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Net Satış Miktar' =
+			
+			[Satış Miktar] - [İade Miktar]
+		displayFolder: dax
+		lineageTag: 4bfb264d-039b-453a-a545-fcef84be626e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Net Satış Tutar' =
+			
+			[Satış Tutar] - [İade Tutar]
+		displayFolder: dax
+		lineageTag: e60554ff-13fd-477e-849a-63cd70e54542
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure dagitimtutar = ([Satış Tutar] - [İade Tutar]) * [Fark Oranı]
+		displayFolder: dax
+		lineageTag: a4c3587f-90ba-41df-a07b-f01184b4fb51
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Kar Zarar Tutar' = [Net Satış Tutar] - [Smm Tutar]
+		displayFolder: dax
+		lineageTag: 0ef051ca-f2e1-49f1-9caa-006c4f78775f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Kar Zarar Oran (%)' =
+			VAR Oran = DIVIDE([Kar Zarar Tutar], [Smm Tutar])
+			RETURN
+			IF(
+			    ISBLANK(Oran),
+			    BLANK(),
+			    FORMAT(Oran, "0.00%", "tr-TR")
+			)
+		displayFolder: dax
+		lineageTag: 631077f6-86c5-404b-b6d0-4c56d8e0d4a7
+
+	measure 'Fark Oranı' =
+			
+			DIVIDE(
+			    [BalanceSUM] - [Yeni Smm Tutar],
+			    [Yeni Satış Tutar]
+			)
+		displayFolder: dax
+		lineageTag: 6863b5a3-292f-472d-b52b-d26cceaceec6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Yeni Smm Tutar' =
+			
+			// 620 farkı tüm satışlara dağıtılır: tarih dışındaki fatura filtreleri (pazar, sahip, yağ, stok) kaldırılır
+			CALCULATE(
+			    SUM('fatura'[StockValue]),
+			    'fatura'[Typ] = "Fatura",
+			    REMOVEFILTERS(
+			        'fatura'[Stok],
+			        'fatura'[Üst Başlık],
+			        'fatura'[Rapor Adı],
+			        'fatura'[U_Kod1],
+			        'fatura'[U_Kod3],
+			        'fatura'[U_Kod4],
+			        'fatura'[U_Sahip],
+			        'fatura'[ItemCode],
+			        'fatura'[ItemName],
+			        'fatura'[ItmsGrpCod],
+			        'fatura'[ItmsGrpNam]
+			    )
+			)
+			-
+			CALCULATE(
+			    SUM('fatura'[StockValue]),
+			    'fatura'[Typ] = "iade",
+			    REMOVEFILTERS(
+			        'fatura'[Stok],
+			        'fatura'[Üst Başlık],
+			        'fatura'[Rapor Adı],
+			        'fatura'[U_Kod1],
+			        'fatura'[U_Kod3],
+			        'fatura'[U_Kod4],
+			        'fatura'[U_Sahip],
+			        'fatura'[ItemCode],
+			        'fatura'[ItemName],
+			        'fatura'[ItmsGrpCod],
+			        'fatura'[ItmsGrpNam]
+			    )
+			)
+		displayFolder: dax
+		lineageTag: 2c62f646-d063-4d9e-9fa7-dbfa399b691f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Yeni Satış Tutar' =
+			
+			// 620 farkı tüm satışlara dağıtılır: tarih dışındaki fatura filtreleri (pazar, sahip, yağ, stok) kaldırılır
+			CALCULATE(
+			    SUM('fatura'[LineTotal]),
+			    'fatura'[Typ] = "Fatura",
+			    REMOVEFILTERS(
+			        'fatura'[Stok],
+			        'fatura'[Üst Başlık],
+			        'fatura'[Rapor Adı],
+			        'fatura'[U_Kod1],
+			        'fatura'[U_Kod3],
+			        'fatura'[U_Kod4],
+			        'fatura'[U_Sahip],
+			        'fatura'[ItemCode],
+			        'fatura'[ItemName],
+			        'fatura'[ItmsGrpCod],
+			        'fatura'[ItmsGrpNam]
+			    )
+			)
+			-
+			CALCULATE(
+			    SUM('fatura'[LineTotal]),
+			    'fatura'[Typ] = "iade",
+			    REMOVEFILTERS(
+			        'fatura'[Stok],
+			        'fatura'[Üst Başlık],
+			        'fatura'[Rapor Adı],
+			        'fatura'[U_Kod1],
+			        'fatura'[U_Kod3],
+			        'fatura'[U_Kod4],
+			        'fatura'[U_Sahip],
+			        'fatura'[ItemCode],
+			        'fatura'[ItemName],
+			        'fatura'[ItmsGrpCod],
+			        'fatura'[ItmsGrpNam]
+			    )
+			)
+		displayFolder: dax
+		lineageTag: c0814cdd-e647-4f15-aec4-7df549c2f563
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Smm Tutar' =
+			
+			CALCULATE(
+			    SUM('fatura'[StockValue]),
+			    'fatura'[Typ] = "Fatura"
+			)
+			-
+			CALCULATE(
+			    SUM('fatura'[StockValue]),
+			    'fatura'[Typ] = "iade"
+			)
+			+ [dagitimtutar]
+		displayFolder: dax
+		lineageTag: ea522f98-537e-4be2-96ad-cf3cf8484a33
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Typ
+		dataType: string
+		displayFolder: sap
+		lineageTag: 2ec2866c-b648-4e69-9d8d-c6ac826ee93e
+		summarizeBy: none
+		sourceColumn: Typ
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemCode
+		dataType: string
+		displayFolder: sap
+		lineageTag: 38a25540-37b0-4c20-832a-75acd9d87a1c
+		summarizeBy: none
+		sourceColumn: ItemCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemName
+		dataType: string
+		displayFolder: sap
+		lineageTag: a85f7f74-69fa-4bb9-bed5-5621e2af7539
+		summarizeBy: none
+		sourceColumn: ItemName
+
+		annotation SummarizationSetBy = Automatic
+
+	column UomCode
+		dataType: string
+		displayFolder: sap
+		lineageTag: fc648f73-596b-4a3e-877f-3b4a88e3c2a3
+		summarizeBy: none
+		sourceColumn: UomCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column LineTotal
+		dataType: double
+		displayFolder: sap
+		lineageTag: 18c0337c-0ed9-494f-b37c-d3f330d5148c
+		summarizeBy: sum
+		sourceColumn: LineTotal
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column U_Kod3
+		dataType: string
+		displayFolder: sap
+		lineageTag: 7b5b2842-6743-48e7-b6d2-c4a2bc33bcbe
+		summarizeBy: none
+		sourceColumn: U_Kod3
+
+		annotation SummarizationSetBy = Automatic
+
+	column U_Kod4
+		dataType: string
+		displayFolder: sap
+		lineageTag: 80acc710-2b18-4bda-abba-aa0ab8d695c6
+		summarizeBy: none
+		sourceColumn: U_Kod4
+
+		annotation SummarizationSetBy = Automatic
+
+	column U_Sahip
+		dataType: string
+		displayFolder: sap
+		lineageTag: 42e7e39a-f888-4661-aca7-5b975422b010
+		summarizeBy: none
+		sourceColumn: U_Sahip
+
+		annotation SummarizationSetBy = Automatic
+
+	column CompnyName
+		dataType: string
+		displayFolder: sap
+		lineageTag: 00d6cad3-cd9e-41da-84f9-4a3a0266d967
+		summarizeBy: none
+		sourceColumn: CompnyName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: double
+		displayFolder: sap
+		lineageTag: 02bc0f63-7a92-4dfb-9611-1e55a0384f6d
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DocDate
+		dataType: dateTime
+		formatString: General Date
+		displayFolder: sap
+		lineageTag: 72ad77c6-eff7-4d3f-b579-c88f69c74a9d
+		summarizeBy: none
+		sourceColumn: DocDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Rapor Adı' = ```
+			
+			// Önce büyük harfe çevrilir, sonra Türkçe karakterler sadeleştirilir (küçük harfli girişler de eşleşir)
+			VAR Kod3_Normalized =
+			    SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(
+			        UPPER(TRIM('fatura'[U_Kod3])),
+			    "İ", "I"), "Ü", "U"), "Ö", "O"), "Ğ", "G"), "Ş", "S"), "Ç", "C")
+			
+			VAR Sahip_Normalized =
+			    SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(
+			        UPPER(TRIM('fatura'[U_Sahip])),
+			    "İ", "I"), "Ü", "U"), "Ö", "O"), "Ğ", "G"), "Ş", "S"), "Ç", "C")
+			
+			VAR Kod4_Normalized =
+			    SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(
+			        UPPER(TRIM('fatura'[U_Kod4])),
+			    "İ", "I"), "Ü", "U"), "Ö", "O"), "Ğ", "G"), "Ş", "S"), "Ç", "C")
+			
+			RETURN
+			SWITCH(
+			    TRUE(),
+			
+			    'fatura'[ItmsGrpCod] = 140 &&
+			    Kod3_Normalized = "BIZCE" &&
+			    Sahip_Normalized = "OWN" &&
+			    Kod4_Normalized = "YURTICI",
+			    "YURT İÇİ BİZCE AYÇİÇEK YAĞI MAMÜL KAR ZARAR VE ORAN ANALİZİ",
+			
+			    
+			    'fatura'[ItmsGrpCod] = 139 &&
+			    //(ISBLANK('fatura'[U_Kod3]) || TRIM('fatura'[U_Kod3]) = "") &&
+			    //Sahip_Normalized = "PL" &&
+			    Kod4_Normalized = "YURTICI",
+			    "YURT İÇİ FASON AYÇİÇEK YAĞI MAMÜL KAR ZARAR VE ORAN ANALİZİ",
+			
+			    'fatura'[ItmsGrpCod] = 118 &&
+			    Kod3_Normalized = "KADOO" &&
+			    Sahip_Normalized = "OWN" &&
+			    Kod4_Normalized = "IHRACAT",
+			    "YURT DIŞI KADOO AYÇİÇEK YAĞI MAMÜL KAR ZARAR VE ORAN ANALİZİ",
+			
+			    // Marka kuralları genel "118 + OWN + IHRACAT" kuralından ÖNCE olmalı, yoksa hiç çalışmaz
+			    'fatura'[ItmsGrpCod] = 118 &&
+			    Kod3_Normalized = "MAYRA" &&
+			    Sahip_Normalized = "OWN" &&
+			    Kod4_Normalized = "IHRACAT",
+			    "YURT DIŞI MAYRA AYÇİÇEK YAĞI MAMÜL MAL KAR ZARAR VE ORAN ANALİZİ",
+			
+			    'fatura'[ItmsGrpCod] = 118 &&
+			    Kod3_Normalized = "BRINTO" &&
+			    Sahip_Normalized = "OWN" &&
+			    Kod4_Normalized = "IHRACAT",
+			    "YURT DIŞI BRİNTO AYÇİÇEK YAĞI MAMÜL MAL KAR ZARAR VE ORAN ANALİZİ",
+			
+			    'fatura'[ItmsGrpCod] = 118 &&
+			    Kod3_Normalized = "AZIME" &&
+			    Sahip_Normalized = "OWN" &&
+			    Kod4_Normalized = "IHRACAT",
+			    "YURT DIŞI AZİME AYÇİÇEK YAĞI MAMÜL MAL KAR ZARAR VE ORAN ANALİZİ",
+			
+			    'fatura'[ItmsGrpCod] = 118 &&
+			    //Kod3_Normalized = "BIZCE" &&
+			    Sahip_Normalized = "OWN" &&
+			    Kod4_Normalized = "IHRACAT",
+			    "YURT DIŞI AYÇİÇEK YAĞI MAMÜLKAR ZARAR VE ORAN ANALİZİ",
+			
+			   'fatura'[ItmsGrpCod] = 118 &&
+			    //(ISBLANK('fatura'[U_Kod3]) || TRIM('fatura'[U_Kod3]) = "") &&
+			    Sahip_Normalized = "PL" &&
+			    Kod4_Normalized = "IHRACAT",
+			    "YURT DIŞI AYÇİÇEK YAĞI (DİĞER) MAMÜL MAL KAR ZARAR VE ORAN ANALİZİ",
+			
+			    'fatura'[ItmsGrpCod] = 218 &&
+			    //(ISBLANK('fatura'[U_Kod3]) || TRIM('fatura'[U_Kod3]) = "") &&
+			    //(Sahip_Normalized = "PL" || Sahip_Normalized = "OWN") &&
+			    Kod4_Normalized = "IHRACAT",
+			    "YURT DIŞI MARGARİN YAĞI MAMÜLKAR ZARAR VE ORAN ANALİZİ",
+			
+			    'fatura'[ItmsGrpCod] = 143 &&
+			    Kod3_Normalized = "BIZCE" &&
+			    Sahip_Normalized = "OWN" &&
+			    Kod4_Normalized = "YURTICI",
+			    "YURT İÇİ BİZCE MARGARİN YAĞI MAMÜLKAR ZARAR VE ORAN ANALİZİ",
+			
+			    'fatura'[ItmsGrpCod] = 141 &&
+			    Kod3_Normalized = "MUT.SEFI" &&
+			    Sahip_Normalized = "OWN" &&
+			    Kod4_Normalized = "YURTICI",
+			    "YURT İÇİ BAKLAVALIK",
+			
+			    'fatura'[ItmsGrpCod] = 136 &&
+			    //Kod3_Normalized = "MUT.SEFI" &&
+			    //(Sahip_Normalized = "PL" || Sahip_Normalized ="OWN") &&
+			    Kod4_Normalized = "IHRACAT",
+			    "YURT DIŞI BAKLAVALIK",
+			
+			    'fatura'[ItmsGrpCod] = 142 &&
+			    //(ISBLANK('fatura'[U_Kod3]) || TRIM('fatura'[U_Kod3]) = "") &&
+			    //(Sahip_Normalized = "PL" || Sahip_Normalized = "OWN") &&
+			    Kod4_Normalized = "YURTICI",
+			    "MUTFAKLARIN ŞEFİ KIZARTMALIK PALMOLEİN YURT İÇİ",
+			
+			    'fatura'[ItmsGrpCod] = 137 &&
+			    //(ISBLANK('fatura'[U_Kod3]) || TRIM('fatura'[U_Kod3]) = "") &&
+			    //(Sahip_Normalized = "PL" || Sahip_Normalized = "OWN") &&
+			    Kod4_Normalized = "IHRACAT",
+			    "KIZARTMALIK PALMOLEİN YURT DIŞI",
+			
+			    'fatura'[ItmsGrpCod] = 107 &&
+			    //(ISBLANK('fatura'[U_Kod3]) || TRIM('fatura'[U_Kod3]) = "") &&
+			    //Sahip_Normalized = "PL" &&
+			    Kod4_Normalized = "IHRACAT",
+			    "YURT DIŞI DOKME",
+			
+			        'fatura'[ItmsGrpCod] = 146 &&
+			    //(ISBLANK('fatura'[U_Kod3]) || TRIM('fatura'[U_Kod3]) = "") &&
+			    //Sahip_Normalized = "PL" &&
+			    Kod4_Normalized = "YURTICI",
+			    "YURT İÇİ DOKME",
+			
+			    'fatura'[ItmsGrpCod] = 167 ,
+			    //(ISBLANK('fatura'[U_Kod3]) || TRIM('fatura'[U_Kod3]) = "") &&
+			    //Sahip_Normalized = "PL" &&
+			    //Kod4_Normalized = "YURTICI",
+			    "YURT İÇİ ASİT SATIŞ",
+			
+			    // Hiçbir kurala uymayan satırlar boş başlık yerine grup/pazar bilgisiyle görünür
+			    "TANIMSIZ - " & 'fatura'[ItmsGrpCod] & " " & 'fatura'[ItmsGrpNam] & " / " & Kod4_Normalized
+			)
+			```
+		lineageTag: 817b0d28-61e0-43bc-a93a-218aa36908d8
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItmsGrpCod
+		dataType: int64
+		formatString: 0
+		displayFolder: sap
+		lineageTag: 3066f70c-01bf-4fcc-a223-27f7156193b0
+		summarizeBy: sum
+		sourceColumn: ItmsGrpCod
+
+		annotation SummarizationSetBy = Automatic
+
+	column StockValue
+		dataType: double
+		displayFolder: sap
+		lineageTag: 377c3493-1142-40e1-a467-499f83e17fe4
+		summarizeBy: sum
+		sourceColumn: StockValue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Stok = fatura[ItemCode] & " - " & fatura[ItemName]
+		lineageTag: b2303439-3d64-4759-a3a8-3b4249a12c61
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItmsGrpNam
+		dataType: string
+		lineageTag: 0b95710e-024b-4ead-abb9-75863e47b698
+		summarizeBy: none
+		sourceColumn: ItmsGrpNam
+
+		annotation SummarizationSetBy = Automatic
+
+	column U_Kod1
+		dataType: string
+		lineageTag: 31915c3b-4ef3-44af-8509-ca2621b16ba7
+		summarizeBy: none
+		sourceColumn: U_Kod1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Üst Başlık' =
+			
+			SWITCH(
+			    TRUE(),
+			
+			    'fatura'[Rapor Adı] IN {
+			        "YURT İÇİ FASON AYÇİÇEK YAĞI MAMÜL KAR ZARAR VE ORAN ANALİZİ",
+			        "YURT İÇİ BİZCE AYÇİÇEK YAĞI MAMÜL KAR ZARAR VE ORAN ANALİZİ"
+			    },
+			    "YURT İÇİ SATIŞ ANALİZ",
+			
+			    'fatura'[Rapor Adı] IN {
+			        "YURT DIŞI AYÇİÇEK YAĞI (DİĞER) MAMÜL MAL KAR ZARAR VE ORAN ANALİZİ",
+			        "YURT DIŞI AYÇİÇEK YAĞI MAMÜLKAR ZARAR VE ORAN ANALİZİ",
+			        "YURT DIŞI KADOO AYÇİÇEK YAĞI MAMÜL KAR ZARAR VE ORAN ANALİZİ",
+			        "YURT DIŞI MAYRA AYÇİÇEK YAĞI MAMÜL MAL KAR ZARAR VE ORAN ANALİZİ",
+			        "YURT DIŞI BRİNTO AYÇİÇEK YAĞI MAMÜL MAL KAR ZARAR VE ORAN ANALİZİ",
+			        "YURT DIŞI AZİME AYÇİÇEK YAĞI MAMÜL MAL KAR ZARAR VE ORAN ANALİZİ"
+			    },
+			    "YURT DIŞI SATIŞ ANALİZ",
+			
+			    'fatura'[Rapor Adı] IN {
+			        "YURT İÇİ BAKLAVALIK",
+			        "YURT İÇİ BİZCE MARGARİN YAĞI MAMÜLKAR ZARAR VE ORAN ANALİZİ"
+			    },
+			    "YURT İÇİ MARGARİN + YURT İÇİ BAKLAVALIK",
+			
+			    'fatura'[Rapor Adı] IN {
+			        "MUTFAKLARIN ŞEFİ KIZARTMALIK PALMOLEİN YURT İÇİ"
+			    },
+			    "YURT İÇİ KIZARTMALIK",
+			
+			    'fatura'[Rapor Adı] IN {
+			        "YURT DIŞI BAKLAVALIK",
+			        "YURT DIŞI MARGARİN YAĞI MAMÜLKAR ZARAR VE ORAN ANALİZİ"
+			    },
+			    "YURT DIŞI MARGARİN",
+			
+			    'fatura'[Rapor Adı] IN {
+			        "KIZARTMALIK PALMOLEİN YURT DIŞI"
+			    },
+			    "YURT DIŞI KIZARTMALIK",
+			
+			    'fatura'[Rapor Adı] IN {
+			        "YURT İÇİ ASİT SATIŞ"
+			    },
+			    "YURT İÇİ ASİT",
+			
+			    'fatura'[Rapor Adı] IN {
+			        "YURT İÇİ DOKME",
+			        "YURT DIŞI DOKME"
+			    },
+			    "DOKME",
+			
+			    "TANIMSIZ (KURAL YOK)"
+			)
+		lineageTag: a29c3a1a-8858-4389-8023-bf7479e02b15
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fatura = m
+		mode: import
+		source =
+				let
+				    Source = Odbc.Query("DRIVER={B1CRHPROXY};SERVERNODE=192.168.1.201:30015;", "SELECT #(lf)(SELECT ""CompnyName"" FROM ""KADOOGLU"".OADM)""CompnyName""#(lf),'fatura' ""Typ""#(lf),T2.""ItemCode""#(lf),T2.""ItemName""#(lf),CASE WHEN T2.""ItemCode"" LIKE '05%' THEN 'KG' ELSE T1.""UomCode"" END AS ""UomCode""#(lf),CASE WHEN T2.""ItemCode"" LIKE '05%' THEN T2.""U_NetWeight"" ELSE 1 END * T1.""Quantity"" AS ""Quantity"" #(lf),T1.""LineTotal"" #(lf),T1.""StockValue""#(lf),""U_Kod1""#(lf),""U_Kod3""#(lf),""U_Kod4""#(lf),""U_Sahip""#(lf),T0.""DocDate""#(lf),T2.""ItmsGrpCod""#(lf),T3.""ItmsGrpNam""#(lf)FROM ""KADOOGLU"".OINV T0 #(lf)JOIN ""KADOOGLU"".INV1 T1 ON T0.""DocEntry"" = T1.""DocEntry""#(lf)JOIN ""KADOOGLU"".OITM T2 ON T2.""ItemCode"" = T1.""ItemCode""#(lf)LEFT JOIN ""KADOOGLU"".OITB T3 ON T2.""ItmsGrpCod"" = T3.""ItmsGrpCod""#(lf)WHERE T0.CANCELED = 'N'#(lf)AND T0.""CardCode"" != '12001010719'#(lf)AND T2.""ItemCode"" LIKE '05%'#(lf)UNION ALL#(lf)SELECT #(lf)(SELECT ""CompnyName"" FROM ""KADOOGLU"".OADM)""CompnyName""#(lf),'iade' ""Typ""#(lf),T2.""ItemCode""#(lf),T2.""ItemName""#(lf),CASE WHEN T2.""ItemCode"" LIKE '05%' THEN 'KG' ELSE T1.""UomCode"" END AS ""UomCode""#(lf),CASE WHEN T2.""ItemCode"" LIKE '05%' THEN T2.""U_NetWeight"" ELSE 1 END * T1.""Quantity"" AS ""Quantity"" #(lf),T1.""LineTotal"" #(lf),T1.""StockValue""#(lf),""U_Kod1""#(lf),""U_Kod3""#(lf),""U_Kod4""#(lf),""U_Sahip""#(lf),T0.""DocDate""#(lf),T2.""ItmsGrpCod""#(lf),T3.""ItmsGrpNam""#(lf)FROM ""KADOOGLU"".ORIN T0 #(lf)JOIN ""KADOOGLU"".RIN1 T1 ON T0.""DocEntry"" = T1.""DocEntry""#(lf)JOIN ""KADOOGLU"".OITM T2 ON T2.""ItemCode"" = T1.""ItemCode""#(lf)LEFT JOIN ""KADOOGLU"".OITB T3 ON T2.""ItmsGrpCod"" = T3.""ItmsGrpCod""#(lf)WHERE T0.CANCELED = 'N'#(lf)AND T0.""CardCode"" != '12001010719'#(lf)AND T2.""ItemCode"" LIKE '05%'#(lf)#(lf)")
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
