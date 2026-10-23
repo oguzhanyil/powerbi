@@ -1,0 +1,19 @@
+table Satis
+	lineageTag: 00000000-0000-0000-0000-000000000001
+
+	measure ToplamTutar = SUM(Satis[Tutar])
+		formatString: #,0
+		lineageTag: 00000000-0000-0000-0000-000000000002
+
+	column Tutar
+		dataType: double
+		lineageTag: 00000000-0000-0000-0000-000000000003
+		summarizeBy: sum
+		sourceColumn: Tutar
+
+	column Tur
+		dataType: string
+		lineageTag: 00000000-0000-0000-0000-000000000004
+		summarizeBy: none
+		sourceColumn: Tur
+

@@ -1,0 +1,61 @@
+// =====================================================================================
+//  ORNEK: DAX filtre baglami ve REMOVEFILTERS — "genel oran" filtreyle bozulmasin
+//  Ders : learn/power-bi/dax-filtre-baglami.md
+//  Calistir: Power BI Desktop (herhangi bir dosya) -> DAX sorgu gorunumu -> bu metni yapistir -> Calistir.
+//  Veriyi kendisi uretir (DEFINE TABLE); acik dosyanin modeline dokunmaz.
+//
+//  Senaryo (uydurma): Muhasebedeki toplam maliyet 1.000. Faturalardaki maliyet toplami 900.
+//  Aradaki 100'luk fark, satislara SATIS TUTARI ORANINDA dagitilacak.
+//  Dogru dagitim orani = 100 / tum satislar = 100 / 1.250 = 0,08 — hangi pazara bakarsan bak AYNI olmali.
+// =====================================================================================
+DEFINE
+    TABLE Satis =
+        DATATABLE (
+            "Pazar", STRING, "Urun", STRING, "Tutar", DOUBLE, "FaturaMaliyet", DOUBLE,
+            {
+                { "YURTICI", "A", 300, 220 },
+                { "YURTICI", "B", 200, 150 },
+                { "IHRACAT", "A", 500, 360 },
+                { "IHRACAT", "C", 250, 170 }
+            }
+        )
+
+    // Muhasebe toplami: satis tablosuyla iliskisi yok, pazara gore bolunemez -> hep 1.000.
+    MEASURE Satis[MuhasebeMaliyet] = 1000
+
+    MEASURE Satis[NetSatis] = SUM ( Satis[Tutar] )
+    MEASURE Satis[FaturaMaliyetToplam] = SUM ( Satis[FaturaMaliyet] )
+
+    // HATALI: pay ve payda o anki filtreye uyar. Pazar = YURTICI secilince payda kuculur, oran sisir.
+    MEASURE Satis[OranHatali] =
+        DIVIDE ( [MuhasebeMaliyet] - [FaturaMaliyetToplam], [NetSatis] )
+
+    // DOGRU: oran hesaplanirken Pazar ve Urun filtreleri KALDIRILIR -> her yerde ayni oran.
+    MEASURE Satis[OranDogru] =
+        DIVIDE (
+            [MuhasebeMaliyet] - CALCULATE ( [FaturaMaliyetToplam], REMOVEFILTERS ( Satis[Pazar], Satis[Urun] ) ),
+            CALCULATE ( [NetSatis], REMOVEFILTERS ( Satis[Pazar], Satis[Urun] ) )
+        )
+
+    // Dagitilan fark = satirin kendi satisi x oran. Satirin satisi FILTREYE UYMALI (o satira ait pay).
+    MEASURE Satis[DagitimHatali] = [NetSatis] * [OranHatali]
+    MEASURE Satis[DagitimDogru]  = [NetSatis] * [OranDogru]
+
+// 1) Pazar kirilimi: hatali oran her satirda farkli, dogru oran hep 0,08.
+EVALUATE
+SUMMARIZECOLUMNS (
+    Satis[Pazar],
+    "NetSatis", [NetSatis],
+    "OranHatali", [OranHatali],
+    "OranDogru", [OranDogru],
+    "DagitimHatali", [DagitimHatali],
+    "DagitimDogru", [DagitimDogru]
+)
+ORDER BY Satis[Pazar]
+
+// 2) Toplam kontrolu (mutabakat): dagitilan farklarin toplami 100 olmali.
+EVALUATE
+ROW (
+    "DagitimHataliToplam", SUMX ( VALUES ( Satis[Pazar] ), [DagitimHatali] ),
+    "DagitimDogruToplam",  SUMX ( VALUES ( Satis[Pazar] ), [DagitimDogru] )
+)

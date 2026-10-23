@@ -14,3 +14,6 @@ package-lock.json
 
 # Egitim ornegi ciktisi (node egitim/ornek-rapor.js ile uretilir)
 Pavezyum/egitim/OrnekStok.*
+
+# learn/: kullanicinin alistirma deneme kopyalari
+learn/**/*-deneme.*

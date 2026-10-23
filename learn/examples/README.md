@@ -1,0 +1,34 @@
+# examples — Bağımsız, çalıştırılabilir örnekler
+
+Derslerdeki kavramları gerçek projeden bağımsız gösteren küçük örnekler. Her örnek:
+
+- **uydurma veriyle** çalışır (firma verisi yok),
+- dosyanın başında **ne yaptığını ve nasıl çalıştırılacağını** yazar,
+- bağlı olduğu dersi belirtir,
+- depodaki dosyaları **değiştirmez** (yazma gerekiyorsa geçici klasörde çalışır).
+
+## Nasıl çalıştırılır?
+
+Depo kökünden:
+
+| Tür | Çalıştırma |
+|---|---|
+| JavaScript (`.js`) | `node learn/examples/<dosya>.js` |
+| PowerShell (`.ps1`) | `powershell -ExecutionPolicy Bypass -File learn\examples\<dosya>.ps1 …` |
+| DAX (`.dax`) | Power BI Desktop → DAX sorgu görünümü → içeriği yapıştır → Çalıştır |
+| SQL (`.sql`) | Yalnız yerel veritabanında: `sqlcmd -S "(localdb)\MSSQLLocalDB" -i learn\examples\<dosya>.sql` |
+
+Alıştırma için örneği **`-deneme`** ekiyle kopyala (`kosul-sirasi-deneme.js`). Bu adla biten dosyalar `.gitignore` ile depoya girmez.
+
+## Örnekler
+
+| Dosya | Ne gösterir | Ders | Doğrulama |
+|---|---|---|---|
+| [sql-den-js.js](sql-den-js.js) | `WHERE`, `CASE`, `GROUP BY`, `LEFT JOIN`'in JavaScript karşılığı | [sql-bilenler-icin-programlama](../programming/sql-bilenler-icin-programlama.md) | çalıştırıldı |
+| [kosul-sirasi.js](kosul-sirasi.js) | Yanlış/doğru kural sırası, kural başına sayım, ölü dal | [kosul-sirasi](../programming/kosul-sirasi-ilk-eslesen-kazanir.md) | çalıştırıldı |
+| [kosul-sirasi.sql](kosul-sirasi.sql) | Aynısı `CASE WHEN` ile | aynı | LocalDB'de çalıştırıldı |
+| [json-yama.js](json-yama.js) | `visual.json` ve TMDL yaması, iki kez çalıştırma | [node-json-oku-degistir-yaz](../programming/node-json-oku-degistir-yaz.md), [idempotency](../concepts/idempotency.md) | çalıştırıldı |
+| [tmdl-uret.js](tmdl-uret.js) | Tablo tanımlarından TMDL üretme | [veri-ile-kod-uretmek](../programming/veri-ile-kod-uretmek.md) | çalıştırıldı |
+| [ornek-dagitim.ps1](ornek-dagitim.ps1) | `param`, `-WhatIf`, canlı onayı, ilk hatada dur | [powershell-temelleri](../programming/powershell-temelleri.md) | 5 durumda çalıştırıldı |
+| [dax-filtre-baglami.dax](dax-filtre-baglami.dax) | Filtreye uyan / uymayan oran, toplam kontrolü | [dax-filtre-baglami](../power-bi/dax-filtre-baglami.md) | Desktop'ta çalıştırıldı |
+| [veri/](veri/) | Örneklerin girdi dosyaları (uydurma) | — | — |

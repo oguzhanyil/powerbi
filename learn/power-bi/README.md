@@ -1,0 +1,19 @@
+# power-bi — Power Query, DAX, modelleme ve PBIP
+
+Power BI'ın dört katmanı: veriyi getiren **Power Query (M)**, tabloları bağlayan **veri modeli**, hesap yapan **DAX** ve gösteren **rapor (PBIR)**. Ayrıca projelerin metin dosyası olarak saklanması (PBIP, TMDL).
+
+Bu depoda raporlar arayüzden çok **kodla** değiştirilir. Genel akış: [architecture/kod-ile-power-bi-is-akisi.md](../architecture/kod-ile-power-bi-is-akisi.md).
+
+DAX örnekleri `DEFINE TABLE` / `DATATABLE` ile kendi verisini üreten sorgular olarak yazılır; herhangi bir Power BI Desktop dosyasının DAX sorgu görünümünde çalıştırılabilir.
+
+## Dersler
+
+| Ders | ROADMAP | Durum |
+|---|---|---|
+| [pbip-tmdl-pbir.md](pbip-tmdl-pbir.md): rapor neden metin dosyası; TMDL ve PBIR okumak | 0, 2 | yazıldı |
+| [dax-filtre-baglami.md](dax-filtre-baglami.md): `CALCULATE`, `REMOVEFILTERS`, genişletilmiş tablo | 8 | yazıldı |
+| `power-query-temelleri.md` | 6 | planlandı |
+| `import-directquery.md` | 6 | planlandı |
+| `veri-modelleme.md`: yıldız şema, ilişkiler, tarih tablosu | 7 | planlandı |
+| `hesaplanmis-sutun-ve-olcu.md` | 7 | planlandı |
+| `baslik-tablosu-matris-deseni.md` | 9 | planlandı (şimdilik: [satış kâr/zarar rotası §4](../projects/satis-kar-zarar-raporu.md#4-desen-başlık-tablosu--switch-ölçüsü)) |

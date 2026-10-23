@@ -1,0 +1,22 @@
+{
+  "name": "kartToplam",
+  "position": { "x": 40, "y": 120, "z": 1000, "height": 120, "width": 260 },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "Satis" } }, "Property": "ToplamTutar" } },
+              "queryRef": "Satis.ToplamTutar"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "labels": [ { "properties": { "fontSize": { "expr": { "Literal": { "Value": "28D" } } } } } ]
+    }
+  }
+}

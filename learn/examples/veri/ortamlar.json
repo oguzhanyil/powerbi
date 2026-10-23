@@ -1,0 +1,4 @@
+{
+  "TEST":  { "sunucu": "ornek-test-sunucu",  "veritabani": "OrnekTest",  "canli": false },
+  "CANLI": { "sunucu": "ornek-canli-sunucu", "veritabani": "OrnekCanli", "canli": true }
+}
