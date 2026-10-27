@@ -418,7 +418,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Açık üretim emirleri (Planlandı / Serbest bırakıldı)'"
+                  "Value": "'Açık üretim emirleri (Planlandı / Onaylandı)'"
                 }
               }
             },
