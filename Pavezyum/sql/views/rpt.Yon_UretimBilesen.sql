@@ -10,6 +10,7 @@ AS
 SELECT
       L.DocEntry                                                          AS DocEntry
     , L.LineNum                                                           AS SatirNo
+    , O.DocNum                                                            AS UretimNo   -- ayni kalem farkli emirlerde: satirlari ayirt eder
     , CASE L.ItemType WHEN 4 THEN N'Kalem' WHEN 290 THEN N'Kaynak' WHEN -18 THEN N'Metin' ELSE CAST(L.ItemType AS NVARCHAR(10)) END AS BilesenTuru
     , L.ItemCode                                                          AS KalemKodu
     , L.ItemName                                                          AS KalemAdi

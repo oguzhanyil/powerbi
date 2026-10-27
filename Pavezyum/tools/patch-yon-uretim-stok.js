@@ -4,6 +4,8 @@
 //     Tur ve Depo dilimleyicileri, emir tablosunda Depo.
 //   - Bilesen tablosu: SAP uretim siparisi ekranindaki gibi Stokta / Rezerve / Sipariste + Kullanilabilir.
 //   - Stok tablosunda "Miktar" basligi "Stokta" (SAP adi).
+//   - (2026-10-27 ek) Bilesen tablosunda ilk kolon "Uretim No": ayni kalem farkli emirlerde kullanilinca
+//     satirlar emir secilmeden yan yana gelir ve cift kayit gibi gorunuyordu.
 // Kullanim: node tools/patch-yon-uretim-stok.js [rapor]   (Power BI Desktop KAPALIYKEN). Tekrar calistirmak guvenli.
 //   rapor: test/yoneticipanosu_TEST (varsayilan) ya da yoneticipanosu. Gelistirme akisi: once TEST, sonra
 //   tools/Test-Kopya.ps1 -Islem CanliyaAktar.
@@ -53,7 +55,7 @@ const tmdlKolonEkle = (tablo, kolonlar) => {
   return [p, t];
 };
 {
-  const [p, t] = tmdlKolonEkle('UretimBilesen', [['Stokta', 'double', '#,0.###'], ['Rezerve', 'double', '#,0.###'], ['Sipariste', 'double', '#,0.###']]);
+  const [p, t] = tmdlKolonEkle('UretimBilesen', [['Stokta', 'double', '#,0.###'], ['Rezerve', 'double', '#,0.###'], ['Sipariste', 'double', '#,0.###'], ['UretimNo', 'int64', '0']]);
   fs.writeFileSync(p, t, 'utf8');
 }
 {
@@ -75,6 +77,7 @@ for (const s of fs.readdirSync(pages).filter(s => fs.existsSync(path.join(pages,
   duzenle(gorsel('Uretim04', 'txtSayfaAciklama'), v => yaziDegistir(v, 'Tüm depolar, Standart ve Özel emirler  ·  Emir satırına tıklayın: bileşenler o emre daralır'));
   duzenle(gorsel('Uretim04', 'tblEmir'), v => kolonEkle(v, kol('UretimEmri', 'Depo'), 'UretimEmri.PlanlananMiktar'));
   duzenle(gorsel('Uretim04', 'tblBilesen'), v => {
+    kolonEkle(v, kol('UretimBilesen', 'UretimNo', 'Üretim No'), projeksiyonlar(v)[0].queryRef);   // ilk kolon
     kolonEkle(v, kol('UretimBilesen', 'Stokta'), 'UretimBilesen.Kullanilabilir');
     kolonEkle(v, kol('UretimBilesen', 'Rezerve'), 'UretimBilesen.Kullanilabilir');
     kolonEkle(v, kol('UretimBilesen', 'Sipariste', 'Siparişte'), 'UretimBilesen.Kullanilabilir');
