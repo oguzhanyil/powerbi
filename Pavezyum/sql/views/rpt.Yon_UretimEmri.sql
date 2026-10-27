@@ -6,7 +6,7 @@ AS
 SELECT
       O.DocEntry                                                          AS DocEntry
     , O.DocNum                                                            AS UretimNo
-    , CASE O.Status WHEN 'P' THEN N'Planlandı' WHEN 'R' THEN N'Serbest bırakıldı' ELSE O.Status END AS Durum
+    , CASE O.Status WHEN 'P' THEN N'Planlandı' WHEN 'R' THEN N'Onaylandı' ELSE O.Status END AS Durum
     , CASE O.Type WHEN 'S' THEN N'Standart' WHEN 'P' THEN N'Özel' WHEN 'D' THEN N'Demontaj' ELSE O.Type END AS Tur
     , O.ItemCode                                                          AS KalemKodu
     , O.ProdName                                                          AS KalemAdi

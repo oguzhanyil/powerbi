@@ -3,7 +3,7 @@
 -- Stok alanlari bilesenin kendi deposundan (OITW), SAP uretim siparisi ekranindaki gibi:
 --   Stokta = OnHand, Kullanilabilir = OnHand - IsCommited + OnOrder.
 -- Eksik = 1: kalan cikis ihtiyaci (Planlanan - Cikilan), BASKA siparislere rezerve edilmemis stoktan fazla.
---   Serbest birakilan (R) emir kendi kalan ihtiyacini zaten rezerve eder; o pay IsCommited'dan geri eklenir,
+--   Onaylanan (SAP: Serbest birakildi, Status R) emir kendi kalan ihtiyacini zaten rezerve eder; o pay IsCommited'dan geri eklenir,
 --   yoksa stokta olan bilesen eksik gorunur.
 CREATE OR ALTER VIEW rpt.Yon_UretimBilesen
 AS
