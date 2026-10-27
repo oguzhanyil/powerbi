@@ -1930,6 +1930,27 @@ cultureInfo tr-TR
 			          }
 			        }
 			      ]
+			    },
+			    "uretimbilesen.uretimno": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UretimBilesen",
+			          "ConceptualProperty": "UretimNo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Üretim No": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
 			    }
 			  }
 			}
