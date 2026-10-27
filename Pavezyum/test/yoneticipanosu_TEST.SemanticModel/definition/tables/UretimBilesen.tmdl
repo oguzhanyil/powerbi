@@ -156,6 +156,15 @@ table UretimBilesen
 
 		annotation SummarizationSetBy = User
 
+	column UretimNo
+		dataType: int64
+		formatString: 0
+		lineageTag: 3362d2c7-896b-433d-80a4-5a13f339cf39
+		summarizeBy: none
+		sourceColumn: UretimNo
+
+		annotation SummarizationSetBy = User
+
 	partition UretimBilesen = m
 		mode: import
 		source =
