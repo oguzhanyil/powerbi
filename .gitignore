@@ -17,3 +17,19 @@ Pavezyum/egitim/OrnekStok.*
 
 # learn/: kullanicinin alistirma deneme kopyalari
 learn/**/*-deneme.*
+
+# Gecici / debug dosyalari (git'e GIRMEZ). Proje, egitim ve veri seti dosyalari (csv, xlsx, docx, pdf ...) girer.
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+~$*
+*.dmp
+*-debug.*
+debug/
+tmp/
+temp/
+Thumbs.db
+desktop.ini
+.DS_Store
