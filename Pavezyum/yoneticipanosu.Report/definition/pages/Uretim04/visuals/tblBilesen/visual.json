@@ -23,6 +23,21 @@
                       "Entity": "UretimBilesen"
                     }
                   },
+                  "Property": "UretimNo"
+                }
+              },
+              "queryRef": "UretimBilesen.UretimNo",
+              "nativeQueryRef": "UretimNo",
+              "displayName": "Üretim No"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimBilesen"
+                    }
+                  },
                   "Property": "BilesenTuru"
                 }
               },
