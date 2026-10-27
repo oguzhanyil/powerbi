@@ -12,6 +12,7 @@ DAX örnekleri `DEFINE TABLE` / `DATATABLE` ile kendi verisini üreten sorgular 
 |---|---|---|
 | [pbip-tmdl-pbir.md](pbip-tmdl-pbir.md): rapor neden metin dosyası; TMDL ve PBIR okumak | 0, 2 | yazıldı |
 | [dax-filtre-baglami.md](dax-filtre-baglami.md): `CALCULATE`, `REMOVEFILTERS`, genişletilmiş tablo | 8 | yazıldı |
+| [tablo-satir-kimligi.md](tablo-satir-kimligi.md): tablo görseli görünen kolonlarla gruplar; "çift kayıt" teşhisi | 7 | yazıldı |
 | `power-query-temelleri.md` | 6 | planlandı |
 | `import-directquery.md` | 6 | planlandı |
 | `veri-modelleme.md`: yıldız şema, ilişkiler, tarih tablosu | 7 | planlandı |

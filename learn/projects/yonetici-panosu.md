@@ -52,7 +52,16 @@ Veri tarafı basit: her tablo bir SQL view'ından `SELECT *` ile gelir. İş kur
 
 [examples/tmdl-uret.js](../examples/tmdl-uret.js) bu betiğin model kısmının küçük bir kopyası. Ona yeni bir tablo ekle (bkz. [alıştırma](../exercises/veri-ile-kod-uretmek.md)). Asıl betiği **çalıştırma**: rapor zaten var, Desktop'ta kaydedilmiş hâl esastır.
 
-## 7. Anlama soruları
+## 7. Gerçek bir hata: çift kayıt gibi görünen satırlar
+
+**Şikâyet:** Üretim siparişleri sayfasının bileşen tablosunda bazı kalemler iki kez geliyordu.
+**Teşhis:** Kaynak view'da aynı emirde tekrar eden kalem yoktu; kalemler **farklı emirlerde** kullanılıyordu. Tabloda emir numarası kolonu olmadığı için satırlar ayırt edilemiyordu.
+**Düzeltme:** View'a emir numarası kolonu ([rpt.Yon_UretimBilesen.sql](../../Pavezyum/sql/views/rpt.Yon_UretimBilesen.sql)), modele ve tablonun ilk kolonuna eklendi ([tools/patch-yon-uretim-stok.js](../../Pavezyum/tools/patch-yon-uretim-stok.js)). Önce test kopyası, sonra canlı.
+**Ders:** [power-bi/tablo-satir-kimligi.md](../power-bi/tablo-satir-kimligi.md).
+
+Bu düzeltme betiği yeniden çalıştırarak değil, **yama** ile yapıldı: rapor artık Desktop'ta kaydedilmiş hâliyle esas. Yamanın yapısı (oku → kolon yoksa ekle → yaz) [idempotency](../concepts/idempotency.md) dersindeki kalıptır.
+
+## 8. Anlama soruları
 
 1. Bu betik neden bir daha çalıştırılmıyor? Rapor değişecekse ne yapılır?
 2. Gecikme aralığı neden DAX'ta değil SQL view'ında hesaplanıyor?

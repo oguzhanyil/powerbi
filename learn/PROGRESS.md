@@ -45,6 +45,7 @@ Gerçek bir görev sırasında açıklandı; alıştırma veya kendi açıklaman
 | 2026-10-22 | Toplam mutabakatı ile doğrulama | 11 | Düzeltme öncesi/sonrası toplamların karşılaştırılması |
 | 2026-10-22 | PBIX ile PBIP farkı | 0 | Raporun PBIP olarak kaydedilip Git'e alınması |
 | 2026-10-23 | Git: klon, branch, pull request | 0 | ZIP indirilen klasörün git deposu olmaması; dal açıp PR ile birleştirme |
+| 2026-10-27 | Tablo görselinde satır kimliği (tanecik) | 7 | Bir bileşen tablosunda aynı kalemin farklı emirlerden gelip çift kayıt gibi görünmesi |
 
 ## Pekiştirilmesi gereken konular
 

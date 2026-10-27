@@ -31,4 +31,5 @@ Alıştırma için örneği **`-deneme`** ekiyle kopyala (`kosul-sirasi-deneme.j
 | [tmdl-uret.js](tmdl-uret.js) | Tablo tanımlarından TMDL üretme | [veri-ile-kod-uretmek](../programming/veri-ile-kod-uretmek.md) | çalıştırıldı |
 | [ornek-dagitim.ps1](ornek-dagitim.ps1) | `param`, `-WhatIf`, canlı onayı, ilk hatada dur | [powershell-temelleri](../programming/powershell-temelleri.md) | 5 durumda çalıştırıldı |
 | [dax-filtre-baglami.dax](dax-filtre-baglami.dax) | Filtreye uyan / uymayan oran, toplam kontrolü | [dax-filtre-baglami](../power-bi/dax-filtre-baglami.md) | Desktop'ta çalıştırıldı |
+| [tablo-satir-kimligi.js](tablo-satir-kimligi.js) | Tablo görselinin görünen kolonlarla gruplamasının taklidi; kimlik kolonu etkisi | [tablo-satir-kimligi](../power-bi/tablo-satir-kimligi.md) | `node` ile çalıştırıldı |
 | [veri/](veri/) | Örneklerin girdi dosyaları (uydurma) | — | — |
