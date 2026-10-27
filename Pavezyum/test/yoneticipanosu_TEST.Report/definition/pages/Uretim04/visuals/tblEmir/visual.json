@@ -97,6 +97,20 @@
                       "Entity": "UretimEmri"
                     }
                   },
+                  "Property": "Depo"
+                }
+              },
+              "queryRef": "UretimEmri.Depo",
+              "nativeQueryRef": "Depo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimEmri"
+                    }
+                  },
                   "Property": "PlanlananMiktar"
                 }
               },

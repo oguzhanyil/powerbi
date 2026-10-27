@@ -28,7 +28,7 @@
               },
               "queryRef": "UretimEmri.U_AcikEmir",
               "nativeQueryRef": "U_AcikEmir",
-              "displayName": "Açık üretim emri (04)"
+              "displayName": "Açık üretim emri"
             }
           ]
         }

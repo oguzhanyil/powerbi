@@ -128,6 +128,49 @@
                       "Entity": "UretimBilesen"
                     }
                   },
+                  "Property": "Stokta"
+                }
+              },
+              "queryRef": "UretimBilesen.Stokta",
+              "nativeQueryRef": "Stokta"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimBilesen"
+                    }
+                  },
+                  "Property": "Rezerve"
+                }
+              },
+              "queryRef": "UretimBilesen.Rezerve",
+              "nativeQueryRef": "Rezerve"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimBilesen"
+                    }
+                  },
+                  "Property": "Sipariste"
+                }
+              },
+              "queryRef": "UretimBilesen.Sipariste",
+              "nativeQueryRef": "Sipariste",
+              "displayName": "Siparişte"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimBilesen"
+                    }
+                  },
                   "Property": "Kullanilabilir"
                 }
               },
@@ -390,7 +433,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bileşenler (Eksik = 1: kalan ihtiyaç kullanılabilir stoktan fazla)'"
+                  "Value": "'Bileşenler — stok bileşenin deposundan · Kullanılabilir = Stokta − Rezerve + Siparişte · Eksik = 1: kalan ihtiyaç, başka emirlere rezerve edilmemiş stoktan fazla'"
                 }
               }
             },

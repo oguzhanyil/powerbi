@@ -102,7 +102,8 @@
                 }
               },
               "queryRef": "Stok.Miktar",
-              "nativeQueryRef": "Miktar"
+              "nativeQueryRef": "Miktar",
+              "displayName": "Stokta"
             },
             {
               "field": {
