@@ -1280,16 +1280,6 @@ cultureInfo tr-TR
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Açık üretim emri (04)": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        },
-			        {
 			          "Açık üretim emri": {
 			            "State": "Suggested",
 			            "Source": {
@@ -1868,6 +1858,69 @@ cultureInfo tr-TR
 			      "Terms": [
 			        {
 			          "Çıkış Yöntemi": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "stok.miktar": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stok",
+			          "ConceptualProperty": "Miktar"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Stokta": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "uretimemri.depo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UretimEmri",
+			          "ConceptualProperty": "Depo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Depo": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "uretimbilesen.sipariste": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UretimBilesen",
+			          "ConceptualProperty": "Sipariste"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Siparişte": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",

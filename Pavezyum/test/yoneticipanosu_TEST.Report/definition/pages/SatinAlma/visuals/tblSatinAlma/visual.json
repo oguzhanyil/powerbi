@@ -1,9 +1,9 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "tblSatinAlma",
   "position": {
-    "x": 20,
-    "y": 370,
+    "x": 0,
+    "y": 370.41216801954454,
     "z": 310,
     "height": 690,
     "width": 1500,
