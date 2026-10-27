@@ -75,7 +75,14 @@ for (const s of fs.readdirSync(pages).filter(s => fs.existsSync(path.join(pages,
   duzenle(path.join(pages, 'Uretim04/page.json'), v => { v.displayName = 'Açık Üretim Siparişleri'; });
   duzenle(gorsel('Uretim04', 'txtSayfaBaslik'), v => yaziDegistir(v, 'Açık Üretim Siparişleri'));
   duzenle(gorsel('Uretim04', 'txtSayfaAciklama'), v => yaziDegistir(v, 'Tüm depolar, Standart ve Özel emirler  ·  Emir satırına tıklayın: bileşenler o emre daralır'));
-  duzenle(gorsel('Uretim04', 'tblEmir'), v => kolonEkle(v, kol('UretimEmri', 'Depo'), 'UretimEmri.PlanlananMiktar'));
+  duzenle(gorsel('Uretim04', 'tblEmir'), v => {
+    kolonEkle(v, kol('UretimEmri', 'Depo'), 'UretimEmri.PlanlananMiktar');
+    baslikDegistir(v, 'Açık üretim emirleri (Planlandı / Onaylandı)');   // SAP "Serbest birakildi" raporda "Onaylandi"
+  });
+  // 04 deposu listesi kalem koduna gore sirali (canlida Desktop'ta yapilan siralama; TEST'ten aktarimda kaybolmasin)
+  duzenle(gorsel('Uretim04', 'tblDepo04'), v => {
+    if (!v.visual.query.sortDefinition) v.visual.query.sortDefinition = { sort: [{ field: kol('Stok', 'KalemKodu').field, direction: 'Ascending' }] };
+  });
   duzenle(gorsel('Uretim04', 'tblBilesen'), v => {
     kolonEkle(v, kol('UretimBilesen', 'UretimNo', 'Üretim No'), projeksiyonlar(v)[0].queryRef);   // ilk kolon
     kolonEkle(v, kol('UretimBilesen', 'Stokta'), 'UretimBilesen.Kullanilabilir');

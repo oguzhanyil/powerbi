@@ -409,7 +409,7 @@ siparisSayfasi('Satis', 'Satış Siparişleri', 'AcikSatis', 'S', 'Açık Satı�
     .forEach(([m, e, r], i) => v.push(kart(`crd${m}`, 20 + i * 230, 112, 214, 130, 'UretimEmri', m, e, r ? { deger: r, boyut: 26 } : { boyut: 26 })));
   v.push(kart('crdK_Depo04Kalem', 940, 112, 214, 130, 'Stok', 'K_Depo04Kalem', '04 deposunda kalem', { boyut: 26 }));
   v.push(durumKart('crdUretimDurum', 1170, 150, 720, 44, 'UretimEmri', 'U_Durum', C.soluk, 11));
-  v.push(tablo('tblEmir', 20, 258, 1240, 380, 'Açık üretim emirleri (Planlandı / Serbest bırakıldı)', [
+  v.push(tablo('tblEmir', 20, 258, 1240, 380, 'Açık üretim emirleri (Planlandı / Onaylandı)', [
     kol('UretimEmri', 'UretimNo', 'Üretim No'), kol('UretimEmri', 'Durum'), kol('UretimEmri', 'Tur', 'Tür'), kol('UretimEmri', 'KalemKodu', 'Kalem'),
     kol('UretimEmri', 'KalemAdi', 'Kalem Adı'), kol('UretimEmri', 'PlanlananMiktar', 'Planlanan'), kol('UretimEmri', 'TamamlananMiktar', 'Tamamlanan'),
     kol('UretimEmri', 'Birim'), kol('UretimEmri', 'SiparisTarihi', 'Sipariş Tarihi'), kol('UretimEmri', 'BitisTarihi', 'Bitiş Tarihi'),

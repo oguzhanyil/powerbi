@@ -12,7 +12,7 @@
 | **Satın Alma** | Satın Alma Siparişi (OPOR / POR1) | Açık, iptal edilmemiş siparişlerin **açık satırları** |
 | **Satış** | Satış Siparişi (ORDR / RDR1) | Açık, iptal edilmemiş siparişlerin **açık (sevk edilmemiş) satırları** |
 | **Stok** | Depo bazında kalem stoğu (OITW) + Kalem ana verisi + Depolar | Stokta, rezerve ya da siparişte miktarı olan her kalem × depo |
-| **Üretim Siparişleri** | Üretim Siparişi (OWOR / WOR1) | Durumu **Planlandı** ya da **Serbest bırakıldı** olan tüm siparişler (Standart + Özel, tüm depolar) ve bileşen satırları |
+| **Üretim Siparişleri** | Üretim Siparişi (OWOR / WOR1) | Durumu **Planlandı** ya da **Onaylandı** (SAP'de "Serbest bırakıldı") olan tüm siparişler (Standart + Özel, tüm depolar) ve bileşen satırları |
 | **Özet** | Yukarıdakilerin toplamı | Kartlara tıklayınca ilgili sayfa açılır |
 
 Kapatılan, iptal edilen ya da tamamen teslim alınan / sevk edilen satırlar rapordan düşer.
@@ -29,7 +29,7 @@ Kapatılan, iptal edilen ya da tamamen teslim alınan / sevk edilen satırlar ra
 | **Gecikme aralığı** | Zamanında · 1-7 gün · 8-30 gün · 30+ gün |
 | **Stokta** | Depodaki eldeki miktar |
 | **Kullanılabilir** | Stokta − Rezerve + Siparişte (SAP ile aynı) |
-| **Eksik (bileşen)** | 1 = kalan ihtiyaç, başka siparişlere rezerve edilmemiş stoktan fazla. Serbest bırakılan siparişin kendi rezervi stoktan düşülmez |
+| **Eksik (bileşen)** | 1 = kalan ihtiyaç, başka siparişlere rezerve edilmemiş stoktan fazla. Onaylanan siparişin kendi rezervi stoktan düşülmez |
 
 ---
 
@@ -77,7 +77,7 @@ Kapatılan, iptal edilen ya da tamamen teslim alınan / sevk edilen satırlar ra
 | Kolon | Anlamı |
 |---|---|
 | Üretim No | Üretim siparişi numarası |
-| Durum | Planlandı / Serbest bırakıldı |
+| Durum | Planlandı / Onaylandı (SAP: Serbest bırakıldı) |
 | Tür | Standart / Özel / Demontaj |
 | Kalem / Kalem Adı | Üretilecek ürün |
 | Depo | Ürünün gireceği depo |
@@ -91,6 +91,7 @@ Kapatılan, iptal edilen ya da tamamen teslim alınan / sevk edilen satırlar ra
 
 | Kolon | Anlamı |
 |---|---|
+| Üretim No | Bileşenin ait olduğu üretim siparişi (aynı kalem birden fazla siparişte olabilir) |
 | Tür | Kalem / Kaynak (işçilik, makine) |
 | Kalem / Kalem Adı | Bileşen |
 | Temel Miktar | Bir birim ürün için gereken miktar |
