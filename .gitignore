@@ -30,6 +30,7 @@ learn/**/*-deneme.*
 debug/
 tmp/
 temp/
+.vs/
 Thumbs.db
 desktop.ini
 .DS_Store
