@@ -1,5 +1,7 @@
 -- rpt.Yon_AcikSatis: acik satis siparisi satirlari, sevk edilmeyen bakiye (ORDR/RDR1) (Yonetici Paneli).
 -- Acik belge (DocStatus='O', iptal degil) + acik satir (LineStatus='O'). AcikMiktar = OpenCreQty (sevk edilmeyen miktar).
+-- AcikTutar: satir toplaminin (yerel PB, indirimli, KDV haric) acik miktar payi. SAP OpenSum kismi
+--   teslimde dusmedigi icin kullanilmaz (ornek: 250 siparis, 177 acik -> OpenSum tam satir tutari kaliyordu).
 -- GecikmeGun: satir teslim tarihi (yoksa belge teslim tarihi) ile bugun arasi gun; > 0 gecikmis.
 CREATE OR ALTER VIEW rpt.Yon_AcikSatis
 AS
@@ -23,7 +25,7 @@ SELECT
     , L.Price                                                             AS BirimFiyat
     , L.Currency                                                          AS SatirParaBirimi
     , L.LineTotal                                                         AS SatirToplami
-    , L.OpenSum                                                           AS AcikTutar
+    , CASE WHEN L.Quantity = 0 THEN 0 ELSE L.LineTotal * L.OpenCreQty / L.Quantity END AS AcikTutar
     , L.WhsCode                                                           AS DepoKodu
     , CAST(COALESCE(L.ShipDate, H.DocDueDate) AS DATE)                    AS TeslimTarihi
     , G.GecikmeGun                                                        AS GecikmeGun

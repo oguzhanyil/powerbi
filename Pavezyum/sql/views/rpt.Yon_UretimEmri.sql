@@ -1,4 +1,5 @@
--- rpt.Yon_UretimEmri: 04 Yari Mamul deposunun acik uretim emirleri (OWOR Status P/R) (Yonetici Paneli).
+-- rpt.Yon_UretimEmri: acik uretim emirleri, tum depolar ve turler (OWOR Status P/R) (Yonetici Paneli).
+-- Ozel (P) emirler de gelir (ornek: 06 Sevk deposuna mamul ureten emirler); depo raporda filtrelenir.
 -- GecikmeGun: bitis tarihi ile bugun arasi gun; > 0 gecikmis.
 CREATE OR ALTER VIEW rpt.Yon_UretimEmri
 AS
@@ -20,6 +21,8 @@ SELECT
     , O.OriginNum                                                         AS BagliBelgeNo
     , O.CardCode                                                          AS MuhatapKodu
     , O.Warehouse                                                         AS DepoKodu
+    , O.Warehouse + N' ' + ISNULL(D.WhsName, N'')                         AS Depo
 FROM OWOR O
-WHERE O.Warehouse = '04' AND O.Status IN ('P', 'R');
+LEFT JOIN OWHS D ON D.WhsCode = O.Warehouse
+WHERE O.Status IN ('P', 'R');
 GO
