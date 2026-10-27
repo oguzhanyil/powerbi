@@ -52,6 +52,21 @@
                       "Entity": "UretimEmri"
                     }
                   },
+                  "Property": "Tur"
+                }
+              },
+              "queryRef": "UretimEmri.Tur",
+              "nativeQueryRef": "Tur",
+              "displayName": "Tür"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimEmri"
+                    }
+                  },
                   "Property": "KalemKodu"
                 }
               },
@@ -73,6 +88,20 @@
               "queryRef": "UretimEmri.KalemAdi",
               "nativeQueryRef": "KalemAdi",
               "displayName": "Kalem Adı"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimEmri"
+                    }
+                  },
+                  "Property": "Depo"
+                }
+              },
+              "queryRef": "UretimEmri.Depo",
+              "nativeQueryRef": "Depo"
             },
             {
               "field": {
@@ -315,7 +344,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Açık üretim emirleri — 04 Yarı Mamul'"
+                  "Value": "'Açık üretim emirleri'"
                 }
               }
             },

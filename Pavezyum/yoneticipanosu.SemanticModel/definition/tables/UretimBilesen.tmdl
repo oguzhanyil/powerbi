@@ -129,6 +129,33 @@ table UretimBilesen
 
 		annotation SummarizationSetBy = User
 
+	column Stokta
+		dataType: double
+		formatString: #,0.###
+		lineageTag: a9d32691-7afd-4a05-b4e3-94ea141ee661
+		summarizeBy: none
+		sourceColumn: Stokta
+
+		annotation SummarizationSetBy = User
+
+	column Rezerve
+		dataType: double
+		formatString: #,0.###
+		lineageTag: 3f74266e-a89b-4e4e-a108-8a37a06ae26a
+		summarizeBy: none
+		sourceColumn: Rezerve
+
+		annotation SummarizationSetBy = User
+
+	column Sipariste
+		dataType: double
+		formatString: #,0.###
+		lineageTag: 9982d7a9-5ae5-480f-ac4b-5954b43aedb6
+		summarizeBy: none
+		sourceColumn: Sipariste
+
+		annotation SummarizationSetBy = User
+
 	partition UretimBilesen = m
 		mode: import
 		source =

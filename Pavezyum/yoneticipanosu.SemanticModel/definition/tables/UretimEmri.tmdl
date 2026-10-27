@@ -17,7 +17,7 @@ table UretimEmri
 		formatString: #,0
 		lineageTag: ae893279-5c1a-41d8-912f-105d644ed6f1
 
-	measure U_Durum = IF(ISEMPTY(UretimEmri), "04 Yarı Mamul deposunda açık üretim emri yok.", "")
+	measure U_Durum = IF(ISEMPTY(UretimEmri), "Açık üretim emri yok.", "")
 		lineageTag: c051e6b6-f26c-492f-aacd-6083c97b49ad
 
 	column DocEntry
@@ -162,6 +162,14 @@ table UretimEmri
 		lineageTag: a8f2f667-1194-4449-8ba1-9e2c90b47f8e
 		summarizeBy: none
 		sourceColumn: DepoKodu
+
+		annotation SummarizationSetBy = User
+
+	column Depo
+		dataType: string
+		lineageTag: 574139b8-b32b-4e07-8749-fc7b1949c435
+		summarizeBy: none
+		sourceColumn: Depo
 
 		annotation SummarizationSetBy = User
 
