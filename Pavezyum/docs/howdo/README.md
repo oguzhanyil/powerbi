@@ -5,6 +5,7 @@
 | [01 — Teknik doküman](01-teknik-dokuman.md) | Geliştirme / bakım ekibi | Mimari, proje yapısı, SQL katmanı ve zincir algoritması, Power BI yöntemleri ve nedenleri, dağıtım, işletim, bilinen sınırlar |
 | [02 — Süreç dokümanı](02-surec-dokumani.md) | Üretim, kalite, planlama; SAP danışmanları | SAP sürecinin parti ağacına dönüşmesi, gerçek veriyle örnek ağaç (PVT.Pr67. · 20261012), demontaj, ölçü kontrol, veride tespit edilen durumlar |
 | [03 — Kullanıcı kılavuzu](03-son-kullanici-kilavuzu.md) | Raporu kullanan ekipler | Raporun amacı, ekranlar, adım adım kullanım, sütunların anlamı, SSS |
+| [04 — Yönetici Paneli: kaynaklar ve kolonlar](04-yonetici-paneli.md) | Yönetici Paneli kullanıcıları | Her sayfanın SAP belgesi, hesaplama kuralları (açık tutar, gecikme, kullanılabilir, eksik), kolon açıklamaları |
 | [05 — Eğitim: kod ile rapor](05-egitim-kodla-rapor.md) | JS / Node bilmeyen, yöntemi öğrenecek kişi | PBIP dosya yapısı, okumak için temel JavaScript, örnek raporu (`egitim/ornek-rapor.js`) üretme, alıştırmalar, Desktop'tan ayar öğrenme yöntemi, kurallar |
 
 ## Kullanılan diyagram teknikleri
