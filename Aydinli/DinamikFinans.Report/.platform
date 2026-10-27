@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "DinamikFinans"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "fdd14bca-0836-48a0-bb3c-5551344bb0fb"
+  }
+}

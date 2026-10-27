@@ -1,0 +1,100 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1136.6221629171368,
+            "y": 124.75399490474882
+          },
+          "nodeIndex": "SonYenileme",
+          "nodeLineageTag": "5bedc526-9b30-43c8-a894-e5061e7fb35e",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 189.74014789781091
+          },
+          "nodeIndex": "Firma",
+          "nodeLineageTag": "f03be3da-4b23-4581-af04-0f775509ba0c",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 618.41040181545588,
+            "y": -49.999999999999972
+          },
+          "nodeIndex": "Hareket",
+          "nodeLineageTag": "59120828-8967-48e0-b1c9-26693f370dfb",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.202255104609,
+            "y": 27.507989809497644
+          },
+          "nodeIndex": "Hesap",
+          "nodeLineageTag": "8a98bb26-3587-4914-aa66-bc8d35391139",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 902.62216291713673,
+            "y": -34.378697769141581
+          },
+          "nodeIndex": "Tarih",
+          "nodeLineageTag": "9730c3a7-58dd-4d3d-a5e4-13c8128a58b9",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1370.6221629171368,
+            "y": 112.75399490474882
+          },
+          "nodeIndex": "Hesap Seviyesi",
+          "nodeLineageTag": "08ec8570-bd05-46a8-95d7-7532e862425e",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

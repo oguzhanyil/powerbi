@@ -1,0 +1,27 @@
+/// SAP B1 HANA baglantisi. Kullanici adi/sifre Desktop'ta sorulur, dosyaya yazilmaz.
+expression HanaBaglanti = "DRIVER={B1CRHPROXY};SERVERNODE=172.16.4.45:30015;" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: d49ee775-8eab-41a0-97bf-8b3d3eadea28
+
+	annotation PBI_ResultType = Text
+
+/// Rapora giren sirket veritabanlari (SBOCOMMON.SRGC dbName).
+/// Disarida: ZZ_*/Z_* yedek ve acilis, TEST*, *_SABLON_*, DEMO. Yeni sirket = listeye bir satir.
+expression FirmaListesi =
+		let
+		    Kaynak = {
+		        "AFKGAYRIMENKUL",
+		        "AYDINLIINSAAT",
+		        "AYDINLIKORFEZ",
+		        "AYDINLIMOBILYA",
+		        "AYMERKEZ",
+		        "ESTON",
+		        "UHGHAZIRGIYIM",
+		        "VIZYONISLETME",
+		        "VIZYONLIFE"
+		    }
+		in
+		    Kaynak
+	lineageTag: c39527c0-791c-4962-a257-35de1926218e
+
+	annotation PBI_ResultType = List
+

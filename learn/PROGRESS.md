@@ -45,6 +45,14 @@ Gerçek bir görev sırasında açıklandı; alıştırma veya kendi açıklaman
 | 2026-10-22 | Toplam mutabakatı ile doğrulama | 11 | Düzeltme öncesi/sonrası toplamların karşılaştırılması |
 | 2026-10-22 | PBIX ile PBIP farkı | 0 | Raporun PBIP olarak kaydedilip Git'e alınması |
 | 2026-10-23 | Git: klon, branch, pull request | 0 | ZIP indirilen klasörün git deposu olmaması; dal açıp PR ile birleştirme |
+| 2026-10-26 | PBIX'in ZIP olması; `Report/Layout` ve `DataModel` farkı | 0 | Bir şablon raporun Desktop açılmadan incelenmesi |
+| 2026-10-26 | Parent-child hiyerarşi: `PATH`, `PATHITEM`, birleşik anahtar | 7 | Çok firmalı mizanda father/child hesap planının düzleştirilmesi |
+| 2026-10-26 | Devir bakiyesi: `VAR` ile seçili dönemi saklamak, `REMOVEFILTERS` | 8 | Mizanda dönem öncesi bakiye |
+| 2026-10-26 | Rapor teması (theme JSON) ve ölçüye bağlı renk (renk kodu döndüren ölçü) | 9 | Kurumsal renklerle mizan ekranının yeniden tasarımı |
+| 2026-10-26 | Bağlantısız tablo + `SELECTEDVALUE` + `ISINSCOPE` ile seviye filtresi | 8 | Mizan matrisini seçilen hesap seviyesine kadar göstermek |
+| 2026-10-26 | Köprü tablo, iki yönlü ilişki; DAX hesaplanmış tablo + ilişki → döngüsel bağımlılık, kaynakta üretmek | 7 | Matriste yalnız seçilen seviyenin hesaplarını göstermek; Desktop "circular dependency" hatası |
+| 2026-10-26 | Alan parametresi (field parameter, `NAMEOF`): satır alanlarını kullanıcının seçmesi | 9 | Seviye filtresiyle hem düz liste hem ağaç |
+| 2026-10-26 | PowerShell 5.1'de BOM'suz UTF-8 betiğin ANSI okunması (Türkçe karakter bozulması) | 13 | Rapor dosyasını düzenleyen betikte "Adı" → "AdÄ±" |
 | 2026-10-27 | Tablo görselinde satır kimliği (tanecik) | 7 | Bir bileşen tablosunda aynı kalemin farklı emirlerden gelip çift kayıt gibi görünmesi |
 
 ## Pekiştirilmesi gereken konular

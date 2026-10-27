@@ -13,6 +13,7 @@ Gizlilik: rotalar yalnız depo içi dosyalara **bağlantı** verir; sunucu, veri
 | [uretim-takip-raporu.md](uretim-takip-raporu.md) | SQL katmanlı, DirectQuery, kodla üretilip yamalanan rapor | SQL view/prosedür/fonksiyon, graf dolaşma, Power Query parametresi, Node.js yamaları, PowerShell dağıtımı, test/canlı |
 | [yonetici-panosu.md](yonetici-panosu.md) | Aynı SQL katmanından beslenen, tamamen kodla üretilmiş çok sayfalı pano | Veriden kod üretme, fabrika fonksiyonları, ölçü aileleri |
 | [satis-kar-zarar-raporu.md](satis-kar-zarar-raporu.md) | İş kuralları DAX'ta, veri doğrudan ERP'den ODBC ile | DAX filtre bağlamı, kural sırası, başlık tablosu ile matris, doğrulama |
+| [dinamik-finans.md](dinamik-finans.md) | Çok firmalı mizan; TMDL + PBIR elle yazıldı | Parent-child hiyerarşi (`PATH`), Power Query'de SQL üretmek, devir ölçüsü |
 
 ## Önerilen sıra
 

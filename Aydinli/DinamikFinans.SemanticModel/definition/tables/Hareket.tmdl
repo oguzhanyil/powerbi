@@ -1,0 +1,198 @@
+/// Yevmiye satirlari (JDT1), tum firmalar. Tutarlar yerel para birimi (TRY); doviz tutarlari ayri sutunda.
+table Hareket
+	lineageTag: 59120828-8967-48e0-b1c9-26693f370dfb
+
+	measure Borç = SUM(Hareket[BorcTutar])
+		formatString: #,0.00
+		lineageTag: 74b0fa77-8b2c-4aac-81c0-08a7858e3afd
+
+	measure Alacak = SUM(Hareket[AlacakTutar])
+		formatString: #,0.00
+		lineageTag: b8c08465-68cd-47c4-9bc6-14d22c19236f
+
+	measure Bakiye = [Borç] - [Alacak]
+		formatString: #,0.00
+		lineageTag: 64d47c40-2a8b-4e28-a03c-ca9b1e5b778e
+
+	/// Secili donemin ilk gununden onceki tum hareketlerin bakiyesi.
+	/// Tarih filtresi kaldirilip yerine "ilk gunden once" filtresi konur.
+	measure 'Devir Bakiye' =
+			VAR IlkGun = MIN(Tarih[Tarih])
+			RETURN
+			    CALCULATE([Bakiye], REMOVEFILTERS(Tarih), Tarih[Tarih] < IlkGun)
+		formatString: #,0.00
+		lineageTag: 0be520ca-8e47-491c-9f61-40179424d2d1
+
+	measure 'Kapanış Bakiye' = [Devir Bakiye] + [Bakiye]
+		formatString: #,0.00
+		lineageTag: ca37f61e-cadf-4809-b559-d99ebe1775dc
+
+	measure 'Döviz Borç' = SUM(Hareket[DovizBorcTutar])
+		formatString: #,0.00
+		lineageTag: 1c4222d1-ccda-47b4-be0d-8b04d4d5f9a0
+
+	measure 'Döviz Alacak' = SUM(Hareket[DovizAlacakTutar])
+		formatString: #,0.00
+		lineageTag: 06ec7b0c-5cb7-46c3-8b95-7e4e656afe92
+
+	measure 'Döviz Bakiye' = [Döviz Borç] - [Döviz Alacak]
+		formatString: #,0.00
+		lineageTag: 37e59b64-3b35-4786-b160-3300d15e4dc1
+
+	measure 'Fiş Sayısı' = COUNTROWS(SUMMARIZE(Hareket, Hareket[Firma], Hareket[FisNo]))
+		formatString: #,0
+		lineageTag: f4e4e1bd-65ad-4fa5-ab9b-694f07947fd2
+
+	/// Gorsel renkleri icin: borc bakiyesi teal, alacak bakiyesi koyu gri (kurumsal palet).
+	measure 'Bakiye Rengi' = IF([Kapanış Bakiye] < 0, "#4A5562", "#16A085")
+		lineageTag: 2cd5d62b-eee0-4661-a9aa-be9eadeb4059
+
+	/// Kartta tutar + yon: "1.234.567,89 B" / "... A"
+	measure 'Kapanış Bakiye Metni' =
+			VAR b = [Kapanış Bakiye]
+			RETURN
+			    IF(ISBLANK(b), BLANK(), FORMAT(ABS(b), "#,0") & IF(b < 0, " A", " B"))
+		lineageTag: 038b9a80-27d3-4b65-ac9e-e3a796e2077f
+
+	/// Baslik bandindaki dinamik secim ozeti: firma + donem.
+	measure 'Seçim Özeti' =
+			VAR SeciliFirma = COUNTROWS(VALUES(Firma[FirmaAdi]))
+			VAR TumFirma = COUNTROWS(ALL(Firma[FirmaAdi]))
+			VAR FirmaMetni =
+			    SWITCH(TRUE(),
+			        SeciliFirma = 1, SELECTEDVALUE(Firma[FirmaAdi]),
+			        SeciliFirma = TumFirma, "Tüm firmalar (" & TumFirma & ")",
+			        SeciliFirma & " firma seçili")
+			VAR Ilk = IF(ISFILTERED(Tarih), MIN(Tarih[Tarih]), CALCULATE(MIN(Hareket[FisTarihi]), REMOVEFILTERS(Tarih)))
+			VAR Son = IF(ISFILTERED(Tarih), MAX(Tarih[Tarih]), CALCULATE(MAX(Hareket[FisTarihi]), REMOVEFILTERS(Tarih)))
+			RETURN
+			    FirmaMetni & "   |   " & FORMAT(Ilk, "dd.MM.yyyy") & " – " & FORMAT(Son, "dd.MM.yyyy")
+		lineageTag: 0788c884-98db-4bbb-894d-49212109a9bb
+
+	/// Firma + fis no: fis numaralari her sirkette 1'den basladigi icin tek basina tekil degil.
+	/// Kapak sayfasi icin: rapordaki firma sayisi (FirmaListesi).
+	measure 'Firma Sayısı' = COUNTROWS(Firma)
+		formatString: #,0
+		lineageTag: c82b6086-2b4c-4e90-8958-f06e5b7ed578
+
+	column Firma
+		dataType: string
+		isHidden
+		lineageTag: 5a82cefd-06f4-4f76-a573-d303a15c2c85
+		summarizeBy: none
+		sourceColumn: Firma
+
+	column HesapKey
+		dataType: string
+		isHidden
+		lineageTag: 3dd24a3d-fe68-4ea3-a5f5-abe2ff90ce6a
+		summarizeBy: none
+		sourceColumn: HesapKey
+
+	column FisTarihi
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		lineageTag: e48cd735-c164-4fc8-906a-3ac3ff91b837
+		summarizeBy: none
+		sourceColumn: FisTarihi
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column FisNo
+		dataType: int64
+		formatString: 0
+		lineageTag: d7e8091a-4bd7-4b5d-9698-a90eb9563de5
+		summarizeBy: none
+		sourceColumn: FisNo
+
+	column SatirNo
+		dataType: int64
+		formatString: 0
+		lineageTag: 3f7f1ca7-379b-4e66-a61b-b5697489dd3b
+		summarizeBy: none
+		sourceColumn: SatirNo
+
+	column IslemTuru
+		dataType: string
+		lineageTag: 268a573b-5299-488b-829e-0fbb7bf6aea8
+		summarizeBy: none
+		sourceColumn: IslemTuru
+
+	column MuhatapKodu
+		dataType: string
+		lineageTag: 6e39c50d-a664-48f7-bfc4-ebb032118476
+		summarizeBy: none
+		sourceColumn: MuhatapKodu
+
+	column Aciklama
+		dataType: string
+		lineageTag: 0aa88517-e0be-42c9-9b3f-c3b2d6bcef30
+		summarizeBy: none
+		sourceColumn: Aciklama
+
+	column BorcTutar
+		dataType: double
+		isHidden
+		lineageTag: ad0b7f8c-fb88-45a5-9c0f-61fee7a8a6eb
+		summarizeBy: sum
+		sourceColumn: BorcTutar
+
+	column AlacakTutar
+		dataType: double
+		isHidden
+		lineageTag: 6797a526-5343-4711-9b5f-149a195cae05
+		summarizeBy: sum
+		sourceColumn: AlacakTutar
+
+	column ParaBirimi
+		dataType: string
+		lineageTag: d362d591-7434-4eab-9cd7-2f97071fcd3f
+		summarizeBy: none
+		sourceColumn: ParaBirimi
+
+	column DovizBorcTutar
+		dataType: double
+		isHidden
+		lineageTag: 319b8a85-393f-4f6b-928e-ce328695de5b
+		summarizeBy: sum
+		sourceColumn: DovizBorcTutar
+
+	column DovizAlacakTutar
+		dataType: double
+		isHidden
+		lineageTag: 5357eae2-bc1d-47cc-a636-faf525dd7807
+		summarizeBy: sum
+		sourceColumn: DovizAlacakTutar
+
+	partition Hareket = m
+		mode: import
+		source =
+				let
+				    FirmaSql = (db as text) as text =>
+				        "SELECT '" & db & "' ""Firma"""
+				        & ", '" & db & ":' || T1.""Account"" ""HesapKey"""
+				        & ", T1.""RefDate"" ""FisTarihi"""
+				        & ", T1.""TransId"" ""FisNo"""
+				        & ", T1.""Line_ID"" ""SatirNo"""
+				        & ", T1.""TransType"" ""IslemTuru"""
+				        & ", T1.""ShortName"" ""MuhatapKodu"""
+				        & ", T1.""LineMemo"" ""Aciklama"""
+				        & ", T1.""Debit"" ""BorcTutar"""
+				        & ", T1.""Credit"" ""AlacakTutar"""
+				        & ", T1.""FCCurrency"" ""ParaBirimi"""
+				        & ", T1.""FCDebit"" ""DovizBorcTutar"""
+				        & ", T1.""FCCredit"" ""DovizAlacakTutar"""
+				        & " FROM """ & db & """.JDT1 T1",
+				    Sorgu = Text.Combine(List.Transform(FirmaListesi, FirmaSql), " UNION ALL "),
+				    Kaynak = Odbc.Query(HanaBaglanti, Sorgu),
+				    Tipler = Table.TransformColumnTypes(Kaynak, {
+				        {"Firma", type text}, {"HesapKey", type text}, {"FisTarihi", type date},
+				        {"FisNo", Int64.Type}, {"SatirNo", Int64.Type}, {"IslemTuru", type text},
+				        {"MuhatapKodu", type text}, {"Aciklama", type text},
+				        {"BorcTutar", type number}, {"AlacakTutar", type number}, {"ParaBirimi", type text},
+				        {"DovizBorcTutar", type number}, {"DovizAlacakTutar", type number}})
+				in
+				    Tipler
+
+	annotation PBI_ResultType = Table
+

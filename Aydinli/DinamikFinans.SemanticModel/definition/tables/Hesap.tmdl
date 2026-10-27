@@ -1,0 +1,214 @@
+/// Hesap plani (OACT), tum firmalar. Her satir bir hesap; ust hesabi FatherNum ile tutulur (father/child).
+/// Anahtar firma + hesap kodu: ayni kod birden fazla firmada var. Ayirac ':' cunku PATH '|' kullanir.
+table Hesap
+	lineageTag: 8a98bb26-3587-4914-aa66-bc8d35391139
+
+	column Firma
+		dataType: string
+		isHidden
+		lineageTag: 6bc4691f-63bf-48b4-99c2-da9de3ecbdf6
+		summarizeBy: none
+		sourceColumn: Firma
+
+	column HesapKey
+		dataType: string
+		isHidden
+		lineageTag: a50495a2-ff5c-43e9-8313-18b61bbdaa50
+		summarizeBy: none
+		sourceColumn: HesapKey
+
+	column UstHesapKey
+		dataType: string
+		isHidden
+		lineageTag: c069a147-2e9c-47f2-8424-f7c4f6075825
+		summarizeBy: none
+		sourceColumn: UstHesapKey
+
+	column HesapKodu
+		dataType: string
+		lineageTag: e9c33bac-4534-4fb5-a5f5-9352841a5b0b
+		summarizeBy: none
+		sourceColumn: HesapKodu
+
+	column HesapAdi
+		dataType: string
+		lineageTag: 33c4ca47-b92a-44e1-93e6-b52180815354
+		summarizeBy: none
+		sourceColumn: HesapAdi
+
+	column Seviye
+		dataType: int64
+		formatString: 0
+		lineageTag: 4b070318-2348-474a-9a9f-3df07c77de46
+		summarizeBy: none
+		sourceColumn: Seviye
+
+	column Kayit
+		dataType: string
+		lineageTag: 92dc82b4-a955-49ea-9992-176760efeeb5
+		summarizeBy: none
+		sourceColumn: Kayit
+
+	/// Kokten bu hesaba kadar anahtar zinciri: "ESTON:100000000000000|ESTON:1|...|ESTON:1000100001"
+	column Yol = PATH(Hesap[HesapKey], Hesap[UstHesapKey])
+		dataType: string
+		isHidden
+		lineageTag: 4af27ac7-0749-45bc-b3e3-cb248bd42831
+		summarizeBy: none
+
+	column Derinlik = PATHLENGTH(Hesap[Yol])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 30f2d6ce-e498-493f-8e54-0870cf2380f7
+		summarizeBy: none
+
+	column 'LV 1' = LOOKUPVALUE(Hesap[HesapAdi], Hesap[HesapKey], PATHITEM(Hesap[Yol], 1))
+		dataType: string
+		lineageTag: ba18892e-61c0-4796-84be-657efe56e148
+		summarizeBy: none
+		sortByColumn: 'LV 1 Kod'
+
+	column 'LV 2' = LOOKUPVALUE(Hesap[HesapAdi], Hesap[HesapKey], PATHITEM(Hesap[Yol], 2))
+		dataType: string
+		lineageTag: 528c9556-009a-4253-ba00-deee7e112b08
+		summarizeBy: none
+		sortByColumn: 'LV 2 Kod'
+
+	column 'LV 3' = LOOKUPVALUE(Hesap[HesapAdi], Hesap[HesapKey], PATHITEM(Hesap[Yol], 3))
+		dataType: string
+		lineageTag: 1a465cea-0905-4480-9e68-77b2d9330af7
+		summarizeBy: none
+		sortByColumn: 'LV 3 Kod'
+
+	column 'LV 4' = LOOKUPVALUE(Hesap[HesapAdi], Hesap[HesapKey], PATHITEM(Hesap[Yol], 4))
+		dataType: string
+		lineageTag: 64d069cd-5f5b-4322-bcf8-7eb072c28f6a
+		summarizeBy: none
+		sortByColumn: 'LV 4 Kod'
+
+	column 'LV 5' = LOOKUPVALUE(Hesap[HesapAdi], Hesap[HesapKey], PATHITEM(Hesap[Yol], 5))
+		dataType: string
+		lineageTag: 616ad3a2-a706-4c5e-aef4-d866ebd3e51b
+		summarizeBy: none
+		sortByColumn: 'LV 5 Kod'
+
+	column 'LV 6' = LOOKUPVALUE(Hesap[HesapAdi], Hesap[HesapKey], PATHITEM(Hesap[Yol], 6))
+		dataType: string
+		lineageTag: 797fbdde-2701-4e9b-bcc3-0984b9cac827
+		summarizeBy: none
+		sortByColumn: 'LV 6 Kod'
+
+	column 'LV 7' = LOOKUPVALUE(Hesap[HesapAdi], Hesap[HesapKey], PATHITEM(Hesap[Yol], 7))
+		dataType: string
+		lineageTag: f6e2ea1a-7db6-4215-ac23-7caeaeb916bd
+		summarizeBy: none
+		sortByColumn: 'LV 7 Kod'
+
+	/// Hiyerarsinin en ust seviyesi: once firma, altinda hesap plani.
+	column 'Firma Adı' = RELATED(Firma[FirmaAdi])
+		dataType: string
+		lineageTag: 7cab765f-1d2e-4e28-ae13-aa74b8bfdcb0
+		summarizeBy: none
+
+	/// Siralama icin: LV n'deki atanin hesap kodu (metin; bazi kodlarda harf var). LV n bu sutuna gore siralanir.
+	column 'LV 1 Kod' = VAR k = PATHITEM(Hesap[Yol], 1) RETURN IF(ISBLANK(k), BLANK(), MID(k, SEARCH(":", k) + 1, 50))
+		dataType: string
+		isHidden
+		lineageTag: b4fd35dd-8bfd-413f-bb72-a13c17dbb5c5
+		summarizeBy: none
+
+	column 'LV 2 Kod' = VAR k = PATHITEM(Hesap[Yol], 2) RETURN IF(ISBLANK(k), BLANK(), MID(k, SEARCH(":", k) + 1, 50))
+		dataType: string
+		isHidden
+		lineageTag: 0ffa53f9-c53c-4c18-9373-5369c2b0799c
+		summarizeBy: none
+
+	column 'LV 3 Kod' = VAR k = PATHITEM(Hesap[Yol], 3) RETURN IF(ISBLANK(k), BLANK(), MID(k, SEARCH(":", k) + 1, 50))
+		dataType: string
+		isHidden
+		lineageTag: 6ba714c1-e4fe-4c4a-995b-43cbf11fe32d
+		summarizeBy: none
+
+	column 'LV 4 Kod' = VAR k = PATHITEM(Hesap[Yol], 4) RETURN IF(ISBLANK(k), BLANK(), MID(k, SEARCH(":", k) + 1, 50))
+		dataType: string
+		isHidden
+		lineageTag: 44e67c0d-573e-4c66-8d2b-5ff2b5af7b93
+		summarizeBy: none
+
+	column 'LV 5 Kod' = VAR k = PATHITEM(Hesap[Yol], 5) RETURN IF(ISBLANK(k), BLANK(), MID(k, SEARCH(":", k) + 1, 50))
+		dataType: string
+		isHidden
+		lineageTag: 268cbc28-9a81-408a-912f-02049601206a
+		summarizeBy: none
+
+	column 'LV 6 Kod' = VAR k = PATHITEM(Hesap[Yol], 6) RETURN IF(ISBLANK(k), BLANK(), MID(k, SEARCH(":", k) + 1, 50))
+		dataType: string
+		isHidden
+		lineageTag: 30618693-a8a8-45ab-a0e6-65db8f7b3322
+		summarizeBy: none
+
+	column 'LV 7 Kod' = VAR k = PATHITEM(Hesap[Yol], 7) RETURN IF(ISBLANK(k), BLANK(), MID(k, SEARCH(":", k) + 1, 50))
+		dataType: string
+		isHidden
+		lineageTag: 155faf19-4853-44f8-a037-7112523f315f
+		summarizeBy: none
+
+	hierarchy Hesaplar
+		lineageTag: 890e0253-7197-4669-ad18-d269e7986a40
+
+		level Firma
+			lineageTag: 6382d4fa-1e1c-4133-acef-6bd6b0ebfb8d
+			column: 'Firma Adı'
+
+		level 'LV 1'
+			lineageTag: f4fa065a-afbc-429f-9c68-a1fc93d99bea
+			column: 'LV 1'
+
+		level 'LV 2'
+			lineageTag: b4cb158d-0649-40a0-8175-f85ab639bc5f
+			column: 'LV 2'
+
+		level 'LV 3'
+			lineageTag: b548b106-9fe6-4a70-9647-d3f56c8c1b59
+			column: 'LV 3'
+
+		level 'LV 4'
+			lineageTag: ea5b8cf9-9590-40c9-9994-0c3e4bda92cf
+			column: 'LV 4'
+
+		level 'LV 5'
+			lineageTag: 19d172b1-574c-4b14-89aa-9b8c88243f81
+			column: 'LV 5'
+
+		level 'LV 6'
+			lineageTag: 84a48b66-f2d7-4a13-b987-b1b94ca519f2
+			column: 'LV 6'
+
+		level 'LV 7'
+			lineageTag: 086ac9c5-30ac-45f1-be09-fddd52cc4b03
+			column: 'LV 7'
+
+	partition Hesap = m
+		mode: import
+		source =
+				let
+				    FirmaSql = (db as text) as text =>
+				        "SELECT '" & db & "' ""Firma"""
+				        & ", '" & db & ":' || T0.""AcctCode"" ""HesapKey"""
+				        & ", CASE WHEN T0.""FatherNum"" IS NULL THEN NULL ELSE '" & db & ":' || T0.""FatherNum"" END ""UstHesapKey"""
+				        & ", T0.""AcctCode"" ""HesapKodu"""
+				        & ", CASE WHEN T0.""Levels"" = 1 THEN T0.""AcctName"" ELSE T0.""AcctCode"" || ' - ' || T0.""AcctName"" END ""HesapAdi"""
+				        & ", T0.""Levels"" ""Seviye"""
+				        & ", T0.""Postable"" ""Kayit"""
+				        & " FROM """ & db & """.OACT T0",
+				    Sorgu = Text.Combine(List.Transform(FirmaListesi, FirmaSql), " UNION ALL "),
+				    Kaynak = Odbc.Query(HanaBaglanti, Sorgu),
+				    Tipler = Table.TransformColumnTypes(Kaynak, {
+				        {"Firma", type text}, {"HesapKey", type text}, {"UstHesapKey", type text},
+				        {"HesapKodu", type text}, {"HesapAdi", type text}, {"Seviye", Int64.Type}, {"Kayit", type text}})
+				in
+				    Tipler
+
+	annotation PBI_ResultType = Table
+

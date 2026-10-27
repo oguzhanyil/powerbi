@@ -1,0 +1,29 @@
+table Firma
+	lineageTag: f03be3da-4b23-4581-af04-0f775509ba0c
+
+	column Firma
+		dataType: string
+		isHidden
+		lineageTag: b0451a97-7457-4f6c-b174-1cf32532a240
+		summarizeBy: none
+		sourceColumn: Firma
+
+	column FirmaAdi
+		dataType: string
+		lineageTag: 2aead4b9-6430-4505-8803-f824250994f2
+		summarizeBy: none
+		sourceColumn: FirmaAdi
+
+	partition Firma = m
+		mode: import
+		source =
+				let
+				    Liste = Text.Combine(List.Transform(FirmaListesi, each "'" & _ & "'"), ","),
+				    Sorgu = "SELECT ""dbName"" ""Firma"", ""cmpName"" ""FirmaAdi"" FROM ""SBOCOMMON"".""SRGC"" WHERE ""dbName"" IN (" & Liste & ")",
+				    Kaynak = Odbc.Query(HanaBaglanti, Sorgu),
+				    Tipler = Table.TransformColumnTypes(Kaynak, {{"Firma", type text}, {"FirmaAdi", type text}})
+				in
+				    Tipler
+
+	annotation PBI_ResultType = Table
+

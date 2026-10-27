@@ -1,0 +1,53 @@
+/// Alan parametresi (field parameter): matris satirlarina hangi LV sutunlarinin gelecegini secer.
+/// Secim yok -> tum seviyeler ic ice (tam agac). Tek seviye -> yalniz o seviyenin hesaplari.
+/// Birden fazla -> secilen seviyelerden olusan agac (or. Seviye 2 > Seviye 4).
+table 'Hesap Seviyesi'
+	lineageTag: 08ec8570-bd05-46a8-95d7-7532e862425e
+
+	column 'Hesap Seviyesi'
+		dataType: string
+		lineageTag: 87b2490f-cd13-4cbd-bada-d7c23e655237
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Hesap Seviyesi Sıra'
+
+		relatedColumnDetails
+			groupByColumn: 'Hesap Seviyesi Alanlar'
+
+	column 'Hesap Seviyesi Alanlar'
+		dataType: string
+		isHidden
+		lineageTag: e87f398a-a600-4ead-8793-0ab34382e550
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Hesap Seviyesi Sıra'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column 'Hesap Seviyesi Sıra'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ab2481b0-dbc1-475a-883b-78b2b8466699
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+	partition 'Hesap Seviyesi' = calculated
+		mode: import
+		source =
+				{
+				    ("Seviye 1", NAMEOF('Hesap'[LV 1]), 0),
+				    ("Seviye 2", NAMEOF('Hesap'[LV 2]), 1),
+				    ("Seviye 3", NAMEOF('Hesap'[LV 3]), 2),
+				    ("Seviye 4", NAMEOF('Hesap'[LV 4]), 3),
+				    ("Seviye 5", NAMEOF('Hesap'[LV 5]), 4),
+				    ("Seviye 6", NAMEOF('Hesap'[LV 6]), 5),
+				    ("Seviye 7", NAMEOF('Hesap'[LV 7]), 6)
+				}
+
+	annotation PBI_Id = 0b991390ab5743e7a170f745fdd37d24
+
