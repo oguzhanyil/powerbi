@@ -1,0 +1,25 @@
+table SonYenileme
+	lineageTag: 5bedc526-9b30-43c8-a894-e5061e7fb35e
+
+	measure 'Son Yenileme' = MAX(SonYenileme[Zaman])
+		formatString: dd.MM.yyyy HH:mm
+		lineageTag: 44625df6-9bbf-4e01-af1e-154dc1b25abc
+
+	column Zaman
+		dataType: dateTime
+		isHidden
+		formatString: dd.MM.yyyy HH:mm
+		lineageTag: 2d69b3da-e21c-4f46-9261-d940b6464ed6
+		summarizeBy: none
+		sourceColumn: Zaman
+
+	partition SonYenileme = m
+		mode: import
+		source =
+				let
+				    Kaynak = #table(type table [Zaman = datetime], {{DateTime.LocalNow()}})
+				in
+				    Kaynak
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,155 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "colAylik",
+  "position": {
+    "x": 1348.203487495603,
+    "y": 586.6228915057203,
+    "z": 8700,
+    "height": 475.47329100989964,
+    "width": 555.74800247910355,
+    "tabOrder": 8700
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Tarih"
+                    }
+                  },
+                  "Property": "Dönem"
+                }
+              },
+              "queryRef": "Tarih.Dönem",
+              "nativeQueryRef": "Dönem",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Hareket"
+                    }
+                  },
+                  "Property": "Borç"
+                }
+              },
+              "queryRef": "Hareket.Borç",
+              "nativeQueryRef": "Borç"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Hareket"
+                    }
+                  },
+                  "Property": "Alacak"
+                }
+              },
+              "queryRef": "Hareket.Alacak",
+              "nativeQueryRef": "Alacak"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Tarih"
+                  }
+                },
+                "Property": "Dönem"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Aylık borç / alacak hareketi'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "5f789d2572b6cdba8333",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Tarih"
+              }
+            },
+            "Property": "Dönem"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "ddf122a3267a4ee55900",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Hareket"
+              }
+            },
+            "Property": "Borç"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "aba892e0a41b8bfe81dc",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Hareket"
+              }
+            },
+            "Property": "Alacak"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

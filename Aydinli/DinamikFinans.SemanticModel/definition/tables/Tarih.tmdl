@@ -1,0 +1,41 @@
+table Tarih
+	lineageTag: 9730c3a7-58dd-4d3d-a5e4-13c8128a58b9
+	dataCategory: Time
+
+	column Tarih
+		dataType: dateTime
+		isKey
+		formatString: dd.MM.yyyy
+		lineageTag: d50f7a0a-f9a7-4683-92ad-20194b77035e
+		summarizeBy: none
+		sourceColumn: [Tarih]
+
+	column Yıl = YEAR(Tarih[Tarih])
+		dataType: int64
+		formatString: 0
+		lineageTag: 0324be3a-a168-4ce8-940e-354c0741b961
+		summarizeBy: none
+
+	column Ay = MONTH(Tarih[Tarih])
+		dataType: int64
+		formatString: 0
+		lineageTag: 987fbe2b-3d0e-4408-ab50-7c0f11e234f0
+		summarizeBy: none
+
+	/// Aylik grafik ekseni: "2026-10". Metin ama yil-ay sirasi alfabetik siraya esit.
+	column Dönem = FORMAT(Tarih[Tarih], "yyyy-MM")
+		dataType: string
+		lineageTag: b7bd39be-6cda-409b-b69b-5ef7ccdf97eb
+		summarizeBy: none
+
+	partition Tarih = calculated
+		mode: import
+		source =
+				SELECTCOLUMNS(
+				    CALENDAR(
+				        DATE(YEAR(MIN(Hareket[FisTarihi])), 1, 1),
+				        DATE(YEAR(MAX(Hareket[FisTarihi])), 12, 31)
+				    ),
+				    "Tarih", [Date]
+				)
+

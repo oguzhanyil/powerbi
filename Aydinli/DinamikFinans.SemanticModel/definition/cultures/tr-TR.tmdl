@@ -1,0 +1,4245 @@
+cultureInfo tr-TR
+
+	linguisticMetadata =
+			{
+			  "Version": "4.1.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "hareket.para_birimi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hareket",
+			          "ConceptualProperty": "ParaBirimi"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "para birimi": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "ParaBirimi": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "hareket.bakiye": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hareket",
+			          "ConceptualProperty": "Bakiye"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "bakiye": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "firma.firma_adi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Firma",
+			          "ConceptualProperty": "FirmaAdi"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "firma adi": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "FirmaAdi": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "Firma name": {
+			            "State": "Generated",
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Firma": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ],
+			      "NameType": "Name"
+			    },
+			    "hesap.lv_2": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hesap",
+			          "ConceptualProperty": "LV 2"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "lv 2": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Hesap Grubu": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Seviye 2": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "hesap.lv_1": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hesap",
+			          "ConceptualProperty": "LV 1"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "lv 1": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Ana Hesap Grubu": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Seviye 1": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "hareket.seçim_özeti": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hareket",
+			          "ConceptualProperty": "Seçim Özeti"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "seçim özeti": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Seçim": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "hareket.alacak": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hareket",
+			          "ConceptualProperty": "Alacak"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "alacak": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Dönem Alacak": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "hareket.borç": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hareket",
+			          "ConceptualProperty": "Borç"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "borç": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Dönem Borç": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "hareket.devir_bakiye": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hareket",
+			          "ConceptualProperty": "Devir Bakiye"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "devir bakiye": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "hareket.fiş_sayısı": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hareket",
+			          "ConceptualProperty": "Fiş Sayısı"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "fiş sayısı": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Yevmiye fişi (tüm dönem)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Yevmiye Fişi": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "hareket.kapanış_bakiye_metni": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hareket",
+			          "ConceptualProperty": "Kapanış Bakiye Metni"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "kapanış bakiye metni": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Kapanış Bakiye": {
+			            "State": "Generated",
+			            "Weight": 0.675
+			          }
+			        },
+			        {
+			          "Kapanış Bakiye (B: borç, A: alacak)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "son_yenileme.son_yenileme": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "SonYenileme",
+			          "ConceptualProperty": "Son Yenileme"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "son yenileme": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date": {
+			            "State": "Generated",
+			            "Weight": 0.7
+			          }
+			        },
+			        {
+			          "Son veri yenileme": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "hesap_seviyesi.hesap_seviyesi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hesap Seviyesi",
+			          "ConceptualProperty": "Hesap Seviyesi"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "hesap seviyesi": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "hesap seviyesi name": {
+			            "State": "Generated"
+			          }
+			        }
+			      ],
+			      "NameType": "Name"
+			    },
+			    "hesap.lv_3": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hesap",
+			          "ConceptualProperty": "LV 3"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "lv 3": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Seviye 3": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "hesap.lv_4": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hesap",
+			          "ConceptualProperty": "LV 4"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "lv 4": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Seviye 4": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "hesap.lv_5": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hesap",
+			          "ConceptualProperty": "LV 5"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "lv 5": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Seviye 5": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "hesap.lv_6": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hesap",
+			          "ConceptualProperty": "LV 6"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "lv 6": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Seviye 6": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "hesap.lv_7": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hesap",
+			          "ConceptualProperty": "LV 7"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "lv 7": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Seviye 7": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "hareket.firma_sayısı": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hareket",
+			          "ConceptualProperty": "Firma Sayısı"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "firma sayısı": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Rapordaki şirket": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "firma": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Firma"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "firma": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "firma.firma": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Firma",
+			          "ConceptualProperty": "Firma"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "firma": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "hesap": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hesap"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "hesap": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "hesap.firma": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hesap",
+			          "ConceptualProperty": "Firma"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "firma": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "hesap.hesap_key": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hesap",
+			          "ConceptualProperty": "HesapKey"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "hesap key": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "HesapKey": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "hesap solution": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.475
+			          }
+			        },
+			        {
+			          "hesap explanation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.475
+			          }
+			        },
+			        {
+			          "hesap basis": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.475
+			          }
+			        },
+			        {
+			          "hesap recipe": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.475
+			          }
+			        },
+			        {
+			          "hesap interpretation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.475
+			          }
+			        },
+			        {
+			          "hesap resolution": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.475
+			          }
+			        },
+			        {
+			          "hesap answer": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.461
+			          }
+			        },
+			        {
+			          "hesap mean": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.461
+			          }
+			        },
+			        {
+			          "hesap secret": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.461
+			          }
+			        },
+			        {
+			          "hesap source": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.461
+			          }
+			        }
+			      ]
+			    },
+			    "hesap.ust_hesap_key": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hesap",
+			          "ConceptualProperty": "UstHesapKey"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "ust hesap key": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "UstHesapKey": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "ust hesap solution": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.482
+			          }
+			        },
+			        {
+			          "ust hesap explanation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.482
+			          }
+			        },
+			        {
+			          "ust hesap basis": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.482
+			          }
+			        },
+			        {
+			          "ust hesap recipe": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.482
+			          }
+			        },
+			        {
+			          "ust hesap interpretation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.482
+			          }
+			        },
+			        {
+			          "ust hesap resolution": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.482
+			          }
+			        },
+			        {
+			          "ust hesap answer": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.468
+			          }
+			        },
+			        {
+			          "ust hesap mean": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.468
+			          }
+			        },
+			        {
+			          "ust hesap secret": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.468
+			          }
+			        },
+			        {
+			          "ust hesap source": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.468
+			          }
+			        }
+			      ]
+			    },
+			    "hesap.hesap_kodu": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hesap",
+			          "ConceptualProperty": "HesapKodu"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "hesap kodu": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "HesapKodu": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "hesap.hesap_adi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hesap",
+			          "ConceptualProperty": "HesapAdi"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "hesap adi": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "HesapAdi": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "hesap.seviye": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hesap",
+			          "ConceptualProperty": "Seviye"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "seviye": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "hesap.kayit": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hesap",
+			          "ConceptualProperty": "Kayit"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "kayit": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "hesap.yol": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hesap",
+			          "ConceptualProperty": "Yol"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "yol": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "hesap.derinlik": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hesap",
+			          "ConceptualProperty": "Derinlik"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "derinlik": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "hesap.firma_adı": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hesap",
+			          "ConceptualProperty": "Firma Adı"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "firma adı": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "hesap.LV_1_kod": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hesap",
+			          "ConceptualProperty": "LV 1 Kod"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "LV 1 kod": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "hesap.LV_2_kod": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hesap",
+			          "ConceptualProperty": "LV 2 Kod"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "LV 2 kod": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "hesap.LV_3_kod": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hesap",
+			          "ConceptualProperty": "LV 3 Kod"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "LV 3 kod": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "hesap.LV_4_kod": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hesap",
+			          "ConceptualProperty": "LV 4 Kod"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "LV 4 kod": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "hesap.LV_5_kod": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hesap",
+			          "ConceptualProperty": "LV 5 Kod"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "LV 5 kod": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "hesap.LV_6_kod": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hesap",
+			          "ConceptualProperty": "LV 6 Kod"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "LV 6 kod": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "hesap.LV_7_kod": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hesap",
+			          "ConceptualProperty": "LV 7 Kod"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "LV 7 kod": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "hesap.hesaplar": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hesap",
+			          "Hierarchy": "Hesaplar"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "hesaplar": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "hesap.hesaplar.firma": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hesap",
+			          "Hierarchy": "Hesaplar",
+			          "HierarchyLevel": "Firma"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "firma": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "hesap.hesaplar.lv_1": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hesap",
+			          "Hierarchy": "Hesaplar",
+			          "HierarchyLevel": "LV 1"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "lv 1": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "hesap.hesaplar.lv_2": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hesap",
+			          "Hierarchy": "Hesaplar",
+			          "HierarchyLevel": "LV 2"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "lv 2": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "hesap.hesaplar.lv_3": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hesap",
+			          "Hierarchy": "Hesaplar",
+			          "HierarchyLevel": "LV 3"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "lv 3": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "hesap.hesaplar.lv_4": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hesap",
+			          "Hierarchy": "Hesaplar",
+			          "HierarchyLevel": "LV 4"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "lv 4": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "hesap.hesaplar.lv_5": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hesap",
+			          "Hierarchy": "Hesaplar",
+			          "HierarchyLevel": "LV 5"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "lv 5": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "hesap.hesaplar.lv_6": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hesap",
+			          "Hierarchy": "Hesaplar",
+			          "HierarchyLevel": "LV 6"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "lv 6": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "hesap.hesaplar.lv_7": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hesap",
+			          "Hierarchy": "Hesaplar",
+			          "HierarchyLevel": "LV 7"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "lv 7": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "hareket": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hareket"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "hareket": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "hareket.firma": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hareket",
+			          "ConceptualProperty": "Firma"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "firma": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "hareket.hesap_key": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hareket",
+			          "ConceptualProperty": "HesapKey"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "hesap key": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "HesapKey": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "hesap solution": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.475
+			          }
+			        },
+			        {
+			          "hesap explanation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.475
+			          }
+			        },
+			        {
+			          "hesap basis": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.475
+			          }
+			        },
+			        {
+			          "hesap recipe": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.475
+			          }
+			        },
+			        {
+			          "hesap interpretation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.475
+			          }
+			        },
+			        {
+			          "hesap resolution": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.475
+			          }
+			        },
+			        {
+			          "hesap answer": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.461
+			          }
+			        },
+			        {
+			          "hesap mean": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.461
+			          }
+			        },
+			        {
+			          "hesap secret": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.461
+			          }
+			        },
+			        {
+			          "hesap source": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.461
+			          }
+			        }
+			      ]
+			    },
+			    "hareket.fis_tarihi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hareket",
+			          "ConceptualProperty": "FisTarihi"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "fis tarihi": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "FisTarihi": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "date": {
+			            "State": "Generated",
+			            "Weight": 0.7
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "hareket.fis_no": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hareket",
+			          "ConceptualProperty": "FisNo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "fis no": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "FisNo": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "fis number": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ]
+			    },
+			    "hareket.satir_no": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hareket",
+			          "ConceptualProperty": "SatirNo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "satir no": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "SatirNo": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "satir number": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ]
+			    },
+			    "hareket.islem_turu": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hareket",
+			          "ConceptualProperty": "IslemTuru"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "islem turu": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "IslemTuru": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "hareket.muhatap_kodu": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hareket",
+			          "ConceptualProperty": "MuhatapKodu"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "muhatap kodu": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "MuhatapKodu": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "hareket.aciklama": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hareket",
+			          "ConceptualProperty": "Aciklama"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "aciklama": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "hareket.borc_tutar": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hareket",
+			          "ConceptualProperty": "BorcTutar"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "borc tutar": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "BorcTutar": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "hareket.alacak_tutar": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hareket",
+			          "ConceptualProperty": "AlacakTutar"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "alacak tutar": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "AlacakTutar": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "hareket.doviz_borc_tutar": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hareket",
+			          "ConceptualProperty": "DovizBorcTutar"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "doviz borc tutar": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "DovizBorcTutar": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "hareket.doviz_alacak_tutar": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hareket",
+			          "ConceptualProperty": "DovizAlacakTutar"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "doviz alacak tutar": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "DovizAlacakTutar": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "hareket.kapanış_bakiye": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hareket",
+			          "ConceptualProperty": "Kapanış Bakiye"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "kapanış bakiye": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "hareket.döviz_borç": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hareket",
+			          "ConceptualProperty": "Döviz Borç"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "döviz borç": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "hareket.döviz_alacak": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hareket",
+			          "ConceptualProperty": "Döviz Alacak"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "döviz alacak": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "hareket.döviz_bakiye": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hareket",
+			          "ConceptualProperty": "Döviz Bakiye"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "döviz bakiye": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "hareket.bakiye_rengi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hareket",
+			          "ConceptualProperty": "Bakiye Rengi"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "bakiye rengi": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "tarih": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Tarih"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "tarih": {
+			            "State": "Generated",
+			            "Weight": 0.87
+			          }
+			        }
+			      ]
+			    },
+			    "tarih.tarih": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Tarih",
+			          "ConceptualProperty": "Tarih"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "tarih": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date": {
+			            "State": "Generated",
+			            "Weight": 0.7
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "tarih.yıl": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Tarih",
+			          "ConceptualProperty": "Yıl"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "yıl": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "tarih.ay": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Tarih",
+			          "ConceptualProperty": "Ay"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ay": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "tarih.dönem": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Tarih",
+			          "ConceptualProperty": "Dönem"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "dönem": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "son_yenileme": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "SonYenileme"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "son yenileme": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "SonYenileme": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "son_yenileme.zaman": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "SonYenileme",
+			          "ConceptualProperty": "Zaman"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "zaman": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date": {
+			            "State": "Generated",
+			            "Weight": 0.7
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "hesap_seviyesi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hesap Seviyesi"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "hesap seviyesi": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "hesap_seviyesi.hesap_seviyesi_alanlar": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hesap Seviyesi",
+			          "ConceptualProperty": "Hesap Seviyesi Alanlar"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "hesap seviyesi alanlar": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "hesap_seviyesi.hesap_seviyesi_sıra": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hesap Seviyesi",
+			          "ConceptualProperty": "Hesap Seviyesi Sıra"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "hesap seviyesi sıra": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    }
+			  },
+			  "Relationships": {
+			    "firma_is_named_firma_adi": {
+			      "Binding": {
+			        "ConceptualEntity": "Firma"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "firma": {
+			          "Target": {
+			            "Entity": "firma"
+			          }
+			        },
+			        "firma.firma_adi": {
+			          "Target": {
+			            "Entity": "firma.firma_adi"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Name": {
+			            "Subject": {
+			              "Role": "firma"
+			            },
+			            "Name": {
+			              "Role": "firma.firma_adi"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "firma_adis_are_names_IDs_of_firma"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "firma"
+			            },
+			            "Object": {
+			              "Role": "firma.firma_adi"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "firma_have_firma_adis"
+			        }
+			      ]
+			    },
+			    "hesap_seviyesi_is_named_hesap_seviyesi": {
+			      "Binding": {
+			        "ConceptualEntity": "Hesap Seviyesi"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hesap_seviyesi": {
+			          "Target": {
+			            "Entity": "hesap_seviyesi"
+			          }
+			        },
+			        "hesap_seviyesi.hesap_seviyesi": {
+			          "Target": {
+			            "Entity": "hesap_seviyesi.hesap_seviyesi"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Name": {
+			            "Subject": {
+			              "Role": "hesap_seviyesi"
+			            },
+			            "Name": {
+			              "Role": "hesap_seviyesi.hesap_seviyesi"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hesap_seviyesis_are_names_IDs_of_hesap_seviyesis"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hesap_seviyesi"
+			            },
+			            "Object": {
+			              "Role": "hesap_seviyesi.hesap_seviyesi"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hesap_seviyesis_have_hesap_seviyesis"
+			        }
+			      ]
+			    },
+			    "hareket_has_para_birimi": {
+			      "Binding": {
+			        "ConceptualEntity": "Hareket"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hareket": {
+			          "Target": {
+			            "Entity": "hareket"
+			          }
+			        },
+			        "hareket.para_birimi": {
+			          "Target": {
+			            "Entity": "hareket.para_birimi"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hareket"
+			            },
+			            "Object": {
+			              "Role": "hareket.para_birimi"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "harekets_have_para_birimis"
+			        }
+			      ]
+			    },
+			    "hareket_has_bakiye": {
+			      "Binding": {
+			        "ConceptualEntity": "Hareket"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hareket": {
+			          "Target": {
+			            "Entity": "hareket"
+			          }
+			        },
+			        "hareket.bakiye": {
+			          "Target": {
+			            "Entity": "hareket.bakiye"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hareket"
+			            },
+			            "Object": {
+			              "Role": "hareket.bakiye"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "harekets_have_bakiye"
+			        }
+			      ]
+			    },
+			    "hesap_has_lv_2": {
+			      "Binding": {
+			        "ConceptualEntity": "Hesap"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hesap": {
+			          "Target": {
+			            "Entity": "hesap"
+			          }
+			        },
+			        "hesap.lv_2": {
+			          "Target": {
+			            "Entity": "hesap.lv_2"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hesap"
+			            },
+			            "Object": {
+			              "Role": "hesap.lv_2"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hesaps_have_lv_2"
+			        }
+			      ]
+			    },
+			    "hesap_has_lv_1": {
+			      "Binding": {
+			        "ConceptualEntity": "Hesap"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hesap": {
+			          "Target": {
+			            "Entity": "hesap"
+			          }
+			        },
+			        "hesap.lv_1": {
+			          "Target": {
+			            "Entity": "hesap.lv_1"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hesap"
+			            },
+			            "Object": {
+			              "Role": "hesap.lv_1"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hesaps_have_lv_1"
+			        }
+			      ]
+			    },
+			    "firma_has_hareket_seçim_özeti": {
+			      "Binding": {
+			        "ConceptualEntity": "Firma"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "firma": {
+			          "Target": {
+			            "Entity": "firma"
+			          }
+			        },
+			        "hareket.seçim_özeti": {
+			          "Target": {
+			            "Entity": "hareket.seçim_özeti"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "firma"
+			            },
+			            "Object": {
+			              "Role": "hareket.seçim_özeti"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "firma_have_seçim_özeti"
+			        }
+			      ]
+			    },
+			    "hareket_has_seçim_özeti": {
+			      "Binding": {
+			        "ConceptualEntity": "Hareket"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hareket": {
+			          "Target": {
+			            "Entity": "hareket"
+			          }
+			        },
+			        "hareket.seçim_özeti": {
+			          "Target": {
+			            "Entity": "hareket.seçim_özeti"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hareket"
+			            },
+			            "Object": {
+			              "Role": "hareket.seçim_özeti"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "harekets_have_seçim_özeti"
+			        }
+			      ]
+			    },
+			    "tarih_has_hareket_seçim_özeti": {
+			      "Binding": {
+			        "ConceptualEntity": "Tarih"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "tarih": {
+			          "Target": {
+			            "Entity": "tarih"
+			          }
+			        },
+			        "hareket.seçim_özeti": {
+			          "Target": {
+			            "Entity": "hareket.seçim_özeti"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tarih"
+			            },
+			            "Object": {
+			              "Role": "hareket.seçim_özeti"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "tarihs_have_seçim_özeti"
+			        }
+			      ]
+			    },
+			    "hareket_has_alacak": {
+			      "Binding": {
+			        "ConceptualEntity": "Hareket"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hareket": {
+			          "Target": {
+			            "Entity": "hareket"
+			          }
+			        },
+			        "hareket.alacak": {
+			          "Target": {
+			            "Entity": "hareket.alacak"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hareket"
+			            },
+			            "Object": {
+			              "Role": "hareket.alacak"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "harekets_have_alacak"
+			        }
+			      ]
+			    },
+			    "hareket_has_borç": {
+			      "Binding": {
+			        "ConceptualEntity": "Hareket"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hareket": {
+			          "Target": {
+			            "Entity": "hareket"
+			          }
+			        },
+			        "hareket.borç": {
+			          "Target": {
+			            "Entity": "hareket.borç"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hareket"
+			            },
+			            "Object": {
+			              "Role": "hareket.borç"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "harekets_have_borç"
+			        }
+			      ]
+			    },
+			    "hareket_has_devir_bakiye": {
+			      "Binding": {
+			        "ConceptualEntity": "Hareket"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hareket": {
+			          "Target": {
+			            "Entity": "hareket"
+			          }
+			        },
+			        "hareket.devir_bakiye": {
+			          "Target": {
+			            "Entity": "hareket.devir_bakiye"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hareket"
+			            },
+			            "Object": {
+			              "Role": "hareket.devir_bakiye"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "harekets_have_devir_bakiye"
+			        }
+			      ]
+			    },
+			    "hareket_has_fiş_sayısı": {
+			      "Binding": {
+			        "ConceptualEntity": "Hareket"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hareket": {
+			          "Target": {
+			            "Entity": "hareket"
+			          }
+			        },
+			        "hareket.fiş_sayısı": {
+			          "Target": {
+			            "Entity": "hareket.fiş_sayısı"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hareket"
+			            },
+			            "Object": {
+			              "Role": "hareket.fiş_sayısı"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "harekets_have_Yevmiye_Fişi"
+			        }
+			      ]
+			    },
+			    "hareket_has_kapanış_bakiye_metni": {
+			      "Binding": {
+			        "ConceptualEntity": "Hareket"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hareket": {
+			          "Target": {
+			            "Entity": "hareket"
+			          }
+			        },
+			        "hareket.kapanış_bakiye_metni": {
+			          "Target": {
+			            "Entity": "hareket.kapanış_bakiye_metni"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hareket"
+			            },
+			            "Object": {
+			              "Role": "hareket.kapanış_bakiye_metni"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "harekets_have_kapanış_bakiye_metni"
+			        }
+			      ]
+			    },
+			    "son_yenileme_has_son_yenileme": {
+			      "Binding": {
+			        "ConceptualEntity": "SonYenileme"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "son_yenileme": {
+			          "Target": {
+			            "Entity": "son_yenileme"
+			          }
+			        },
+			        "son_yenileme.son_yenileme": {
+			          "Target": {
+			            "Entity": "son_yenileme.son_yenileme"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "son_yenileme"
+			            },
+			            "Object": {
+			              "Role": "son_yenileme.son_yenileme"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "son_yenilemes_have_son_yenileme"
+			        }
+			      ]
+			    },
+			    "hesap_has_lv_3": {
+			      "Binding": {
+			        "ConceptualEntity": "Hesap"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hesap": {
+			          "Target": {
+			            "Entity": "hesap"
+			          }
+			        },
+			        "hesap.lv_3": {
+			          "Target": {
+			            "Entity": "hesap.lv_3"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hesap"
+			            },
+			            "Object": {
+			              "Role": "hesap.lv_3"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hesaps_have_lv_3"
+			        }
+			      ]
+			    },
+			    "hesap_has_lv_4": {
+			      "Binding": {
+			        "ConceptualEntity": "Hesap"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hesap": {
+			          "Target": {
+			            "Entity": "hesap"
+			          }
+			        },
+			        "hesap.lv_4": {
+			          "Target": {
+			            "Entity": "hesap.lv_4"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hesap"
+			            },
+			            "Object": {
+			              "Role": "hesap.lv_4"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hesaps_have_lv_4"
+			        }
+			      ]
+			    },
+			    "hesap_has_lv_5": {
+			      "Binding": {
+			        "ConceptualEntity": "Hesap"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hesap": {
+			          "Target": {
+			            "Entity": "hesap"
+			          }
+			        },
+			        "hesap.lv_5": {
+			          "Target": {
+			            "Entity": "hesap.lv_5"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hesap"
+			            },
+			            "Object": {
+			              "Role": "hesap.lv_5"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hesaps_have_lv_5"
+			        }
+			      ]
+			    },
+			    "hesap_has_lv_6": {
+			      "Binding": {
+			        "ConceptualEntity": "Hesap"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hesap": {
+			          "Target": {
+			            "Entity": "hesap"
+			          }
+			        },
+			        "hesap.lv_6": {
+			          "Target": {
+			            "Entity": "hesap.lv_6"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hesap"
+			            },
+			            "Object": {
+			              "Role": "hesap.lv_6"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hesaps_have_lv_6"
+			        }
+			      ]
+			    },
+			    "hesap_has_lv_7": {
+			      "Binding": {
+			        "ConceptualEntity": "Hesap"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hesap": {
+			          "Target": {
+			            "Entity": "hesap"
+			          }
+			        },
+			        "hesap.lv_7": {
+			          "Target": {
+			            "Entity": "hesap.lv_7"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hesap"
+			            },
+			            "Object": {
+			              "Role": "hesap.lv_7"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hesaps_have_lv_7"
+			        }
+			      ]
+			    },
+			    "firma_has_hareket_firma_sayısı": {
+			      "Binding": {
+			        "ConceptualEntity": "Firma"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "firma": {
+			          "Target": {
+			            "Entity": "firma"
+			          }
+			        },
+			        "hareket.firma_sayısı": {
+			          "Target": {
+			            "Entity": "hareket.firma_sayısı"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "firma"
+			            },
+			            "Object": {
+			              "Role": "hareket.firma_sayısı"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "firma_have_firma_sayısı"
+			        }
+			      ]
+			    },
+			    "hesap_has_hesap_kodu": {
+			      "Binding": {
+			        "ConceptualEntity": "Hesap"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hesap": {
+			          "Target": {
+			            "Entity": "hesap"
+			          }
+			        },
+			        "hesap.hesap_kodu": {
+			          "Target": {
+			            "Entity": "hesap.hesap_kodu"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hesap"
+			            },
+			            "Object": {
+			              "Role": "hesap.hesap_kodu"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hesaps_have_hesap_kodus"
+			        }
+			      ]
+			    },
+			    "hesap_has_hesap_adi": {
+			      "Binding": {
+			        "ConceptualEntity": "Hesap"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hesap": {
+			          "Target": {
+			            "Entity": "hesap"
+			          }
+			        },
+			        "hesap.hesap_adi": {
+			          "Target": {
+			            "Entity": "hesap.hesap_adi"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hesap"
+			            },
+			            "Object": {
+			              "Role": "hesap.hesap_adi"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hesaps_have_hesap_adis"
+			        }
+			      ]
+			    },
+			    "hesap_has_seviye": {
+			      "Binding": {
+			        "ConceptualEntity": "Hesap"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hesap": {
+			          "Target": {
+			            "Entity": "hesap"
+			          }
+			        },
+			        "hesap.seviye": {
+			          "Target": {
+			            "Entity": "hesap.seviye"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hesap"
+			            },
+			            "Object": {
+			              "Role": "hesap.seviye"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hesaps_have_seviyes"
+			        }
+			      ]
+			    },
+			    "hesap_has_kayit": {
+			      "Binding": {
+			        "ConceptualEntity": "Hesap"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hesap": {
+			          "Target": {
+			            "Entity": "hesap"
+			          }
+			        },
+			        "hesap.kayit": {
+			          "Target": {
+			            "Entity": "hesap.kayit"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hesap"
+			            },
+			            "Object": {
+			              "Role": "hesap.kayit"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hesaps_have_kayits"
+			        }
+			      ]
+			    },
+			    "hesap_has_firma_adı": {
+			      "Binding": {
+			        "ConceptualEntity": "Hesap"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hesap": {
+			          "Target": {
+			            "Entity": "hesap"
+			          }
+			        },
+			        "hesap.firma_adı": {
+			          "Target": {
+			            "Entity": "hesap.firma_adı"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hesap"
+			            },
+			            "Object": {
+			              "Role": "hesap.firma_adı"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hesaps_have_firma_adı"
+			        }
+			      ]
+			    },
+			    "hesap_has_hesaplar": {
+			      "Binding": {
+			        "ConceptualEntity": "Hesap"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hesap": {
+			          "Target": {
+			            "Entity": "hesap"
+			          }
+			        },
+			        "hesap.hesaplar": {
+			          "Target": {
+			            "Entity": "hesap.hesaplar"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hesap"
+			            },
+			            "Object": {
+			              "Role": "hesap.hesaplar"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hesaps_have_hesaplars"
+			        }
+			      ]
+			    },
+			    "hareket_has_fis_tarihi": {
+			      "Binding": {
+			        "ConceptualEntity": "Hareket"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hareket": {
+			          "Target": {
+			            "Entity": "hareket"
+			          }
+			        },
+			        "hareket.fis_tarihi": {
+			          "Target": {
+			            "Entity": "hareket.fis_tarihi"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hareket"
+			            },
+			            "Object": {
+			              "Role": "hareket.fis_tarihi"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "harekets_have_fis_tarihis"
+			        }
+			      ]
+			    },
+			    "hareket_has_fis_no": {
+			      "Binding": {
+			        "ConceptualEntity": "Hareket"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hareket": {
+			          "Target": {
+			            "Entity": "hareket"
+			          }
+			        },
+			        "hareket.fis_no": {
+			          "Target": {
+			            "Entity": "hareket.fis_no"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hareket"
+			            },
+			            "Object": {
+			              "Role": "hareket.fis_no"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "harekets_have_fis_noes"
+			        }
+			      ]
+			    },
+			    "hareket_has_satir_no": {
+			      "Binding": {
+			        "ConceptualEntity": "Hareket"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hareket": {
+			          "Target": {
+			            "Entity": "hareket"
+			          }
+			        },
+			        "hareket.satir_no": {
+			          "Target": {
+			            "Entity": "hareket.satir_no"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hareket"
+			            },
+			            "Object": {
+			              "Role": "hareket.satir_no"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "harekets_have_satir_noes"
+			        }
+			      ]
+			    },
+			    "hareket_has_islem_turu": {
+			      "Binding": {
+			        "ConceptualEntity": "Hareket"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hareket": {
+			          "Target": {
+			            "Entity": "hareket"
+			          }
+			        },
+			        "hareket.islem_turu": {
+			          "Target": {
+			            "Entity": "hareket.islem_turu"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hareket"
+			            },
+			            "Object": {
+			              "Role": "hareket.islem_turu"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "harekets_have_islem_turus"
+			        }
+			      ]
+			    },
+			    "hareket_has_muhatap_kodu": {
+			      "Binding": {
+			        "ConceptualEntity": "Hareket"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hareket": {
+			          "Target": {
+			            "Entity": "hareket"
+			          }
+			        },
+			        "hareket.muhatap_kodu": {
+			          "Target": {
+			            "Entity": "hareket.muhatap_kodu"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hareket"
+			            },
+			            "Object": {
+			              "Role": "hareket.muhatap_kodu"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "harekets_have_muhatap_kodus"
+			        }
+			      ]
+			    },
+			    "hareket_has_aciklama": {
+			      "Binding": {
+			        "ConceptualEntity": "Hareket"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hareket": {
+			          "Target": {
+			            "Entity": "hareket"
+			          }
+			        },
+			        "hareket.aciklama": {
+			          "Target": {
+			            "Entity": "hareket.aciklama"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hareket"
+			            },
+			            "Object": {
+			              "Role": "hareket.aciklama"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "harekets_have_aciklamas"
+			        }
+			      ]
+			    },
+			    "hareket_has_kapanış_bakiye": {
+			      "Binding": {
+			        "ConceptualEntity": "Hareket"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hareket": {
+			          "Target": {
+			            "Entity": "hareket"
+			          }
+			        },
+			        "hareket.kapanış_bakiye": {
+			          "Target": {
+			            "Entity": "hareket.kapanış_bakiye"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hareket"
+			            },
+			            "Object": {
+			              "Role": "hareket.kapanış_bakiye"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "harekets_have_kapanış_bakiye"
+			        }
+			      ]
+			    },
+			    "hareket_has_döviz_borç": {
+			      "Binding": {
+			        "ConceptualEntity": "Hareket"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hareket": {
+			          "Target": {
+			            "Entity": "hareket"
+			          }
+			        },
+			        "hareket.döviz_borç": {
+			          "Target": {
+			            "Entity": "hareket.döviz_borç"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hareket"
+			            },
+			            "Object": {
+			              "Role": "hareket.döviz_borç"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "harekets_have_döviz_borç"
+			        }
+			      ]
+			    },
+			    "hareket_has_döviz_alacak": {
+			      "Binding": {
+			        "ConceptualEntity": "Hareket"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hareket": {
+			          "Target": {
+			            "Entity": "hareket"
+			          }
+			        },
+			        "hareket.döviz_alacak": {
+			          "Target": {
+			            "Entity": "hareket.döviz_alacak"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hareket"
+			            },
+			            "Object": {
+			              "Role": "hareket.döviz_alacak"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "harekets_have_döviz_alacak"
+			        }
+			      ]
+			    },
+			    "hareket_has_döviz_bakiye": {
+			      "Binding": {
+			        "ConceptualEntity": "Hareket"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hareket": {
+			          "Target": {
+			            "Entity": "hareket"
+			          }
+			        },
+			        "hareket.döviz_bakiye": {
+			          "Target": {
+			            "Entity": "hareket.döviz_bakiye"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hareket"
+			            },
+			            "Object": {
+			              "Role": "hareket.döviz_bakiye"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "harekets_have_döviz_bakiye"
+			        }
+			      ]
+			    },
+			    "hareket_has_bakiye_rengi": {
+			      "Binding": {
+			        "ConceptualEntity": "Hareket"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hareket": {
+			          "Target": {
+			            "Entity": "hareket"
+			          }
+			        },
+			        "hareket.bakiye_rengi": {
+			          "Target": {
+			            "Entity": "hareket.bakiye_rengi"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hareket"
+			            },
+			            "Object": {
+			              "Role": "hareket.bakiye_rengi"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "harekets_have_bakiye_rengi"
+			        }
+			      ]
+			    },
+			    "tarih_has_tarih": {
+			      "Binding": {
+			        "ConceptualEntity": "Tarih"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "tarih": {
+			          "Target": {
+			            "Entity": "tarih"
+			          }
+			        },
+			        "tarih.tarih": {
+			          "Target": {
+			            "Entity": "tarih.tarih"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tarih"
+			            },
+			            "Object": {
+			              "Role": "tarih.tarih"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "tarihs_have_tarihs"
+			        }
+			      ]
+			    },
+			    "tarih_has_yıl": {
+			      "Binding": {
+			        "ConceptualEntity": "Tarih"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "tarih": {
+			          "Target": {
+			            "Entity": "tarih"
+			          }
+			        },
+			        "tarih.yıl": {
+			          "Target": {
+			            "Entity": "tarih.yıl"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tarih"
+			            },
+			            "Object": {
+			              "Role": "tarih.yıl"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "tarihs_have_yıls"
+			        }
+			      ]
+			    },
+			    "tarih_has_ay": {
+			      "Binding": {
+			        "ConceptualEntity": "Tarih"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "tarih": {
+			          "Target": {
+			            "Entity": "tarih"
+			          }
+			        },
+			        "tarih.ay": {
+			          "Target": {
+			            "Entity": "tarih.ay"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tarih"
+			            },
+			            "Object": {
+			              "Role": "tarih.ay"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "tarihs_have_ay"
+			        }
+			      ]
+			    },
+			    "tarih_has_dönem": {
+			      "Binding": {
+			        "ConceptualEntity": "Tarih"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "tarih": {
+			          "Target": {
+			            "Entity": "tarih"
+			          }
+			        },
+			        "tarih.dönem": {
+			          "Target": {
+			            "Entity": "tarih.dönem"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tarih"
+			            },
+			            "Object": {
+			              "Role": "tarih.dönem"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "tarihs_have_dönems"
+			        }
+			      ]
+			    },
+			    "hesap_has_firma": {
+			      "Binding": {
+			        "ConceptualEntity": "Hesap"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hesap": {
+			          "Target": {
+			            "Entity": "hesap"
+			          }
+			        },
+			        "firma": {
+			          "Target": {
+			            "Entity": "firma"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hesap"
+			            },
+			            "Object": {
+			              "Role": "firma"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hesaps_have_firma"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "firma"
+			            },
+			            "Object": {
+			              "Role": "hesap"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "firma_have_hesaps"
+			        }
+			      ]
+			    },
+			    "hareket_has_hesap": {
+			      "Binding": {
+			        "ConceptualEntity": "Hareket"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hareket": {
+			          "Target": {
+			            "Entity": "hareket"
+			          }
+			        },
+			        "hesap": {
+			          "Target": {
+			            "Entity": "hesap"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hareket"
+			            },
+			            "Object": {
+			              "Role": "hesap"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "harekets_have_hesaps"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hesap"
+			            },
+			            "Object": {
+			              "Role": "hareket"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hesaps_have_harekets"
+			        }
+			      ]
+			    },
+			    "hareket_has_tarih": {
+			      "Binding": {
+			        "ConceptualEntity": "Hareket"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hareket": {
+			          "Target": {
+			            "Entity": "hareket"
+			          }
+			        },
+			        "tarih": {
+			          "Target": {
+			            "Entity": "tarih"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hareket"
+			            },
+			            "Object": {
+			              "Role": "tarih"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "harekets_have_tarihs"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tarih"
+			            },
+			            "Object": {
+			              "Role": "hareket"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "tarihs_have_harekets"
+			        }
+			      ]
+			    },
+			    "hesap_hesaplar_has_firma": {
+			      "Binding": {
+			        "ConceptualEntity": "Hesap"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hesap.hesaplar": {
+			          "Target": {
+			            "Entity": "hesap.hesaplar"
+			          }
+			        },
+			        "hesap.hesaplar.firma": {
+			          "Target": {
+			            "Entity": "hesap.hesaplar.firma"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hesap.hesaplar"
+			            },
+			            "Object": {
+			              "Role": "hesap.hesaplar.firma"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hesaplars_have_firma"
+			        }
+			      ]
+			    },
+			    "hesap_hesaplar_has_lv_1": {
+			      "Binding": {
+			        "ConceptualEntity": "Hesap"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hesap.hesaplar": {
+			          "Target": {
+			            "Entity": "hesap.hesaplar"
+			          }
+			        },
+			        "hesap.hesaplar.lv_1": {
+			          "Target": {
+			            "Entity": "hesap.hesaplar.lv_1"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hesap.hesaplar"
+			            },
+			            "Object": {
+			              "Role": "hesap.hesaplar.lv_1"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hesaplars_have_lv_1"
+			        }
+			      ]
+			    },
+			    "hesap_hesaplar_has_lv_2": {
+			      "Binding": {
+			        "ConceptualEntity": "Hesap"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hesap.hesaplar": {
+			          "Target": {
+			            "Entity": "hesap.hesaplar"
+			          }
+			        },
+			        "hesap.hesaplar.lv_2": {
+			          "Target": {
+			            "Entity": "hesap.hesaplar.lv_2"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hesap.hesaplar"
+			            },
+			            "Object": {
+			              "Role": "hesap.hesaplar.lv_2"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hesaplars_have_lv_2"
+			        }
+			      ]
+			    },
+			    "hesap_hesaplar_has_lv_3": {
+			      "Binding": {
+			        "ConceptualEntity": "Hesap"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hesap.hesaplar": {
+			          "Target": {
+			            "Entity": "hesap.hesaplar"
+			          }
+			        },
+			        "hesap.hesaplar.lv_3": {
+			          "Target": {
+			            "Entity": "hesap.hesaplar.lv_3"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hesap.hesaplar"
+			            },
+			            "Object": {
+			              "Role": "hesap.hesaplar.lv_3"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hesaplars_have_lv_3"
+			        }
+			      ]
+			    },
+			    "hesap_hesaplar_has_lv_4": {
+			      "Binding": {
+			        "ConceptualEntity": "Hesap"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hesap.hesaplar": {
+			          "Target": {
+			            "Entity": "hesap.hesaplar"
+			          }
+			        },
+			        "hesap.hesaplar.lv_4": {
+			          "Target": {
+			            "Entity": "hesap.hesaplar.lv_4"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hesap.hesaplar"
+			            },
+			            "Object": {
+			              "Role": "hesap.hesaplar.lv_4"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hesaplars_have_lv_4"
+			        }
+			      ]
+			    },
+			    "hesap_hesaplar_has_lv_5": {
+			      "Binding": {
+			        "ConceptualEntity": "Hesap"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hesap.hesaplar": {
+			          "Target": {
+			            "Entity": "hesap.hesaplar"
+			          }
+			        },
+			        "hesap.hesaplar.lv_5": {
+			          "Target": {
+			            "Entity": "hesap.hesaplar.lv_5"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hesap.hesaplar"
+			            },
+			            "Object": {
+			              "Role": "hesap.hesaplar.lv_5"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hesaplars_have_lv_5"
+			        }
+			      ]
+			    },
+			    "hesap_hesaplar_has_lv_6": {
+			      "Binding": {
+			        "ConceptualEntity": "Hesap"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hesap.hesaplar": {
+			          "Target": {
+			            "Entity": "hesap.hesaplar"
+			          }
+			        },
+			        "hesap.hesaplar.lv_6": {
+			          "Target": {
+			            "Entity": "hesap.hesaplar.lv_6"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hesap.hesaplar"
+			            },
+			            "Object": {
+			              "Role": "hesap.hesaplar.lv_6"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hesaplars_have_lv_6"
+			        }
+			      ]
+			    },
+			    "hesap_hesaplar_has_lv_7": {
+			      "Binding": {
+			        "ConceptualEntity": "Hesap"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hesap.hesaplar": {
+			          "Target": {
+			            "Entity": "hesap.hesaplar"
+			          }
+			        },
+			        "hesap.hesaplar.lv_7": {
+			          "Target": {
+			            "Entity": "hesap.hesaplar.lv_7"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hesap.hesaplar"
+			            },
+			            "Object": {
+			              "Role": "hesap.hesaplar.lv_7"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hesaplars_have_lv_7"
+			        }
+			      ]
+			    },
+			    "hesap_hesaplar_firma_has_hesap_hesaplar_lv_1": {
+			      "Binding": {
+			        "ConceptualEntity": "Hesap"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hesap.hesaplar.firma": {
+			          "Target": {
+			            "Entity": "hesap.hesaplar.firma"
+			          }
+			        },
+			        "hesap.hesaplar.lv_1": {
+			          "Target": {
+			            "Entity": "hesap.hesaplar.lv_1"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hesap.hesaplar.firma"
+			            },
+			            "Object": {
+			              "Role": "hesap.hesaplar.lv_1"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "firma_have_lv_1"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hesap.hesaplar.lv_1"
+			            },
+			            "Object": {
+			              "Role": "hesap.hesaplar.firma"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "lv_1_have_firma"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "hesap.hesaplar.lv_1"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "hesap.hesaplar.firma"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "lv_1_are_in_firma"
+			        }
+			      ]
+			    },
+			    "hesap_hesaplar_lv_1_has_hesap_hesaplar_lv_2": {
+			      "Binding": {
+			        "ConceptualEntity": "Hesap"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hesap.hesaplar.lv_1": {
+			          "Target": {
+			            "Entity": "hesap.hesaplar.lv_1"
+			          }
+			        },
+			        "hesap.hesaplar.lv_2": {
+			          "Target": {
+			            "Entity": "hesap.hesaplar.lv_2"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hesap.hesaplar.lv_1"
+			            },
+			            "Object": {
+			              "Role": "hesap.hesaplar.lv_2"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "lv_1_have_lv_2"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hesap.hesaplar.lv_2"
+			            },
+			            "Object": {
+			              "Role": "hesap.hesaplar.lv_1"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "lv_2_have_lv_1"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "hesap.hesaplar.lv_2"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "hesap.hesaplar.lv_1"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "lv_2_are_in_lv_1"
+			        }
+			      ]
+			    },
+			    "hesap_hesaplar_lv_2_has_hesap_hesaplar_lv_3": {
+			      "Binding": {
+			        "ConceptualEntity": "Hesap"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hesap.hesaplar.lv_2": {
+			          "Target": {
+			            "Entity": "hesap.hesaplar.lv_2"
+			          }
+			        },
+			        "hesap.hesaplar.lv_3": {
+			          "Target": {
+			            "Entity": "hesap.hesaplar.lv_3"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hesap.hesaplar.lv_2"
+			            },
+			            "Object": {
+			              "Role": "hesap.hesaplar.lv_3"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "lv_2_have_lv_3"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hesap.hesaplar.lv_3"
+			            },
+			            "Object": {
+			              "Role": "hesap.hesaplar.lv_2"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "lv_3_have_lv_2"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "hesap.hesaplar.lv_3"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "hesap.hesaplar.lv_2"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "lv_3_are_in_lv_2"
+			        }
+			      ]
+			    },
+			    "hesap_hesaplar_lv_3_has_hesap_hesaplar_lv_4": {
+			      "Binding": {
+			        "ConceptualEntity": "Hesap"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hesap.hesaplar.lv_3": {
+			          "Target": {
+			            "Entity": "hesap.hesaplar.lv_3"
+			          }
+			        },
+			        "hesap.hesaplar.lv_4": {
+			          "Target": {
+			            "Entity": "hesap.hesaplar.lv_4"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hesap.hesaplar.lv_3"
+			            },
+			            "Object": {
+			              "Role": "hesap.hesaplar.lv_4"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "lv_3_have_lv_4"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hesap.hesaplar.lv_4"
+			            },
+			            "Object": {
+			              "Role": "hesap.hesaplar.lv_3"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "lv_4_have_lv_3"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "hesap.hesaplar.lv_4"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "hesap.hesaplar.lv_3"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "lv_4_are_in_lv_3"
+			        }
+			      ]
+			    },
+			    "hesap_hesaplar_lv_4_has_hesap_hesaplar_lv_5": {
+			      "Binding": {
+			        "ConceptualEntity": "Hesap"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hesap.hesaplar.lv_4": {
+			          "Target": {
+			            "Entity": "hesap.hesaplar.lv_4"
+			          }
+			        },
+			        "hesap.hesaplar.lv_5": {
+			          "Target": {
+			            "Entity": "hesap.hesaplar.lv_5"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hesap.hesaplar.lv_4"
+			            },
+			            "Object": {
+			              "Role": "hesap.hesaplar.lv_5"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "lv_4_have_lv_5"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hesap.hesaplar.lv_5"
+			            },
+			            "Object": {
+			              "Role": "hesap.hesaplar.lv_4"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "lv_5_have_lv_4"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "hesap.hesaplar.lv_5"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "hesap.hesaplar.lv_4"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "lv_5_are_in_lv_4"
+			        }
+			      ]
+			    },
+			    "hesap_hesaplar_lv_5_has_hesap_hesaplar_lv_6": {
+			      "Binding": {
+			        "ConceptualEntity": "Hesap"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hesap.hesaplar.lv_5": {
+			          "Target": {
+			            "Entity": "hesap.hesaplar.lv_5"
+			          }
+			        },
+			        "hesap.hesaplar.lv_6": {
+			          "Target": {
+			            "Entity": "hesap.hesaplar.lv_6"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hesap.hesaplar.lv_5"
+			            },
+			            "Object": {
+			              "Role": "hesap.hesaplar.lv_6"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "lv_5_have_lv_6"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hesap.hesaplar.lv_6"
+			            },
+			            "Object": {
+			              "Role": "hesap.hesaplar.lv_5"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "lv_6_have_lv_5"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "hesap.hesaplar.lv_6"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "hesap.hesaplar.lv_5"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "lv_6_are_in_lv_5"
+			        }
+			      ]
+			    },
+			    "hesap_hesaplar_lv_6_has_hesap_hesaplar_lv_7": {
+			      "Binding": {
+			        "ConceptualEntity": "Hesap"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "hesap.hesaplar.lv_6": {
+			          "Target": {
+			            "Entity": "hesap.hesaplar.lv_6"
+			          }
+			        },
+			        "hesap.hesaplar.lv_7": {
+			          "Target": {
+			            "Entity": "hesap.hesaplar.lv_7"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hesap.hesaplar.lv_6"
+			            },
+			            "Object": {
+			              "Role": "hesap.hesaplar.lv_7"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "lv_6_have_lv_7"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "hesap.hesaplar.lv_7"
+			            },
+			            "Object": {
+			              "Role": "hesap.hesaplar.lv_6"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "lv_7_have_lv_6"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "hesap.hesaplar.lv_7"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "hesap.hesaplar.lv_6"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "lv_7_are_in_lv_6"
+			        }
+			      ]
+			    }
+			  },
+			  "Agents": {
+			    "Internal": {
+			      "Version": "1.1.0"
+			    }
+			  }
+			}
+		contentType: json
+

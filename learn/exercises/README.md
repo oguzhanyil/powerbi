@@ -31,6 +31,7 @@ Biçim: [SABLON.md](../SABLON.md#alıştırma-dosyası-biçimi).
 | [veri-ile-kod-uretmek.md](veri-ile-kod-uretmek.md) | Üretim betiğine tablo ve seçenek eklemek | 13 | kod |
 | [powershell-temelleri.md](powershell-temelleri.md) | Parametre okumak, boş dosya koruması, `$LASTEXITCODE` | 13 | okuma + kod |
 | [dax-filtre-baglami.md](dax-filtre-baglami.md) | Filtre bağlamını elle hesaplamak, pay yüzdesi | 8 | hesap + kod |
+| [parent-child-hiyerarsi.md](parent-child-hiyerarsi.md) | Yolu elle kurmak, yetim hesap, devir bakiyesi | 7, 8 | hesap + kod |
 | [toplam-mutabakati.md](toplam-mutabakati.md) | Değişmezler, doğrulama sorgusu | 11 | düşünme + kod |
 | [is-kurali-nerede.md](is-kurali-nerede.md) | Katman seçimi | 10 | düşünme |
 | [test-canli-ortamlari.md](test-canli-ortamlari.md) | Kod / yapılandırma, dağıtım sırası | 10 | düşünme |
