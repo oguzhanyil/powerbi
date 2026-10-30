@@ -20,22 +20,24 @@ table Header
 		annotation SummarizationSetBy = Automatic
 
 	column 'Üst Sıra'
+		isHidden
 		formatString: 0
 		lineageTag: b88bfb68-2537-41db-b8e9-e1d924233b0c
-		summarizeBy: sum
+		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Üst Sıra]
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column 'Alt Sıra'
+		isHidden
 		formatString: 0
 		lineageTag: 3acdf478-757c-4184-844f-04a317187ef3
-		summarizeBy: sum
+		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Alt Sıra]
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column 'Alt Başlık Sıra'
 		isHidden

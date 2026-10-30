@@ -1,0 +1,17 @@
+expression Sirket = "KADOOGLU" meta [IsParameterQuery=true, List={"KADOOGLU", "KADOOGLUSURIYE"}, DefaultValue="KADOOGLU", Type="Text", IsParameterQueryRequired=true]
+	lineageTag: b3e42a7e-2927-4897-81ae-4a77578154b4
+
+	annotation PBI_ResultType = Text
+
+expression SirketSema =
+		let
+		    // Sirket parametresi SQL metnine HANA sema adi olarak yazilir.
+		    // Bu yuzden yalniz izinli listedeki degerler kabul edilir; baska deger gelirse sorgu calismadan durur.
+		    Izinli = {"KADOOGLU", "KADOOGLUSURIYE"},
+		    Sema = if List.Contains(Izinli, Sirket) then """" & Sirket & """" else error "Gecersiz sirket: " & Sirket
+		in
+		    Sema
+	lineageTag: 567bcb71-9724-4fea-a19e-1837693836e4
+
+	annotation PBI_ResultType = Text
+

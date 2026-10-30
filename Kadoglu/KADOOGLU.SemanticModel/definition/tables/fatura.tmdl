@@ -7,10 +7,9 @@ table fatura
 			    SUM('fatura'[Quantity]),
 			    'fatura'[Typ] = "Fatura"
 			)
+		formatString: #,0.##
 		displayFolder: dax
 		lineageTag: 64ebf506-9028-4a25-ba0c-a4fa1be7169b
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Satış Tutar' =
 			
@@ -18,10 +17,9 @@ table fatura
 			    SUM('fatura'[LineTotal]),
 			    'fatura'[Typ] = "Fatura"
 			)
+		formatString: #,0.00
 		displayFolder: dax
 		lineageTag: 289514d1-ae6a-4844-a6ee-df68d99ca814
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Matrix Değer' = ```
 			
@@ -64,10 +62,9 @@ table fatura
 			       [Kar Zarar Oran (%)]    
 			        )
 			```
+		formatString: #,0.00
 		displayFolder: dax
 		lineageTag: 0c843128-0e8f-455b-aad3-40dc527bd56b
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'İade Miktar' =
 			
@@ -75,10 +72,9 @@ table fatura
 			    SUM('fatura'[Quantity]),
 			    'fatura'[Typ] = "iade"
 			)
+		formatString: #,0.##
 		displayFolder: dax
 		lineageTag: 458761a9-2d47-4d6a-887c-7bffabc00ab0
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'İade Tutar' =
 			
@@ -86,38 +82,33 @@ table fatura
 			    SUM('fatura'[LineTotal]),
 			    'fatura'[Typ] = "iade"
 			)
+		formatString: #,0.00
 		displayFolder: dax
 		lineageTag: 0206c2b2-e90a-449a-8995-89e178418572
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Net Satış Miktar' =
 			
 			[Satış Miktar] - [İade Miktar]
+		formatString: #,0.##
 		displayFolder: dax
 		lineageTag: 4bfb264d-039b-453a-a545-fcef84be626e
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Net Satış Tutar' =
 			
 			[Satış Tutar] - [İade Tutar]
+		formatString: #,0.00
 		displayFolder: dax
 		lineageTag: e60554ff-13fd-477e-849a-63cd70e54542
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
 	measure dagitimtutar = ([Satış Tutar] - [İade Tutar]) * [Fark Oranı]
+		formatString: #,0.00
 		displayFolder: dax
 		lineageTag: a4c3587f-90ba-41df-a07b-f01184b4fb51
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
 	measure 'Kar Zarar Tutar' = [Net Satış Tutar] - [Smm Tutar]
+		formatString: #,0.00
 		displayFolder: dax
 		lineageTag: 0ef051ca-f2e1-49f1-9caa-006c4f78775f
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Kar Zarar Oran (%)' =
 			VAR Oran = DIVIDE([Kar Zarar Tutar], [Smm Tutar])
@@ -136,10 +127,9 @@ table fatura
 			    [BalanceSUM] - [Yeni Smm Tutar],
 			    [Yeni Satış Tutar]
 			)
+		formatString: 0.0000
 		displayFolder: dax
 		lineageTag: 6863b5a3-292f-472d-b52b-d26cceaceec6
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Yeni Smm Tutar' =
 			
@@ -179,10 +169,9 @@ table fatura
 			        'fatura'[ItmsGrpNam]
 			    )
 			)
+		formatString: #,0.00
 		displayFolder: dax
 		lineageTag: 2c62f646-d063-4d9e-9fa7-dbfa399b691f
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Yeni Satış Tutar' =
 			
@@ -222,10 +211,9 @@ table fatura
 			        'fatura'[ItmsGrpNam]
 			    )
 			)
+		formatString: #,0.00
 		displayFolder: dax
 		lineageTag: c0814cdd-e647-4f15-aec4-7df549c2f563
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Smm Tutar' =
 			
@@ -239,10 +227,9 @@ table fatura
 			    'fatura'[Typ] = "iade"
 			)
 			+ [dagitimtutar]
+		formatString: #,0.00
 		displayFolder: dax
 		lineageTag: ea522f98-537e-4be2-96ad-cf3cf8484a33
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column Typ
 		dataType: string
@@ -488,10 +475,10 @@ table fatura
 		formatString: 0
 		displayFolder: sap
 		lineageTag: 3066f70c-01bf-4fcc-a223-27f7156193b0
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: ItmsGrpCod
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column StockValue
 		dataType: double
@@ -591,7 +578,9 @@ table fatura
 		mode: import
 		source =
 				let
-				    Source = Odbc.Query("DRIVER={B1CRHPROXY};SERVERNODE=192.168.1.201:30015;", "SELECT #(lf)(SELECT ""CompnyName"" FROM ""KADOOGLU"".OADM)""CompnyName""#(lf),'fatura' ""Typ""#(lf),T2.""ItemCode""#(lf),T2.""ItemName""#(lf),CASE WHEN T2.""ItemCode"" LIKE '05%' THEN 'KG' ELSE T1.""UomCode"" END AS ""UomCode""#(lf),CASE WHEN T2.""ItemCode"" LIKE '05%' THEN T2.""U_NetWeight"" ELSE 1 END * T1.""Quantity"" AS ""Quantity"" #(lf),T1.""LineTotal"" #(lf),T1.""StockValue""#(lf),""U_Kod1""#(lf),""U_Kod3""#(lf),""U_Kod4""#(lf),""U_Sahip""#(lf),T0.""DocDate""#(lf),T2.""ItmsGrpCod""#(lf),T3.""ItmsGrpNam""#(lf)FROM ""KADOOGLU"".OINV T0 #(lf)JOIN ""KADOOGLU"".INV1 T1 ON T0.""DocEntry"" = T1.""DocEntry""#(lf)JOIN ""KADOOGLU"".OITM T2 ON T2.""ItemCode"" = T1.""ItemCode""#(lf)LEFT JOIN ""KADOOGLU"".OITB T3 ON T2.""ItmsGrpCod"" = T3.""ItmsGrpCod""#(lf)WHERE T0.CANCELED = 'N'#(lf)AND T0.""CardCode"" != '12001010719'#(lf)AND T2.""ItemCode"" LIKE '05%'#(lf)UNION ALL#(lf)SELECT #(lf)(SELECT ""CompnyName"" FROM ""KADOOGLU"".OADM)""CompnyName""#(lf),'iade' ""Typ""#(lf),T2.""ItemCode""#(lf),T2.""ItemName""#(lf),CASE WHEN T2.""ItemCode"" LIKE '05%' THEN 'KG' ELSE T1.""UomCode"" END AS ""UomCode""#(lf),CASE WHEN T2.""ItemCode"" LIKE '05%' THEN T2.""U_NetWeight"" ELSE 1 END * T1.""Quantity"" AS ""Quantity"" #(lf),T1.""LineTotal"" #(lf),T1.""StockValue""#(lf),""U_Kod1""#(lf),""U_Kod3""#(lf),""U_Kod4""#(lf),""U_Sahip""#(lf),T0.""DocDate""#(lf),T2.""ItmsGrpCod""#(lf),T3.""ItmsGrpNam""#(lf)FROM ""KADOOGLU"".ORIN T0 #(lf)JOIN ""KADOOGLU"".RIN1 T1 ON T0.""DocEntry"" = T1.""DocEntry""#(lf)JOIN ""KADOOGLU"".OITM T2 ON T2.""ItemCode"" = T1.""ItemCode""#(lf)LEFT JOIN ""KADOOGLU"".OITB T3 ON T2.""ItmsGrpCod"" = T3.""ItmsGrpCod""#(lf)WHERE T0.CANCELED = 'N'#(lf)AND T0.""CardCode"" != '12001010719'#(lf)AND T2.""ItemCode"" LIKE '05%'#(lf)#(lf)")
+				    // Sema adi Sirket parametresinden gelir (SirketSema dogrular); SQL icindeki {SEMA} yer tutucusu onunla degistirilir.
+				    Sorgu = Text.Replace("SELECT #(lf)(SELECT ""CompnyName"" FROM {SEMA}.OADM)""CompnyName""#(lf),'fatura' ""Typ""#(lf),T2.""ItemCode""#(lf),T2.""ItemName""#(lf),CASE WHEN T2.""ItemCode"" LIKE '05%' THEN 'KG' ELSE T1.""UomCode"" END AS ""UomCode""#(lf),CASE WHEN T2.""ItemCode"" LIKE '05%' THEN T2.""U_NetWeight"" ELSE 1 END * T1.""Quantity"" AS ""Quantity"" #(lf),T1.""LineTotal"" #(lf),T1.""StockValue""#(lf),""U_Kod1""#(lf),""U_Kod3""#(lf),""U_Kod4""#(lf),""U_Sahip""#(lf),T0.""DocDate""#(lf),T2.""ItmsGrpCod""#(lf),T3.""ItmsGrpNam""#(lf)FROM {SEMA}.OINV T0 #(lf)JOIN {SEMA}.INV1 T1 ON T0.""DocEntry"" = T1.""DocEntry""#(lf)JOIN {SEMA}.OITM T2 ON T2.""ItemCode"" = T1.""ItemCode""#(lf)LEFT JOIN {SEMA}.OITB T3 ON T2.""ItmsGrpCod"" = T3.""ItmsGrpCod""#(lf)WHERE T0.CANCELED = 'N'#(lf)AND T0.""CardCode"" != '12001010719'#(lf)AND T2.""ItemCode"" LIKE '05%'#(lf)UNION ALL#(lf)SELECT #(lf)(SELECT ""CompnyName"" FROM {SEMA}.OADM)""CompnyName""#(lf),'iade' ""Typ""#(lf),T2.""ItemCode""#(lf),T2.""ItemName""#(lf),CASE WHEN T2.""ItemCode"" LIKE '05%' THEN 'KG' ELSE T1.""UomCode"" END AS ""UomCode""#(lf),CASE WHEN T2.""ItemCode"" LIKE '05%' THEN T2.""U_NetWeight"" ELSE 1 END * T1.""Quantity"" AS ""Quantity"" #(lf),T1.""LineTotal"" #(lf),T1.""StockValue""#(lf),""U_Kod1""#(lf),""U_Kod3""#(lf),""U_Kod4""#(lf),""U_Sahip""#(lf),T0.""DocDate""#(lf),T2.""ItmsGrpCod""#(lf),T3.""ItmsGrpNam""#(lf)FROM {SEMA}.ORIN T0 #(lf)JOIN {SEMA}.RIN1 T1 ON T0.""DocEntry"" = T1.""DocEntry""#(lf)JOIN {SEMA}.OITM T2 ON T2.""ItemCode"" = T1.""ItemCode""#(lf)LEFT JOIN {SEMA}.OITB T3 ON T2.""ItmsGrpCod"" = T3.""ItmsGrpCod""#(lf)WHERE T0.CANCELED = 'N'#(lf)AND T0.""CardCode"" != '12001010719'#(lf)AND T2.""ItemCode"" LIKE '05%'#(lf)#(lf)", "{SEMA}", SirketSema),
+				    Source = Odbc.Query("DRIVER={B1CRHPROXY};SERVERNODE=192.168.1.201:30015;", Sorgu)
 				in
 				    Source
 

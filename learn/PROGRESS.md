@@ -53,6 +53,10 @@ Gerçek bir görev sırasında açıklandı; alıştırma veya kendi açıklaman
 | 2026-10-26 | Köprü tablo, iki yönlü ilişki; DAX hesaplanmış tablo + ilişki → döngüsel bağımlılık, kaynakta üretmek | 7 | Matriste yalnız seçilen seviyenin hesaplarını göstermek; Desktop "circular dependency" hatası |
 | 2026-10-26 | Alan parametresi (field parameter, `NAMEOF`): satır alanlarını kullanıcının seçmesi | 9 | Seviye filtresiyle hem düz liste hem ağaç |
 | 2026-10-26 | PowerShell 5.1'de BOM'suz UTF-8 betiğin ANSI okunması (Türkçe karakter bozulması) | 13 | Rapor dosyasını düzenleyen betikte "Adı" → "AdÄ±" |
+| 2026-10-30 | Power Query parametresi; izinli liste + yer tutucu ile SQL enjeksiyonunu önlemek; parametre ile "hepsini yükle + dilimleyici" farkı | 6 | Bir satış kâr/zarar raporuna şirket parametresi |
+| 2026-10-30 | Görselde kayıtlı durum (slicer'da sabit kalan tarih aralığı) | 9 | Rapor her açılışta aynı ayı gösteriyordu |
+| 2026-10-30 | Tarih tablosu işaretleme; otomatik tarih/saat; hesaplanmış tablonun iki kaynaktan aralık alması | 7 | Model düzeni |
+| 2026-10-30 | Veri değişince bozulan rapor: aylık kırılımla muhasebe kapanış kayıtlarını bulmak | 11 | Maliyet hesabının kapanmış aylarda 0 görünmesi |
 | 2026-10-27 | Tablo görselinde satır kimliği (tanecik) | 7 | Bir bileşen tablosunda aynı kalemin farklı emirlerden gelip çift kayıt gibi görünmesi |
 
 ## Pekiştirilmesi gereken konular

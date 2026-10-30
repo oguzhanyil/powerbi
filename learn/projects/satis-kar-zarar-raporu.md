@@ -22,7 +22,7 @@ flowchart LR
 
 | Katman | Bu projede |
 |---|---|
-| Veri | Power Query'de ham SQL; SQL katmanı yok |
+| Veri | Power Query'de ham SQL; SQL katmanı yok. Şirket (veritabanı şeması) `Sirket` parametresinden gelir (2026-10-30) |
 | İş kuralı (rapor başlığı) | DAX hesaplanmış kolon `Rapor Adı`, `SWITCH(TRUE(), …)` |
 | Hesap | DAX ölçüleri |
 | Rapor | 1 sayfa, 1 büyük matris, filtreler |
@@ -72,6 +72,28 @@ Sıralama: `Alt Başlık` kolonu alfabetik sıralanırsa `Oran`, `Tutar`'dan ön
 | Alt başlıklar yanlış sıradaydı | Sıralama kolonu | Görsel kontrol |
 
 Her biri **hata mesajı vermeyen**, mantıksal hatalardı. Hepsi doğrulama sorgularıyla bulundu ([toplam-mutabakati.md](../debugging/toplam-mutabakati.md)).
+
+İkinci tur (2026-10-30):
+
+| Konu | Kavram |
+|---|---|
+| Tarih slicer'ında sabit kalmış bir aylık seçim; rapor her açılışta aynı ayı gösteriyordu | Görselde **kayıtlı durum** (PBIR `filter` / `startDate`) |
+| Ölçülerde biçim dizesi yoktu | `formatString`; metin döndüren ölçüde biçim yok sayılır |
+| Otomatik tarih tabloları, işaretlenmemiş tarih tablosu | Tarih tablosu (`dataCategory: Time`, anahtar kolon) |
+| Tarih tablosu aralığı yalnız faturalardan | Hesaplanmış tablonun **birden fazla** kaynağı kapsaması |
+| Şirket şeması sabit yazılıydı | [Power Query parametresi](../power-bi/power-query-parametre.md): izinli liste + yer tutucu |
+
+## 6. Veri değişince bozulan rapor (2026-10-30)
+
+Kod değişmeden rapor bozulabilir. Bir yenilemeden sonra kâr oranı birkaç aylık dönemde anlamsız büyüdü. **Aylık kırılım** sorgusu nedeni gösterdi: maliyet hesabının (620) bakiyesi kapanmış her ayda tam **0**'dı. Her ayın son gününe, o ayın maliyetini karşı hesaba aktaran (sıfırlayan) bir kayıt atılmıştı. Rapor bu kaydı da maliyetten düşüyordu.
+
+Ders: Muhasebe hesabından beslenen bir hesap, muhasebenin **çalışma biçimine** (kapanış, aktarım, düzeltme kayıtları) bağımlıdır. Bu tür kayıtların açıkça dışarıda bırakılması gerekir; hangi kayıtların dışarıda kalacağı muhasebeyle birlikte belirlenir. Tespit yöntemi: [toplam-mutabakati.md](../debugging/toplam-mutabakati.md) + aylık kırılım + "en büyük tek kayıt" sorgusu.
+
+## 7. Şirket parametresi
+
+Rapor iki şirketle çalışabiliyor: `Sirket` parametresi (Desktop: *Dönüştür → Parametreleri düzenle*, sonra **Yenile**). Ayrıntı ve "hepsini yükle + dilimleyici" yaklaşımıyla karşılaştırma: [power-query-parametre.md](../power-bi/power-query-parametre.md).
+
+İkinci şirkette sorgu **çalışır** ama şirkete özgü sabitler (hariç tutulan müşteri kodu, ürün grubu kodları, kullanıcı alanları, maliyet hesabı kodu) ilk şirkete göre yazılmıştır. Sonuçlar bunlar kontrol edilmeden güvenilir sayılmaz.
 
 ## 6. Kendin dene (güvenli)
 

@@ -15,7 +15,7 @@ Firma klasöründe çalışırken önce o firmanın `README.md`'sini (varsa) oku
 ### Firmaya özgü kurallar
 
 - **Pavezyum:** SQL değişikliği önce `.sql` dosyasında yapılır, sonra `deploy/Deploy-Sql.ps1` ile dağıtılır; veritabanında elle `ALTER` yapılmaz. Model/rapor dosyalarının kaynağı Desktop'ın kaydettiği hâldir; sonraki değişiklikler `tools/patch-*.js` yamalarıyla yapılır. Ayrıntı: `Pavezyum/README.md`.
-- **Kadoglu:** Rapor yapısı ve veri yöntemi (SAP B1 HANA'ya `Odbc.Query`, Import) korunur; SQL'i view'a taşımak, parametreleştirmek gibi yapısal değişiklikler kullanıcı istemedikçe önerilmez/yapılmaz.
+- **Kadoglu:** Rapor yapısı ve veri yöntemi (SAP B1 HANA'ya `Odbc.Query`, Import) korunur; SQL'i view'a taşımak gibi yapısal değişiklikler kullanıcı istemedikçe önerilmez/yapılmaz. Kullanıcının isteğiyle (2026-10-30) şirket şeması `Sirket` parametresine bağlandı (`KADOOGLU`, `KADOOGLUSURIYE`); izinli liste `expressions.tmdl` içinde `Sirket` (açılır liste) ve `SirketSema` (doğrulama) olmak üzere iki yerde durur, yeni şirket ikisine de eklenir. SQL'deki şirkete özgü sabitler (hariç tutulan müşteri kodu, ürün grubu kodları, 620 hesabı) ilk şirkete göre yazılmıştır.
 - **Tüm PBIP projeleri:** Power BI Desktop'ta açıkken dosyalar dışarıdan düzenlenmez (Desktop kapanırken kendi hâlini diske yazar).
 
 ## 2. Rolün: geliştirici ve eğitmen

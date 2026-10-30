@@ -33,4 +33,5 @@ Alıştırma için örneği **`-deneme`** ekiyle kopyala (`kosul-sirasi-deneme.j
 | [dax-filtre-baglami.dax](dax-filtre-baglami.dax) | Filtreye uyan / uymayan oran, toplam kontrolü | [dax-filtre-baglami](../power-bi/dax-filtre-baglami.md) | Desktop'ta çalıştırıldı |
 | [parent-child-yol.ps1](parent-child-yol.ps1) | Üst hesaptan yol (`PATH`), LV sütunları, seviyeli mizan, `\|` ayıracı tuzağı | [parent-child-hiyerarsi](../power-bi/parent-child-hiyerarsi.md) | çalıştırıldı (PowerShell 5.1) |
 | [tablo-satir-kimligi.js](tablo-satir-kimligi.js) | Tablo görselinin görünen kolonlarla gruplamasının taklidi; kimlik kolonu etkisi | [tablo-satir-kimligi](../power-bi/tablo-satir-kimligi.md) | `node` ile çalıştırıldı |
+| [sema-parametre.js](sema-parametre.js) | Parametreyi SQL metnine izinli liste + yer tutucuyla koymak; kontrolsüz birleştirmenin enjeksiyonu | [power-query-parametre](../power-bi/power-query-parametre.md) | `node` ile çalıştırıldı |
 | [veri/](veri/) | Örneklerin girdi dosyaları (uydurma) | — | — |

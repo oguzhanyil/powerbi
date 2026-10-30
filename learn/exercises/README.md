@@ -33,6 +33,7 @@ Biçim: [SABLON.md](../SABLON.md#alıştırma-dosyası-biçimi).
 | [dax-filtre-baglami.md](dax-filtre-baglami.md) | Filtre bağlamını elle hesaplamak, pay yüzdesi | 8 | hesap + kod |
 | [parent-child-hiyerarsi.md](parent-child-hiyerarsi.md) | Yolu elle kurmak, yetim hesap, devir bakiyesi | 7, 8 | hesap + kod |
 | [tablo-satir-kimligi.md](tablo-satir-kimligi.md) | "Çift kayıt" şikâyetini SQL ile teşhis; kaybolan satırı tahmin | 7 | SQL + kod |
+| [power-query-parametre.md](power-query-parametre.md) | Yeni şirket eklemek, şirkete özgü sabit, yaklaşım seçimi | 6 | kod + düşünme |
 | [toplam-mutabakati.md](toplam-mutabakati.md) | Değişmezler, doğrulama sorgusu | 11 | düşünme + kod |
 | [is-kurali-nerede.md](is-kurali-nerede.md) | Katman seçimi | 10 | düşünme |
 | [test-canli-ortamlari.md](test-canli-ortamlari.md) | Kod / yapılandırma, dağıtım sırası | 10 | düşünme |

@@ -14,6 +14,7 @@ DAX örnekleri `DEFINE TABLE` / `DATATABLE` ile kendi verisini üreten sorgular 
 | [dax-filtre-baglami.md](dax-filtre-baglami.md): `CALCULATE`, `REMOVEFILTERS`, genişletilmiş tablo | 8 | yazıldı |
 | [parent-child-hiyerarsi.md](parent-child-hiyerarsi.md): father/child hesap planından mizan; `PATH`, `PATHITEM`, birleşik anahtar | 7, 8 | yazıldı (DAX kısmı Desktop'ta doğrulanmadı) |
 | [tablo-satir-kimligi.md](tablo-satir-kimligi.md): tablo görseli görünen kolonlarla gruplar; "çift kayıt" teşhisi | 7 | yazıldı |
+| [power-query-parametre.md](power-query-parametre.md): parametre, izinli liste, yer tutucu; parametre mi hepsini yükle mi | 6 | yazıldı (M yenilemesi doğrulanmadı) |
 | `power-query-temelleri.md` | 6 | planlandı |
 | `import-directquery.md` | 6 | planlandı |
 | `veri-modelleme.md`: yıldız şema, ilişkiler, tarih tablosu | 7 | planlandı |
