@@ -41,7 +41,7 @@ flowchart LR
 ┌──────────────────────────────────────────────────────────────────────────┐
 │ Parti Zinciri                                              [← Ana Sayfa] │
 ├──────────────────────────────────────────────────────────────────────────┤
-│ [Yıl▾] [Kalem 🔍▾] [Parti 🔍▾] [Seçimleri temizle] [▸ Detaya git: Ölçü …]│
+│ [Yıl▾] [Kalem 🔍▾] [Parti 🔍▾] [YM Kalem 🔍▾] [Temizle] [▸ Detaya git …] │
 ├──────────────────────────────────────────────────────────────────────────┤
 │ Seçili parti │ Zincir derinliği │ Dal │ Hammadde dalı │ Tedarikçi │ ↻   │
 ├──────────────────────────────────────────────────────────────────────────┤
@@ -50,7 +50,9 @@ flowchart LR
 └──────────────────────────────────────────────────────────────────────────┘
 ```
 
-**Hammaddeler tablosu:** Seçilen partinin **bütün hammadde girişlerini** zinciri açmadan tek listede gösterir: hammadde, parti, ad, tedarikçi, belge türü/no, tarih ve kaç dalda kullanıldığı. Bir satıra tıklayınca Matrix **o hammaddeye giden yollara** daralır; tekrar tıklayınca eski hâline döner. Matrix'te bir satır seçerseniz tablo da o dalın hammaddelerine daralır.
+**YM Kalem:** Seçilen ürünün zincirinde geçen **bütün yarı mamul kalemlerini** listeler (her seviyeden). Birini seçince Matrix **o YM'den başlar**: ilk seviyede o YM'nin bu zincirdeki partileri, altında girdileri hammaddeye kadar. Üstteki ürün ve ara kalemler görünmez. Temizleyince zincir yeniden üründen başlar.
+
+**Hammaddeler tablosu:** Seçilen partinin **bütün hammadde girişlerini** zinciri açmadan tek listede gösterir: hammadde, parti, ad, tedarikçi, belge türü/no, tarih, **Tüketen Üretim No** (hammaddeyi kullanan üretim emri), o emrin **Ölçü Kontrol No**'su ve kaç dalda kullanıldığı. Bir satıra tıklayınca Matrix **o hammaddeye giden yollara** daralır; tekrar tıklayınca eski hâline döner. Matrix'te bir satır seçerseniz tablo da o dalın hammaddelerine daralır. Satır seçip **Detaya git** ile tüketen üretim emrinin ölçü kontrol formu açılır.
 
 ---
 
@@ -157,6 +159,12 @@ Bu parti bir **demontaj (söküm)** emriyle, bir yarı mamul sökülerek geri ka
 
 **Ölçü Kontrol No boş.**
 O parti için Ölçü Kontrol Formu doldurulmamış ya da (mal girişi formlarında) form SAP parti numarasıyla eşleşmiyor.
+
+**Hammaddeler tablosundaki Ölçü Kontrol No neden hammaddenin kendi formu değil?**
+Mal girişi formlarına yazılan parti numarası SAP'deki parti numarasıyla aynı değil, bu yüzden hammadde partisi kendi formuna bağlanamıyor. Tabloda, hammaddeyi **tüketen üretim emrinin** formu gösterilir; o emir için form girilmemişse boştur.
+
+**YM Kalem seçince Matrix'te çok sayıda parti var.**
+Doğru: seçilen ürünün zincirinde o YM'nin kaç partisi kullanıldıysa hepsi ilk seviyede görünür. Aynı alt parti birden fazla YM partisinin altında geçerse yalnız ilk yerde açılır (↻).
 
 **Tedarikçi neden yalnız bazı satırlarda var?**
 Tedarikçi bilgisi yalnız **hammadde** satırlarında olur; ara ürünlerin tedarikçisi yoktur, kendi üretim emirleri vardır.

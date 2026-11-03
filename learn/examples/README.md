@@ -32,5 +32,7 @@ Alıştırma için örneği **`-deneme`** ekiyle kopyala (`kosul-sirasi-deneme.j
 | [ornek-dagitim.ps1](ornek-dagitim.ps1) | `param`, `-WhatIf`, canlı onayı, ilk hatada dur | [powershell-temelleri](../programming/powershell-temelleri.md) | 5 durumda çalıştırıldı |
 | [dax-filtre-baglami.dax](dax-filtre-baglami.dax) | Filtreye uyan / uymayan oran, toplam kontrolü | [dax-filtre-baglami](../power-bi/dax-filtre-baglami.md) | Desktop'ta çalıştırıldı |
 | [parent-child-yol.ps1](parent-child-yol.ps1) | Üst hesaptan yol (`PATH`), LV sütunları, seviyeli mizan, `\|` ayıracı tuzağı | [parent-child-hiyerarsi](../power-bi/parent-child-hiyerarsi.md) | çalıştırıldı (PowerShell 5.1) |
+| [filtre-mi-yeniden-kurma.js](filtre-mi-yeniden-kurma.js) | Ağaçta filtre ile kökü değiştirerek yeniden kurma farkı | [filtre-mi-yeniden-kurma](../power-bi/filtre-mi-yeniden-kurma.md) | `node` ile çalıştırıldı |
+| [coalesce-tip-onceligi.sql](coalesce-tip-onceligi.sql) | `COALESCE` tip önceliği hatası ve düzeltmesi, `ISNULL` farkı | [coalesce-tip-onceligi](../sql/coalesce-tip-onceligi.md) | LocalDB'de çalıştırıldı |
 | [tablo-satir-kimligi.js](tablo-satir-kimligi.js) | Tablo görselinin görünen kolonlarla gruplamasının taklidi; kimlik kolonu etkisi | [tablo-satir-kimligi](../power-bi/tablo-satir-kimligi.md) | `node` ile çalıştırıldı |
 | [veri/](veri/) | Örneklerin girdi dosyaları (uydurma) | — | — |

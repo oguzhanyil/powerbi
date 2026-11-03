@@ -111,3 +111,21 @@ Cevapları kendin yaz; asistana "kontrol et" diyebilirsin.
 3. Prosedür iki tabloyu neden **tek transaction** içinde yeniliyor? Ayrı ayrı yenileseydi kullanıcı ne görebilirdi?
 4. Fonksiyonun SQL'i neden elle değil bir PowerShell betiğiyle üretiliyor?
 5. Bir yama betiği "beklenen hâlde değil" hatası verdi. Bu ne anlama gelir, ne yaparsın?
+
+## 7. Gerçek bir istek: YM'den başlayan zincir
+
+**İstek:** Ürün seçildikten sonra zincirdeki bir ara mamulü (YM) seçip Matrix'i **o YM'den** başlatmak; üst kalemler görünmesin. Ayrıca Hammaddeler tablosundan ölçü kontrol formuna gitmek.
+
+**Gelişim (üç deneme):**
+
+1. Fonksiyona "2. seviyedeki kalem" sütunu: yalnız doğrudan girdiler listelendi. Kullanıcı "tüm YM'ler" dedi.
+2. Köprü fonksiyonu ([rpt.fn_PartiZinciriYM](../../Pavezyum/tools/Gen-FnPartiZinciri.ps1)) + iki yönlü ilişki: tüm YM'ler listelendi ama seçim **filtre** olduğu için Matrix hâlâ üründen başlıyordu.
+3. Seçim dinamik parametreye (`pYM`) bağlandı; Matrix `rpt.fn_PartiZinciriKok` ile **o YM'nin partilerinden yeniden kuruluyor**. Liste sorgusu parametreyi kullanmıyor.
+
+Ders: [power-bi/filtre-mi-yeniden-kurma.md](../power-bi/filtre-mi-yeniden-kurma.md). Rapor yaması: [tools/patch-zincir-ymkalem-hmform.js](../../Pavezyum/tools/patch-zincir-ymkalem-hmform.js).
+
+**Yan bulgular:**
+
+- Hammadde ölçü formları SAP partisine bağlanamıyordu (formdaki parti numarası farklı numaralama). Veriye bakılarak "hammaddeyi tüketen üretim emrinin formu" seçildi; bir ağaçta düğümün **bir üst düğümünü** bulmak (`LF.ParentID`) gerekti.
+- Test veritabanında bir form alanının tipi farklıydı; `COALESCE` tip önceliği yenilemeyi kırdı: [sql/coalesce-tip-onceligi.md](../sql/coalesce-tip-onceligi.md).
+- Detay sayfasının drillthrough alanı tabloda yoktu; tabloya "Seçili Parti" kolonu eklendi.

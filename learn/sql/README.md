@@ -10,6 +10,7 @@ Seviye tespitinde SQL bilgin "iyi" olarak beyan edildi. Bu klasörde temel dersl
 
 | Ders | ROADMAP | Durum |
 |---|---|---|
+| [coalesce-tip-onceligi.md](coalesce-tip-onceligi.md): `COALESCE` / `ISNULL` sonuç tipi; aynı view'ın bir şirkette patlaması | 4 | yazıldı |
 | `belge-baslik-satir-deseni.md`: ERP belge yapısı | 4 | planlandı |
 | `view-fonksiyon-prosedur.md`: buyurgan SQL (`DECLARE`, `WHILE`, tablo değişkeni), transaction | 5 | planlandı (şimdilik: [üretim takip rotası §4.2](../projects/uretim-takip-raporu.md#42-zincir-nasıl-kuruluyor-sql-fonksiyonu-graf-dolaşma)) |
 | `sql-lehceleri.md`: T-SQL ve HANA farkları | 5 | planlandı |

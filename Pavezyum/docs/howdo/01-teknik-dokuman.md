@@ -215,6 +215,22 @@ View, bir üretim emrinin her girdisini her çıktısına bağladığı için ay
 - `UretilenMiktar` = partinin üretildiği emirlerdeki giriş miktarı (emir başına MAX, sonra toplam)
 - `TuketilenMiktar` = partinin tüketildiği tüm emirlerdeki çıkış miktarı, **şirket çapında** (bu zincire özgü değil)
 
+### 4.6 YM Kalem kökü ve köprü fonksiyonu
+
+Üç fonksiyon aynı üreticiden (`tools/Gen-FnPartiZinciri.ps1`) gelir:
+
+| Fonksiyon | Power BI'da | Ne döndürür |
+|---|---|---|
+| `rpt.fn_PartiZinciriYil(@Kalem, @Partiler, @Yil)` | (çekirdek) | Seçilen partinin zinciri; yaprak başına satır |
+| `rpt.fn_PartiZinciriYM(@Kalem, @Partiler, @Yil)` | `ZincirYM` tablosu → YM Kalem listesi | Zincirdeki her dal × yolundaki her YM kalemi (Lvl2..20 satıra çevrilir, `YM.` önekli) |
+| `rpt.fn_PartiZinciriKok(@Kalem, @Partiler, @Yil, @YMKalem)` | `UretimZinciri` (Matrix) | YM boşsa çekirdekle aynı; YM seçiliyse o YM'nin bu zincirdeki **tüm partileri kök** olur |
+
+- **Neden filtre değil:** Satırları süzmek Matrix'in ilk seviyesini değiştirmez (ilk seviye her zaman zincirin kökü). YM'den başlamak için zincir YM partilerinden yeniden kurulur; YM seçimi `pYM` dinamik M parametresine bağlıdır (`ZincirYM[YMKalem]`). `ZincirYM` sorgusu `pYM`'yi kullanmaz, liste seçimle daralmaz.
+- **Çoklu kök:** Parti listesi verilince en çok 500 kök (`@MaxPartiListe`); tüm kökler **tek tekrar havuzunu** paylaşır, alt ağaç bir kez açılır. Boyut ürün zincirini aşmaz.
+- **Partiyi etiketten çıkarmak:** Parti no boşluk içerebilir (canlıda 12 parti); kök partiler etiket `rpt.UretimParti.Etiket` ile birebir eşlenerek bulunur.
+- **Hammadde formu:** Mal girişi formlarındaki parti no SAP parti no'suyla eşleşmez (ör. form `26116`, SAP `202610`); üretim emri formları emrin ürününe yazılır. Bu yüzden yaprak için `TuketenUretimNo` / `TuketenOlcuKontrolNo` = yaprağı tüketen (bir üst) düğümün üretim emri ve formu. Canlıda hammadde kullanımlarının ~%10,6'sında dolu.
+- **Detaya git:** Detay sayfasının drillthrough alanı `Lvl1`; kaynak görselde bu alan yoksa drillthrough çıkmaz. Hammaddeler tablosuna bu yüzden "Seçili Parti" (`Lvl1`) eklendi. `AktifFormNo` önce `TuketenOlcuKontrolNo` filtreli mi (tablodan) diye bakar, değilse Matrix'teki en derin seviyeyi kullanır.
+
 ---
 
 ## 5. Power BI — kullanılan yöntemler ve nedenleri
