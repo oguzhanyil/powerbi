@@ -84,7 +84,9 @@ in
 
 Depoda ikisi de var:
 
-| | **Parametre** (satış kâr/zarar raporu) | **Hepsini yükle + dilimleyici** (çok şirketli mizan raporu) |
+Satış kâr/zarar raporu önce parametreyle başladı, kullanıcı şirketi rapor sayfasından seçmek isteyince ikinci yaklaşıma geçti (Import modunda parametre dilimleyiciye bağlanamaz; bu yalnız DirectQuery'de mümkün). Geçişin ayrıntısı: [satış kâr/zarar rotası §7](../projects/satis-kar-zarar-raporu.md#7-şirket-seçimi-iki-şirket-birlikte-firma-dilimleyicisi-2026-11-03).
+
+| | **Parametre** | **Hepsini yükle + dilimleyici** (çok şirketli mizan raporu; satış kâr/zarar raporu 2026-11-03'ten beri) |
 |---|---|---|
 | Nasıl | Yenilemede tek şirketin verisi gelir | Her şirketin sorgusu `UNION ALL` ile birleşir, `Firma` kolonu eklenir |
 | Şirket değiştirmek | Parametreyi değiştir → **yenile** | Dilimleyiciden seç, anında |

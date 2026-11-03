@@ -57,6 +57,10 @@ Gerçek bir görev sırasında açıklandı; alıştırma veya kendi açıklaman
 | 2026-10-30 | Görselde kayıtlı durum (slicer'da sabit kalan tarih aralığı) | 9 | Rapor her açılışta aynı ayı gösteriyordu |
 | 2026-10-30 | Tarih tablosu işaretleme; otomatik tarih/saat; hesaplanmış tablonun iki kaynaktan aralık alması | 7 | Model düzeni |
 | 2026-10-30 | Veri değişince bozulan rapor: aylık kırılımla muhasebe kapanış kayıtlarını bulmak | 11 | Maliyet hesabının kapanmış aylarda 0 görünmesi |
+| 2026-11-03 | M fonksiyonu + `Table.Combine` ile çok şirketli yükleme; boyut tablosu (`Firma`) + ilişki ile dilimleyicinin iki olgu tablosunu birden filtrelemesi; `SUMX(VALUES(...))` ile şirket başına hesap | 6, 7, 8 | Rapora firma dilimleyicisi |
+| 2026-11-03 | Belirti ile nedeni ayırmak: yorum satırına alınmış bir SQL koşulunun, "muhasebe değişti" diye yanlış teşhis edilmesi; veriyi ve git geçmişini birlikte kontrol etmek | 11 | Kapanış kayıtlarının maliyeti sıfırlaması |
+| 2026-11-03 | Power Query formula firewall: veri kaynağına giden adım başka bir sorgunun veri kaynağı sonucuna dayanamaz; eksik alanı silmek yerine `NULL` getirmek | 6 | İkinci şirkette eksik kullanıcı alanları |
+| 2026-11-03 | "Kolon yok" ile "kolon belirsiz" hatasının farkı; kolonu tablo kısaltmasıyla yazmak; sistem kataloğundan eksik alanları bir kerede bulmak; eski/yeni sorguyu aynı anda çalıştırıp karşılaştırmak | 3, 11 | İkinci şirkette ilk yenileme |
 | 2026-10-27 | Tablo görselinde satır kimliği (tanecik) | 7 | Bir bileşen tablosunda aynı kalemin farklı emirlerden gelip çift kayıt gibi görünmesi |
 
 ## Pekiştirilmesi gereken konular

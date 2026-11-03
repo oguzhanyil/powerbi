@@ -100,7 +100,7 @@ table fatura
 		displayFolder: dax
 		lineageTag: e60554ff-13fd-477e-849a-63cd70e54542
 
-	measure dagitimtutar = ([Satış Tutar] - [İade Tutar]) * [Fark Oranı]
+	measure dagitimtutar = SUMX ( VALUES ( Firma[Firma] ), ( [Satış Tutar] - [İade Tutar] ) * [Fark Oranı] )
 		formatString: #,0.00
 		displayFolder: dax
 		lineageTag: a4c3587f-90ba-41df-a07b-f01184b4fb51
@@ -574,13 +574,36 @@ table fatura
 
 		annotation SummarizationSetBy = Automatic
 
+	column Firma
+		dataType: string
+		isHidden
+		lineageTag: 92498244-f18d-4bff-a8ad-fbaf00f85814
+		summarizeBy: none
+		sourceColumn: Firma
+
+		annotation SummarizationSetBy = User
+
 	partition fatura = m
 		mode: import
 		source =
 				let
-				    // Sema adi Sirket parametresinden gelir (SirketSema dogrular); SQL icindeki {SEMA} yer tutucusu onunla degistirilir.
-				    Sorgu = Text.Replace("SELECT #(lf)(SELECT ""CompnyName"" FROM {SEMA}.OADM)""CompnyName""#(lf),'fatura' ""Typ""#(lf),T2.""ItemCode""#(lf),T2.""ItemName""#(lf),CASE WHEN T2.""ItemCode"" LIKE '05%' THEN 'KG' ELSE T1.""UomCode"" END AS ""UomCode""#(lf),CASE WHEN T2.""ItemCode"" LIKE '05%' THEN T2.""U_NetWeight"" ELSE 1 END * T1.""Quantity"" AS ""Quantity"" #(lf),T1.""LineTotal"" #(lf),T1.""StockValue""#(lf),""U_Kod1""#(lf),""U_Kod3""#(lf),""U_Kod4""#(lf),""U_Sahip""#(lf),T0.""DocDate""#(lf),T2.""ItmsGrpCod""#(lf),T3.""ItmsGrpNam""#(lf)FROM {SEMA}.OINV T0 #(lf)JOIN {SEMA}.INV1 T1 ON T0.""DocEntry"" = T1.""DocEntry""#(lf)JOIN {SEMA}.OITM T2 ON T2.""ItemCode"" = T1.""ItemCode""#(lf)LEFT JOIN {SEMA}.OITB T3 ON T2.""ItmsGrpCod"" = T3.""ItmsGrpCod""#(lf)WHERE T0.CANCELED = 'N'#(lf)AND T0.""CardCode"" != '12001010719'#(lf)AND T2.""ItemCode"" LIKE '05%'#(lf)UNION ALL#(lf)SELECT #(lf)(SELECT ""CompnyName"" FROM {SEMA}.OADM)""CompnyName""#(lf),'iade' ""Typ""#(lf),T2.""ItemCode""#(lf),T2.""ItemName""#(lf),CASE WHEN T2.""ItemCode"" LIKE '05%' THEN 'KG' ELSE T1.""UomCode"" END AS ""UomCode""#(lf),CASE WHEN T2.""ItemCode"" LIKE '05%' THEN T2.""U_NetWeight"" ELSE 1 END * T1.""Quantity"" AS ""Quantity"" #(lf),T1.""LineTotal"" #(lf),T1.""StockValue""#(lf),""U_Kod1""#(lf),""U_Kod3""#(lf),""U_Kod4""#(lf),""U_Sahip""#(lf),T0.""DocDate""#(lf),T2.""ItmsGrpCod""#(lf),T3.""ItmsGrpNam""#(lf)FROM {SEMA}.ORIN T0 #(lf)JOIN {SEMA}.RIN1 T1 ON T0.""DocEntry"" = T1.""DocEntry""#(lf)JOIN {SEMA}.OITM T2 ON T2.""ItemCode"" = T1.""ItemCode""#(lf)LEFT JOIN {SEMA}.OITB T3 ON T2.""ItmsGrpCod"" = T3.""ItmsGrpCod""#(lf)WHERE T0.CANCELED = 'N'#(lf)AND T0.""CardCode"" != '12001010719'#(lf)AND T2.""ItemCode"" LIKE '05%'#(lf)#(lf)", "{SEMA}", SirketSema),
-				    Source = Odbc.Query("DRIVER={B1CRHPROXY};SERVERNODE=192.168.1.201:30015;", Sorgu)
+				    // Her sirket icin ayni SQL calisir; sonuclar alt alta birlestirilir ve her satira Firma kolonu eklenir.
+				    // SQL'deki {SEMA} sirketin sema adiyla, {HARIC} sirkete ozgu musteri dislamasiyla (FirmaAyarlari) degistirilir.
+				    Sablon = "SELECT #(lf)(SELECT ""CompnyName"" FROM {SEMA}.OADM)""CompnyName""#(lf),'fatura' ""Typ""#(lf),T2.""ItemCode""#(lf),T2.""ItemName""#(lf),CASE WHEN T2.""ItemCode"" LIKE '05%' THEN 'KG' ELSE T1.""UomCode"" END AS ""UomCode""#(lf),CASE WHEN T2.""ItemCode"" LIKE '05%' THEN T2.""U_NetWeight"" ELSE 1 END * T1.""Quantity"" AS ""Quantity"" #(lf),T1.""LineTotal"" #(lf),T1.""StockValue""#(lf),T2.""U_Kod1"" AS ""U_Kod1""#(lf),T2.""U_Kod3"" AS ""U_Kod3""#(lf),T2.""U_Kod4"" AS ""U_Kod4""#(lf),T2.""U_Sahip"" AS ""U_Sahip""#(lf),T0.""DocDate""#(lf),T2.""ItmsGrpCod""#(lf),T3.""ItmsGrpNam""#(lf)FROM {SEMA}.OINV T0 #(lf)JOIN {SEMA}.INV1 T1 ON T0.""DocEntry"" = T1.""DocEntry""#(lf)JOIN {SEMA}.OITM T2 ON T2.""ItemCode"" = T1.""ItemCode""#(lf)LEFT JOIN {SEMA}.OITB T3 ON T2.""ItmsGrpCod"" = T3.""ItmsGrpCod""#(lf)WHERE T0.CANCELED = 'N'#(lf){HARIC}#(lf)AND T2.""ItemCode"" LIKE '05%'#(lf)UNION ALL#(lf)SELECT #(lf)(SELECT ""CompnyName"" FROM {SEMA}.OADM)""CompnyName""#(lf),'iade' ""Typ""#(lf),T2.""ItemCode""#(lf),T2.""ItemName""#(lf),CASE WHEN T2.""ItemCode"" LIKE '05%' THEN 'KG' ELSE T1.""UomCode"" END AS ""UomCode""#(lf),CASE WHEN T2.""ItemCode"" LIKE '05%' THEN T2.""U_NetWeight"" ELSE 1 END * T1.""Quantity"" AS ""Quantity"" #(lf),T1.""LineTotal"" #(lf),T1.""StockValue""#(lf),T2.""U_Kod1"" AS ""U_Kod1""#(lf),T2.""U_Kod3"" AS ""U_Kod3""#(lf),T2.""U_Kod4"" AS ""U_Kod4""#(lf),T2.""U_Sahip"" AS ""U_Sahip""#(lf),T0.""DocDate""#(lf),T2.""ItmsGrpCod""#(lf),T3.""ItmsGrpNam""#(lf)FROM {SEMA}.ORIN T0 #(lf)JOIN {SEMA}.RIN1 T1 ON T0.""DocEntry"" = T1.""DocEntry""#(lf)JOIN {SEMA}.OITM T2 ON T2.""ItemCode"" = T1.""ItemCode""#(lf)LEFT JOIN {SEMA}.OITB T3 ON T2.""ItmsGrpCod"" = T3.""ItmsGrpCod""#(lf)WHERE T0.CANCELED = 'N'#(lf){HARIC}#(lf)AND T2.""ItemCode"" LIKE '05%'#(lf)#(lf)",
+				    Baglanti = "DRIVER={B1CRHPROXY};SERVERNODE=192.168.1.201:30015;",
+				    FirmaVerisi = (firma as text) as table =>
+				        let
+				            Sema = SemaAdi(firma),
+				            Sorgu1 = Text.Replace(Sablon, "{SEMA}", Sema),
+				            Sorgu2 = Text.Replace(Sorgu1, "{HARIC}", Record.Field(FirmaAyarlari, firma)[HaricMusteri]),
+				            // Sirkette henuz acilmamis OITM alanlari NULL gelir: kolon raporda kalir, bos olur. Alan ERP'de acilinca kendiliginden dolar.
+				            Katalog = Odbc.Query(Baglanti, "SELECT COLUMN_NAME FROM SYS.TABLE_COLUMNS WHERE SCHEMA_NAME = '" & firma & "' AND TABLE_NAME = 'OITM'"),
+				            Eksik = List.Select(Record.FieldNames(OitmAlanlari), each not List.Contains(Katalog[COLUMN_NAME], _)),
+				            Sorgu = List.Accumulate(Eksik, Sorgu2, (s, alan) => Text.Replace(s, "T2.""" & alan & """", "CAST(NULL AS " & Record.Field(OitmAlanlari, alan) & ")")),
+				            Veri = Odbc.Query(Baglanti, Sorgu)
+				        in
+				            Table.AddColumn(Veri, "Firma", each firma, type text),
+				    Source = Table.Combine(List.Transform(FirmaListesi, FirmaVerisi))
 				in
 				    Source
 

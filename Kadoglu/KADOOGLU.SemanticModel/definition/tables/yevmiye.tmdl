@@ -24,13 +24,32 @@ table yevmiye
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	column Firma
+		dataType: string
+		isHidden
+		lineageTag: 6551d772-7e47-42e5-9453-0e38a7f828fb
+		summarizeBy: none
+		sourceColumn: Firma
+
+		annotation SummarizationSetBy = User
+
 	partition yevmiye = m
 		mode: import
 		source =
 				let
-				    // Sema adi Sirket parametresinden gelir (SirketSema dogrular); SQL icindeki {SEMA} yer tutucusu onunla degistirilir.
-				    Sorgu = Text.Replace("SELECT #(lf)T0.""RefDate""#(lf),""Debit"" - ""Credit"" ""Balance""#(lf)FROM {SEMA}.OJDT T0#(lf)JOIN {SEMA}.JDT1 T1 ON T0.""TransId"" = T1.""TransId""#(lf)WHERE ""ShortName"" LIKE '620%' /* IN#(lf)(#(lf)'620-01-01-0001' #(lf),'620-01-01-0002' #(lf),'620-01-01-0003' #(lf),'620-01-01-0006' #(lf),'620-01-02-0001' #(lf),'620-01-02-0007' #(lf),'620-01-02-0009' #(lf),'620-02-01-0001' #(lf),'620-02-01-0002' #(lf),'620-01-01-0007' #(lf),'620-01-01-0008' #(lf),'620-01-01-0009' #(lf),'620-01-01-0011' #(lf),'620-01-01-0015' #(lf)) */ /*AND T0.""AdjTran"" = 'N'*/", "{SEMA}", SirketSema),
-				    Source = Odbc.Query("DRIVER={B1CRHPROXY};SERVERNODE=192.168.1.201:30015;", Sorgu)
+				    // Her sirket icin ayni SQL calisir; sonuclar alt alta birlestirilir ve her satira Firma kolonu eklenir.
+				    // SQL'deki {SEMA} sirketin sema adiyla degistirilir.
+				    Sablon = "SELECT #(lf)T0.""RefDate""#(lf),""Debit"" - ""Credit"" ""Balance""#(lf)FROM {SEMA}.OJDT T0#(lf)JOIN {SEMA}.JDT1 T1 ON T0.""TransId"" = T1.""TransId""#(lf)WHERE ""ShortName"" LIKE '620%' /* IN#(lf)(#(lf)'620-01-01-0001' #(lf),'620-01-01-0002' #(lf),'620-01-01-0003' #(lf),'620-01-01-0006' #(lf),'620-01-02-0001' #(lf),'620-01-02-0007' #(lf),'620-01-02-0009' #(lf),'620-02-01-0001' #(lf),'620-02-01-0002' #(lf),'620-01-01-0007' #(lf),'620-01-01-0008' #(lf),'620-01-01-0009' #(lf),'620-01-01-0011' #(lf),'620-01-01-0015' #(lf)) */ AND T0.""AdjTran"" = 'N'",
+				    Baglanti = "DRIVER={B1CRHPROXY};SERVERNODE=192.168.1.201:30015;",
+				    FirmaVerisi = (firma as text) as table =>
+				        let
+				            Sema = SemaAdi(firma),
+				            Sorgu1 = Text.Replace(Sablon, "{SEMA}", Sema),
+				            Sorgu = Sorgu1,
+				            Veri = Odbc.Query(Baglanti, Sorgu)
+				        in
+				            Table.AddColumn(Veri, "Firma", each firma, type text),
+				    Source = Table.Combine(List.Transform(FirmaListesi, FirmaVerisi))
 				in
 				    Source
 

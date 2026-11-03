@@ -6,3 +6,11 @@ relationship 0dc02d18-931e-6442-3e12-a3818e5e4856
 	fromColumn: fatura.DocDate
 	toColumn: DateTable.Date
 
+relationship ec039a11-cd3b-4d6e-8cfe-70347bf57394
+	fromColumn: fatura.Firma
+	toColumn: Firma.Firma
+
+relationship df62dfb2-7313-4f3e-bbea-5fc0088e369b
+	fromColumn: yevmiye.Firma
+	toColumn: Firma.Firma
+

@@ -83,15 +83,44 @@ Her biri **hata mesajı vermeyen**, mantıksal hatalardı. Hepsi doğrulama sorg
 | Tarih tablosu aralığı yalnız faturalardan | Hesaplanmış tablonun **birden fazla** kaynağı kapsaması |
 | Şirket şeması sabit yazılıydı | [Power Query parametresi](../power-bi/power-query-parametre.md): izinli liste + yer tutucu |
 
-## 6. Veri değişince bozulan rapor (2026-10-30)
+## 6. Yanlış teşhis ve düzeltilmesi (2026-10-30 → 2026-11-03)
 
-Kod değişmeden rapor bozulabilir. Bir yenilemeden sonra kâr oranı birkaç aylık dönemde anlamsız büyüdü. **Aylık kırılım** sorgusu nedeni gösterdi: maliyet hesabının (620) bakiyesi kapanmış her ayda tam **0**'dı. Her ayın son gününe, o ayın maliyetini karşı hesaba aktaran (sıfırlayan) bir kayıt atılmıştı. Rapor bu kaydı da maliyetten düşüyordu.
+Bir yenilemeden sonra kâr oranı birçok ayda anlamsız büyüdü. **Aylık kırılım** sorgusu belirtiyi doğru gösterdi: maliyet hesabının (620) bakiyesi her ayda tam **0**'dı; her ay sonunda o ayı sıfırlayan bir "kâr/zarar kapanış" kaydı vardı.
 
-Ders: Muhasebe hesabından beslenen bir hesap, muhasebenin **çalışma biçimine** (kapanış, aktarım, düzeltme kayıtları) bağımlıdır. Bu tür kayıtların açıkça dışarıda bırakılması gerekir; hangi kayıtların dışarıda kalacağı muhasebeyle birlikte belirlenir. Tespit yöntemi: [toplam-mutabakati.md](../debugging/toplam-mutabakati.md) + aylık kırılım + "en büyük tek kayıt" sorgusu.
+**İlk teşhis yanlıştı:** "Muhasebe aylık kapanış yapmaya başladı, bu kayıtlar sorgudan dışlanmalı" dendi. Kayıtların kendisine bakınca (işlem türü, açıklama, `AdjTran` işareti) gerçek ortaya çıktı: kapanış kayıtları aylardır vardı ve **düzeltme kaydı** olarak işaretliydi (`AdjTran = 'Y'`). Sorguda onları dışlayan `AND T0."AdjTran" = 'N'` koşulu zaten yazılıydı, ama raporun bir kaydında **yorum satırına alınmıştı** (`/* … */`). Koşul geri açılınca bütün aylar ilk hâliyle kuruşu kuruşuna aynı çıktı.
 
-## 7. Şirket parametresi
+Dersler:
+- **Belirti ile neden farklıdır.** "Bakiye 0" belirtisi iki farklı nedenle açıklanabiliyordu (muhasebe değişti / sorgu değişti). Ayırt etmenin yolu **iki şeyi de kontrol etmek**: veride ne var (kayıtların kendisi) ve sorgu ne yapıyor (dosyanın git geçmişi).
+- **Yorum satırına alınmış kod tehlikelidir.** Görünür ama çalışmaz; okuyan "koşul var" sanar. Kod denemek için kapatılıyorsa bir commit'te kalıcı hâle gelmemeli.
+- **Önce kendi önceki ölçümünle karşılaştır.** Ekim'deki ölçümle karşılaştırma "bir şey değişti" dedi; değişenin veri mi kod mu olduğunu git geçmişi söyledi.
 
-Rapor iki şirketle çalışabiliyor: `Sirket` parametresi (Desktop: *Dönüştür → Parametreleri düzenle*, sonra **Yenile**). Ayrıntı ve "hepsini yükle + dilimleyici" yaklaşımıyla karşılaştırma: [power-query-parametre.md](../power-bi/power-query-parametre.md).
+## 7. Şirket seçimi: iki şirket birlikte, firma dilimleyicisi (2026-11-03)
+
+Önce bir `Sirket` parametresi eklendi (yenilemede tek şirket). Kullanıcı şirketi **rapor sayfasından** seçmek istedi. Import modunda parametre dilimleyiciye bağlanamadığı için yapı değişti: iki şirketin verisi birlikte yüklenir, her satıra `Firma` kolonu eklenir, sayfada tek seçimli **Firma** dilimleyicisi vardır. Karşılaştırma: [power-query-parametre.md](../power-bi/power-query-parametre.md#7-iki-yaklaşım-parametre-mi-hepsini-yükle-mi).
+
+| Parça | Ne yapıyor |
+|---|---|
+| `FirmaListesi` | Rapora giren şemalar; yeni şirket = bir satır |
+| `SemaAdi(firma)` | Şirket adını doğrular, tırnaklı şema adını üretir |
+| `FirmaAyarlari` | Şirkete özgü SQL parçası (hariç tutulan müşteri yalnız ilk şirkette) |
+| `FirmaVerisi = (firma) => …` | Bir şirketin sorgusu (M fonksiyonu); `Table.Combine(List.Transform(FirmaListesi, FirmaVerisi))` hepsini birleştirir |
+| `Firma` tablosu + 2 ilişki | Dilimleyici hem satışları hem 620 bakiyesini filtreler |
+| `dagitimtutar = SUMX(VALUES(Firma[Firma]), …)` | Maliyet farkı **şirket başına** dağıtılır; iki şirket birlikte seçilse de biri öbürünün satışına dağıtılmaz |
+
+Doğrulama: iki şirket birlikte seçiliyken toplam maliyet = şirket maliyetlerinin toplamı = iki şirketin 620 bakiyesi toplamı.
+
+İkinci şirketi ilk denediğimizde (2026-11-03) iki tür hata çıktı ve ikisi farklı şey anlatıyordu:
+
+| Hata | Anlamı | Çözüm |
+|---|---|---|
+| `invalid column name: U_NetWeight` / `T2.U_Kod3` | Alan o şirkette **yok** | Alanı ERP'de açmak (kullanıcı tarafı) |
+| `column ambiguously defined: U_Kod1` | Alan **birden fazla** birleştirilen tabloda var; SQL hangisini kastettiğini bilmiyor | Kolonu tablo kısaltmasıyla yazmak: `T2."U_Kod1"` |
+
+Eksik alanlar için çözüm, alanı sorgudan **silmek** değil (ilk şirketin kuralları ve filtreleri bu alanlara dayanıyor), **eksik olduğu şirkette `NULL` getirmek**: sorgu her yenilemede sistem kataloğuna sorar, seçili şirkette olmayan alanın yerine `CAST(NULL AS NVARCHAR(100))` yazar. Alan ERP'de açılınca hiçbir şey değiştirmeden dolar.
+
+Bunu yaparken bir Power Query kuralına takıldık: **formula firewall**. Katalog sorgusu önce ayrı bir ifadedeydi; `fatura` sorgusu onun sonucunu kullanınca `references other queries or steps, so it may not directly access a data source` hatası geldi. Veri kaynağına giden bir adım, **başka bir sorgunun veri kaynağı sonucuna** dayanamaz. Veri kaynağına gitmeyen ifadeler (`SirketSema`, `OitmAlanlari` gibi yalnız metin/liste hesaplayanlar) sorun çıkarmaz. Çözüm: katalog adımını aynı sorgunun içine almak.
+
+İki ders: (1) Birleştirmeli (`JOIN`) sorguda kolonları **her zaman** tablo kısaltmasıyla yaz; bugün tek tabloda olan bir alan yarın ikinci tabloya açılabilir. (2) Veritabanı bir sorgudaki hatalardan yalnız **ilkini** bildirir. Eksikleri tek tek deneyerek değil, sistem kataloğuna (`SYS.TABLE_COLUMNS`) sorarak bir kerede bul. Düzeltmenin ilk şirketi değiştirmediği, eski ve yeni sorgu **aynı yenilemede** çalıştırılıp karşılaştırılarak kanıtlandı (satır, tutar, miktar birebir aynı).
 
 İkinci şirkette sorgu **çalışır** ama şirkete özgü sabitler (hariç tutulan müşteri kodu, ürün grubu kodları, kullanıcı alanları, maliyet hesabı kodu) ilk şirkete göre yazılmıştır. Sonuçlar bunlar kontrol edilmeden güvenilir sayılmaz.
 
