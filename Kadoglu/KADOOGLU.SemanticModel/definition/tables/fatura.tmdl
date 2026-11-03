@@ -357,6 +357,11 @@ table fatura
 			SWITCH(
 			    TRUE(),
 			
+			    // KADOOGLUSURIYE: asagidaki kurallar ilk sirketin urun grubu kodlarina gore yazildi; bu sirkette rapor adi kalem grubu adidir.
+			    // Sirket kosulu en ozel kosul oldugu icin en basta (ilk eslesen kazanir).
+			    'fatura'[Firma] = "KADOOGLUSURIYE",
+			    COALESCE('fatura'[ItmsGrpNam], "TANIMSIZ - " & 'fatura'[ItmsGrpCod]),
+			
 			    'fatura'[ItmsGrpCod] = 140 &&
 			    Kod3_Normalized = "BIZCE" &&
 			    Sahip_Normalized = "OWN" &&
@@ -517,6 +522,10 @@ table fatura
 			
 			SWITCH(
 			    TRUE(),
+			
+			    // KADOOGLUSURIYE: tum kalem gruplari tek ust baslik altinda; Rapor Adi = kalem grubu adi
+			    'fatura'[Firma] = "KADOOGLUSURIYE",
+			    "SURİYE SATIŞ ANALİZ",
 			
 			    'fatura'[Rapor Adı] IN {
 			        "YURT İÇİ FASON AYÇİÇEK YAĞI MAMÜL KAR ZARAR VE ORAN ANALİZİ",
