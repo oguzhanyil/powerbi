@@ -226,7 +226,7 @@ table UretimZinciri
 
 	measure AktifFormNo =
 			VAR s = [_IpucuSeviye]
-			VAR t = SWITCH(s,
+			VAR t = IF(ISFILTERED(UretimZinciri[TuketenOlcuKontrolNo]), MAX(UretimZinciri[TuketenOlcuKontrolNo]), SWITCH(s,
 				1, MAX(UretimZinciri[OlcuKontrolNoLvl1]),
 				2, MAX(UretimZinciri[OlcuKontrolNoLvl2]),
 				3, MAX(UretimZinciri[OlcuKontrolNoLvl3]),
@@ -247,7 +247,7 @@ table UretimZinciri
 				18, MAX(UretimZinciri[OlcuKontrolNoLvl18]),
 				19, MAX(UretimZinciri[OlcuKontrolNoLvl19]),
 				20, MAX(UretimZinciri[OlcuKontrolNoLvl20]),
-				BLANK())
+				BLANK()))
 			VAR ilk = IF(CONTAINSSTRING(t, ","), LEFT(t, SEARCH(",", t) - 1), t)
 			RETURN IF(NOT ISBLANK(t) && TRIM(ilk) <> "", VALUE(TRIM(ilk)))
 		formatString: 0
@@ -1679,6 +1679,22 @@ table UretimZinciri
 
 		annotation SummarizationSetBy = User
 
+	column TuketenUretimNo
+		dataType: string
+		lineageTag: 2afc5371-8894-413a-adba-cf9167e6df0d
+		summarizeBy: none
+		sourceColumn: TuketenUretimNo
+
+		annotation SummarizationSetBy = User
+
+	column TuketenOlcuKontrolNo
+		dataType: string
+		lineageTag: 5db0b3ca-595c-47f2-8153-7e30506bc121
+		summarizeBy: none
+		sourceColumn: TuketenOlcuKontrolNo
+
+		annotation SummarizationSetBy = User
+
 	partition UretimZinciri = m
 		mode: directQuery
 		source =
@@ -1691,7 +1707,9 @@ table UretimZinciri
 				    // Yil slicer'i: "Güncel yıl" -> bu yil, "__TUMU__" (temizlendi) -> tum yillar (NULL), "2025" -> 2025.
 				    YilMetin = if Value.Is(pYil, type list) then (if List.IsEmpty(pYil) then "__TUMU__" else Text.From(pYil{0})) else pYil,
 				    YilSql = if YilMetin = "__TUMU__" or YilMetin = "" then "NULL" else if YilMetin = "Güncel yıl" then Text.From(Date.Year(DateTime.LocalNow())) else Text.From(Number.From(YilMetin)),
-				    Sorgu = "SELECT * FROM rpt.fn_PartiZinciriYil(N'" & Esc(KalemKodu) & "', N'" & Esc(Partiler) & "', " & YilSql & ")",
+				    // YM Kalem secimi: "__TUMU__" (temizlendi) ya da secilen "KOD | AD"; YM secilirse zincir o YM'den baslar.
+				    YMMetin = if Value.Is(pYM, type list) then (if List.IsEmpty(pYM) then "__TUMU__" else Text.From(pYM{0})) else pYM,
+				    Sorgu = "SELECT * FROM rpt.fn_PartiZinciriKok(N'" & Esc(KalemKodu) & "', N'" & Esc(Partiler) & "', " & YilSql & ", N'" & Esc(YMMetin) & "')",
 				    Kaynak = Sql.Database(SqlServer, SqlDatabase, [Query = Sorgu])
 				in
 				    Kaynak

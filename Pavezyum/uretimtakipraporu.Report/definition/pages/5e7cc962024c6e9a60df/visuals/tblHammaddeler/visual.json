@@ -3,10 +3,10 @@
   "name": "tblHammaddeler",
   "position": {
     "x": 1185.6429586379725,
-    "y": 396.43061978453511,
+    "y": 396.4306197845351,
     "z": 1100,
-    "height": 667.86059369106363,
-    "width": 714.35704136202753,
+    "height": 667.8605936910636,
+    "width": 714.3570413620275,
     "tabOrder": 1100
   },
   "visual": {
@@ -122,6 +122,36 @@
             },
             {
               "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimZinciri"
+                    }
+                  },
+                  "Property": "TuketenUretimNo"
+                }
+              },
+              "queryRef": "UretimZinciri.TuketenUretimNo",
+              "nativeQueryRef": "TuketenUretimNo",
+              "displayName": "Tüketen Üretim No"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimZinciri"
+                    }
+                  },
+                  "Property": "TuketenOlcuKontrolNo"
+                }
+              },
+              "queryRef": "UretimZinciri.TuketenOlcuKontrolNo",
+              "nativeQueryRef": "TuketenOlcuKontrolNo",
+              "displayName": "Ölçü Kontrol No"
+            },
+            {
+              "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
@@ -134,6 +164,21 @@
               "queryRef": "UretimZinciri.Z_Dal",
               "nativeQueryRef": "Z_Dal",
               "displayName": "Dal"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UretimZinciri"
+                    }
+                  },
+                  "Property": "Lvl1"
+                }
+              },
+              "queryRef": "UretimZinciri.Lvl1",
+              "nativeQueryRef": "Lvl1",
+              "displayName": "Seçili Parti"
             }
           ]
         }
@@ -316,7 +361,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Hammaddeler — seçili partinin tüm hammadde girişleri'"
+                  "Value": "'Hammaddeler — satır seçip Detaya git: tüketen üretim emrinin ölçü kontrol formu'"
                 }
               }
             },

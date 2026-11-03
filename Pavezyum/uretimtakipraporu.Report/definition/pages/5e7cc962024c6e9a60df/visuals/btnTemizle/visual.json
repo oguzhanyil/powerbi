@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "btnTemizle",
   "position": {
-    "x": 1124,
+    "x": 1154,
     "y": 152,
     "z": 220,
     "height": 60,
-    "width": 230,
+    "width": 200,
     "tabOrder": 220
   },
   "visual": {
