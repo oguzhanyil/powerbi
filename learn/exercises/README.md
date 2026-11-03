@@ -35,6 +35,7 @@ Biçim: [SABLON.md](../SABLON.md#alıştırma-dosyası-biçimi).
 | [filtre-mi-yeniden-kurma.md](filtre-mi-yeniden-kurma.md) | İsteği filtre / yeniden kurma diye ayırmak; kökü değiştirmek | 6, 7 | düşünme + kod |
 | [coalesce-tip-onceligi.md](coalesce-tip-onceligi.md) | `COALESCE`/`ISNULL` sonuç tipini tahmin | 4 | SQL |
 | [tablo-satir-kimligi.md](tablo-satir-kimligi.md) | "Çift kayıt" şikâyetini SQL ile teşhis; kaybolan satırı tahmin | 7 | SQL + kod |
+| [power-query-parametre.md](power-query-parametre.md) | Yeni şirket eklemek, şirkete özgü sabit, yaklaşım seçimi | 6 | kod + düşünme |
 | [toplam-mutabakati.md](toplam-mutabakati.md) | Değişmezler, doğrulama sorgusu | 11 | düşünme + kod |
 | [is-kurali-nerede.md](is-kurali-nerede.md) | Katman seçimi | 10 | düşünme |
 | [test-canli-ortamlari.md](test-canli-ortamlari.md) | Kod / yapılandırma, dağıtım sırası | 10 | düşünme |

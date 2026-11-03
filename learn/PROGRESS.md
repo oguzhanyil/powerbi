@@ -53,6 +53,14 @@ Gerçek bir görev sırasında açıklandı; alıştırma veya kendi açıklaman
 | 2026-10-26 | Köprü tablo, iki yönlü ilişki; DAX hesaplanmış tablo + ilişki → döngüsel bağımlılık, kaynakta üretmek | 7 | Matriste yalnız seçilen seviyenin hesaplarını göstermek; Desktop "circular dependency" hatası |
 | 2026-10-26 | Alan parametresi (field parameter, `NAMEOF`): satır alanlarını kullanıcının seçmesi | 9 | Seviye filtresiyle hem düz liste hem ağaç |
 | 2026-10-26 | PowerShell 5.1'de BOM'suz UTF-8 betiğin ANSI okunması (Türkçe karakter bozulması) | 13 | Rapor dosyasını düzenleyen betikte "Adı" → "AdÄ±" |
+| 2026-10-30 | Power Query parametresi; izinli liste + yer tutucu ile SQL enjeksiyonunu önlemek; parametre ile "hepsini yükle + dilimleyici" farkı | 6 | Bir satış kâr/zarar raporuna şirket parametresi |
+| 2026-10-30 | Görselde kayıtlı durum (slicer'da sabit kalan tarih aralığı) | 9 | Rapor her açılışta aynı ayı gösteriyordu |
+| 2026-10-30 | Tarih tablosu işaretleme; otomatik tarih/saat; hesaplanmış tablonun iki kaynaktan aralık alması | 7 | Model düzeni |
+| 2026-10-30 | Veri değişince bozulan rapor: aylık kırılımla muhasebe kapanış kayıtlarını bulmak | 11 | Maliyet hesabının kapanmış aylarda 0 görünmesi |
+| 2026-11-03 | M fonksiyonu + `Table.Combine` ile çok şirketli yükleme; boyut tablosu (`Firma`) + ilişki ile dilimleyicinin iki olgu tablosunu birden filtrelemesi; `SUMX(VALUES(...))` ile şirket başına hesap | 6, 7, 8 | Rapora firma dilimleyicisi |
+| 2026-11-03 | Belirti ile nedeni ayırmak: yorum satırına alınmış bir SQL koşulunun, "muhasebe değişti" diye yanlış teşhis edilmesi; veriyi ve git geçmişini birlikte kontrol etmek | 11 | Kapanış kayıtlarının maliyeti sıfırlaması |
+| 2026-11-03 | Power Query formula firewall: veri kaynağına giden adım başka bir sorgunun veri kaynağı sonucuna dayanamaz; eksik alanı silmek yerine `NULL` getirmek | 6 | İkinci şirkette eksik kullanıcı alanları |
+| 2026-11-03 | "Kolon yok" ile "kolon belirsiz" hatasının farkı; kolonu tablo kısaltmasıyla yazmak; sistem kataloğundan eksik alanları bir kerede bulmak; eski/yeni sorguyu aynı anda çalıştırıp karşılaştırmak | 3, 11 | İkinci şirkette ilk yenileme |
 | 2026-10-27 | Tablo görselinde satır kimliği (tanecik) | 7 | Bir bileşen tablosunda aynı kalemin farklı emirlerden gelip çift kayıt gibi görünmesi |
 | 2026-11-03 | Filtre mi yeniden kurma mı; köprü tablo; dinamik M parametresi | 6, 7 | Ürün ağacında ara mamul seçince ağacın oradan başlaması |
 | 2026-11-03 | `COALESCE` veri tipi önceliği | 4 | Aynı view'ın bir şirkette metni sayıya çevirmeye çalışıp hata vermesi |

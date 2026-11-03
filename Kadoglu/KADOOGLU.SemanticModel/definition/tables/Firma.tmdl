@@ -1,0 +1,22 @@
+table Firma
+	lineageTag: 670fa408-e230-4a96-bc4e-55ce12951353
+
+	column Firma
+		dataType: string
+		lineageTag: ad1775ca-c856-48a0-a559-278671a843d7
+		summarizeBy: none
+		sourceColumn: Firma
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Firma = m
+		mode: import
+		source =
+				let
+				    // Firma dilimleyicisinin kaynagi: FirmaListesi'nden uretilir, veri kaynagina gitmez.
+				    Kaynak = #table(type table [Firma = text], List.Transform(FirmaListesi, each {_}))
+				in
+				    Kaynak
+
+	annotation PBI_ResultType = Table
+

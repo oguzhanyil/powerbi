@@ -79,6 +79,7 @@ yollar('A');                                      // YENİDEN KURMA: Lvl1 = A
 
 ## 10. İlgili konular
 
+- [power-query-parametre.md](power-query-parametre.md): parametrenin kendisi (izinli liste, yer tutucu, SQL metnine güvenli koymak); bu ders yalnız "filtre mi parametre mi" kararını anlatır
 - [tablo-satir-kimligi.md](tablo-satir-kimligi.md): satırı ne tanımlar
 - [is-kurali-nerede.md](../architecture/is-kurali-nerede.md): hesap SQL'de mi Power BI'da mı
 - Gerçek projede: [üretim takip rotası §7](../projects/uretim-takip-raporu.md#7-gerçek-bir-istek-ym-den-başlayan-zincir)

@@ -1,17 +1,15 @@
 table DateTable
 	lineageTag: 3a6680a2-be62-4162-900d-1805f2925a93
+	dataCategory: Time
 
 	column Date
-		formatString: General Date
+		dataType: dateTime
+		isKey
+		formatString: dd.MM.yyyy
 		lineageTag: bcaf2d1c-73b1-44c2-b3fe-6f919c07bbde
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Date]
-
-		variation Variation
-			isDefault
-			relationship: 3dd7fe9a-605a-4d86-bdf2-a39fb317648d
-			defaultHierarchy: LocalDateTable_4e5640fa-bcc9-4a0a-8a5d-45430a72d324.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -19,10 +17,10 @@ table DateTable
 		mode: import
 		source =
 				
-				CALENDAR(
-				    MINX(ALL(fatura), fatura[DocDate]),
-				    MAXX(ALL(fatura), fatura[DocDate])
-				)
+				// Aralik hem faturalari hem yevmiyeyi kapsar: faturasiz gunlerdeki maliyet fisleri tarih filtresinde kaybolmasin
+				VAR Ilk = MIN ( MINX ( ALL ( fatura ), fatura[DocDate] ), MINX ( ALL ( yevmiye ), yevmiye[RefDate] ) )
+				VAR Son = MAX ( MAXX ( ALL ( fatura ), fatura[DocDate] ), MAXX ( ALL ( yevmiye ), yevmiye[RefDate] ) )
+				RETURN CALENDAR ( Ilk, Son )
 
 	annotation PBI_Id = 17fb8268694e41c59ec3fe06155fcda2
 

@@ -77,7 +77,7 @@
               },
               "queryRef": "fatura.Rapor Adı",
               "nativeQueryRef": "Rapor Adı",
-              "active": false
+              "active": true
             },
             {
               "field": {
@@ -219,6 +219,16 @@
                   "isToggled": true
                 }
               ]
+            },
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "'SURİYE SATIŞ ANALİZ'"
+                  }
+                }
+              ],
+              "isToggled": true
             }
           ]
         }

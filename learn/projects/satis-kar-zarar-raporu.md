@@ -22,7 +22,7 @@ flowchart LR
 
 | Katman | Bu projede |
 |---|---|
-| Veri | Power Query'de ham SQL; SQL katmanı yok |
+| Veri | Power Query'de ham SQL; SQL katmanı yok. Şirket (veritabanı şeması) `Sirket` parametresinden gelir (2026-10-30) |
 | İş kuralı (rapor başlığı) | DAX hesaplanmış kolon `Rapor Adı`, `SWITCH(TRUE(), …)` |
 | Hesap | DAX ölçüleri |
 | Rapor | 1 sayfa, 1 büyük matris, filtreler |
@@ -72,6 +72,57 @@ Sıralama: `Alt Başlık` kolonu alfabetik sıralanırsa `Oran`, `Tutar`'dan ön
 | Alt başlıklar yanlış sıradaydı | Sıralama kolonu | Görsel kontrol |
 
 Her biri **hata mesajı vermeyen**, mantıksal hatalardı. Hepsi doğrulama sorgularıyla bulundu ([toplam-mutabakati.md](../debugging/toplam-mutabakati.md)).
+
+İkinci tur (2026-10-30):
+
+| Konu | Kavram |
+|---|---|
+| Tarih slicer'ında sabit kalmış bir aylık seçim; rapor her açılışta aynı ayı gösteriyordu | Görselde **kayıtlı durum** (PBIR `filter` / `startDate`) |
+| Ölçülerde biçim dizesi yoktu | `formatString`; metin döndüren ölçüde biçim yok sayılır |
+| Otomatik tarih tabloları, işaretlenmemiş tarih tablosu | Tarih tablosu (`dataCategory: Time`, anahtar kolon) |
+| Tarih tablosu aralığı yalnız faturalardan | Hesaplanmış tablonun **birden fazla** kaynağı kapsaması |
+| Şirket şeması sabit yazılıydı | [Power Query parametresi](../power-bi/power-query-parametre.md): izinli liste + yer tutucu |
+
+## 6. Yanlış teşhis ve düzeltilmesi (2026-10-30 → 2026-11-03)
+
+Bir yenilemeden sonra kâr oranı birçok ayda anlamsız büyüdü. **Aylık kırılım** sorgusu belirtiyi doğru gösterdi: maliyet hesabının (620) bakiyesi her ayda tam **0**'dı; her ay sonunda o ayı sıfırlayan bir "kâr/zarar kapanış" kaydı vardı.
+
+**İlk teşhis yanlıştı:** "Muhasebe aylık kapanış yapmaya başladı, bu kayıtlar sorgudan dışlanmalı" dendi. Kayıtların kendisine bakınca (işlem türü, açıklama, `AdjTran` işareti) gerçek ortaya çıktı: kapanış kayıtları aylardır vardı ve **düzeltme kaydı** olarak işaretliydi (`AdjTran = 'Y'`). Sorguda onları dışlayan `AND T0."AdjTran" = 'N'` koşulu zaten yazılıydı, ama raporun bir kaydında **yorum satırına alınmıştı** (`/* … */`). Koşul geri açılınca bütün aylar ilk hâliyle kuruşu kuruşuna aynı çıktı.
+
+Dersler:
+- **Belirti ile neden farklıdır.** "Bakiye 0" belirtisi iki farklı nedenle açıklanabiliyordu (muhasebe değişti / sorgu değişti). Ayırt etmenin yolu **iki şeyi de kontrol etmek**: veride ne var (kayıtların kendisi) ve sorgu ne yapıyor (dosyanın git geçmişi).
+- **Yorum satırına alınmış kod tehlikelidir.** Görünür ama çalışmaz; okuyan "koşul var" sanar. Kod denemek için kapatılıyorsa bir commit'te kalıcı hâle gelmemeli.
+- **Önce kendi önceki ölçümünle karşılaştır.** Ekim'deki ölçümle karşılaştırma "bir şey değişti" dedi; değişenin veri mi kod mu olduğunu git geçmişi söyledi.
+
+## 7. Şirket seçimi: iki şirket birlikte, firma dilimleyicisi (2026-11-03)
+
+Önce bir `Sirket` parametresi eklendi (yenilemede tek şirket). Kullanıcı şirketi **rapor sayfasından** seçmek istedi. Import modunda parametre dilimleyiciye bağlanamadığı için yapı değişti: iki şirketin verisi birlikte yüklenir, her satıra `Firma` kolonu eklenir, sayfada tek seçimli **Firma** dilimleyicisi vardır. Karşılaştırma: [power-query-parametre.md](../power-bi/power-query-parametre.md#7-iki-yaklaşım-parametre-mi-hepsini-yükle-mi).
+
+| Parça | Ne yapıyor |
+|---|---|
+| `FirmaListesi` | Rapora giren şemalar; yeni şirket = bir satır |
+| `SemaAdi(firma)` | Şirket adını doğrular, tırnaklı şema adını üretir |
+| `FirmaAyarlari` | Şirkete özgü SQL parçası (hariç tutulan müşteri yalnız ilk şirkette) |
+| `FirmaVerisi = (firma) => …` | Bir şirketin sorgusu (M fonksiyonu); `Table.Combine(List.Transform(FirmaListesi, FirmaVerisi))` hepsini birleştirir |
+| `Firma` tablosu + 2 ilişki | Dilimleyici hem satışları hem 620 bakiyesini filtreler |
+| `dagitimtutar = SUMX(VALUES(Firma[Firma]), …)` | Maliyet farkı **şirket başına** dağıtılır; iki şirket birlikte seçilse de biri öbürünün satışına dağıtılmaz |
+
+Doğrulama: iki şirket birlikte seçiliyken toplam maliyet = şirket maliyetlerinin toplamı = iki şirketin 620 bakiyesi toplamı.
+
+İkinci şirketi ilk denediğimizde (2026-11-03) iki tür hata çıktı ve ikisi farklı şey anlatıyordu:
+
+| Hata | Anlamı | Çözüm |
+|---|---|---|
+| `invalid column name: U_NetWeight` / `T2.U_Kod3` | Alan o şirkette **yok** | Alanı ERP'de açmak (kullanıcı tarafı) |
+| `column ambiguously defined: U_Kod1` | Alan **birden fazla** birleştirilen tabloda var; SQL hangisini kastettiğini bilmiyor | Kolonu tablo kısaltmasıyla yazmak: `T2."U_Kod1"` |
+
+Eksik alanlar için çözüm, alanı sorgudan **silmek** değil (ilk şirketin kuralları ve filtreleri bu alanlara dayanıyor), **eksik olduğu şirkette `NULL` getirmek**: sorgu her yenilemede sistem kataloğuna sorar, seçili şirkette olmayan alanın yerine `CAST(NULL AS NVARCHAR(100))` yazar. Alan ERP'de açılınca hiçbir şey değiştirmeden dolar.
+
+Bunu yaparken bir Power Query kuralına takıldık: **formula firewall**. Katalog sorgusu önce ayrı bir ifadedeydi; `fatura` sorgusu onun sonucunu kullanınca `references other queries or steps, so it may not directly access a data source` hatası geldi. Veri kaynağına giden bir adım, **başka bir sorgunun veri kaynağı sonucuna** dayanamaz. Veri kaynağına gitmeyen ifadeler (`SirketSema`, `OitmAlanlari` gibi yalnız metin/liste hesaplayanlar) sorun çıkarmaz. Çözüm: katalog adımını aynı sorgunun içine almak.
+
+İki ders: (1) Birleştirmeli (`JOIN`) sorguda kolonları **her zaman** tablo kısaltmasıyla yaz; bugün tek tabloda olan bir alan yarın ikinci tabloya açılabilir. (2) Veritabanı bir sorgudaki hatalardan yalnız **ilkini** bildirir. Eksikleri tek tek deneyerek değil, sistem kataloğuna (`SYS.TABLE_COLUMNS`) sorarak bir kerede bul. Düzeltmenin ilk şirketi değiştirmediği, eski ve yeni sorgu **aynı yenilemede** çalıştırılıp karşılaştırılarak kanıtlandı (satır, tutar, miktar birebir aynı).
+
+İkinci şirkette sorgu **çalışır** ama şirkete özgü sabitler (hariç tutulan müşteri kodu, ürün grubu kodları, kullanıcı alanları, maliyet hesabı kodu) ilk şirkete göre yazılmıştır. Sonuçlar bunlar kontrol edilmeden güvenilir sayılmaz.
 
 ## 6. Kendin dene (güvenli)
 

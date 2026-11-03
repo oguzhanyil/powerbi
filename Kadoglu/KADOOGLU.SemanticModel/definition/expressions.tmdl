@@ -1,0 +1,45 @@
+expression SemaAdi =
+		(firma as text) as text =>
+		    // Sema adi SQL metnine yazilir; bu yuzden yalniz FirmaListesi'ndeki degerler kabul edilir, baska deger gelirse sorgu calismadan durur.
+		    if List.Contains(FirmaListesi, firma) then """" & firma & """" else error "Gecersiz sirket: " & firma
+	lineageTag: 567bcb71-9724-4fea-a19e-1837693836e4
+
+	annotation PBI_ResultType = Function
+
+expression OitmAlanlari =
+		let
+		    // fatura sorgusunun kalem kartindan (OITM) okudugu kullanici alanlari ve sirkette yoksa yerine gelecek NULL'un SQL turu.
+		    // Veri kaynagina gitmez (yalniz liste); hangi alanin eksik oldugu fatura sorgusunun icinde katalogdan bulunur.
+		    // Not: veri kaynagina giden bir sorgu baska bir veri kaynagi sorgusunun sonucuna dayanamaz (Power Query "formula firewall").
+		    Alanlar = [U_Kod1 = "NVARCHAR(100)", U_Kod3 = "NVARCHAR(100)", U_Kod4 = "NVARCHAR(100)", U_Sahip = "NVARCHAR(100)", U_NetWeight = "DECIMAL(19,6)"]
+		in
+		    Alanlar
+	lineageTag: 2f6a9d1e-4b7c-4e2a-9f3d-8c1b5a7e6d40
+
+	annotation PBI_ResultType = Record
+
+expression FirmaListesi =
+		let
+		    // Rapora giren sirketler (HANA sema adlari). Her sirketin verisi ayri sorgulanip alt alta birlestirilir;
+		    // rapordaki Firma dilimleyicisi bu listeden gelir. Yeni sirket = listeye bir satir + FirmaAyarlari'na bir kayit.
+		    Liste = {"KADOOGLU", "KADOOGLUSURIYE"}
+		in
+		    Liste
+	lineageTag: 8b79b6ca-99b1-4ee7-8262-f52d9c169860
+
+	annotation PBI_ResultType = List
+
+expression FirmaAyarlari =
+		let
+		    // Sirkete ozgu SQL parcalari. HaricMusteri: fatura/iade sorgusundan dislanan musteri; musteri kodu sirkete ozgudur,
+		    // ikinci sirkette ayni kod baska bir musteriye ait olabilir.
+		    Ayar = [
+		        KADOOGLU = [HaricMusteri = "AND T0.""CardCode"" != '12001010719'"],
+		        KADOOGLUSURIYE = [HaricMusteri = ""]
+		    ]
+		in
+		    Ayar
+	lineageTag: 28cbf54e-8e45-4702-9a79-1fad8259383f
+
+	annotation PBI_ResultType = Record
+

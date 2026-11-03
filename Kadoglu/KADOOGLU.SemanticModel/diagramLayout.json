@@ -57,6 +57,19 @@
             "width": 234
           },
           "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1117,
+            "y": 179.5
+          },
+          "nodeIndex": "Firma",
+          "nodeLineageTag": "670fa408-e230-4a96-bc4e-55ce12951353",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "All tables",

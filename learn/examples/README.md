@@ -35,4 +35,5 @@ Alıştırma için örneği **`-deneme`** ekiyle kopyala (`kosul-sirasi-deneme.j
 | [filtre-mi-yeniden-kurma.js](filtre-mi-yeniden-kurma.js) | Ağaçta filtre ile kökü değiştirerek yeniden kurma farkı | [filtre-mi-yeniden-kurma](../power-bi/filtre-mi-yeniden-kurma.md) | `node` ile çalıştırıldı |
 | [coalesce-tip-onceligi.sql](coalesce-tip-onceligi.sql) | `COALESCE` tip önceliği hatası ve düzeltmesi, `ISNULL` farkı | [coalesce-tip-onceligi](../sql/coalesce-tip-onceligi.md) | LocalDB'de çalıştırıldı |
 | [tablo-satir-kimligi.js](tablo-satir-kimligi.js) | Tablo görselinin görünen kolonlarla gruplamasının taklidi; kimlik kolonu etkisi | [tablo-satir-kimligi](../power-bi/tablo-satir-kimligi.md) | `node` ile çalıştırıldı |
+| [sema-parametre.js](sema-parametre.js) | Parametreyi SQL metnine izinli liste + yer tutucuyla koymak; kontrolsüz birleştirmenin enjeksiyonu | [power-query-parametre](../power-bi/power-query-parametre.md) | `node` ile çalıştırıldı |
 | [veri/](veri/) | Örneklerin girdi dosyaları (uydurma) | — | — |
