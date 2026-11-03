@@ -11,10 +11,11 @@ annotation __PBI_TimeIntelligenceEnabled = 1
 
 annotation PBI_ProTooling = ["DevMode"]
 
-annotation PBI_QueryOrder = ["SqlServer","SqlDatabase","pKalem","pPartiler","pYil","PartiListesi","UretimZinciri","OlcuForm","OlcuFormSatir"]
+annotation PBI_QueryOrder = ["SqlServer","SqlDatabase","pKalem","pPartiler","pYil","pYM","PartiListesi","UretimZinciri","ZincirYM","OlcuForm","OlcuFormSatir"]
 
 ref table PartiListesi
 ref table UretimZinciri
+ref table ZincirYM
 ref table OlcuForm
 ref table OlcuFormSatir
 

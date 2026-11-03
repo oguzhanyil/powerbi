@@ -219,14 +219,14 @@
             "disabledTooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Önce Matrix''te bir satır seçin'"
+                  "Value": "'Önce Matrix''te ya da Hammaddeler tablosunda bir satır seçin'"
                 }
               }
             },
             "enabledTooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Seçili satırdaki partinin ölçü kontrol formunu aç'"
+                  "Value": "'Seçili satırın ölçü kontrol formunu aç (Hammaddeler: tüketen üretim emrinin formu)'"
                 }
               }
             }

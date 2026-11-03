@@ -26,3 +26,9 @@ expression pYil = "Güncel yıl" meta [IsParameterQuery=true, Type="Text", IsPar
 
 	annotation PBI_ResultType = Text
 
+expression pYM = "__TUMU__" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 45815526-151f-47ce-82ad-24dd18f4cfeb
+	parameterValuesColumn: ZincirYM.YMKalem
+
+	annotation PBI_ResultType = Text
+

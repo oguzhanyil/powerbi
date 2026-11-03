@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "slicerKalem",
   "position": {
-    "x": 236,
+    "x": 226,
     "y": 122,
     "z": 200,
     "height": 112,
-    "width": 430,
+    "width": 330,
     "tabOrder": 200
   },
   "visual": {
