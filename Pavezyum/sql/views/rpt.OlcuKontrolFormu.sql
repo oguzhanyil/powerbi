@@ -25,7 +25,9 @@ SELECT
     , CAST(F.U_Rejection AS FLOAT)                            AS HataMiktari
     , LTRIM(RTRIM(ISNULL(E.firstName, N'') + N' ' + ISNULL(E.lastName, N''))) AS Olusturan
     , F.U_UretmSefi                                           AS UretimSefi
-    , COALESCE(NULLIF(F.U_TslmEdnAd, N''), F.U_TslmEdn)       AS TeslimEden
+    -- U_TslmEdn bazi sirketlerde int (ZZ_KK_TEST2): COALESCE sonucu en yuksek oncelikli tip (int) olur ve
+    -- addaki metni sayiya cevirmeye calisir. Acik NVARCHAR donusumu iki veritabaninda da ayni sonucu verir.
+    , COALESCE(NULLIF(F.U_TslmEdnAd, N''), CAST(F.U_TslmEdn AS NVARCHAR(100))) AS TeslimEden
     , F.U_SupplyName                                          AS Tedarikci
     , CAST(F.U_Comment AS NVARCHAR(1000))                     AS Aciklama
 FROM (SELECT CAST(NULL AS NVARCHAR(10)) AS U_Onay) Yok          -- U_Onay alani olmayan sirketler icin yedek

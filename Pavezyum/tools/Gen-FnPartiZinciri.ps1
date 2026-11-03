@@ -33,6 +33,11 @@ RETURNS @R TABLE (
         , YaprakDistNumber NVARCHAR(36) NULL
         , YaprakItemName NVARCHAR(200) NULL
         , YaprakTip NVARCHAR(2) NULL
+        -- Yapragi TUKETEN uretim emri (dalda bir ust partiyi ureten OWOR) ve o emrin olcu kontrol formu.
+        -- Hammadde formlari SAP partisine baglanamiyor (formdaki parti no farkli numaralama); uretim emri
+        -- formlari ise emrin urunune yazilir. Hammaddeler tablosundan forma gitmek bunu kullanir.
+        , TuketenUretimNo NVARCHAR(200) NULL
+        , TuketenOlcuKontrolNo NVARCHAR(200) NULL
 $($colDefs -join "`n")
 )
 "@
@@ -61,6 +66,7 @@ BEGIN
     DECLARE @PartiYok BIT = CASE WHEN NULLIF(@Partiler, N'') IS NULL OR @Partiler = N'__TUMU__' THEN 1 ELSE 0 END;
     DECLARE @MaxDugum INT = 200000;   -- tek secimde ust sinir (DirectQuery'yi korumak icin)
     DECLARE @MaxParti INT = 1;        -- parti secilmeden sadece kalem secilirse en yeni parti (10 parti ~20 sn suruyordu)
+    DECLARE @MaxPartiListe INT = 500; -- parti listesi verilince (YM koku: bir YM'nin zincirdeki tum partileri)
 
     DECLARE @N TABLE (
           NodeID     INT IDENTITY(1,1) PRIMARY KEY
@@ -83,7 +89,7 @@ BEGIN
 
     -- Lvl1: secilen partiler
     INSERT INTO @N (SeedID, Lvl, ItemCode, DistNumber, Acilacak)
-    SELECT TOP (@MaxParti) 0, 1, P.ItemCode, P.DistNumber, 1
+    SELECT TOP (CASE WHEN @PartiYok = 1 THEN @MaxParti ELSE @MaxPartiListe END) 0, 1, P.ItemCode, P.DistNumber, 1
     FROM rpt.UretimParti P
     WHERE P.ItemCode = @ItemCode
       -- Yil: partinin SAP parti tablosundaki olusturma tarihi (OBTN/OSRN.CreateDate -> rpt.UretimParti.OlusturmaTarihi).
@@ -100,7 +106,9 @@ BEGIN
         WHERE P.ItemCode = @ItemCode
         ORDER BY CASE WHEN P.Tip = N'H' THEN 1 ELSE 0 END, P.OlusturmaTarihi DESC, P.DistNumber DESC;
 
-    UPDATE @N SET SeedID = NodeID;
+    -- Tum kok partiler TEK tekrar havuzunu paylasir: bir parti birden fazla kokun altinda gecse de alt agaci
+    -- bir kez acilir (sonrakiler tekrar). Coklu kokte (YM koku, 100+ parti) boyut tek zincirinkini asmaz.
+    UPDATE @N SET SeedID = (SELECT MIN(NodeID) FROM @N);
     INSERT INTO @Gor (SeedID, ItemCode, DistNumber) SELECT SeedID, ItemCode, DistNumber FROM @N;
 
     DECLARE @lvl INT = 1;
@@ -150,7 +158,7 @@ BEGIN
     )
     INSERT INTO @R (SatirID, SecilenItemCode, SecilenDistNumber, Derinlik, Tekrar, KesildiMi,
                     KokenBelgeTuru, KokenBelgeNo, KokenTedarikci, KokenTarih,
-                    YaprakItemCode, YaprakDistNumber, YaprakItemName, YaprakTip,
+                    YaprakItemCode, YaprakDistNumber, YaprakItemName, YaprakTip, TuketenUretimNo, TuketenOlcuKontrolNo,
                     $($colList -join ",`n                    "))
     SELECT A.LeafID
         , MAX(CASE WHEN N.Lvl = 1 THEN N.ItemCode END)
@@ -167,8 +175,11 @@ BEGIN
         , MAX(CASE WHEN N.NodeID = A.LeafID THEN D.DistNumber END)
         , MAX(CASE WHEN N.NodeID = A.LeafID THEN D.ItemName END)
         , MAX(CASE WHEN N.NodeID = A.LeafID THEN D.Tip END)
+        , MAX(CASE WHEN N.NodeID = LF.ParentID THEN D.UretenOwor END)
+        , MAX(CASE WHEN N.NodeID = LF.ParentID THEN D.OlcuKontrolNo END)
 $($pivot -join "`n")
     FROM Ata A
+    JOIN @N LF ON LF.NodeID = A.LeafID          -- yaprak; LF.ParentID = onu tuketen (bir ust) dugum
     JOIN @N N ON N.NodeID = A.NodeID
     JOIN rpt.UretimParti D ON D.ItemCode = N.ItemCode AND D.DistNumber = N.DistNumber
     GROUP BY A.LeafID;
@@ -184,6 +195,60 @@ $returns
 AS
 BEGIN
     INSERT INTO @R SELECT * FROM rpt.fn_PartiZinciriYil(@ItemCode, @Partiler, NULL);
+    RETURN;
+END
+GO
+
+-- rpt.fn_PartiZinciriYM: kopru tablo. Ayni zincirin her dali (SatirID) icin yolundaki HER YM kalemine bir satir
+-- (Lvl2..Lvl$MaxLvl; Lvl1 secilen kalemin kendisi). Power BI'da "YM Kalem" filtresi bununla UretimZinciri'ni suzer
+-- (SatirID iliskisi, iki yonlu). Bir dal birden fazla YM'den gectigi icin tek kolonla yapilamaz.
+-- SatirID'ler fn_PartiZinciriYil ile ayni: fonksiyon ayni girdiyle ayni sirada dugum uretir (ORDER BY'li INSERT).
+-- Etiket bicimi "KALEM::PARTI (OWOR ...)"; kalem kodu '::' oncesi.
+CREATE OR ALTER FUNCTION rpt.fn_PartiZinciriYM (@ItemCode NVARCHAR(50), @Partiler NVARCHAR(MAX), @Yil INT)
+RETURNS TABLE
+AS
+RETURN
+    SELECT DISTINCT Z.SatirID
+        , LEFT(V.Etiket, CHARINDEX(N'::', V.Etiket + N'::') - 1) + N' | ' + ISNULL(V.Ad, N'') AS YMKalem
+    FROM rpt.fn_PartiZinciriYil(@ItemCode, @Partiler, @Yil) Z
+    CROSS APPLY (VALUES
+$((2..$MaxLvl | % { "          (Z.Lvl$_, Z.KalemAdiLvl$_, Z.TipLvl$_)" }) -join ",`n")
+    ) V (Etiket, Ad, Tip)
+    -- Tip = YM: uretilip tuketilen parti. Demontajla geri kazanilan hammadde de YM tipine duser (HM.xxx);
+    -- filtre yari mamul KALEMLERI icin oldugundan kod onekiyle sinirlanir.
+    WHERE V.Tip = N'YM' AND V.Etiket LIKE N'YM.%';
+GO
+
+-- rpt.fn_PartiZinciriKok: Matrix'in kaynagi. @YMKalem bos ya da '__TUMU__' ise secilen urunun zinciri
+-- (fn_PartiZinciriYil ile ayni). Bir YM secilirse zincir O YM'DEN baslar: secilen urunun zincirinde gecen o YM'nin
+-- butun partileri kok (Lvl1) olur, altlari hammaddeye kadar acilir; ust kalemler gorunmez.
+-- Partiler etiketten ayristirilmaz (parti no bosluk icerebilir): etiket rpt.UretimParti.Etiket ile birebir eslenir.
+-- YM bu zincirde yoksa (kalem degisti, eski YM secimi kaldi) urunun zinciri doner.
+CREATE OR ALTER FUNCTION rpt.fn_PartiZinciriKok (@ItemCode NVARCHAR(50), @Partiler NVARCHAR(MAX), @Yil INT, @YMKalem NVARCHAR(300))
+$returns
+AS
+BEGIN
+    DECLARE @YM NVARCHAR(50) = LTRIM(RTRIM(CASE WHEN CHARINDEX(N' | ', @YMKalem) > 0 THEN LEFT(@YMKalem, CHARINDEX(N' | ', @YMKalem) - 1) ELSE @YMKalem END));
+    IF NULLIF(@YM, N'') IS NOT NULL AND @YM <> N'__TUMU__'
+    BEGIN
+        DECLARE @YMPartiler NVARCHAR(MAX);
+        SELECT @YMPartiler = STRING_AGG(CAST(P.DistNumber AS NVARCHAR(MAX)), N'|')
+        FROM rpt.UretimParti P
+        WHERE P.ItemCode = @YM
+          AND P.Etiket IN (
+              SELECT REPLACE(V.Etiket, NCHAR(32) + NCHAR(8635), N'')     -- tekrar isareti (bosluk + ↻) atilir
+              FROM rpt.fn_PartiZinciriYil(@ItemCode, @Partiler, @Yil) Z
+              CROSS APPLY (VALUES
+$((2..$MaxLvl | % { "                  (Z.Lvl$_)" }) -join ",`n")
+              ) V (Etiket)
+              WHERE V.Etiket IS NOT NULL);
+        IF @YMPartiler IS NOT NULL
+        BEGIN
+            INSERT INTO @R SELECT * FROM rpt.fn_PartiZinciriYil(@YM, @YMPartiler, NULL);
+            RETURN;
+        END
+    END
+    INSERT INTO @R SELECT * FROM rpt.fn_PartiZinciriYil(@ItemCode, @Partiler, @Yil);
     RETURN;
 END
 GO

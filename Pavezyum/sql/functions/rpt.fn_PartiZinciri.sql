@@ -30,6 +30,11 @@ RETURNS @R TABLE (
         , YaprakDistNumber NVARCHAR(36) NULL
         , YaprakItemName NVARCHAR(200) NULL
         , YaprakTip NVARCHAR(2) NULL
+        -- Yapragi TUKETEN uretim emri (dalda bir ust partiyi ureten OWOR) ve o emrin olcu kontrol formu.
+        -- Hammadde formlari SAP partisine baglanamiyor (formdaki parti no farkli numaralama); uretim emri
+        -- formlari ise emrin urunune yazilir. Hammaddeler tablosundan forma gitmek bunu kullanir.
+        , TuketenUretimNo NVARCHAR(200) NULL
+        , TuketenOlcuKontrolNo NVARCHAR(200) NULL
         , Lvl1 NVARCHAR(330) NULL
         , Lvl2 NVARCHAR(330) NULL
         , Lvl3 NVARCHAR(330) NULL
@@ -177,6 +182,7 @@ BEGIN
     DECLARE @PartiYok BIT = CASE WHEN NULLIF(@Partiler, N'') IS NULL OR @Partiler = N'__TUMU__' THEN 1 ELSE 0 END;
     DECLARE @MaxDugum INT = 200000;   -- tek secimde ust sinir (DirectQuery'yi korumak icin)
     DECLARE @MaxParti INT = 1;        -- parti secilmeden sadece kalem secilirse en yeni parti (10 parti ~20 sn suruyordu)
+    DECLARE @MaxPartiListe INT = 500; -- parti listesi verilince (YM koku: bir YM'nin zincirdeki tum partileri)
 
     DECLARE @N TABLE (
           NodeID     INT IDENTITY(1,1) PRIMARY KEY
@@ -199,7 +205,7 @@ BEGIN
 
     -- Lvl1: secilen partiler
     INSERT INTO @N (SeedID, Lvl, ItemCode, DistNumber, Acilacak)
-    SELECT TOP (@MaxParti) 0, 1, P.ItemCode, P.DistNumber, 1
+    SELECT TOP (CASE WHEN @PartiYok = 1 THEN @MaxParti ELSE @MaxPartiListe END) 0, 1, P.ItemCode, P.DistNumber, 1
     FROM rpt.UretimParti P
     WHERE P.ItemCode = @ItemCode
       -- Yil: partinin SAP parti tablosundaki olusturma tarihi (OBTN/OSRN.CreateDate -> rpt.UretimParti.OlusturmaTarihi).
@@ -216,7 +222,9 @@ BEGIN
         WHERE P.ItemCode = @ItemCode
         ORDER BY CASE WHEN P.Tip = N'H' THEN 1 ELSE 0 END, P.OlusturmaTarihi DESC, P.DistNumber DESC;
 
-    UPDATE @N SET SeedID = NodeID;
+    -- Tum kok partiler TEK tekrar havuzunu paylasir: bir parti birden fazla kokun altinda gecse de alt agaci
+    -- bir kez acilir (sonrakiler tekrar). Coklu kokte (YM koku, 100+ parti) boyut tek zincirinkini asmaz.
+    UPDATE @N SET SeedID = (SELECT MIN(NodeID) FROM @N);
     INSERT INTO @Gor (SeedID, ItemCode, DistNumber) SELECT SeedID, ItemCode, DistNumber FROM @N;
 
     DECLARE @lvl INT = 1;
@@ -266,7 +274,7 @@ BEGIN
     )
     INSERT INTO @R (SatirID, SecilenItemCode, SecilenDistNumber, Derinlik, Tekrar, KesildiMi,
                     KokenBelgeTuru, KokenBelgeNo, KokenTedarikci, KokenTarih,
-                    YaprakItemCode, YaprakDistNumber, YaprakItemName, YaprakTip,
+                    YaprakItemCode, YaprakDistNumber, YaprakItemName, YaprakTip, TuketenUretimNo, TuketenOlcuKontrolNo,
                     Lvl1, Lvl2, Lvl3, Lvl4, Lvl5, Lvl6, Lvl7, Lvl8, Lvl9, Lvl10, Lvl11, Lvl12, Lvl13, Lvl14, Lvl15, Lvl16, Lvl17, Lvl18, Lvl19, Lvl20,
                     KalemAdiLvl1, KalemAdiLvl2, KalemAdiLvl3, KalemAdiLvl4, KalemAdiLvl5, KalemAdiLvl6, KalemAdiLvl7, KalemAdiLvl8, KalemAdiLvl9, KalemAdiLvl10, KalemAdiLvl11, KalemAdiLvl12, KalemAdiLvl13, KalemAdiLvl14, KalemAdiLvl15, KalemAdiLvl16, KalemAdiLvl17, KalemAdiLvl18, KalemAdiLvl19, KalemAdiLvl20,
                     UretimNoLvl1, UretimNoLvl2, UretimNoLvl3, UretimNoLvl4, UretimNoLvl5, UretimNoLvl6, UretimNoLvl7, UretimNoLvl8, UretimNoLvl9, UretimNoLvl10, UretimNoLvl11, UretimNoLvl12, UretimNoLvl13, UretimNoLvl14, UretimNoLvl15, UretimNoLvl16, UretimNoLvl17, UretimNoLvl18, UretimNoLvl19, UretimNoLvl20,
@@ -289,6 +297,8 @@ BEGIN
         , MAX(CASE WHEN N.NodeID = A.LeafID THEN D.DistNumber END)
         , MAX(CASE WHEN N.NodeID = A.LeafID THEN D.ItemName END)
         , MAX(CASE WHEN N.NodeID = A.LeafID THEN D.Tip END)
+        , MAX(CASE WHEN N.NodeID = LF.ParentID THEN D.UretenOwor END)
+        , MAX(CASE WHEN N.NodeID = LF.ParentID THEN D.OlcuKontrolNo END)
         , MAX(CASE WHEN N.Lvl = 1 THEN D.Etiket + CASE WHEN N.Tekrar = 1 THEN NCHAR(32) + NCHAR(8635) ELSE N'' END END)
         , MAX(CASE WHEN N.Lvl = 2 THEN D.Etiket + CASE WHEN N.Tekrar = 1 THEN NCHAR(32) + NCHAR(8635) ELSE N'' END END)
         , MAX(CASE WHEN N.Lvl = 3 THEN D.Etiket + CASE WHEN N.Tekrar = 1 THEN NCHAR(32) + NCHAR(8635) ELSE N'' END END)
@@ -430,6 +440,7 @@ BEGIN
         , MAX(CASE WHEN N.Lvl = 19 THEN CAST(D.UretilenMiktar AS FLOAT) END)
         , MAX(CASE WHEN N.Lvl = 20 THEN CAST(D.UretilenMiktar AS FLOAT) END)
     FROM Ata A
+    JOIN @N LF ON LF.NodeID = A.LeafID          -- yaprak; LF.ParentID = onu tuketen (bir ust) dugum
     JOIN @N N ON N.NodeID = A.NodeID
     JOIN rpt.UretimParti D ON D.ItemCode = N.ItemCode AND D.DistNumber = N.DistNumber
     GROUP BY A.LeafID;
@@ -457,6 +468,11 @@ RETURNS @R TABLE (
         , YaprakDistNumber NVARCHAR(36) NULL
         , YaprakItemName NVARCHAR(200) NULL
         , YaprakTip NVARCHAR(2) NULL
+        -- Yapragi TUKETEN uretim emri (dalda bir ust partiyi ureten OWOR) ve o emrin olcu kontrol formu.
+        -- Hammadde formlari SAP partisine baglanamiyor (formdaki parti no farkli numaralama); uretim emri
+        -- formlari ise emrin urunune yazilir. Hammaddeler tablosundan forma gitmek bunu kullanir.
+        , TuketenUretimNo NVARCHAR(200) NULL
+        , TuketenOlcuKontrolNo NVARCHAR(200) NULL
         , Lvl1 NVARCHAR(330) NULL
         , Lvl2 NVARCHAR(330) NULL
         , Lvl3 NVARCHAR(330) NULL
@@ -601,6 +617,257 @@ RETURNS @R TABLE (
 AS
 BEGIN
     INSERT INTO @R SELECT * FROM rpt.fn_PartiZinciriYil(@ItemCode, @Partiler, NULL);
+    RETURN;
+END
+GO
+
+-- rpt.fn_PartiZinciriYM: kopru tablo. Ayni zincirin her dali (SatirID) icin yolundaki HER YM kalemine bir satir
+-- (Lvl2..Lvl20; Lvl1 secilen kalemin kendisi). Power BI'da "YM Kalem" filtresi bununla UretimZinciri'ni suzer
+-- (SatirID iliskisi, iki yonlu). Bir dal birden fazla YM'den gectigi icin tek kolonla yapilamaz.
+-- SatirID'ler fn_PartiZinciriYil ile ayni: fonksiyon ayni girdiyle ayni sirada dugum uretir (ORDER BY'li INSERT).
+-- Etiket bicimi "KALEM::PARTI (OWOR ...)"; kalem kodu '::' oncesi.
+CREATE OR ALTER FUNCTION rpt.fn_PartiZinciriYM (@ItemCode NVARCHAR(50), @Partiler NVARCHAR(MAX), @Yil INT)
+RETURNS TABLE
+AS
+RETURN
+    SELECT DISTINCT Z.SatirID
+        , LEFT(V.Etiket, CHARINDEX(N'::', V.Etiket + N'::') - 1) + N' | ' + ISNULL(V.Ad, N'') AS YMKalem
+    FROM rpt.fn_PartiZinciriYil(@ItemCode, @Partiler, @Yil) Z
+    CROSS APPLY (VALUES
+          (Z.Lvl2, Z.KalemAdiLvl2, Z.TipLvl2),
+          (Z.Lvl3, Z.KalemAdiLvl3, Z.TipLvl3),
+          (Z.Lvl4, Z.KalemAdiLvl4, Z.TipLvl4),
+          (Z.Lvl5, Z.KalemAdiLvl5, Z.TipLvl5),
+          (Z.Lvl6, Z.KalemAdiLvl6, Z.TipLvl6),
+          (Z.Lvl7, Z.KalemAdiLvl7, Z.TipLvl7),
+          (Z.Lvl8, Z.KalemAdiLvl8, Z.TipLvl8),
+          (Z.Lvl9, Z.KalemAdiLvl9, Z.TipLvl9),
+          (Z.Lvl10, Z.KalemAdiLvl10, Z.TipLvl10),
+          (Z.Lvl11, Z.KalemAdiLvl11, Z.TipLvl11),
+          (Z.Lvl12, Z.KalemAdiLvl12, Z.TipLvl12),
+          (Z.Lvl13, Z.KalemAdiLvl13, Z.TipLvl13),
+          (Z.Lvl14, Z.KalemAdiLvl14, Z.TipLvl14),
+          (Z.Lvl15, Z.KalemAdiLvl15, Z.TipLvl15),
+          (Z.Lvl16, Z.KalemAdiLvl16, Z.TipLvl16),
+          (Z.Lvl17, Z.KalemAdiLvl17, Z.TipLvl17),
+          (Z.Lvl18, Z.KalemAdiLvl18, Z.TipLvl18),
+          (Z.Lvl19, Z.KalemAdiLvl19, Z.TipLvl19),
+          (Z.Lvl20, Z.KalemAdiLvl20, Z.TipLvl20)
+    ) V (Etiket, Ad, Tip)
+    -- Tip = YM: uretilip tuketilen parti. Demontajla geri kazanilan hammadde de YM tipine duser (HM.xxx);
+    -- filtre yari mamul KALEMLERI icin oldugundan kod onekiyle sinirlanir.
+    WHERE V.Tip = N'YM' AND V.Etiket LIKE N'YM.%';
+GO
+
+-- rpt.fn_PartiZinciriKok: Matrix'in kaynagi. @YMKalem bos ya da '__TUMU__' ise secilen urunun zinciri
+-- (fn_PartiZinciriYil ile ayni). Bir YM secilirse zincir O YM'DEN baslar: secilen urunun zincirinde gecen o YM'nin
+-- butun partileri kok (Lvl1) olur, altlari hammaddeye kadar acilir; ust kalemler gorunmez.
+-- Partiler etiketten ayristirilmaz (parti no bosluk icerebilir): etiket rpt.UretimParti.Etiket ile birebir eslenir.
+-- YM bu zincirde yoksa (kalem degisti, eski YM secimi kaldi) urunun zinciri doner.
+CREATE OR ALTER FUNCTION rpt.fn_PartiZinciriKok (@ItemCode NVARCHAR(50), @Partiler NVARCHAR(MAX), @Yil INT, @YMKalem NVARCHAR(300))
+RETURNS @R TABLE (
+          SatirID INT NOT NULL PRIMARY KEY
+        , SecilenItemCode NVARCHAR(50) NULL
+        , SecilenDistNumber NVARCHAR(36) NULL
+        , Derinlik INT NOT NULL
+        , Tekrar BIT NOT NULL
+        , KesildiMi BIT NOT NULL
+        , KokenBelgeTuru NVARCHAR(60) NULL
+        , KokenBelgeNo INT NULL
+        , KokenTedarikci NVARCHAR(100) NULL
+        , KokenTarih DATE NULL
+        -- Yaprak: bu satirin (dalin) ucundaki parti. Hammaddeler tablosu zinciri acmadan bunu listeler.
+        , YaprakItemCode NVARCHAR(50) NULL
+        , YaprakDistNumber NVARCHAR(36) NULL
+        , YaprakItemName NVARCHAR(200) NULL
+        , YaprakTip NVARCHAR(2) NULL
+        -- Yapragi TUKETEN uretim emri (dalda bir ust partiyi ureten OWOR) ve o emrin olcu kontrol formu.
+        -- Hammadde formlari SAP partisine baglanamiyor (formdaki parti no farkli numaralama); uretim emri
+        -- formlari ise emrin urunune yazilir. Hammaddeler tablosundan forma gitmek bunu kullanir.
+        , TuketenUretimNo NVARCHAR(200) NULL
+        , TuketenOlcuKontrolNo NVARCHAR(200) NULL
+        , Lvl1 NVARCHAR(330) NULL
+        , Lvl2 NVARCHAR(330) NULL
+        , Lvl3 NVARCHAR(330) NULL
+        , Lvl4 NVARCHAR(330) NULL
+        , Lvl5 NVARCHAR(330) NULL
+        , Lvl6 NVARCHAR(330) NULL
+        , Lvl7 NVARCHAR(330) NULL
+        , Lvl8 NVARCHAR(330) NULL
+        , Lvl9 NVARCHAR(330) NULL
+        , Lvl10 NVARCHAR(330) NULL
+        , Lvl11 NVARCHAR(330) NULL
+        , Lvl12 NVARCHAR(330) NULL
+        , Lvl13 NVARCHAR(330) NULL
+        , Lvl14 NVARCHAR(330) NULL
+        , Lvl15 NVARCHAR(330) NULL
+        , Lvl16 NVARCHAR(330) NULL
+        , Lvl17 NVARCHAR(330) NULL
+        , Lvl18 NVARCHAR(330) NULL
+        , Lvl19 NVARCHAR(330) NULL
+        , Lvl20 NVARCHAR(330) NULL
+        , KalemAdiLvl1 NVARCHAR(200) NULL
+        , KalemAdiLvl2 NVARCHAR(200) NULL
+        , KalemAdiLvl3 NVARCHAR(200) NULL
+        , KalemAdiLvl4 NVARCHAR(200) NULL
+        , KalemAdiLvl5 NVARCHAR(200) NULL
+        , KalemAdiLvl6 NVARCHAR(200) NULL
+        , KalemAdiLvl7 NVARCHAR(200) NULL
+        , KalemAdiLvl8 NVARCHAR(200) NULL
+        , KalemAdiLvl9 NVARCHAR(200) NULL
+        , KalemAdiLvl10 NVARCHAR(200) NULL
+        , KalemAdiLvl11 NVARCHAR(200) NULL
+        , KalemAdiLvl12 NVARCHAR(200) NULL
+        , KalemAdiLvl13 NVARCHAR(200) NULL
+        , KalemAdiLvl14 NVARCHAR(200) NULL
+        , KalemAdiLvl15 NVARCHAR(200) NULL
+        , KalemAdiLvl16 NVARCHAR(200) NULL
+        , KalemAdiLvl17 NVARCHAR(200) NULL
+        , KalemAdiLvl18 NVARCHAR(200) NULL
+        , KalemAdiLvl19 NVARCHAR(200) NULL
+        , KalemAdiLvl20 NVARCHAR(200) NULL
+        , UretimNoLvl1 NVARCHAR(200) NULL
+        , UretimNoLvl2 NVARCHAR(200) NULL
+        , UretimNoLvl3 NVARCHAR(200) NULL
+        , UretimNoLvl4 NVARCHAR(200) NULL
+        , UretimNoLvl5 NVARCHAR(200) NULL
+        , UretimNoLvl6 NVARCHAR(200) NULL
+        , UretimNoLvl7 NVARCHAR(200) NULL
+        , UretimNoLvl8 NVARCHAR(200) NULL
+        , UretimNoLvl9 NVARCHAR(200) NULL
+        , UretimNoLvl10 NVARCHAR(200) NULL
+        , UretimNoLvl11 NVARCHAR(200) NULL
+        , UretimNoLvl12 NVARCHAR(200) NULL
+        , UretimNoLvl13 NVARCHAR(200) NULL
+        , UretimNoLvl14 NVARCHAR(200) NULL
+        , UretimNoLvl15 NVARCHAR(200) NULL
+        , UretimNoLvl16 NVARCHAR(200) NULL
+        , UretimNoLvl17 NVARCHAR(200) NULL
+        , UretimNoLvl18 NVARCHAR(200) NULL
+        , UretimNoLvl19 NVARCHAR(200) NULL
+        , UretimNoLvl20 NVARCHAR(200) NULL
+        , OlcuKontrolNoLvl1 NVARCHAR(200) NULL
+        , OlcuKontrolNoLvl2 NVARCHAR(200) NULL
+        , OlcuKontrolNoLvl3 NVARCHAR(200) NULL
+        , OlcuKontrolNoLvl4 NVARCHAR(200) NULL
+        , OlcuKontrolNoLvl5 NVARCHAR(200) NULL
+        , OlcuKontrolNoLvl6 NVARCHAR(200) NULL
+        , OlcuKontrolNoLvl7 NVARCHAR(200) NULL
+        , OlcuKontrolNoLvl8 NVARCHAR(200) NULL
+        , OlcuKontrolNoLvl9 NVARCHAR(200) NULL
+        , OlcuKontrolNoLvl10 NVARCHAR(200) NULL
+        , OlcuKontrolNoLvl11 NVARCHAR(200) NULL
+        , OlcuKontrolNoLvl12 NVARCHAR(200) NULL
+        , OlcuKontrolNoLvl13 NVARCHAR(200) NULL
+        , OlcuKontrolNoLvl14 NVARCHAR(200) NULL
+        , OlcuKontrolNoLvl15 NVARCHAR(200) NULL
+        , OlcuKontrolNoLvl16 NVARCHAR(200) NULL
+        , OlcuKontrolNoLvl17 NVARCHAR(200) NULL
+        , OlcuKontrolNoLvl18 NVARCHAR(200) NULL
+        , OlcuKontrolNoLvl19 NVARCHAR(200) NULL
+        , OlcuKontrolNoLvl20 NVARCHAR(200) NULL
+        , TipLvl1 NVARCHAR(2) NULL
+        , TipLvl2 NVARCHAR(2) NULL
+        , TipLvl3 NVARCHAR(2) NULL
+        , TipLvl4 NVARCHAR(2) NULL
+        , TipLvl5 NVARCHAR(2) NULL
+        , TipLvl6 NVARCHAR(2) NULL
+        , TipLvl7 NVARCHAR(2) NULL
+        , TipLvl8 NVARCHAR(2) NULL
+        , TipLvl9 NVARCHAR(2) NULL
+        , TipLvl10 NVARCHAR(2) NULL
+        , TipLvl11 NVARCHAR(2) NULL
+        , TipLvl12 NVARCHAR(2) NULL
+        , TipLvl13 NVARCHAR(2) NULL
+        , TipLvl14 NVARCHAR(2) NULL
+        , TipLvl15 NVARCHAR(2) NULL
+        , TipLvl16 NVARCHAR(2) NULL
+        , TipLvl17 NVARCHAR(2) NULL
+        , TipLvl18 NVARCHAR(2) NULL
+        , TipLvl19 NVARCHAR(2) NULL
+        , TipLvl20 NVARCHAR(2) NULL
+        , TuketilenMiktarLvl1 FLOAT NULL
+        , TuketilenMiktarLvl2 FLOAT NULL
+        , TuketilenMiktarLvl3 FLOAT NULL
+        , TuketilenMiktarLvl4 FLOAT NULL
+        , TuketilenMiktarLvl5 FLOAT NULL
+        , TuketilenMiktarLvl6 FLOAT NULL
+        , TuketilenMiktarLvl7 FLOAT NULL
+        , TuketilenMiktarLvl8 FLOAT NULL
+        , TuketilenMiktarLvl9 FLOAT NULL
+        , TuketilenMiktarLvl10 FLOAT NULL
+        , TuketilenMiktarLvl11 FLOAT NULL
+        , TuketilenMiktarLvl12 FLOAT NULL
+        , TuketilenMiktarLvl13 FLOAT NULL
+        , TuketilenMiktarLvl14 FLOAT NULL
+        , TuketilenMiktarLvl15 FLOAT NULL
+        , TuketilenMiktarLvl16 FLOAT NULL
+        , TuketilenMiktarLvl17 FLOAT NULL
+        , TuketilenMiktarLvl18 FLOAT NULL
+        , TuketilenMiktarLvl19 FLOAT NULL
+        , TuketilenMiktarLvl20 FLOAT NULL
+        , UretilenMiktarLvl1 FLOAT NULL
+        , UretilenMiktarLvl2 FLOAT NULL
+        , UretilenMiktarLvl3 FLOAT NULL
+        , UretilenMiktarLvl4 FLOAT NULL
+        , UretilenMiktarLvl5 FLOAT NULL
+        , UretilenMiktarLvl6 FLOAT NULL
+        , UretilenMiktarLvl7 FLOAT NULL
+        , UretilenMiktarLvl8 FLOAT NULL
+        , UretilenMiktarLvl9 FLOAT NULL
+        , UretilenMiktarLvl10 FLOAT NULL
+        , UretilenMiktarLvl11 FLOAT NULL
+        , UretilenMiktarLvl12 FLOAT NULL
+        , UretilenMiktarLvl13 FLOAT NULL
+        , UretilenMiktarLvl14 FLOAT NULL
+        , UretilenMiktarLvl15 FLOAT NULL
+        , UretilenMiktarLvl16 FLOAT NULL
+        , UretilenMiktarLvl17 FLOAT NULL
+        , UretilenMiktarLvl18 FLOAT NULL
+        , UretilenMiktarLvl19 FLOAT NULL
+        , UretilenMiktarLvl20 FLOAT NULL
+)
+AS
+BEGIN
+    DECLARE @YM NVARCHAR(50) = LTRIM(RTRIM(CASE WHEN CHARINDEX(N' | ', @YMKalem) > 0 THEN LEFT(@YMKalem, CHARINDEX(N' | ', @YMKalem) - 1) ELSE @YMKalem END));
+    IF NULLIF(@YM, N'') IS NOT NULL AND @YM <> N'__TUMU__'
+    BEGIN
+        DECLARE @YMPartiler NVARCHAR(MAX);
+        SELECT @YMPartiler = STRING_AGG(CAST(P.DistNumber AS NVARCHAR(MAX)), N'|')
+        FROM rpt.UretimParti P
+        WHERE P.ItemCode = @YM
+          AND P.Etiket IN (
+              SELECT REPLACE(V.Etiket, NCHAR(32) + NCHAR(8635), N'')     -- tekrar isareti (bosluk + â†») atilir
+              FROM rpt.fn_PartiZinciriYil(@ItemCode, @Partiler, @Yil) Z
+              CROSS APPLY (VALUES
+                  (Z.Lvl2),
+                  (Z.Lvl3),
+                  (Z.Lvl4),
+                  (Z.Lvl5),
+                  (Z.Lvl6),
+                  (Z.Lvl7),
+                  (Z.Lvl8),
+                  (Z.Lvl9),
+                  (Z.Lvl10),
+                  (Z.Lvl11),
+                  (Z.Lvl12),
+                  (Z.Lvl13),
+                  (Z.Lvl14),
+                  (Z.Lvl15),
+                  (Z.Lvl16),
+                  (Z.Lvl17),
+                  (Z.Lvl18),
+                  (Z.Lvl19),
+                  (Z.Lvl20)
+              ) V (Etiket)
+              WHERE V.Etiket IS NOT NULL);
+        IF @YMPartiler IS NOT NULL
+        BEGIN
+            INSERT INTO @R SELECT * FROM rpt.fn_PartiZinciriYil(@YM, @YMPartiler, NULL);
+            RETURN;
+        END
+    END
+    INSERT INTO @R SELECT * FROM rpt.fn_PartiZinciriYil(@ItemCode, @Partiler, @Yil);
     RETURN;
 END
 GO
