@@ -10,7 +10,10 @@ $attrs = @(
     @{p='OlcuKontrolNoLvl';  t='NVARCHAR(200)'; e='D.OlcuKontrolNo'},
     @{p='TipLvl';            t='NVARCHAR(2)';   e='D.Tip'},
     @{p='TuketilenMiktarLvl';t='FLOAT';         e='CAST(D.TuketilenMiktar AS FLOAT)'},
-    @{p='UretilenMiktarLvl'; t='FLOAT';         e='CAST(D.UretilenMiktar AS FLOAT)'}
+    @{p='UretilenMiktarLvl'; t='FLOAT';         e='CAST(D.UretilenMiktar AS FLOAT)'},
+    # Matrix siralamasi (Lvl<k> "sortByColumn"): ayni ust altinda once acilabilir partiler (0), sonra hammadde (1),
+    # en sonda tekrar (2, ↻). Grup no + etiket: ayni etiket hep ayni anahtari alir (sortByColumn 1:1 ister).
+    @{p='SiraLvl';           t='NVARCHAR(332)'; e='CASE WHEN N.Tekrar = 1 THEN N''2'' WHEN D.Tip = N''H'' THEN N''1'' ELSE N''0'' END + D.Etiket'}
 )
 $colDefs = foreach ($a in $attrs) { ($L | % { "        , $($a.p)$_ $($a.t) NULL" }) -join "`n" }
 $colList = foreach ($a in $attrs) { ($L | % { "$($a.p)$_" }) -join ', ' }
@@ -95,7 +98,10 @@ BEGIN
       -- Yil: partinin SAP parti tablosundaki olusturma tarihi (OBTN/OSRN.CreateDate -> rpt.UretimParti.OlusturmaTarihi).
       AND (   (@PartiYok = 1 AND (@Yil IS NULL OR YEAR(P.OlusturmaTarihi) = @Yil))
            OR (@PartiYok = 0 AND P.DistNumber IN (SELECT LTRIM(RTRIM(value)) FROM STRING_SPLIT(@Partiler, N'|'))))
-    ORDER BY CASE WHEN P.Tip = N'H' THEN 1 ELSE 0 END, P.OlusturmaTarihi DESC, P.DistNumber DESC;
+    -- Parti listesi verilince (YM koku) kokler Matrix'teki siraya (etiket artan) gore eklenir: NodeID sirasi ekran
+    -- sirasiyla ayni olur, ortak alt parti ekranda ILK gorunen kokun altinda acilir (digerlerinde ↻).
+    -- Parti verilmezse (TOP 1) en yeni parti; ikinci terim NULL oldugu icin etkisiz.
+    ORDER BY CASE WHEN P.Tip = N'H' THEN 1 ELSE 0 END, CASE WHEN @PartiYok = 0 THEN P.Etiket END, P.OlusturmaTarihi DESC, P.DistNumber DESC;
 
     -- Secili parti(ler) bu kaleme ait degilse (raporda kalem degisti, parti slicer'inda eski secim
     -- kaldi) ya da kalemin secilen yilda partisi yoksa, bos zincir yerine kalemin en yeni partisi.

@@ -175,6 +175,26 @@ RETURNS @R TABLE (
         , UretilenMiktarLvl18 FLOAT NULL
         , UretilenMiktarLvl19 FLOAT NULL
         , UretilenMiktarLvl20 FLOAT NULL
+        , SiraLvl1 NVARCHAR(332) NULL
+        , SiraLvl2 NVARCHAR(332) NULL
+        , SiraLvl3 NVARCHAR(332) NULL
+        , SiraLvl4 NVARCHAR(332) NULL
+        , SiraLvl5 NVARCHAR(332) NULL
+        , SiraLvl6 NVARCHAR(332) NULL
+        , SiraLvl7 NVARCHAR(332) NULL
+        , SiraLvl8 NVARCHAR(332) NULL
+        , SiraLvl9 NVARCHAR(332) NULL
+        , SiraLvl10 NVARCHAR(332) NULL
+        , SiraLvl11 NVARCHAR(332) NULL
+        , SiraLvl12 NVARCHAR(332) NULL
+        , SiraLvl13 NVARCHAR(332) NULL
+        , SiraLvl14 NVARCHAR(332) NULL
+        , SiraLvl15 NVARCHAR(332) NULL
+        , SiraLvl16 NVARCHAR(332) NULL
+        , SiraLvl17 NVARCHAR(332) NULL
+        , SiraLvl18 NVARCHAR(332) NULL
+        , SiraLvl19 NVARCHAR(332) NULL
+        , SiraLvl20 NVARCHAR(332) NULL
 )
 AS
 BEGIN
@@ -211,7 +231,10 @@ BEGIN
       -- Yil: partinin SAP parti tablosundaki olusturma tarihi (OBTN/OSRN.CreateDate -> rpt.UretimParti.OlusturmaTarihi).
       AND (   (@PartiYok = 1 AND (@Yil IS NULL OR YEAR(P.OlusturmaTarihi) = @Yil))
            OR (@PartiYok = 0 AND P.DistNumber IN (SELECT LTRIM(RTRIM(value)) FROM STRING_SPLIT(@Partiler, N'|'))))
-    ORDER BY CASE WHEN P.Tip = N'H' THEN 1 ELSE 0 END, P.OlusturmaTarihi DESC, P.DistNumber DESC;
+    -- Parti listesi verilince (YM koku) kokler Matrix'teki siraya (etiket artan) gore eklenir: NodeID sirasi ekran
+    -- sirasiyla ayni olur, ortak alt parti ekranda ILK gorunen kokun altinda acilir (digerlerinde â†»).
+    -- Parti verilmezse (TOP 1) en yeni parti; ikinci terim NULL oldugu icin etkisiz.
+    ORDER BY CASE WHEN P.Tip = N'H' THEN 1 ELSE 0 END, CASE WHEN @PartiYok = 0 THEN P.Etiket END, P.OlusturmaTarihi DESC, P.DistNumber DESC;
 
     -- Secili parti(ler) bu kaleme ait degilse (raporda kalem degisti, parti slicer'inda eski secim
     -- kaldi) ya da kalemin secilen yilda partisi yoksa, bos zincir yerine kalemin en yeni partisi.
@@ -281,7 +304,8 @@ BEGIN
                     OlcuKontrolNoLvl1, OlcuKontrolNoLvl2, OlcuKontrolNoLvl3, OlcuKontrolNoLvl4, OlcuKontrolNoLvl5, OlcuKontrolNoLvl6, OlcuKontrolNoLvl7, OlcuKontrolNoLvl8, OlcuKontrolNoLvl9, OlcuKontrolNoLvl10, OlcuKontrolNoLvl11, OlcuKontrolNoLvl12, OlcuKontrolNoLvl13, OlcuKontrolNoLvl14, OlcuKontrolNoLvl15, OlcuKontrolNoLvl16, OlcuKontrolNoLvl17, OlcuKontrolNoLvl18, OlcuKontrolNoLvl19, OlcuKontrolNoLvl20,
                     TipLvl1, TipLvl2, TipLvl3, TipLvl4, TipLvl5, TipLvl6, TipLvl7, TipLvl8, TipLvl9, TipLvl10, TipLvl11, TipLvl12, TipLvl13, TipLvl14, TipLvl15, TipLvl16, TipLvl17, TipLvl18, TipLvl19, TipLvl20,
                     TuketilenMiktarLvl1, TuketilenMiktarLvl2, TuketilenMiktarLvl3, TuketilenMiktarLvl4, TuketilenMiktarLvl5, TuketilenMiktarLvl6, TuketilenMiktarLvl7, TuketilenMiktarLvl8, TuketilenMiktarLvl9, TuketilenMiktarLvl10, TuketilenMiktarLvl11, TuketilenMiktarLvl12, TuketilenMiktarLvl13, TuketilenMiktarLvl14, TuketilenMiktarLvl15, TuketilenMiktarLvl16, TuketilenMiktarLvl17, TuketilenMiktarLvl18, TuketilenMiktarLvl19, TuketilenMiktarLvl20,
-                    UretilenMiktarLvl1, UretilenMiktarLvl2, UretilenMiktarLvl3, UretilenMiktarLvl4, UretilenMiktarLvl5, UretilenMiktarLvl6, UretilenMiktarLvl7, UretilenMiktarLvl8, UretilenMiktarLvl9, UretilenMiktarLvl10, UretilenMiktarLvl11, UretilenMiktarLvl12, UretilenMiktarLvl13, UretilenMiktarLvl14, UretilenMiktarLvl15, UretilenMiktarLvl16, UretilenMiktarLvl17, UretilenMiktarLvl18, UretilenMiktarLvl19, UretilenMiktarLvl20)
+                    UretilenMiktarLvl1, UretilenMiktarLvl2, UretilenMiktarLvl3, UretilenMiktarLvl4, UretilenMiktarLvl5, UretilenMiktarLvl6, UretilenMiktarLvl7, UretilenMiktarLvl8, UretilenMiktarLvl9, UretilenMiktarLvl10, UretilenMiktarLvl11, UretilenMiktarLvl12, UretilenMiktarLvl13, UretilenMiktarLvl14, UretilenMiktarLvl15, UretilenMiktarLvl16, UretilenMiktarLvl17, UretilenMiktarLvl18, UretilenMiktarLvl19, UretilenMiktarLvl20,
+                    SiraLvl1, SiraLvl2, SiraLvl3, SiraLvl4, SiraLvl5, SiraLvl6, SiraLvl7, SiraLvl8, SiraLvl9, SiraLvl10, SiraLvl11, SiraLvl12, SiraLvl13, SiraLvl14, SiraLvl15, SiraLvl16, SiraLvl17, SiraLvl18, SiraLvl19, SiraLvl20)
     SELECT A.LeafID
         , MAX(CASE WHEN N.Lvl = 1 THEN N.ItemCode END)
         , MAX(CASE WHEN N.Lvl = 1 THEN N.DistNumber END)
@@ -439,6 +463,26 @@ BEGIN
         , MAX(CASE WHEN N.Lvl = 18 THEN CAST(D.UretilenMiktar AS FLOAT) END)
         , MAX(CASE WHEN N.Lvl = 19 THEN CAST(D.UretilenMiktar AS FLOAT) END)
         , MAX(CASE WHEN N.Lvl = 20 THEN CAST(D.UretilenMiktar AS FLOAT) END)
+        , MAX(CASE WHEN N.Lvl = 1 THEN CASE WHEN N.Tekrar = 1 THEN N'2' WHEN D.Tip = N'H' THEN N'1' ELSE N'0' END + D.Etiket END)
+        , MAX(CASE WHEN N.Lvl = 2 THEN CASE WHEN N.Tekrar = 1 THEN N'2' WHEN D.Tip = N'H' THEN N'1' ELSE N'0' END + D.Etiket END)
+        , MAX(CASE WHEN N.Lvl = 3 THEN CASE WHEN N.Tekrar = 1 THEN N'2' WHEN D.Tip = N'H' THEN N'1' ELSE N'0' END + D.Etiket END)
+        , MAX(CASE WHEN N.Lvl = 4 THEN CASE WHEN N.Tekrar = 1 THEN N'2' WHEN D.Tip = N'H' THEN N'1' ELSE N'0' END + D.Etiket END)
+        , MAX(CASE WHEN N.Lvl = 5 THEN CASE WHEN N.Tekrar = 1 THEN N'2' WHEN D.Tip = N'H' THEN N'1' ELSE N'0' END + D.Etiket END)
+        , MAX(CASE WHEN N.Lvl = 6 THEN CASE WHEN N.Tekrar = 1 THEN N'2' WHEN D.Tip = N'H' THEN N'1' ELSE N'0' END + D.Etiket END)
+        , MAX(CASE WHEN N.Lvl = 7 THEN CASE WHEN N.Tekrar = 1 THEN N'2' WHEN D.Tip = N'H' THEN N'1' ELSE N'0' END + D.Etiket END)
+        , MAX(CASE WHEN N.Lvl = 8 THEN CASE WHEN N.Tekrar = 1 THEN N'2' WHEN D.Tip = N'H' THEN N'1' ELSE N'0' END + D.Etiket END)
+        , MAX(CASE WHEN N.Lvl = 9 THEN CASE WHEN N.Tekrar = 1 THEN N'2' WHEN D.Tip = N'H' THEN N'1' ELSE N'0' END + D.Etiket END)
+        , MAX(CASE WHEN N.Lvl = 10 THEN CASE WHEN N.Tekrar = 1 THEN N'2' WHEN D.Tip = N'H' THEN N'1' ELSE N'0' END + D.Etiket END)
+        , MAX(CASE WHEN N.Lvl = 11 THEN CASE WHEN N.Tekrar = 1 THEN N'2' WHEN D.Tip = N'H' THEN N'1' ELSE N'0' END + D.Etiket END)
+        , MAX(CASE WHEN N.Lvl = 12 THEN CASE WHEN N.Tekrar = 1 THEN N'2' WHEN D.Tip = N'H' THEN N'1' ELSE N'0' END + D.Etiket END)
+        , MAX(CASE WHEN N.Lvl = 13 THEN CASE WHEN N.Tekrar = 1 THEN N'2' WHEN D.Tip = N'H' THEN N'1' ELSE N'0' END + D.Etiket END)
+        , MAX(CASE WHEN N.Lvl = 14 THEN CASE WHEN N.Tekrar = 1 THEN N'2' WHEN D.Tip = N'H' THEN N'1' ELSE N'0' END + D.Etiket END)
+        , MAX(CASE WHEN N.Lvl = 15 THEN CASE WHEN N.Tekrar = 1 THEN N'2' WHEN D.Tip = N'H' THEN N'1' ELSE N'0' END + D.Etiket END)
+        , MAX(CASE WHEN N.Lvl = 16 THEN CASE WHEN N.Tekrar = 1 THEN N'2' WHEN D.Tip = N'H' THEN N'1' ELSE N'0' END + D.Etiket END)
+        , MAX(CASE WHEN N.Lvl = 17 THEN CASE WHEN N.Tekrar = 1 THEN N'2' WHEN D.Tip = N'H' THEN N'1' ELSE N'0' END + D.Etiket END)
+        , MAX(CASE WHEN N.Lvl = 18 THEN CASE WHEN N.Tekrar = 1 THEN N'2' WHEN D.Tip = N'H' THEN N'1' ELSE N'0' END + D.Etiket END)
+        , MAX(CASE WHEN N.Lvl = 19 THEN CASE WHEN N.Tekrar = 1 THEN N'2' WHEN D.Tip = N'H' THEN N'1' ELSE N'0' END + D.Etiket END)
+        , MAX(CASE WHEN N.Lvl = 20 THEN CASE WHEN N.Tekrar = 1 THEN N'2' WHEN D.Tip = N'H' THEN N'1' ELSE N'0' END + D.Etiket END)
     FROM Ata A
     JOIN @N LF ON LF.NodeID = A.LeafID          -- yaprak; LF.ParentID = onu tuketen (bir ust) dugum
     JOIN @N N ON N.NodeID = A.NodeID
@@ -613,6 +657,26 @@ RETURNS @R TABLE (
         , UretilenMiktarLvl18 FLOAT NULL
         , UretilenMiktarLvl19 FLOAT NULL
         , UretilenMiktarLvl20 FLOAT NULL
+        , SiraLvl1 NVARCHAR(332) NULL
+        , SiraLvl2 NVARCHAR(332) NULL
+        , SiraLvl3 NVARCHAR(332) NULL
+        , SiraLvl4 NVARCHAR(332) NULL
+        , SiraLvl5 NVARCHAR(332) NULL
+        , SiraLvl6 NVARCHAR(332) NULL
+        , SiraLvl7 NVARCHAR(332) NULL
+        , SiraLvl8 NVARCHAR(332) NULL
+        , SiraLvl9 NVARCHAR(332) NULL
+        , SiraLvl10 NVARCHAR(332) NULL
+        , SiraLvl11 NVARCHAR(332) NULL
+        , SiraLvl12 NVARCHAR(332) NULL
+        , SiraLvl13 NVARCHAR(332) NULL
+        , SiraLvl14 NVARCHAR(332) NULL
+        , SiraLvl15 NVARCHAR(332) NULL
+        , SiraLvl16 NVARCHAR(332) NULL
+        , SiraLvl17 NVARCHAR(332) NULL
+        , SiraLvl18 NVARCHAR(332) NULL
+        , SiraLvl19 NVARCHAR(332) NULL
+        , SiraLvl20 NVARCHAR(332) NULL
 )
 AS
 BEGIN
@@ -827,6 +891,26 @@ RETURNS @R TABLE (
         , UretilenMiktarLvl18 FLOAT NULL
         , UretilenMiktarLvl19 FLOAT NULL
         , UretilenMiktarLvl20 FLOAT NULL
+        , SiraLvl1 NVARCHAR(332) NULL
+        , SiraLvl2 NVARCHAR(332) NULL
+        , SiraLvl3 NVARCHAR(332) NULL
+        , SiraLvl4 NVARCHAR(332) NULL
+        , SiraLvl5 NVARCHAR(332) NULL
+        , SiraLvl6 NVARCHAR(332) NULL
+        , SiraLvl7 NVARCHAR(332) NULL
+        , SiraLvl8 NVARCHAR(332) NULL
+        , SiraLvl9 NVARCHAR(332) NULL
+        , SiraLvl10 NVARCHAR(332) NULL
+        , SiraLvl11 NVARCHAR(332) NULL
+        , SiraLvl12 NVARCHAR(332) NULL
+        , SiraLvl13 NVARCHAR(332) NULL
+        , SiraLvl14 NVARCHAR(332) NULL
+        , SiraLvl15 NVARCHAR(332) NULL
+        , SiraLvl16 NVARCHAR(332) NULL
+        , SiraLvl17 NVARCHAR(332) NULL
+        , SiraLvl18 NVARCHAR(332) NULL
+        , SiraLvl19 NVARCHAR(332) NULL
+        , SiraLvl20 NVARCHAR(332) NULL
 )
 AS
 BEGIN
