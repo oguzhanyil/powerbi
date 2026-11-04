@@ -99,6 +99,18 @@ flowchart TD
 | `(OWOR 3657)` | Bu partiyi **üreten** üretim emri no'su. Birden fazlaysa virgülle (`3508, 3513, 3515`) |
 | `↻` | Bu parti zincirde daha önce (yukarıda) açıldı; tekrar açılmaz. Detayı ilk geçtiği yerde görün |
 
+**Sıralama:** Bir satırın altındaki kırılım şu sırayla gelir: önce **açılabilir** yarı mamuller (altı burada açık), sonra **hammaddeler**, en sonda **↻ tekrarlar**. Her grup kendi içinde alfabetiktir. Böylece altı açık olan parti kırılımın en üstündedir.
+
+```
+YM.95.001 · 767
+├─ YM.86.008 · 24249 (OWOR 1522)      ← açılabilir
+├─ YM.86.008 · 24254 (OWOR 1526)
+├─ HM.006 · 20241108                  ← hammadde
+└─ YM.86.008 · 24244 (OWOR 1501) ↻    ← tekrar: altı yukarıda açık
+```
+
+Bir parti birden fazla yerde geçiyorsa altı, zincirde **ilk karşılaşılan** yerde açılır; YM Kalem seçiliyken bu, ekranda ilk görünen YM partisidir. ↻ satırına tıklamak Hammaddeler tablosunu doldurmaz (o satırın altı yoktur); hammaddeler için partinin açık olduğu yere tıklayın.
+
 ### 4.2 Sütunlar
 
 | Sütun | Anlamı | Örnek |

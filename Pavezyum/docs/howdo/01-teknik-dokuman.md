@@ -228,7 +228,10 @@ M / YM ayrımı (kullanıcı kararı, 2026-11-04) kalem kodu ya da SAP kalem gru
 | `rpt.fn_PartiZinciriKok(@Kalem, @Partiler, @Yil, @YMKalem)` | `UretimZinciri` (Matrix) | YM boşsa çekirdekle aynı; YM seçiliyse o YM'nin bu zincirdeki **tüm partileri kök** olur |
 
 - **Neden filtre değil:** Satırları süzmek Matrix'in ilk seviyesini değiştirmez (ilk seviye her zaman zincirin kökü). YM'den başlamak için zincir YM partilerinden yeniden kurulur; YM seçimi `pYM` dinamik M parametresine bağlıdır (`ZincirYM[YMKalem]`). `ZincirYM` sorgusu `pYM`'yi kullanmaz, liste seçimle daralmaz.
-- **Çoklu kök:** Parti listesi verilince en çok 500 kök (`@MaxPartiListe`); tüm kökler **tek tekrar havuzunu** paylaşır, alt ağaç bir kez açılır. Boyut ürün zincirini aşmaz.
+- **Çoklu kök:** Parti listesi verilince en çok 500 kök (`@MaxPartiListe`); tüm kökler **tek tekrar havuzunu** paylaşır, alt ağaç bir kez açılır. Boyut ürün zincirini aşmaz. Kökler etiket sırasıyla eklenir (`ORDER BY ... P.Etiket`): NodeID sırası Matrix'teki sırayla aynı olur, ortak alt parti ekranda ilk görünen kökün altında açılır.
+- **Sıralama:** `SiraLvl<k>` = grup (0 açılabilir, 1 hammadde, 2 tekrar ↻) + etiket; modelde `Lvl<k>` `sortByColumn: SiraLvl<k>` (`tools/patch-zincir-tekrar-sirasi.js`). Etiket ↻ işaretini içerdiği için her etiket tek anahtara gider (sortByColumn 1:1 şartı). Sınır: açılan yer BFS'te ilk karşılaşılan (en sığ) yerdir; daha derin ama ekranda daha yukarıdaki bir dalda ↻ görülebilir.
+- **↻ satırının hammaddeleri:** ↻ satırına ek (sanal) hammadde satırları eklemek değerlendirildi (canlı PVT.B95: 2.403 satıra ~6.100 ek); performans için **yapılmadı** (kullanıcı kararı, 2026-11-04).
+- **TEST → CANLI durumu:** `Test-Kopya.ps1 -Islem CanliyaAktar` sonrası `node tools/canli-durum-koru.js <rapor>`: dilimleyici kayıtlı seçimleri, Matrix açık satırları ve açılış sayfası canlının git'teki hâlinden geri alınır (testte kaydedilen seçimler canlıya taşınmaz).
 - **Partiyi etiketten çıkarmak:** Parti no boşluk içerebilir (canlıda 12 parti); kök partiler etiket `rpt.UretimParti.Etiket` ile birebir eşlenerek bulunur.
 - **Hammadde formu:** Mal girişi formlarındaki parti no SAP parti no'suyla eşleşmez (ör. form `26116`, SAP `202610`); üretim emri formları emrin ürününe yazılır. Bu yüzden yaprak için `TuketenUretimNo` / `TuketenOlcuKontrolNo` = yaprağı tüketen (bir üst) düğümün üretim emri ve formu. Canlıda hammadde kullanımlarının ~%10,6'sında dolu.
 - **Detaya git:** Detay sayfasının drillthrough alanı `Lvl1`; kaynak görselde bu alan yoksa drillthrough çıkmaz. Hammaddeler tablosuna bu yüzden "Seçili Parti" (`Lvl1`) eklendi. `AktifFormNo` önce `TuketenOlcuKontrolNo` filtreli mi (tablodan) diye bakar, değilse Matrix'teki en derin seviyeyi kullanır.
@@ -374,6 +377,7 @@ flowchart LR
 .\tools\Test-Kopya.ps1 -Islem Olustur                                # TEST kopyalarını canlıdan oluştur (varsa atlar)
 .\tools\Test-Kopya.ps1 -Islem Olustur -Rapor yoneticipanosu -Force   # TEST'i canlıdan yeniden al (TEST'teki iş kaybolur)
 .\tools\Test-Kopya.ps1 -Islem CanliyaAktar -Rapor uretimtakipraporu  # TEST'teki geliştirmeyi canlıya aktar
+node tools/canli-durum-koru.js uretimtakipraporu                       # canlının kayıtlı seçimleri / açılış sayfası geri
 ```
 
 - İki kopya arasındaki **tek fark veritabanı adıdır** (`SqlDatabase` parametresi ve Ana Sayfa alt bilgisi). Betik bu adı çevirir. Kimlik (`.platform`) ve Desktop önbelleği (`.pbi`) kopyalanmaz.
