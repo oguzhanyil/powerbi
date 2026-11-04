@@ -214,9 +214,10 @@ RETURN
     CROSS APPLY (VALUES
 $((2..$MaxLvl | % { "          (Z.Lvl$_, Z.KalemAdiLvl$_, Z.TipLvl$_)" }) -join ",`n")
     ) V (Etiket, Ad, Tip)
-    -- Tip = YM: uretilip tuketilen parti. Demontajla geri kazanilan hammadde de YM tipine duser (HM.xxx);
-    -- filtre yari mamul KALEMLERI icin oldugundan kod onekiyle sinirlanir.
-    WHERE V.Tip = N'YM' AND V.Etiket LIKE N'YM.%';
+    -- Tip zincirdeki konumdan gelir (rpt.UretimParti.Tip): YM = uretilip baska bir uretimde tuketilen parti.
+    -- Kullanici karari: M / YM ayrimi kalem kodu ya da grubu ile degil bu tiple yapilir (demontajla geri
+    -- kazanilip tekrar kullanilan HM ya da yeniden islenen PVT partisi de YM sayilir).
+    WHERE V.Tip = N'YM';
 GO
 
 -- rpt.fn_PartiZinciriKok: Matrix'in kaynagi. @YMKalem bos ya da '__TUMU__' ise secilen urunun zinciri
