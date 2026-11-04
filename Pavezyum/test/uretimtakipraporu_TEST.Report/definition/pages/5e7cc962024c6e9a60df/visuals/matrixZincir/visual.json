@@ -864,6 +864,104 @@
                   ]
                 }
               ]
+            },
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "'PVT.B95::24134 (OWOR 1548)'"
+                  }
+                }
+              ],
+              "children": [
+                {
+                  "identityValues": [
+                    {
+                      "Literal": {
+                        "Value": "'YM.95.006::YM.95.006.24122 (OWOR 1506)'"
+                      }
+                    }
+                  ],
+                  "children": [
+                    {
+                      "identityValues": [
+                        {
+                          "Literal": {
+                            "Value": "'YM.95.005::YM.95.005.24118 (OWOR 1505)'"
+                          }
+                        }
+                      ],
+                      "children": [
+                        {
+                          "identityValues": [
+                            {
+                              "Literal": {
+                                "Value": "'YM.95.004::YM.95.004.24118 (OWOR 1504)'"
+                              }
+                            }
+                          ],
+                          "children": [
+                            {
+                              "identityValues": [
+                                {
+                                  "Literal": {
+                                    "Value": "'YM.95.003::YM.95.003.24118 (OWOR 1503)'"
+                                  }
+                                }
+                              ],
+                              "children": [
+                                {
+                                  "identityValues": [
+                                    {
+                                      "Literal": {
+                                        "Value": "'YM.95.001::YM.95.001.747 (OWOR 1502)'"
+                                      }
+                                    }
+                                  ],
+                                  "children": [
+                                    {
+                                      "identityValues": [
+                                        {
+                                          "Literal": {
+                                            "Value": "'YM.86.008::YM.86.008.24231 (OWOR 1501)'"
+                                          }
+                                        }
+                                      ],
+                                      "children": [
+                                        {
+                                          "identityValues": [
+                                            {
+                                              "Literal": {
+                                                "Value": "'YM.86.006::YM.86.006.24236 (OWOR 1500)'"
+                                              }
+                                            }
+                                          ],
+                                          "children": [
+                                            {
+                                              "identityValues": [
+                                                {
+                                                  "Literal": {
+                                                    "Value": "'YM.86.011::YM.86.011.24231 (OWOR 1499) ↻'"
+                                                  }
+                                                }
+                                              ],
+                                              "isToggled": true
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
@@ -1118,6 +1216,22 @@
                 }
               }
             }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "499.0754168250387D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "UretimZinciri.Lvl1"
           }
         }
       ]

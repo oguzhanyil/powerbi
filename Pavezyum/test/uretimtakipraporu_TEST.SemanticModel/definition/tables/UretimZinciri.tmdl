@@ -372,6 +372,7 @@ table UretimZinciri
 		lineageTag: 354c525a-fe2a-4d2c-a7ea-bd19bdb4e4b9
 		summarizeBy: none
 		sourceColumn: Lvl1
+		sortByColumn: SiraLvl1
 
 		annotation SummarizationSetBy = User
 
@@ -380,6 +381,7 @@ table UretimZinciri
 		lineageTag: 3fa421c4-787c-454f-99f9-2ef4297ee9eb
 		summarizeBy: none
 		sourceColumn: Lvl2
+		sortByColumn: SiraLvl2
 
 		annotation SummarizationSetBy = User
 
@@ -388,6 +390,7 @@ table UretimZinciri
 		lineageTag: ab9c2b1b-fc0b-44c8-9a15-1d700fc0f1c4
 		summarizeBy: none
 		sourceColumn: Lvl3
+		sortByColumn: SiraLvl3
 
 		annotation SummarizationSetBy = User
 
@@ -396,6 +399,7 @@ table UretimZinciri
 		lineageTag: e217f5c7-9200-412e-be44-bcb20c5bbed4
 		summarizeBy: none
 		sourceColumn: Lvl4
+		sortByColumn: SiraLvl4
 
 		annotation SummarizationSetBy = User
 
@@ -404,6 +408,7 @@ table UretimZinciri
 		lineageTag: 51191362-bb51-4733-989d-fcd7c95e8851
 		summarizeBy: none
 		sourceColumn: Lvl5
+		sortByColumn: SiraLvl5
 
 		annotation SummarizationSetBy = User
 
@@ -412,6 +417,7 @@ table UretimZinciri
 		lineageTag: 03a92923-f12b-4b53-a6fe-1e1c094a9e5a
 		summarizeBy: none
 		sourceColumn: Lvl6
+		sortByColumn: SiraLvl6
 
 		annotation SummarizationSetBy = User
 
@@ -420,6 +426,7 @@ table UretimZinciri
 		lineageTag: cbb35cc5-8566-45cd-8740-f7769749dcbe
 		summarizeBy: none
 		sourceColumn: Lvl7
+		sortByColumn: SiraLvl7
 
 		annotation SummarizationSetBy = User
 
@@ -428,6 +435,7 @@ table UretimZinciri
 		lineageTag: baeeba31-4fff-4883-99bc-f1999fda306e
 		summarizeBy: none
 		sourceColumn: Lvl8
+		sortByColumn: SiraLvl8
 
 		annotation SummarizationSetBy = User
 
@@ -436,6 +444,7 @@ table UretimZinciri
 		lineageTag: a16ee8e8-462e-4d79-bd17-7a2737950794
 		summarizeBy: none
 		sourceColumn: Lvl9
+		sortByColumn: SiraLvl9
 
 		annotation SummarizationSetBy = User
 
@@ -444,6 +453,7 @@ table UretimZinciri
 		lineageTag: 6ff37898-4785-48af-9460-9cebb76cb8e2
 		summarizeBy: none
 		sourceColumn: Lvl10
+		sortByColumn: SiraLvl10
 
 		annotation SummarizationSetBy = User
 
@@ -452,6 +462,7 @@ table UretimZinciri
 		lineageTag: 80f95850-61b0-4ab4-bbc4-5909dff5cb6f
 		summarizeBy: none
 		sourceColumn: Lvl11
+		sortByColumn: SiraLvl11
 
 		annotation SummarizationSetBy = User
 
@@ -460,6 +471,7 @@ table UretimZinciri
 		lineageTag: a5c26142-7134-42bd-812e-e4871ebbb24f
 		summarizeBy: none
 		sourceColumn: Lvl12
+		sortByColumn: SiraLvl12
 
 		annotation SummarizationSetBy = User
 
@@ -468,6 +480,7 @@ table UretimZinciri
 		lineageTag: f703758d-fd6d-401c-8dac-faff857b80ad
 		summarizeBy: none
 		sourceColumn: Lvl13
+		sortByColumn: SiraLvl13
 
 		annotation SummarizationSetBy = User
 
@@ -476,6 +489,7 @@ table UretimZinciri
 		lineageTag: 4c980231-3a37-4f55-a3f2-e6751d159310
 		summarizeBy: none
 		sourceColumn: Lvl14
+		sortByColumn: SiraLvl14
 
 		annotation SummarizationSetBy = User
 
@@ -484,6 +498,7 @@ table UretimZinciri
 		lineageTag: 460b2a36-2ac1-40f1-8279-412b6f44025d
 		summarizeBy: none
 		sourceColumn: Lvl15
+		sortByColumn: SiraLvl15
 
 		annotation SummarizationSetBy = User
 
@@ -492,6 +507,7 @@ table UretimZinciri
 		lineageTag: 021e0564-07f7-417d-a48b-bc851d613030
 		summarizeBy: none
 		sourceColumn: Lvl16
+		sortByColumn: SiraLvl16
 
 		annotation SummarizationSetBy = User
 
@@ -500,6 +516,7 @@ table UretimZinciri
 		lineageTag: 0085258a-eb5d-4e76-ab66-43df2bdb92e9
 		summarizeBy: none
 		sourceColumn: Lvl17
+		sortByColumn: SiraLvl17
 
 		annotation SummarizationSetBy = User
 
@@ -508,6 +525,7 @@ table UretimZinciri
 		lineageTag: b8920290-0228-4e4c-a51d-094826d512a0
 		summarizeBy: none
 		sourceColumn: Lvl18
+		sortByColumn: SiraLvl18
 
 		annotation SummarizationSetBy = User
 
@@ -516,6 +534,7 @@ table UretimZinciri
 		lineageTag: 836dffe7-1e9c-48d2-a75d-fbd7012b349a
 		summarizeBy: none
 		sourceColumn: Lvl19
+		sortByColumn: SiraLvl19
 
 		annotation SummarizationSetBy = User
 
@@ -524,6 +543,7 @@ table UretimZinciri
 		lineageTag: deff8042-4117-401f-a1e9-4738c00481a4
 		summarizeBy: none
 		sourceColumn: Lvl20
+		sortByColumn: SiraLvl20
 
 		annotation SummarizationSetBy = User
 
@@ -1692,6 +1712,186 @@ table UretimZinciri
 		lineageTag: 5db0b3ca-595c-47f2-8153-7e30506bc121
 		summarizeBy: none
 		sourceColumn: TuketenOlcuKontrolNo
+
+		annotation SummarizationSetBy = User
+
+	column SiraLvl1
+		dataType: string
+		isHidden
+		lineageTag: f232f46a-ac6f-45d5-8fb8-19779949f3bd
+		summarizeBy: none
+		sourceColumn: SiraLvl1
+
+		annotation SummarizationSetBy = User
+
+	column SiraLvl2
+		dataType: string
+		isHidden
+		lineageTag: 0093056a-0b32-47b4-8d00-7530255780b7
+		summarizeBy: none
+		sourceColumn: SiraLvl2
+
+		annotation SummarizationSetBy = User
+
+	column SiraLvl3
+		dataType: string
+		isHidden
+		lineageTag: 48598b34-e005-4df3-a48f-ec93079c73c5
+		summarizeBy: none
+		sourceColumn: SiraLvl3
+
+		annotation SummarizationSetBy = User
+
+	column SiraLvl4
+		dataType: string
+		isHidden
+		lineageTag: 142df35e-c776-4f9d-baf1-5322470a0d5e
+		summarizeBy: none
+		sourceColumn: SiraLvl4
+
+		annotation SummarizationSetBy = User
+
+	column SiraLvl5
+		dataType: string
+		isHidden
+		lineageTag: 09da1227-451e-4049-a105-0581ee69959a
+		summarizeBy: none
+		sourceColumn: SiraLvl5
+
+		annotation SummarizationSetBy = User
+
+	column SiraLvl6
+		dataType: string
+		isHidden
+		lineageTag: 38c19272-a0c7-45b4-88a1-bf8bc99eb9c9
+		summarizeBy: none
+		sourceColumn: SiraLvl6
+
+		annotation SummarizationSetBy = User
+
+	column SiraLvl7
+		dataType: string
+		isHidden
+		lineageTag: 26d9e95c-dcef-4e98-aa9e-2782fb040593
+		summarizeBy: none
+		sourceColumn: SiraLvl7
+
+		annotation SummarizationSetBy = User
+
+	column SiraLvl8
+		dataType: string
+		isHidden
+		lineageTag: 2033e2e6-fe05-40d0-9c7e-e1edc88f559e
+		summarizeBy: none
+		sourceColumn: SiraLvl8
+
+		annotation SummarizationSetBy = User
+
+	column SiraLvl9
+		dataType: string
+		isHidden
+		lineageTag: de1fd212-ed80-4f21-a5d3-4b3fb116ce8b
+		summarizeBy: none
+		sourceColumn: SiraLvl9
+
+		annotation SummarizationSetBy = User
+
+	column SiraLvl10
+		dataType: string
+		isHidden
+		lineageTag: 8a147603-a681-4239-93b7-e3822bfd624c
+		summarizeBy: none
+		sourceColumn: SiraLvl10
+
+		annotation SummarizationSetBy = User
+
+	column SiraLvl11
+		dataType: string
+		isHidden
+		lineageTag: b9848e84-d6f3-49fa-9459-9fd63845ceb2
+		summarizeBy: none
+		sourceColumn: SiraLvl11
+
+		annotation SummarizationSetBy = User
+
+	column SiraLvl12
+		dataType: string
+		isHidden
+		lineageTag: 233cccab-09a2-422f-adad-9bae368a61e3
+		summarizeBy: none
+		sourceColumn: SiraLvl12
+
+		annotation SummarizationSetBy = User
+
+	column SiraLvl13
+		dataType: string
+		isHidden
+		lineageTag: 6dee0506-2401-42d5-a6e8-d82a6b2595a5
+		summarizeBy: none
+		sourceColumn: SiraLvl13
+
+		annotation SummarizationSetBy = User
+
+	column SiraLvl14
+		dataType: string
+		isHidden
+		lineageTag: 60abc2c5-9ee1-4e04-b618-f420ed6f98d3
+		summarizeBy: none
+		sourceColumn: SiraLvl14
+
+		annotation SummarizationSetBy = User
+
+	column SiraLvl15
+		dataType: string
+		isHidden
+		lineageTag: 53337119-8dd9-4de1-9a03-039df462f73d
+		summarizeBy: none
+		sourceColumn: SiraLvl15
+
+		annotation SummarizationSetBy = User
+
+	column SiraLvl16
+		dataType: string
+		isHidden
+		lineageTag: 10a16e7e-dfac-4997-84ae-f73bbdbe4d6f
+		summarizeBy: none
+		sourceColumn: SiraLvl16
+
+		annotation SummarizationSetBy = User
+
+	column SiraLvl17
+		dataType: string
+		isHidden
+		lineageTag: fa1ba003-996a-49b4-8094-cd657d589f98
+		summarizeBy: none
+		sourceColumn: SiraLvl17
+
+		annotation SummarizationSetBy = User
+
+	column SiraLvl18
+		dataType: string
+		isHidden
+		lineageTag: e77d1b75-3546-411f-ad6b-30e00481d96f
+		summarizeBy: none
+		sourceColumn: SiraLvl18
+
+		annotation SummarizationSetBy = User
+
+	column SiraLvl19
+		dataType: string
+		isHidden
+		lineageTag: 10ff3646-3a8b-4a1c-af7d-14175651f4c7
+		summarizeBy: none
+		sourceColumn: SiraLvl19
+
+		annotation SummarizationSetBy = User
+
+	column SiraLvl20
+		dataType: string
+		isHidden
+		lineageTag: 518ecd33-23ee-446e-85ed-e1b38d612c15
+		summarizeBy: none
+		sourceColumn: SiraLvl20
 
 		annotation SummarizationSetBy = User
 
