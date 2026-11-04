@@ -28,8 +28,8 @@
               },
               "queryRef": "ZincirYM.YMKalem",
               "nativeQueryRef": "YMKalem",
-              "displayName": "YM Kalem",
-              "active": true
+              "active": true,
+              "displayName": "YM Kalem"
             }
           ]
         }

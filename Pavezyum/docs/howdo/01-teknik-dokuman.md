@@ -222,7 +222,9 @@ View, bir üretim emrinin her girdisini her çıktısına bağladığı için ay
 | Fonksiyon | Power BI'da | Ne döndürür |
 |---|---|---|
 | `rpt.fn_PartiZinciriYil(@Kalem, @Partiler, @Yil)` | (çekirdek) | Seçilen partinin zinciri; yaprak başına satır |
-| `rpt.fn_PartiZinciriYM(@Kalem, @Partiler, @Yil)` | `ZincirYM` tablosu → YM Kalem listesi | Zincirdeki her dal × yolundaki her YM kalemi (Lvl2..20 satıra çevrilir, `YM.` önekli) |
+| `rpt.fn_PartiZinciriYM(@Kalem, @Partiler, @Yil)` | `ZincirYM` tablosu → YM Kalem listesi | Zincirdeki her dal × yolundaki her `Tip = YM` kalemi (Lvl2..20 satıra çevrilir) |
+
+M / YM ayrımı (kullanıcı kararı, 2026-11-04) kalem kodu ya da SAP kalem grubuyla değil, `rpt.UretimParti.Tip` ile yapılır: Kalem / Parti / Yıl listesi (`PartiListesi`) `Tip = 'M'`, YM Kalem listesi `Tip = 'YM'`. Sonuç: tüketilmemiş YM partisi Kalem listesinde, demontajla geri kazanılan HM YM listesinde görünebilir.
 | `rpt.fn_PartiZinciriKok(@Kalem, @Partiler, @Yil, @YMKalem)` | `UretimZinciri` (Matrix) | YM boşsa çekirdekle aynı; YM seçiliyse o YM'nin bu zincirdeki **tüm partileri kök** olur |
 
 - **Neden filtre değil:** Satırları süzmek Matrix'in ilk seviyesini değiştirmez (ilk seviye her zaman zincirin kökü). YM'den başlamak için zincir YM partilerinden yeniden kurulur; YM seçimi `pYM` dinamik M parametresine bağlıdır (`ZincirYM[YMKalem]`). `ZincirYM` sorgusu `pYM`'yi kullanmaz, liste seçimle daralmaz.

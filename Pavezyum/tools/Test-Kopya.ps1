@@ -105,8 +105,11 @@ foreach ($r in $raporlar) {
             Cevir $hedef $TestDb $CanliDb $t $r
         }
         Write-Host "CANLI rapora aktarildi: $r.pbip" -ForegroundColor Green
-        # git satir sonu uyarilarini stderr'e yazar; $ErrorActionPreference = Stop iken betigi durdurmasin.
+        # git satir sonu uyarilarini stderr'e yazar. PowerShell 5.1'de Stop iken 2>$null bile hata kaydi uretip
+        # betigi durdurur; bu satir icin tercih Continue yapilir.
+        $onceki = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
         & git -C $Root diff --stat -- "$r.Report" "$r.SemanticModel" 2>$null
+        $ErrorActionPreference = $onceki
         Write-Host 'Sonraki adimlar: Desktop''ta acip kontrol -> commit -> SQL degistiyse Deploy-Sql -Env PAV-CANLI -> Yayimla.' -ForegroundColor Yellow
     }
 }

@@ -1147,6 +1147,90 @@ cultureInfo tr-TR
 			          }
 			        }
 			      ]
+			    },
+			    "uretimzinciri.tuketenuretimno": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UretimZinciri",
+			          "ConceptualProperty": "TuketenUretimNo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tüketen Üretim No": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "uretimzinciri.tuketenolcukontrolno": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UretimZinciri",
+			          "ConceptualProperty": "TuketenOlcuKontrolNo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Ölçü Kontrol No": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "uretimzinciri.lvl1": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UretimZinciri",
+			          "ConceptualProperty": "Lvl1"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Seçili Parti": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "zincirym.ymkalem": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ZincirYM",
+			          "ConceptualProperty": "YMKalem"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "YM Kalem": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
 			    }
 			  }
 			}

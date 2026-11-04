@@ -50,7 +50,9 @@ flowchart LR
 └──────────────────────────────────────────────────────────────────────────┘
 ```
 
-**YM Kalem:** Seçilen ürünün zincirinde geçen **bütün yarı mamul kalemlerini** listeler (her seviyeden). Birini seçince Matrix **o YM'den başlar**: ilk seviyede o YM'nin bu zincirdeki partileri, altında girdileri hammaddeye kadar. Üstteki ürün ve ara kalemler görünmez. Temizleyince zincir yeniden üründen başlar.
+**Kalem listesi:** Yalnız **mamuller**: zincirin tepesindeki, üretilip hiçbir üretimde kullanılmamış partilerin kalemleri. Mamul / yarı mamul ayrımı kalem kodundan değil, partinin zincirdeki konumundan yapılır; bu yüzden kullanılmamış (stokta ya da satılmış) bir YM partisi de burada çıkabilir.
+
+**YM Kalem:** Seçilen ürünün zincirinde geçen **bütün yarı mamul kalemlerini** listeler (her seviyeden). Yarı mamul = üretilip başka bir üretimde kullanılan parti; demontajla geri kazanılıp tekrar kullanılan hammadde (ör. HM.001) de bu listede görünür. Birini seçince Matrix **o YM'den başlar**: ilk seviyede o YM'nin bu zincirdeki partileri, altında girdileri hammaddeye kadar. Üstteki ürün ve ara kalemler görünmez. Temizleyince zincir yeniden üründen başlar.
 
 **Hammaddeler tablosu:** Seçilen partinin **bütün hammadde girişlerini** zinciri açmadan tek listede gösterir: hammadde, parti, ad, tedarikçi, belge türü/no, tarih, **Tüketen Üretim No** (hammaddeyi kullanan üretim emri), o emrin **Ölçü Kontrol No**'su ve kaç dalda kullanıldığı. Bir satıra tıklayınca Matrix **o hammaddeye giden yollara** daralır; tekrar tıklayınca eski hâline döner. Matrix'te bir satır seçerseniz tablo da o dalın hammaddelerine daralır. Satır seçip **Detaya git** ile tüketen üretim emrinin ölçü kontrol formu açılır.
 
