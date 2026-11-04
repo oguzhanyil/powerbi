@@ -106,7 +106,7 @@ table PartiListesi
 		mode: import
 		source =
 				let
-				    Kaynak = Sql.Database(SqlServer, SqlDatabase, [Query = "SELECT ItemCode + N' | ' + ISNULL(ItemName, N'') AS Kalem, ItemCode AS KalemKodu, ItemName AS KalemAdi, DistNumber AS Parti, Tip, CAST(OlusturmaTarihi AS DATE) AS OlusturmaTarihi, CAST(YEAR(OlusturmaTarihi) AS NVARCHAR(4)) AS Yil, -YEAR(OlusturmaTarihi) AS YilSira FROM rpt.UretimParti WHERE Tip <> N'H'"])
+				    Kaynak = Sql.Database(SqlServer, SqlDatabase, [Query = "SELECT ItemCode + N' | ' + ISNULL(ItemName, N'') AS Kalem, ItemCode AS KalemKodu, ItemName AS KalemAdi, DistNumber AS Parti, Tip, CAST(OlusturmaTarihi AS DATE) AS OlusturmaTarihi, CAST(YEAR(OlusturmaTarihi) AS NVARCHAR(4)) AS Yil, -YEAR(OlusturmaTarihi) AS YilSira FROM rpt.UretimParti WHERE Tip = N'M'"])
 				in
 				    Kaynak
 

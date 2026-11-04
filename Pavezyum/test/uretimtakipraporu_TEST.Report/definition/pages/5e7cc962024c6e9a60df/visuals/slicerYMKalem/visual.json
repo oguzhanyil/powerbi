@@ -28,8 +28,8 @@
               },
               "queryRef": "ZincirYM.YMKalem",
               "nativeQueryRef": "YMKalem",
-              "displayName": "YM Kalem",
-              "active": true
+              "active": true,
+              "displayName": "YM Kalem"
             }
           ]
         }
@@ -70,6 +70,47 @@
                 "Literal": {
                   "Value": "true"
                 }
+              }
+            },
+            "filter": {
+              "filter": {
+                "Version": 2,
+                "From": [
+                  {
+                    "Name": "z",
+                    "Entity": "ZincirYM",
+                    "Type": 0
+                  }
+                ],
+                "Where": [
+                  {
+                    "Condition": {
+                      "In": {
+                        "Expressions": [
+                          {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Source": "z"
+                                }
+                              },
+                              "Property": "YMKalem"
+                            }
+                          }
+                        ],
+                        "Values": [
+                          [
+                            {
+                              "Literal": {
+                                "Value": "'YM.86.001 | B86 SHS KARIŞIM ve ATEŞLEME'"
+                              }
+                            }
+                          ]
+                        ]
+                      }
+                    }
+                  }
+                ]
               }
             }
           }

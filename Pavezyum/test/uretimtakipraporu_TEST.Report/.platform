@@ -1,11 +1,11 @@
 {
-    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
-    "metadata":  {
-                     "type":  "Report",
-                     "displayName":  "uretimtakipraporu_TEST"
-                 },
-    "config":  {
-                   "version":  "2.0",
-                   "logicalId":  "63868089-4d9c-40bc-ab5e-09e63cf3bf68"
-               }
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "uretimtakipraporu_TEST"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "63868089-4d9c-40bc-ab5e-09e63cf3bf68"
+  }
 }
