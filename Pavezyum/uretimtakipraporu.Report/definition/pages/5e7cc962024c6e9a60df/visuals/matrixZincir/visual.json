@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "matrixZincir",
   "position": {
-    "x": 19.64295863797246,
-    "y": 396.4306197845351,
+    "x": 19.642958637972459,
+    "y": 396.43061978453511,
     "z": 1000,
-    "height": 667.8605936910636,
+    "height": 667.86059369106363,
     "width": 1150,
     "tabOrder": 1000
   },

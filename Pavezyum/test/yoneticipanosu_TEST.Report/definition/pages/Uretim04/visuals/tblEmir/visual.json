@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "tblEmir",
   "position": {
-    "x": 20,
-    "y": 258,
+    "x": 11.666666666666668,
+    "y": 258.33333333333337,
     "z": 260,
-    "height": 380,
-    "width": 1240,
+    "height": 375,
+    "width": 1248.3333333333335,
     "tabOrder": 260
   },
   "visual": {
