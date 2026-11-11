@@ -1,0 +1,109 @@
+/// Bilanco ve gelir tablosu satirlari. Tur: Baslik (deger yok), Grup, Hesap, Toplam.
+/// Carpan: pasif ve gelir satirlari -1 ile carpilir (alacak bakiyesi pozitif gorunsun). Eklenti ham (borc - alacak) gosterir.
+table 'Finansal Satır'
+	lineageTag: 20ac78ba-762b-421e-988f-d159ed1fcdb7
+
+	column SatırKod
+		dataType: string
+		isHidden
+		lineageTag: 0600a883-e0d7-4589-bb70-28ed15f920c1
+		summarizeBy: none
+		sourceColumn: [SatırKod]
+
+		annotation SummarizationSetBy = User
+
+	column Satır
+		dataType: string
+		lineageTag: 78b47e51-9447-4777-ada5-1b150215e4b9
+		summarizeBy: none
+		sourceColumn: [Satır]
+		sortByColumn: SatırKod
+
+		annotation SummarizationSetBy = User
+
+	column Rapor
+		dataType: string
+		lineageTag: b284491b-1552-43af-b68c-96dff1437433
+		summarizeBy: none
+		sourceColumn: [Rapor]
+
+		annotation SummarizationSetBy = User
+
+	column Bölüm
+		dataType: string
+		lineageTag: 9ccc326b-0c6f-4db4-83a6-bc017551cbce
+		summarizeBy: none
+		sourceColumn: [Bölüm]
+
+		annotation SummarizationSetBy = User
+
+	column Tür
+		dataType: string
+		lineageTag: 3a67e769-ed2d-47b3-8a78-ddbfce844a8c
+		summarizeBy: none
+		sourceColumn: [Tür]
+
+		annotation SummarizationSetBy = User
+
+	column Çarpan
+		dataType: int64
+		isHidden
+		lineageTag: d493fcd0-c08f-4fb9-b2ed-bff81b3e9f33
+		summarizeBy: none
+		sourceColumn: [Çarpan]
+
+		annotation SummarizationSetBy = User
+
+	partition 'Finansal Satır' = calculated
+		mode: import
+		source =
+				VAR Kodlar =
+				    FILTER(
+				        SUMMARIZE(Hesap, Hesap[HesapKodu]),
+				        LEN(Hesap[HesapKodu]) <= 3
+				            && IFERROR(VALUE(Hesap[HesapKodu]), -1) >= 0
+				            && LEFT(Hesap[HesapKodu], 1) IN {"1", "2", "3", "4", "5", "6"}
+				            && NOT (Hesap[HesapKodu] IN {"6", "69"})
+				    )
+				VAR HesapSatir =
+				    ADDCOLUMNS(
+				        Kodlar,
+				        "Ad", CALCULATE(MIN(Hesap[HesapAdi]))
+				    )
+				VAR Satirlar =
+				    SELECTCOLUMNS(
+				        HesapSatir,
+				        "SatırKod", Hesap[HesapKodu],
+				        "Satır", Hesap[HesapKodu] & "  " & [Ad],
+				        "Rapor", IF(LEFT(Hesap[HesapKodu], 1) = "6", "Gelir Tablosu", "Bilanço"),
+				        "Bölüm", SWITCH(LEFT(Hesap[HesapKodu], 1), "1", "Aktif", "2", "Aktif", "6", "Gelir", "Pasif"),
+				        "Tür", SWITCH(LEN(Hesap[HesapKodu]), 1, "Başlık", 2, "Grup", "Hesap"),
+				        "Çarpan", IF(LEFT(Hesap[HesapKodu], 1) IN {"1", "2"}, 1, -1)
+				    )
+				VAR SinifToplam =
+				    SELECTCOLUMNS(
+				        FILTER(HesapSatir, LEN(Hesap[HesapKodu]) = 1 && Hesap[HesapKodu] <> "6"),
+				        "SatırKod", Hesap[HesapKodu] & "T",
+				        "Satır", [Ad] & " TOPLAMI",
+				        "Rapor", "Bilanço",
+				        "Bölüm", IF(Hesap[HesapKodu] IN {"1", "2"}, "Aktif", "Pasif"),
+				        "Tür", "Toplam",
+				        "Çarpan", IF(Hesap[HesapKodu] IN {"1", "2"}, 1, -1)
+				    )
+				VAR Sabit =
+				    DATATABLE(
+				        "SatırKod", STRING, "Satır", STRING, "Rapor", STRING, "Bölüm", STRING, "Tür", STRING, "Çarpan", INTEGER,
+				        {
+				            {"2Z", "AKTİF (VARLIKLAR) TOPLAMI", "Bilanço", "Aktif", "Toplam", 1},
+				            {"5Z", "PASİF (KAYNAKLAR) TOPLAMI", "Bilanço", "Pasif", "Toplam", -1},
+				            {"61T", "NET SATIŞLAR", "Gelir Tablosu", "Gelir", "Toplam", -1},
+				            {"62T", "BRÜT SATIŞ KARI VEYA ZARARI", "Gelir Tablosu", "Gelir", "Toplam", -1},
+				            {"63T", "FAALİYET KARI VEYA ZARARI", "Gelir Tablosu", "Gelir", "Toplam", -1},
+				            {"66T", "OLAĞAN KAR VEYA ZARAR", "Gelir Tablosu", "Gelir", "Toplam", -1},
+				            {"68T", "DÖNEM KARI VEYA ZARARI", "Gelir Tablosu", "Gelir", "Toplam", -1},
+				            {"69T", "DÖNEM NET KARI VEYA ZARARI", "Gelir Tablosu", "Gelir", "Toplam", -1}
+				        }
+				    )
+				RETURN
+				    UNION(Satirlar, SinifToplam, Sabit)
+

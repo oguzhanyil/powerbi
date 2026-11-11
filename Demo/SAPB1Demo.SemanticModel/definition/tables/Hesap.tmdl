@@ -1,0 +1,202 @@
+/// Hesap plani (OACT). Ust hesap FatherNum ile tutulur (father/child); PATH ile LV 1..LV 7 sutunlarina acilir.
+/// Anahtar firma + hesap kodu. Ayirac ':' cunku PATH '|' kullanir.
+table Hesap
+	lineageTag: 5b9be850-6a8c-402e-a743-b34f7fe368c5
+
+	column Firma
+		dataType: string
+		isHidden
+		lineageTag: 49179c43-8637-450d-a192-2c21cf0dc864
+		summarizeBy: none
+		sourceColumn: Firma
+
+		annotation SummarizationSetBy = User
+
+	column HesapKey
+		dataType: string
+		isHidden
+		lineageTag: 9d105831-7be3-4340-84aa-f1481590f064
+		summarizeBy: none
+		sourceColumn: HesapKey
+
+		annotation SummarizationSetBy = User
+
+	column UstHesapKey
+		dataType: string
+		isHidden
+		lineageTag: 466d153f-261b-4385-b592-005b8da74efd
+		summarizeBy: none
+		sourceColumn: UstHesapKey
+
+		annotation SummarizationSetBy = User
+
+	column HesapKodu
+		dataType: string
+		lineageTag: f55ea01f-caef-4dbc-8ce3-12ba0c148ada
+		summarizeBy: none
+		sourceColumn: HesapKodu
+
+		annotation SummarizationSetBy = User
+
+	column HesapAdi
+		dataType: string
+		lineageTag: b5d62b92-5a71-48ba-bf16-9564895c05c7
+		summarizeBy: none
+		sourceColumn: HesapAdi
+
+		annotation SummarizationSetBy = User
+
+	column Seviye
+		dataType: int64
+		formatString: 0
+		lineageTag: fb80e970-a156-4732-a03e-777a0cf739b9
+		summarizeBy: none
+		sourceColumn: Seviye
+
+		annotation SummarizationSetBy = User
+
+	column Kayit
+		dataType: string
+		lineageTag: dd427c4f-e540-49a4-ac0e-021dd4059b79
+		summarizeBy: none
+		sourceColumn: Kayit
+
+		annotation SummarizationSetBy = User
+
+	column Yol = PATH(Hesap[HesapKey], Hesap[UstHesapKey])
+		dataType: string
+		isHidden
+		lineageTag: ce8fb254-5f5b-4086-aefc-c0df0b5c0c77
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'LV 1' = VAR k = PATHITEM(Hesap[Yol], 1) RETURN IF(ISBLANK(k), BLANK(), LOOKUPVALUE(Hesap[HesapKodu], Hesap[HesapKey], k) & "  " & LOOKUPVALUE(Hesap[HesapAdi], Hesap[HesapKey], k))
+		dataType: string
+		lineageTag: 0e56b8c0-c24b-4fbe-8c18-2a9c5758edb5
+		summarizeBy: none
+		sortByColumn: 'LV 1 Kod'
+
+		annotation SummarizationSetBy = User
+
+	column 'LV 1 Kod' = VAR k = PATHITEM(Hesap[Yol], 1) RETURN IF(ISBLANK(k), BLANK(), MID(k, SEARCH(":", k) + 1, 50))
+		dataType: string
+		isHidden
+		lineageTag: ec89a61d-4f6a-4f97-9bd0-4638992ce1be
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'LV 2' = VAR k = PATHITEM(Hesap[Yol], 2) RETURN IF(ISBLANK(k), BLANK(), LOOKUPVALUE(Hesap[HesapKodu], Hesap[HesapKey], k) & "  " & LOOKUPVALUE(Hesap[HesapAdi], Hesap[HesapKey], k))
+		dataType: string
+		lineageTag: 78ffef00-f558-4a1a-9e36-60553b818eda
+		summarizeBy: none
+		sortByColumn: 'LV 2 Kod'
+
+		annotation SummarizationSetBy = User
+
+	column 'LV 2 Kod' = VAR k = PATHITEM(Hesap[Yol], 2) RETURN IF(ISBLANK(k), BLANK(), MID(k, SEARCH(":", k) + 1, 50))
+		dataType: string
+		isHidden
+		lineageTag: b1828b6b-dd6d-4582-a583-681a1b6ea21a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'LV 3' = VAR k = PATHITEM(Hesap[Yol], 3) RETURN IF(ISBLANK(k), BLANK(), LOOKUPVALUE(Hesap[HesapKodu], Hesap[HesapKey], k) & "  " & LOOKUPVALUE(Hesap[HesapAdi], Hesap[HesapKey], k))
+		dataType: string
+		lineageTag: 227f13c7-e6cc-4a10-a738-fbc5ee45e454
+		summarizeBy: none
+		sortByColumn: 'LV 3 Kod'
+
+		annotation SummarizationSetBy = User
+
+	column 'LV 3 Kod' = VAR k = PATHITEM(Hesap[Yol], 3) RETURN IF(ISBLANK(k), BLANK(), MID(k, SEARCH(":", k) + 1, 50))
+		dataType: string
+		isHidden
+		lineageTag: 9013dde6-40be-4374-8a45-1a14a6747178
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'LV 4' = VAR k = PATHITEM(Hesap[Yol], 4) RETURN IF(ISBLANK(k), BLANK(), LOOKUPVALUE(Hesap[HesapKodu], Hesap[HesapKey], k) & "  " & LOOKUPVALUE(Hesap[HesapAdi], Hesap[HesapKey], k))
+		dataType: string
+		lineageTag: a05be4ce-ba9a-4d46-97b6-84974425c7f6
+		summarizeBy: none
+		sortByColumn: 'LV 4 Kod'
+
+		annotation SummarizationSetBy = User
+
+	column 'LV 4 Kod' = VAR k = PATHITEM(Hesap[Yol], 4) RETURN IF(ISBLANK(k), BLANK(), MID(k, SEARCH(":", k) + 1, 50))
+		dataType: string
+		isHidden
+		lineageTag: 70cf6c77-bfcf-4f40-b359-36c4d301f143
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'LV 5' = VAR k = PATHITEM(Hesap[Yol], 5) RETURN IF(ISBLANK(k), BLANK(), LOOKUPVALUE(Hesap[HesapKodu], Hesap[HesapKey], k) & "  " & LOOKUPVALUE(Hesap[HesapAdi], Hesap[HesapKey], k))
+		dataType: string
+		lineageTag: d0ec07f4-dde5-4cf4-8326-1af7f175818b
+		summarizeBy: none
+		sortByColumn: 'LV 5 Kod'
+
+		annotation SummarizationSetBy = User
+
+	column 'LV 5 Kod' = VAR k = PATHITEM(Hesap[Yol], 5) RETURN IF(ISBLANK(k), BLANK(), MID(k, SEARCH(":", k) + 1, 50))
+		dataType: string
+		isHidden
+		lineageTag: 7375d823-c62d-4a33-96d6-64ae843a6831
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'LV 6' = VAR k = PATHITEM(Hesap[Yol], 6) RETURN IF(ISBLANK(k), BLANK(), LOOKUPVALUE(Hesap[HesapKodu], Hesap[HesapKey], k) & "  " & LOOKUPVALUE(Hesap[HesapAdi], Hesap[HesapKey], k))
+		dataType: string
+		lineageTag: 167e48ca-ea8e-4c9b-b641-f03834f22b88
+		summarizeBy: none
+		sortByColumn: 'LV 6 Kod'
+
+		annotation SummarizationSetBy = User
+
+	column 'LV 6 Kod' = VAR k = PATHITEM(Hesap[Yol], 6) RETURN IF(ISBLANK(k), BLANK(), MID(k, SEARCH(":", k) + 1, 50))
+		dataType: string
+		isHidden
+		lineageTag: 20167406-20af-40d7-8ef5-73ab3e653c66
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'LV 7' = VAR k = PATHITEM(Hesap[Yol], 7) RETURN IF(ISBLANK(k), BLANK(), LOOKUPVALUE(Hesap[HesapKodu], Hesap[HesapKey], k) & "  " & LOOKUPVALUE(Hesap[HesapAdi], Hesap[HesapKey], k))
+		dataType: string
+		lineageTag: 191b1230-0c21-4332-97f4-57d562416edb
+		summarizeBy: none
+		sortByColumn: 'LV 7 Kod'
+
+		annotation SummarizationSetBy = User
+
+	column 'LV 7 Kod' = VAR k = PATHITEM(Hesap[Yol], 7) RETURN IF(ISBLANK(k), BLANK(), MID(k, SEARCH(":", k) + 1, 50))
+		dataType: string
+		isHidden
+		lineageTag: a23c6c7d-75b7-4763-963b-f9ae902c5cd2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	partition Hesap = m
+		mode: import
+		source =
+				let
+				    Sql = "SELECT ""AcctCode"", ""AcctName"", ""FatherNum"", ""Levels"", ""Postable"" FROM {S}""OACT""",
+				    Parcalar = List.Transform(FirmaListesi, (f) => Table.AddColumn(SapSorgu(f, Sql), "Firma", each f, type text)),
+				    Birlesik = Table.Combine(Parcalar),
+				    Anahtar = Table.AddColumn(Birlesik, "HesapKey", each [Firma] & ":" & [AcctCode], type text),
+				    UstAnahtar = Table.AddColumn(Anahtar, "UstHesapKey", each if [FatherNum] = null then null else [Firma] & ":" & [FatherNum], type text),
+				    Secim = Table.SelectColumns(UstAnahtar, {"Firma", "HesapKey", "UstHesapKey", "AcctCode", "AcctName", "Levels", "Postable"}),
+				    Adlar = Table.RenameColumns(Secim, {{"AcctCode", "HesapKodu"}, {"AcctName", "HesapAdi"}, {"Levels", "Seviye"}, {"Postable", "Kayit"}}),
+				    Tipler = Table.TransformColumnTypes(Adlar, {{"HesapKodu", type text}, {"HesapAdi", type text}, {"Seviye", Int64.Type}, {"Kayit", type text}})
+				in
+				    Tipler
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,51 @@
+/// Sirketler (OADM). Firma = veritabani/sema adi, FirmaAdi = sirket unvani.
+table Firma
+	lineageTag: 5605434d-c7ed-4661-b81b-dd26616d6aef
+
+	column Firma
+		dataType: string
+		isHidden
+		lineageTag: e72be288-f59e-4210-8c97-5c6d0e15dd1d
+		summarizeBy: none
+		sourceColumn: Firma
+
+		annotation SummarizationSetBy = User
+
+	column FirmaAdi
+		dataType: string
+		lineageTag: ac9d153d-77a4-4b9e-90df-a6c50af62c90
+		summarizeBy: none
+		sourceColumn: FirmaAdi
+
+		annotation SummarizationSetBy = User
+
+	column YerelPB
+		dataType: string
+		lineageTag: 3929b122-fa4a-4d54-a229-c1e42fe2fefd
+		summarizeBy: none
+		sourceColumn: YerelPB
+
+		annotation SummarizationSetBy = User
+
+	column SistemPB
+		dataType: string
+		lineageTag: 163ad42c-9563-43d5-955e-b786c05e8b8d
+		summarizeBy: none
+		sourceColumn: SistemPB
+
+		annotation SummarizationSetBy = User
+
+	partition Firma = m
+		mode: import
+		source =
+				let
+				    Sql = "SELECT ""CompnyName"", ""MainCurncy"", ""SysCurrncy"" FROM {S}""OADM""",
+				    Parcalar = List.Transform(FirmaListesi, (f) => Table.AddColumn(SapSorgu(f, Sql), "Firma", each f, type text)),
+				    Birlesik = Table.Combine(Parcalar),
+				    Adlar = Table.RenameColumns(Birlesik, {{"CompnyName", "FirmaAdi"}, {"MainCurncy", "YerelPB"}, {"SysCurrncy", "SistemPB"}}),
+				    Tipler = Table.TransformColumnTypes(Adlar, {{"FirmaAdi", type text}, {"YerelPB", type text}, {"SistemPB", type text}})
+				in
+				    Tipler
+
+	annotation PBI_ResultType = Table
+

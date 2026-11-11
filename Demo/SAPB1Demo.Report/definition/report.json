@@ -1,0 +1,211 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.1.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY26SU02",
+      "reportVersionAtImport": {
+        "visual": "2.6.0",
+        "report": "3.1.0",
+        "page": "2.3.0"
+      },
+      "type": "SharedResources"
+    }
+  },
+  "objects": {
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "ikon-banknote-94a3b8.svg",
+          "path": "ikon-banknote-94a3b8.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-book-open-94a3b8.svg",
+          "path": "ikon-book-open-94a3b8.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-building-2-2563eb.svg",
+          "path": "ikon-building-2-2563eb.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-building-2-7c3aed.svg",
+          "path": "ikon-building-2-7c3aed.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-calendar-cog-94a3b8.svg",
+          "path": "ikon-calendar-cog-94a3b8.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-chart-column-0d9488.svg",
+          "path": "ikon-chart-column-0d9488.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-chart-column-2563eb.svg",
+          "path": "ikon-chart-column-2563eb.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-chart-pie-7c3aed.svg",
+          "path": "ikon-chart-pie-7c3aed.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-circle-dollar-sign-2563eb.svg",
+          "path": "ikon-circle-dollar-sign-2563eb.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-factory-94a3b8.svg",
+          "path": "ikon-factory-94a3b8.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-file-text-d97706.svg",
+          "path": "ikon-file-text-d97706.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-id-card-94a3b8.svg",
+          "path": "ikon-id-card-94a3b8.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-landmark-0d9488.svg",
+          "path": "ikon-landmark-0d9488.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-landmark-2563eb.svg",
+          "path": "ikon-landmark-2563eb.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-layers-7c3aed.svg",
+          "path": "ikon-layers-7c3aed.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-package-94a3b8.svg",
+          "path": "ikon-package-94a3b8.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-percent-0d9488.svg",
+          "path": "ikon-percent-0d9488.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-percent-d97706.svg",
+          "path": "ikon-percent-d97706.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-percent-e11d48.svg",
+          "path": "ikon-percent-e11d48.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-receipt-d97706.svg",
+          "path": "ikon-receipt-d97706.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-scale-2563eb.svg",
+          "path": "ikon-scale-2563eb.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-scale-7c3aed.svg",
+          "path": "ikon-scale-7c3aed.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-scale-d97706.svg",
+          "path": "ikon-scale-d97706.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-shopping-cart-94a3b8.svg",
+          "path": "ikon-shopping-cart-94a3b8.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-target-94a3b8.svg",
+          "path": "ikon-target-94a3b8.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-trending-down-e11d48.svg",
+          "path": "ikon-trending-down-e11d48.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-trending-up-0d9488.svg",
+          "path": "ikon-trending-up-0d9488.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-trending-up-2563eb.svg",
+          "path": "ikon-trending-up-2563eb.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-users-94a3b8.svg",
+          "path": "ikon-users-94a3b8.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-wallet-0d9488.svg",
+          "path": "ikon-wallet-0d9488.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-wrench-94a3b8.svg",
+          "path": "ikon-wrench-94a3b8.svg",
+          "type": "Image"
+        }
+      ]
+    },
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY26SU02",
+          "path": "BaseThemes/CY26SU02.json",
+          "type": "BaseTheme"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  }
+}

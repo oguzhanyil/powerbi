@@ -1,0 +1,45 @@
+table Tarih
+	lineageTag: 7cebbf76-6d43-4d49-84f4-ac5b969ce71a
+	dataCategory: Time
+
+	column Tarih
+		dataType: dateTime
+		isKey
+		formatString: dd.MM.yyyy
+		lineageTag: 2402a739-94c3-4ae9-900a-50a540bbaba3
+		summarizeBy: none
+		sourceColumn: [Tarih]
+
+		annotation SummarizationSetBy = User
+
+	column Yıl = YEAR(Tarih[Tarih])
+		dataType: int64
+		formatString: 0
+		lineageTag: 612f49a8-48ab-4a7f-a6b5-f4e651e6b8ad
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column Ay = MONTH(Tarih[Tarih])
+		dataType: int64
+		formatString: 0
+		lineageTag: 37a2b5a8-7664-4e95-ad28-6fbddeb04fce
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column Dönem = FORMAT(Tarih[Tarih], "yyyy-MM")
+		dataType: string
+		lineageTag: e6af7b51-2be4-4a12-9e48-a0d725744be4
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	partition Tarih = calculated
+		mode: import
+		source =
+				SELECTCOLUMNS(
+				    CALENDAR(DATE(YEAR(MIN(Hareket[FisTarihi])), 1, 1), DATE(YEAR(MAX(Hareket[FisTarihi])), 12, 31)),
+				    "Tarih", [Date]
+				)
+

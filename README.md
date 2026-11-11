@@ -12,6 +12,7 @@ Firma bazlı Power BI projeleri. Her firma kendi klasöründe; her projenin SQL 
 
 | Klasör / dosya | Açıklama |
 |---|---|
+| [Demo/](Demo/README.md) | Firmalardan bağımsız, sahte veriyle SAP B1 kapsamlı demo raporu (öncelik: Finansallar). Gerçek veri içermez. |
 | [learn/](learn/README.md) | Ortak öğrenme kütüphanesi: projelerden çıkan genel yazılım, SQL, Power BI bilgisi, örnekler ve alıştırmalar. Firma klasörü değildir; firma verisi içermez. |
 | [CLAUDE.md](CLAUDE.md) | Yapay zekâ asistanının bu depoda çalışma ve öğretme kuralları. |
 

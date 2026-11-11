@@ -6,7 +6,7 @@
 | Seviye | başlangıç |
 | Ön koşul | — |
 | Kaynak | Bu deponun kendi geçmişi: ZIP ile indirilen klasörden klona, dala ve pull request'e geçiş |
-| Doğrulama | Komutlar bu depoda kullanıldı (2026-10-22/23); `core.longpaths` sorunu gerçekten yaşandı ([reviews](../reviews/2026-10-23-proje-bazli-icerik.md)) |
+| Doğrulama | Komutlar bu depoda kullanıldı (2026-10-22/23); `core.longpaths` sorunu gerçekten yaşandı ([reviews](../reviews/2026-10-23-proje-bazli-icerik.md)). LFS bölümü örnek betikle çalıştırıldı ([reviews](../reviews/2026-11-10-git-lfs.md)) |
 
 ## 1. Öğrenme hedefi
 
@@ -36,7 +36,8 @@ Git'in çözdüğü üç şey:
 | **Push** | Yerel commit'leri GitHub'a gönder | |
 | **Pull** | GitHub'daki yenilikleri yerele al | |
 | **Pull request (PR)** | "Bu dalı main'e almak istiyorum" isteği; fark gözden geçirilir, sonra **merge** edilir | PR #1 |
-| `.gitignore` | Git'in görmezden geleceği dosyalar | `*.pbix`, `.pbi/cache.abf` (veri ve önbellek) |
+| `.gitignore` | Git'in görmezden geleceği dosyalar | `*.pbix`, `localSettings.json` |
+| **Git LFS** | Büyük ikili dosyaları depoda yalnız işaretçi olarak tutar, içeriği ayrı sunucuda saklar (`.gitattributes` ile seçilir) | `.pbi/cache.abf` (model verisi) |
 
 ## 4. Adım adım: bir değişikliğin yolculuğu
 
@@ -79,7 +80,54 @@ Ayrıntı: [Kod ile Power BI raporu, bölüm 9](../../Pavezyum/docs/howdo/05-egi
 
 Projedeki betikler de Git'i kullanır: test kopyasını canlıya aktaran betik, canlı raporda commit edilmemiş değişiklik varsa durur. Böylece aktarım beğenilmezse geri dönülebilir. SQL dağıtım betiği ise hangi commit'in dağıtıldığını veritabanına yazar.
 
-## 6. Örnek girdi ve çıktı
+## 6. Büyük dosyalar: Git LFS ve "kural sonradan eklenirse"
+
+Bu depoda modelin son yenilenen verisi (`.pbi/cache.abf`) bilerek commit edilir. Böylece sunucuya erişim olmadan da rapor veriyle açılır. Dosya büyük ve ikili olduğu için **Git LFS** ile saklanır. Git'e yalnız birkaç satırlık bir **işaretçi** girer, dosyanın kendisi LFS sunucusuna gider:
+
+```
+version https://git-lfs.github.com/spec/v1
+oid sha256:37071c9c...
+size 8
+```
+
+Hangi dosyanın LFS'e gideceğini `.gitattributes` belirler:
+
+```
+**/.pbi/cache.abf filter=lfs diff=lfs merge=lfs -text
+```
+
+**Neden gerekli?** GitHub 100 MB'tan büyük dosyayı reddeder. Ayrıca her yenilemede ikili dosyanın tamamı değişir, LFS olmadan her sürüm geçmişte tam kopya olarak birikir.
+
+### Kural geriye dönük işlemez
+
+`.gitattributes` bir **kural**dır ve yalnız `git add` anında uygulanır. Bir commit ise içeriğinden hesaplanan bir hash ile kimliklenir ve değiştirilemez.
+
+| Durum | Sonuç |
+|---|---|
+| Kuraldan **önce** commit edilmiş dosya | O commit'te dosyanın kendisi kalır |
+| Kural eklendi, dosya değişmedi | Hâlâ LFS'te değil (`git lfs ls-files` boş) |
+| Kuraldan **sonra** dosya yeniden `git add` edildi | Yeni commit LFS işaretçisi içerir; **eski commit yine dosyanın kendisini tutar** |
+
+Eski commit'leri de LFS'e çevirmenin tek yolu `git lfs migrate import --include="**/.pbi/cache.abf" --everything` komutudur. Bu komut **geçmişi yeniden yazar**: bütün commit hash'leri değişir, force push gerekir ve depoyu kullanan herkes yeniden klonlamalıdır.
+
+### Hata push'tan önce fark edilirse
+
+Commit yalnızca kendi bilgisayarındaysa geçmişi yeniden yazmaya gerek yoktur. Son commit'i geri alıp doğru sırayla tekrar yapmak yeterlidir:
+
+```bash
+git reset --soft HEAD~1                  # commit'i geri al, değişiklikler hazırlıkta kalsın
+git rm --cached <yol>/.pbi/cache.abf     # dosyayı hazırlıktan çıkar (diskte kalır)
+# .gitattributes kuralını ekle
+git add .gitattributes <yol>/.pbi/cache.abf
+git lfs ls-files                         # cache.abf artık burada görünmeli
+git commit -m "..."
+```
+
+Çalıştırılabilir örnek (geçici klasörde iki depo kurar, iki senaryoyu da gösterir): [examples/git-lfs-sonradan-kural.ps1](../examples/git-lfs-sonradan-kural.ps1).
+
+**Kural:** Önce `.gitattributes`, sonra `git add`. Commit'ten önce de her seferinde `git lfs ls-files` ile kontrol.
+
+## 7. Örnek girdi ve çıktı
 
 ```
 $ git status --short
@@ -89,7 +137,7 @@ $ git status --short
 
 `M` = değişti (modified), `??` = git'in henüz tanımadığı yeni dosya (untracked).
 
-## 7. Sık yapılan hatalar
+## 8. Sık yapılan hatalar
 
 | Hata | Sonuç | Önlem |
 |---|---|---|
@@ -98,18 +146,21 @@ $ git status --short
 | `git add .` ile körlemesine eklemek | İstenmeyen dosyalar commit'e girer | Önce `git status`, sonra seçerek ekle |
 | Şifreyi commit etmek | Silsen de **geçmişte** kalır | Şifre asla dosyada; `.gitignore` |
 | Desktop açıkken `git checkout`/`pull` | Desktop kapanınca eski hâli geri yazar | Önce Desktop'ı kapat |
+| Büyük dosyayı LFS kuralından önce commit etmek | Dosya normal git'e girer; sonradan kural eklemek geçmişi düzeltmez, 100 MB üstüyse push reddedilir | Önce `.gitattributes`; commit öncesi `git lfs ls-files` |
+| Git LFS kurulu olmayan makinede klonlamak | `cache.abf` yerine işaretçi metni iner, rapor açılmaz | Klondan önce `git lfs install`; sonradan fark edilirse `git lfs pull` |
 
-## 8. Doğrulama
+## 9. Doğrulama
 
 - `git status` beklediğin dosyaları mı gösteriyor?
 - `git diff --stat` kaç dosya, kaç satır değişti? Beklediğinle uyumlu mu?
 - Push sonrası GitHub'da dal ve commit görünüyor mu?
+- Büyük dosya commit ediliyorsa `git lfs ls-files` onu listeliyor mu?
 
-## 9. Alıştırma
+## 10. Alıştırma
 
 [exercises/git-temelleri.md](../exercises/git-temelleri.md)
 
-## 10. İlgili konular
+## 11. İlgili konular
 
 - [kod-ile-power-bi-is-akisi.md](../architecture/kod-ile-power-bi-is-akisi.md)
 - [test-canli-ortamlari.md](../architecture/test-canli-ortamlari.md)

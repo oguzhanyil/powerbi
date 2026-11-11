@@ -1,7 +1,13 @@
-# Power BI yerel/cache dosyalari
+# Power BI yerel dosyalari
+# NOT: **/.pbi/cache.abf (modelin son yenilenen verisi) bilerek git'e GIRER,
+# Git LFS ile saklanir (.gitattributes). Sunucuya erisim olmadan da rapor veriyle acilir.
 **/.pbi/localSettings.json
-**/.pbi/cache.abf
 *.pbix
+# Ham veri kopyalari (Demo icin canli SAP B1'den alinan SQLite dosyalari): ASLA git'e girmez
+*.sqlite
+*.sqlite3
+*.db
+
 # Deploy loglari
 *.log
 

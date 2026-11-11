@@ -1,0 +1,384 @@
+/// Yevmiye satirlari (JDT1 + OJDT), tum firmalar. Tutarlar yerel para (Borc/Alacak), sistem para (SistemBorc/Alacak) ve doviz.
+/// Muhatap satiri: ShortName <> Account (ShortName muhatap kodudur).
+table Hareket
+	lineageTag: 50f3a5d6-1c7e-4178-ac0b-2b7794d2af97
+
+	measure 'Yerel Borç' = SUM(Hareket[BorcTutar])
+		formatString: #,0.00
+		lineageTag: 0291e92f-01ca-47fe-8eb7-67c897d6861f
+
+	measure 'Yerel Alacak' = SUM(Hareket[AlacakTutar])
+		formatString: #,0.00
+		lineageTag: 5082b096-b9e5-4482-a9a7-d56c9bcb3436
+
+	measure 'Sistem Borç' = SUM(Hareket[SistemBorc])
+		formatString: #,0.00
+		lineageTag: 04067ed7-b6eb-4db2-854e-0ea1661cf341
+
+	measure 'Sistem Alacak' = SUM(Hareket[SistemAlacak])
+		formatString: #,0.00
+		lineageTag: 8dac3642-df7b-4c6b-a860-385d8531bdc9
+
+	/// Tutar Turu dilimleyicisine gore yerel ya da sistem para birimi. Secim yoksa yerel.
+	measure Borç = IF(SELECTEDVALUE('Tutar Türü'[Tür], "Yerel") = "Sistem", [Sistem Borç], [Yerel Borç])
+		formatString: #,0.00
+		lineageTag: e0747ff4-c43f-4561-8ff6-608082401f13
+
+	measure Alacak = IF(SELECTEDVALUE('Tutar Türü'[Tür], "Yerel") = "Sistem", [Sistem Alacak], [Yerel Alacak])
+		formatString: #,0.00
+		lineageTag: 24178918-5b1a-40d6-acc2-7b273a78f209
+
+	measure Bakiye = [Borç] - [Alacak]
+		formatString: #,0.00
+		lineageTag: 892d98e4-c20f-4b8d-b41e-01805c8cb8f5
+
+	/// Secili donemin ilk gununden onceki tum hareketlerin bakiyesi (tarih filtresi kaldirilip "ilk gunden once" konur).
+	measure 'Devir Bakiye' =
+			VAR IlkGun = MIN(Tarih[Tarih])
+			RETURN
+			    CALCULATE([Bakiye], REMOVEFILTERS(Tarih), Tarih[Tarih] < IlkGun)
+		formatString: #,0.00
+		lineageTag: beeb1be1-a0b2-4454-8990-92616d7f71fc
+
+	measure 'Kapanış Bakiye' = [Devir Bakiye] + [Bakiye]
+		formatString: #,0.00
+		lineageTag: ea6e97b8-f740-4d71-a6d0-ce3af9595993
+
+	measure 'Döviz Bakiye' = SUM(Hareket[DovizBorc]) - SUM(Hareket[DovizAlacak])
+		formatString: #,0.00
+		lineageTag: 5cf1a023-1892-406a-9512-1b019a7b1817
+
+	/// Firma + fis no: fis numaralari her sirkette 1'den basladigi icin tek basina tekil degil.
+	measure 'Fiş Sayısı' = COUNTROWS(SUMMARIZE(Hareket, Hareket[Firma], Hareket[FisNo]))
+		formatString: #,0
+		lineageTag: 8b5029dd-1f6e-458e-835d-c24d3342c329
+
+	/// Bilanco / gelir tablosu tabani: kapanis fisleri (islem turu -3) varsayilan olarak HARIC.
+	/// Kapanis fisi 6 ve 7 li hesaplari sifirlar; dahil edilirse yil sonunda gelir tablosu 0 gorunur.
+	measure 'Finans Bakiye' =
+			VAR Kapanis = SELECTEDVALUE('Kapanış Fişleri'[Seçim], "Hariç")
+			RETURN
+			    IF(Kapanis = "Dahil", [Bakiye], CALCULATE([Bakiye], Hareket[KapanisFisi] = "Hayır"))
+		formatString: #,0.00
+		lineageTag: a64e38a6-238e-4ddb-b000-5f7e323df11b
+
+	/// Cari ekstrede yuruyen bakiye: donem oncesi devir + bu satira kadar (tarih, fis, satir sirasiyla) donem hareketleri.
+	/// ALLSELECTED(Hareket): tablodaki satir filtresini kaldirir, dilimleyicileri (muhatap, tarih) korur.
+	measure 'Ekstre Bakiye' =
+			VAR Sira = MAX(Hareket[EkstreSira])
+			VAR IlkGun = MIN(Tarih[Tarih])
+			VAR Devir = CALCULATE([Bakiye], ALLSELECTED(Hareket), REMOVEFILTERS(Tarih), Tarih[Tarih] < IlkGun)
+			VAR Donem = CALCULATE([Bakiye], ALLSELECTED(Hareket), Hareket[EkstreSira] <= Sira)
+			RETURN
+			    IF(ISBLANK(Sira), BLANK(), Devir + Donem)
+		formatString: #,0.00
+		lineageTag: b4f947f6-d20c-4f9a-a9f7-085fcdeec2e1
+
+	measure 'Ekstre Devir' =
+			VAR IlkGun = MIN(Tarih[Tarih])
+			RETURN
+			    CALCULATE([Bakiye], REMOVEFILTERS(Tarih), Tarih[Tarih] < IlkGun)
+		formatString: #,0.00
+		lineageTag: a35d5a66-2ad8-4752-a153-4b73dd9ac53f
+
+	measure 'Seçim Özeti' =
+			VAR SeciliFirma = COUNTROWS(VALUES(Firma[FirmaAdi]))
+			VAR FirmaMetni = IF(SeciliFirma = 1, SELECTEDVALUE(Firma[FirmaAdi]), SeciliFirma & " firma")
+			VAR Ilk = IF(ISFILTERED(Tarih), MIN(Tarih[Tarih]), CALCULATE(MIN(Hareket[FisTarihi]), REMOVEFILTERS(Tarih)))
+			VAR Son = IF(ISFILTERED(Tarih), MAX(Tarih[Tarih]), CALCULATE(MAX(Hareket[FisTarihi]), REMOVEFILTERS(Tarih)))
+			RETURN
+			    FirmaMetni & "   |   " & FORMAT(Ilk, "dd.MM.yyyy") & " – " & FORMAT(Son, "dd.MM.yyyy")
+		lineageTag: da9402ce-5ea2-4edd-9c3b-13600dfa3b9a
+
+	column Firma
+		dataType: string
+		isHidden
+		lineageTag: 7acac889-d60b-4831-8f0c-a04ab0e5e4f6
+		summarizeBy: none
+		sourceColumn: Firma
+
+		annotation SummarizationSetBy = User
+
+	column HesapKey
+		dataType: string
+		isHidden
+		lineageTag: f50ac797-def0-405d-84d4-765ea6679b44
+		summarizeBy: none
+		sourceColumn: HesapKey
+
+		annotation SummarizationSetBy = User
+
+	column MuhatapKey
+		dataType: string
+		isHidden
+		lineageTag: 95ff991a-ff90-491b-b7c9-7442f0f15057
+		summarizeBy: none
+		sourceColumn: MuhatapKey
+
+		annotation SummarizationSetBy = User
+
+	column HesapKodu
+		dataType: string
+		lineageTag: 69df0798-f781-44b8-8fea-5346b01ea56d
+		summarizeBy: none
+		sourceColumn: HesapKodu
+
+		annotation SummarizationSetBy = User
+
+	column AnaHesapKodu
+		dataType: string
+		lineageTag: da4e54b4-7a4d-4d61-8132-b62156b4a6ce
+		summarizeBy: none
+		sourceColumn: AnaHesapKodu
+
+		annotation SummarizationSetBy = User
+
+	column MuhatapKodu
+		dataType: string
+		lineageTag: e1b80d07-d811-40d1-8e64-2a7ac1d3d7eb
+		summarizeBy: none
+		sourceColumn: MuhatapKodu
+
+		annotation SummarizationSetBy = User
+
+	column KarsiHesap
+		dataType: string
+		lineageTag: a38fbd7e-e644-426e-90af-3b307dd26f78
+		summarizeBy: none
+		sourceColumn: KarsiHesap
+
+		annotation SummarizationSetBy = User
+
+	column FisTarihi
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		lineageTag: 15e186bd-620a-4dcb-964d-4e360dc00624
+		summarizeBy: none
+		sourceColumn: FisTarihi
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = User
+
+	column BelgeTarihi
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		lineageTag: 377ab5f6-d358-4bfa-8b5c-ac902b66bce4
+		summarizeBy: none
+		sourceColumn: BelgeTarihi
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = User
+
+	column VadeTarihi
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		lineageTag: 847a3c36-1b5a-4e65-8ee5-85387d036125
+		summarizeBy: none
+		sourceColumn: VadeTarihi
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = User
+
+	column FisNo
+		dataType: int64
+		formatString: 0
+		lineageTag: a33afc08-ba5d-461e-9ce2-128e1cdd5619
+		summarizeBy: none
+		sourceColumn: FisNo
+
+		annotation SummarizationSetBy = User
+
+	column SatirNo
+		dataType: int64
+		formatString: 0
+		lineageTag: 546ecf05-f8fe-41a0-b10c-231530e5fbe0
+		summarizeBy: none
+		sourceColumn: SatirNo
+
+		annotation SummarizationSetBy = User
+
+	column IslemTuru
+		dataType: string
+		lineageTag: e16e0db5-011c-4c06-a5fa-923357aea8b6
+		summarizeBy: none
+		sourceColumn: IslemTuru
+
+		annotation SummarizationSetBy = User
+
+	column IslemTuruAdi
+		dataType: string
+		lineageTag: ab250f8d-738f-4831-9168-2bafce7009e7
+		summarizeBy: none
+		sourceColumn: IslemTuruAdi
+
+		annotation SummarizationSetBy = User
+
+	column BelgeNo
+		dataType: string
+		lineageTag: 63efd5cf-2405-46d6-993f-8ec593e82846
+		summarizeBy: none
+		sourceColumn: BelgeNo
+
+		annotation SummarizationSetBy = User
+
+	column Aciklama
+		dataType: string
+		lineageTag: af891192-9e94-4cc6-b24b-91c5c0e2328b
+		summarizeBy: none
+		sourceColumn: Aciklama
+
+		annotation SummarizationSetBy = User
+
+	column BorcTutar
+		dataType: double
+		isHidden
+		lineageTag: c6116b60-1b13-45c7-a059-ded5b8755c26
+		summarizeBy: none
+		sourceColumn: BorcTutar
+
+		annotation SummarizationSetBy = User
+
+	column AlacakTutar
+		dataType: double
+		isHidden
+		lineageTag: db31749a-abde-4038-8a8d-2e60c4f7d024
+		summarizeBy: none
+		sourceColumn: AlacakTutar
+
+		annotation SummarizationSetBy = User
+
+	column SistemBorc
+		dataType: double
+		isHidden
+		lineageTag: 7128fae8-2934-40bf-981c-5eeff7c51779
+		summarizeBy: none
+		sourceColumn: SistemBorc
+
+		annotation SummarizationSetBy = User
+
+	column SistemAlacak
+		dataType: double
+		isHidden
+		lineageTag: 5781d36d-0ae9-46a1-a4d9-ad3e2ddd30c7
+		summarizeBy: none
+		sourceColumn: SistemAlacak
+
+		annotation SummarizationSetBy = User
+
+	column DovizBorc
+		dataType: double
+		isHidden
+		lineageTag: 605e78a7-6fef-44a5-a13b-51ac1ca44977
+		summarizeBy: none
+		sourceColumn: DovizBorc
+
+		annotation SummarizationSetBy = User
+
+	column DovizAlacak
+		dataType: double
+		isHidden
+		lineageTag: d47c3ff4-d1db-42bb-b98a-8b975e5a9fe5
+		summarizeBy: none
+		sourceColumn: DovizAlacak
+
+		annotation SummarizationSetBy = User
+
+	column ParaBirimi
+		dataType: string
+		lineageTag: 8f0fbb0f-9e40-447c-9b23-0ee91e7a0416
+		summarizeBy: none
+		sourceColumn: ParaBirimi
+
+		annotation SummarizationSetBy = User
+
+	column KapanisFisi
+		dataType: string
+		lineageTag: 464603c0-3f6c-4bef-a116-14a8a6c0f976
+		summarizeBy: none
+		sourceColumn: KapanisFisi
+
+		annotation SummarizationSetBy = User
+
+	column DuzeltmeKaydi
+		dataType: string
+		lineageTag: 9e6d9724-2e1e-4aef-9658-fecbc541aa5e
+		summarizeBy: none
+		sourceColumn: DuzeltmeKaydi
+
+		annotation SummarizationSetBy = User
+
+	column TersKayit
+		dataType: string
+		lineageTag: 34d2b240-6bd5-4f20-8807-282ba49535d7
+		summarizeBy: none
+		sourceColumn: TersKayit
+
+		annotation SummarizationSetBy = User
+
+	column Sube
+		dataType: int64
+		formatString: 0
+		lineageTag: 615f661e-061a-4d17-a64d-1edad2825b6d
+		summarizeBy: none
+		sourceColumn: Sube
+
+		annotation SummarizationSetBy = User
+
+	column Proje
+		dataType: string
+		lineageTag: d5ebd1a2-f7de-43f3-8112-e470cd23d513
+		summarizeBy: none
+		sourceColumn: Proje
+
+		annotation SummarizationSetBy = User
+
+	column EkstreSira = INT(Hareket[FisTarihi]) * 1000000000 + Hareket[FisNo] * 1000 + Hareket[SatirNo]
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2cd0ce6f-d48c-4163-bf3c-ec2884bf24b2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	partition Hareket = m
+		mode: import
+		source =
+				let
+				    Sql = "SELECT T1.""TransId"", T1.""Line_ID"", T1.""Account"", T1.""ShortName"", T1.""ContraAct"", T0.""RefDate"", T0.""TaxDate"", T1.""DueDate"", T0.""TransType"", T0.""BaseRef"", T1.""LineMemo"", T1.""Debit"", T1.""Credit"", T1.""SYSDeb"", T1.""SYSCred"", T1.""FCDebit"", T1.""FCCredit"", T1.""FCCurrency"", T0.""AdjTran"", T0.""StornoToTr"", T1.""BPLId"", T1.""Project"" FROM {S}""JDT1"" T1 INNER JOIN {S}""OJDT"" T0 ON T0.""TransId"" = T1.""TransId""",
+				    Parcalar = List.Transform(FirmaListesi, (f) => Table.AddColumn(SapSorgu(f, Sql), "Firma", each f, type text)),
+				    Birlesik = Table.Combine(Parcalar),
+				    IslemAdlari = [#"13" = "Satış Faturası", #"14" = "Satış İade Faturası", #"15" = "Teslimat", #"16" = "Satış İadesi", #"18" = "Satınalma Faturası", #"19" = "Satınalma İade Faturası", #"20" = "Mal Girişi (Satınalma)", #"21" = "Mal İadesi", #"24" = "Gelen Ödeme", #"46" = "Giden Ödeme", #"30" = "Yevmiye Kaydı", #"59" = "Stok Girişi", #"60" = "Stok Çıkışı", #"67" = "Stok Nakli", #"69" = "İthalat Masrafı", #"162" = "Stok Yeniden Değerleme", #"202" = "Üretim Emri", #"203" = "Satış Peşinat Faturası", #"204" = "Satınalma Peşinat Faturası", #"321" = "Mutabakat", #"-2" = "Açılış Bakiyesi", #"-3" = "Kapanış Bakiyesi"],
+				    Ekle = Table.AddColumn(Birlesik, "Hesaplar", each [
+				        HesapKey = [Firma] & ":" & [Account],
+				        MuhatapKey = if [ShortName] <> [Account] then [Firma] & ":" & [ShortName] else null,
+				        MuhatapKodu = if [ShortName] <> [Account] then [ShortName] else null,
+				        AnaHesapKodu = Text.Start([Account], 3),
+				        IslemTuruAdi = Record.FieldOrDefault(IslemAdlari, [TransType], "Diğer (" & [TransType] & ")"),
+				        KapanisFisi = if [TransType] = "-3" then "Evet" else "Hayır",
+				        DuzeltmeKaydi = if [AdjTran] = "Y" then "Evet" else "Hayır",
+				        TersKayit = if [StornoToTr] <> null then "Evet" else "Hayır"
+				    ]),
+				    Ac = Table.ExpandRecordColumn(Ekle, "Hesaplar", {"HesapKey", "MuhatapKey", "MuhatapKodu", "AnaHesapKodu", "IslemTuruAdi", "KapanisFisi", "DuzeltmeKaydi", "TersKayit"}),
+				    Secim = Table.SelectColumns(Ac, {"Firma", "HesapKey", "MuhatapKey", "Account", "AnaHesapKodu", "MuhatapKodu", "ContraAct", "RefDate", "TaxDate", "DueDate",
+				        "TransId", "Line_ID", "TransType", "IslemTuruAdi", "BaseRef", "LineMemo", "Debit", "Credit", "SYSDeb", "SYSCred", "FCDebit", "FCCredit", "FCCurrency",
+				        "KapanisFisi", "DuzeltmeKaydi", "TersKayit", "BPLId", "Project"}),
+				    Adlar = Table.RenameColumns(Secim, {{"Account", "HesapKodu"}, {"ContraAct", "KarsiHesap"}, {"RefDate", "FisTarihi"}, {"TaxDate", "BelgeTarihi"},
+				        {"DueDate", "VadeTarihi"}, {"TransId", "FisNo"}, {"Line_ID", "SatirNo"}, {"TransType", "IslemTuru"}, {"BaseRef", "BelgeNo"}, {"LineMemo", "Aciklama"},
+				        {"Debit", "BorcTutar"}, {"Credit", "AlacakTutar"}, {"SYSDeb", "SistemBorc"}, {"SYSCred", "SistemAlacak"}, {"FCDebit", "DovizBorc"},
+				        {"FCCredit", "DovizAlacak"}, {"FCCurrency", "ParaBirimi"}, {"BPLId", "Sube"}, {"Project", "Proje"}}),
+				    Tipler = Table.TransformColumnTypes(Adlar, {
+				        {"HesapKodu", type text}, {"AnaHesapKodu", type text}, {"MuhatapKodu", type text}, {"KarsiHesap", type text},
+				        {"FisTarihi", type date}, {"BelgeTarihi", type date}, {"VadeTarihi", type date}, {"FisNo", Int64.Type}, {"SatirNo", Int64.Type},
+				        {"IslemTuru", type text}, {"IslemTuruAdi", type text}, {"BelgeNo", type text}, {"Aciklama", type text},
+				        {"BorcTutar", type number}, {"AlacakTutar", type number}, {"SistemBorc", type number}, {"SistemAlacak", type number},
+				        {"DovizBorc", type number}, {"DovizAlacak", type number}, {"ParaBirimi", type text}, {"KapanisFisi", type text},
+				        {"DuzeltmeKaydi", type text}, {"TersKayit", type text}, {"Sube", Int64.Type}, {"Proje", type text}})
+				in
+				    Tipler
+
+	annotation PBI_ResultType = Table
+
