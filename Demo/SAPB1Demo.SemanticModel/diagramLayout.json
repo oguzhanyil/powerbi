@@ -1,0 +1,178 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1579.4274721921718,
+            "y": 313.67830974234494
+          },
+          "nodeIndex": "Finansal Ölçüler",
+          "nodeLineageTag": "f7496b73-e88e-4141-9b26-755b566653e4",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1863.4274721921718,
+            "y": 399.67830974234494
+          },
+          "nodeIndex": "SonYenileme",
+          "nodeLineageTag": "cd45868c-240f-43c0-adc4-4d53e31f040e",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1345.4274721921718,
+            "y": 301.67830974234494
+          },
+          "nodeIndex": "Finansal Satır",
+          "nodeLineageTag": "72d35075-527a-48d6-a7fc-69c365b2e275",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 777.427472192172,
+            "y": 501.48218338634416
+          },
+          "nodeIndex": "Firma",
+          "nodeLineageTag": "a0ffabf1-775e-4a53-92b5-e9a981e80d04",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 202.12399246162693,
+            "y": 342.42945987925043
+          },
+          "nodeIndex": "Hareket",
+          "nodeLineageTag": "78910868-98f4-4470-9d63-8d0fbfe22242",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 493.22685620856674,
+            "y": 522.194417403862
+          },
+          "nodeIndex": "Hesap",
+          "nodeLineageTag": "a8afa7c5-82bc-455c-80be-53dc94d22935",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2147.427472192172,
+            "y": 363.67830974234494
+          },
+          "nodeIndex": "Kapanış Fişleri",
+          "nodeLineageTag": "40a9ef52-8212-4419-aca3-3bdcc06051d1",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2431.427472192172,
+            "y": 375.67830974234494
+          },
+          "nodeIndex": "Karşılaştırma Tarihi",
+          "nodeLineageTag": "68686bfa-da9b-46d4-a50a-6df3293678a7",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 183.79028991368796,
+            "y": -50
+          },
+          "nodeIndex": "Muhatap",
+          "nodeLineageTag": "d6f51433-9716-4ef8-8c33-10525b7303bd",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1061.4274721921718,
+            "y": 349.67830974234494
+          },
+          "nodeIndex": "Satır Hesap",
+          "nodeLineageTag": "7a7b2558-1e41-4a12-97ab-d4c1fe398cec",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 701.35661948468976
+          },
+          "nodeIndex": "Tarih",
+          "nodeLineageTag": "ec3a0870-4af9-4455-ba45-d2b9c36e7448",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2715.427472192172,
+            "y": 363.67830974234494
+          },
+          "nodeIndex": "Tutar Türü",
+          "nodeLineageTag": "a7bc9408-b626-4ed9-bb68-7d4f7b11daaa",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

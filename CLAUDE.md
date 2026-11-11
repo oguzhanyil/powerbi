@@ -81,5 +81,6 @@ Ortam: `node`, PowerShell ve `git` var; **Python yok**. Uzun dosya yolları nede
 - Kullanıcının yaptığı değişiklikleri koru; üzerine yazmadan önce dosyayı oku.
 - Onay olmadan dosya silme, büyük çaplı refaktör, commit, push, merge veya branch değiştirme yapma.
 - Büyük değişikliklerden önce plan sun ve onay bekle.
-- Gizli bilgileri (şifre, anahtar, bağlantı bilgisi, müşteri verisi) dokümantasyona ve commit'lere ekleme. `.pbix`, `.pbi/cache.abf` ve `localSettings.json` `.gitignore` ile dışarıda tutulur.
+- Gizli bilgileri (şifre, anahtar, bağlantı bilgisi, müşteri verisi) dokümantasyona ve commit'lere ekleme. `.pbix` ve `localSettings.json` `.gitignore` ile dışarıda tutulur.
+- **İstisna, model verisi (kullanıcı kararı, 2026-11-10):** `.pbi/cache.abf` (modelin son yenilenen verisi) bilerek git'e girer, Git LFS ile saklanır (`.gitattributes`). Amaç, sunucuya erişim olmadan da raporun veriyle açılabilmesi ve verinin incelenebilmesi. Kurallar: depo **private** kalır; veri güncellenecekse Desktop'ta yenile → kaydet → kapat, sonra commit; commit öncesi `git lfs ls-files` ile `cache.abf`'nin LFS'te olduğu kontrol edilir; bu veri `learn/` içine ve dokümanlara aktarılmaz (gizlilik kuralı geçerli).
 - Commit mesajları depodaki alışkanlığa uyar: Türkçe, ASCII (ör. `Kadoglu: ... duzeltmeleri`).

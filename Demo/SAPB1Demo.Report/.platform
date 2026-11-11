@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "SAPB1Demo"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9db49dd2-384d-4613-aa86-3a995ff2e9e1"
+  }
+}

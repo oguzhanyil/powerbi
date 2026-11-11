@@ -1,0 +1,12 @@
+{
+  "name": "demo-tools",
+  "private": true,
+  "description": "Demo: ham SQLite havuzunu okuma ve sahte veri uretme betikleri",
+  "dependencies": {
+    "better-sqlite3": "11.10.0",
+    "lucide-static": "1.71.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,92 @@
+/// Her finansal satirin topladigi 3 haneli ana hesaplar (SatirKod -> AnaHesapKodu).
+/// Onek eslesmesi: "10" satiri 100..109'u, "1T" 1xx'i toplar. Gelir tablosunda 7xx maliyet hesaplari yansitma tablosuyla 6xx sayilir.
+table 'Satır Hesap'
+	lineageTag: 0afc2651-ee26-4fc5-8866-dfb246837c93
+
+	column SatırKod
+		dataType: string
+		isHidden
+		lineageTag: b32771f8-243b-4d96-8aa3-2e6ae6efed4e
+		summarizeBy: none
+		sourceColumn: [SatırKod]
+
+		annotation SummarizationSetBy = User
+
+	column AnaHesapKodu
+		dataType: string
+		isHidden
+		lineageTag: a7d9e3e6-9bd2-4ea4-a57b-8c731d898f1f
+		summarizeBy: none
+		sourceColumn: [AnaHesapKodu]
+
+		annotation SummarizationSetBy = User
+
+	partition 'Satır Hesap' = calculated
+		mode: import
+		source =
+				VAR Kodlar3 =
+				    FILTER(
+				        SUMMARIZE(Hesap, Hesap[HesapKodu]),
+				        LEN(Hesap[HesapKodu]) <= 3
+				            && IFERROR(VALUE(Hesap[HesapKodu]), -1) >= 0
+				            && LEFT(Hesap[HesapKodu], 1) IN {"1", "2", "3", "4", "5", "6"}
+				    )
+				VAR Onek =
+				    UNION(
+				        SELECTCOLUMNS(FILTER(Kodlar3, LEN(Hesap[HesapKodu]) >= 2 && Hesap[HesapKodu] <> "69"), "SK", Hesap[HesapKodu], "Önek", Hesap[HesapKodu]),
+				        SELECTCOLUMNS(FILTER(Kodlar3, LEN(Hesap[HesapKodu]) = 1 && Hesap[HesapKodu] <> "6"), "SK", Hesap[HesapKodu] & "T", "Önek", Hesap[HesapKodu]),
+				        DATATABLE(
+				            "SK", STRING, "Önek", STRING,
+				            {
+				                {"2Z", "1"}, {"2Z", "2"}, {"5Z", "3"}, {"5Z", "4"}, {"5Z", "5"},
+				                {"61T", "60"},
+				                {"61T", "61"},
+				                {"62T", "60"},
+				                {"62T", "61"},
+				                {"62T", "62"},
+				                {"63T", "60"},
+				                {"63T", "61"},
+				                {"63T", "62"},
+				                {"63T", "63"},
+				                {"66T", "60"},
+				                {"66T", "61"},
+				                {"66T", "62"},
+				                {"66T", "63"},
+				                {"66T", "64"},
+				                {"66T", "65"},
+				                {"66T", "66"},
+				                {"68T", "60"},
+				                {"68T", "61"},
+				                {"68T", "62"},
+				                {"68T", "63"},
+				                {"68T", "64"},
+				                {"68T", "65"},
+				                {"68T", "66"},
+				                {"68T", "67"},
+				                {"68T", "68"},
+				                {"69T", "60"},
+				                {"69T", "61"},
+				                {"69T", "62"},
+				                {"69T", "63"},
+				                {"69T", "64"},
+				                {"69T", "65"},
+				                {"69T", "66"},
+				                {"69T", "67"},
+				                {"69T", "68"},
+				                {"69T", "691"}
+				            }
+				        )
+				    )
+				VAR Kodlar =
+				    SELECTCOLUMNS(
+				        FILTER(DISTINCT(Hareket[AnaHesapKodu]), NOT ISBLANK(Hareket[AnaHesapKodu])),
+				        "Kod", Hareket[AnaHesapKodu],
+				        "Etkin", SWITCH(Hareket[AnaHesapKodu], "720", "620", "721", "620", "730", "620", "731", "620", "740", "622", "741", "622", "750", "630", "751", "630", "760", "631", "761", "631", "770", "632", "771", "632", "780", "660", "781", "660", Hareket[AnaHesapKodu])
+				    )
+				RETURN
+				    SELECTCOLUMNS(
+				        FILTER(CROSSJOIN(Onek, Kodlar), LEFT([Etkin], LEN([Önek])) = [Önek]),
+				        "SatırKod", [SK],
+				        "AnaHesapKodu", [Kod]
+				    )
+

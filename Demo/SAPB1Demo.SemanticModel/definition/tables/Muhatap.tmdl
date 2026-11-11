@@ -1,0 +1,89 @@
+/// Muhataplar (OCRD). Firma ile iliskisi yok (Hareket uzerinden iki yol olusmasin diye); anahtar firma icerir.
+table Muhatap
+	lineageTag: fce52a80-3f42-4bf2-a364-bb3bcb001c33
+
+	column Firma
+		dataType: string
+		isHidden
+		lineageTag: c64cd8a9-93a3-4cb5-802c-1c389da26f40
+		summarizeBy: none
+		sourceColumn: Firma
+
+		annotation SummarizationSetBy = User
+
+	column MuhatapKey
+		dataType: string
+		isHidden
+		lineageTag: b2fc40f4-335f-4db9-8c2d-3f31a963b10f
+		summarizeBy: none
+		sourceColumn: MuhatapKey
+
+		annotation SummarizationSetBy = User
+
+	column MuhatapKodu
+		dataType: string
+		lineageTag: dac93cb3-9cad-4893-8232-cee747100665
+		summarizeBy: none
+		sourceColumn: MuhatapKodu
+
+		annotation SummarizationSetBy = User
+
+	column MuhatapAdi
+		dataType: string
+		lineageTag: 1ccc030e-0180-4a6c-a5a9-f027f9f90e3d
+		summarizeBy: none
+		sourceColumn: MuhatapAdi
+
+		annotation SummarizationSetBy = User
+
+	column Muhatap
+		dataType: string
+		lineageTag: a7ee05d0-8de8-4fa5-addb-0fce7062dda1
+		summarizeBy: none
+		sourceColumn: Muhatap
+
+		annotation SummarizationSetBy = User
+
+	column MuhatapTuru
+		dataType: string
+		lineageTag: 86c19b19-af9a-47be-a3ba-ea3e734b21e3
+		summarizeBy: none
+		sourceColumn: MuhatapTuru
+
+		annotation SummarizationSetBy = User
+
+	column GrupKodu
+		dataType: int64
+		formatString: 0
+		lineageTag: cba6d69f-9a35-44a5-ab77-db1400d2fd84
+		summarizeBy: none
+		sourceColumn: GrupKodu
+
+		annotation SummarizationSetBy = User
+
+	column ParaBirimi
+		dataType: string
+		lineageTag: a9630a08-7138-4b85-84df-938ba316c739
+		summarizeBy: none
+		sourceColumn: ParaBirimi
+
+		annotation SummarizationSetBy = User
+
+	partition Muhatap = m
+		mode: import
+		source =
+				let
+				    Sql = "SELECT ""CardCode"", ""CardName"", ""CardType"", ""GroupCode"", ""Currency"" FROM {S}""OCRD""",
+				    Parcalar = List.Transform(FirmaListesi, (f) => Table.AddColumn(SapSorgu(f, Sql), "Firma", each f, type text)),
+				    Birlesik = Table.Combine(Parcalar),
+				    Anahtar = Table.AddColumn(Birlesik, "MuhatapKey", each [Firma] & ":" & [CardCode], type text),
+				    Gorunen = Table.AddColumn(Anahtar, "Muhatap", each [CardCode] & "  " & (if [CardName] = null then "" else [CardName]), type text),
+				    Tur = Table.AddColumn(Gorunen, "MuhatapTuru", each if [CardType] = "C" then "Müşteri" else if [CardType] = "S" then "Tedarikçi" else "Aday", type text),
+				    Secim = Table.SelectColumns(Tur, {"Firma", "MuhatapKey", "CardCode", "CardName", "Muhatap", "MuhatapTuru", "GroupCode", "Currency"}),
+				    Adlar = Table.RenameColumns(Secim, {{"CardCode", "MuhatapKodu"}, {"CardName", "MuhatapAdi"}, {"GroupCode", "GrupKodu"}, {"Currency", "ParaBirimi"}}),
+				    Tipler = Table.TransformColumnTypes(Adlar, {{"MuhatapKodu", type text}, {"MuhatapAdi", type text}, {"GrupKodu", Int64.Type}, {"ParaBirimi", type text}})
+				in
+				    Tipler
+
+	annotation PBI_ResultType = Table
+

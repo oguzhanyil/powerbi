@@ -1,0 +1,16 @@
+/// Kapanis fisleri (islem turu -3) bilanco / gelir tablosuna dahil mi.
+table 'Kapanış Fişleri'
+	lineageTag: e883eb85-34fe-4094-a4cf-645ea9f51851
+
+	column Seçim
+		dataType: string
+		lineageTag: c40de381-a8fb-4de9-b662-5dd1c4048677
+		summarizeBy: none
+		sourceColumn: [Seçim]
+
+		annotation SummarizationSetBy = User
+
+	partition 'Kapanış Fişleri' = calculated
+		mode: import
+		source = DATATABLE("Seçim", STRING, {{"Hariç"}, {"Dahil"}})
+

@@ -1,0 +1,44 @@
+/// Kaynak platform: "MSSQL" (SQL Server; demo LocalDB) ya da "HANA".
+expression Platform = "MSSQL" meta [IsParameterQuery=true, List={"MSSQL", "HANA"}, DefaultValue="MSSQL", Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 84bd3aeb-ee9b-4df5-9c4a-c8a05ebf41c2
+
+	annotation PBI_ResultType = Text
+
+/// SQL Server sunucusu (Platform = MSSQL). Demo: LocalDB.
+expression Sunucu = "(localdb)\MSSQLLocalDB" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 1d19d513-1f3c-4b69-9651-7ec7efb90140
+
+	annotation PBI_ResultType = Text
+
+/// HANA ODBC baglanti metni (Platform = HANA). Kullanici/sifre Desktop'ta sorulur.
+expression HanaBaglanti = "DRIVER={B1CRHPROXY};SERVERNODE=localhost:30015;" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 8b41a57e-10fb-4263-9d72-24230d513aea
+
+	annotation PBI_ResultType = Text
+
+/// Rapora giren sirketler: MSSQL'de veritabani adi, HANA'da sema adi. Yeni sirket = listeye bir satir.
+expression FirmaListesi =
+		let
+		    Kaynak = {"DEMO_FIRMA1"}
+		in
+		    Kaynak
+	lineageTag: 603c6798-5baa-459a-ad84-18aa41f2ce3d
+
+	annotation PBI_ResultType = List
+
+/// Ayni SQL'i secili platformda calistirir. {S}: tablo adinin onune gelen sema (HANA: "FIRMA". / MSSQL: bos).
+expression SapSorgu =
+		(firma as text, sql as text) as table =>
+		let
+		    Sema = if Platform = "HANA" then """" & firma & """." else "",
+		    Metin = Text.Replace(sql, "{S}", Sema),
+		    Sonuc =
+		        if Platform = "HANA"
+		        then Odbc.Query(HanaBaglanti, Metin)
+		        else Sql.Database(Sunucu, firma, [Query = Metin, CreateNavigationProperties = false])
+		in
+		    Sonuc
+	lineageTag: 5e6869ad-4fb1-4e71-9270-a2dae60847e4
+
+	annotation PBI_ResultType = Function
+

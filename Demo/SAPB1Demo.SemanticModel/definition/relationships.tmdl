@@ -1,0 +1,21 @@
+relationship bcac9b5d-dd23-42a5-aaae-fa2ab6ef94bb
+	fromColumn: Hesap.Firma
+	toColumn: Firma.Firma
+
+relationship 5252ac24-59af-4ce0-a459-98cb9d78485d
+	fromColumn: Hareket.HesapKey
+	toColumn: Hesap.HesapKey
+
+relationship f201d45d-5937-4571-be2c-56c2cf54a0d6
+	fromColumn: Hareket.MuhatapKey
+	toColumn: Muhatap.MuhatapKey
+
+relationship 4963f606-6c38-4cb6-84d8-e167b4af1829
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Hareket.FisTarihi
+	toColumn: Tarih.Tarih
+
+relationship 3d1c966d-3d1a-4b68-929e-08b32916cc15
+	fromColumn: 'Satır Hesap'.SatırKod
+	toColumn: 'Finansal Satır'.SatırKod
+

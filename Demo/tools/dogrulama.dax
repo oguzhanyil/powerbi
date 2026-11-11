@@ -1,0 +1,38 @@
+-- #### 1) Tablo satir sayilari
+EVALUATE
+ROW(
+    "Firma", COUNTROWS(Firma), "Hesap", COUNTROWS(Hesap), "Muhatap", COUNTROWS(Muhatap), "Hareket", COUNTROWS(Hareket),
+    "Finansal Satir", COUNTROWS('Finansal Satır'), "Satir Hesap", COUNTROWS('Satır Hesap')
+)
+-- #### 2) Mizan dengesi (tum donem): borc = alacak olmali
+EVALUATE
+ROW("Borc", [Yerel Borç], "Alacak", [Yerel Alacak], "Fark", [Yerel Borç] - [Yerel Alacak], "Fis", [Fiş Sayısı])
+-- #### 3) Bilanco ve gelir tablosu toplam satirlari, 2025 (bilanco: 31.12.2025'e kadar kumulatif)
+EVALUATE
+SUMMARIZECOLUMNS(
+    'Finansal Satır'[SatırKod], 'Finansal Satır'[Satır],
+    TREATAS({"1T", "2T", "2Z", "3T", "4T", "5T", "5Z", "61T", "62T", "63T", "66T", "68T", "69T"}, 'Finansal Satır'[SatırKod]),
+    TREATAS({2025}, Tarih[Yıl]),
+    "Tutar", [Rapor Dönemi]
+)
+ORDER BY 'Finansal Satır'[SatırKod]
+-- #### 4) KPI'lar, 2025
+EVALUATE
+CALCULATETABLE(
+    ROW(
+        "Toplam Aktif", [Toplam Aktif], "Toplam Pasif", [Toplam Pasif], "Aktif-Pasif farki", [Aktif Pasif Farkı],
+        "Cari Oran", [Cari Oran], "Borc/Ozkaynak", [Borç / Özkaynak],
+        "Net Satislar", [Net Satışlar], "Brut Kar Marji", [Brüt Kâr Marjı], "Donem Net Kari", [Dönem Net Kârı]
+    ),
+    Tarih[Yıl] = 2025
+)
+-- #### 5) Cari ekstre: en cok hareketli muhatapta son satirin yuruyen bakiyesi = kapanis bakiyesi olmali (2025)
+DEFINE
+    VAR M = SELECTCOLUMNS(TOPN(1, ADDCOLUMNS(VALUES(Muhatap[MuhatapKey]), "n", CALCULATE(COUNTROWS(Hareket))), [n], DESC), "k", Muhatap[MuhatapKey])
+    VAR T = SUMMARIZECOLUMNS(Hareket[EkstreSira], TREATAS(M, Muhatap[MuhatapKey]), TREATAS({2025}, Tarih[Yıl]), "Bakiye", [Ekstre Bakiye])
+EVALUATE
+ROW(
+    "Satir", COUNTROWS(T),
+    "Son satir bakiyesi", MAXX(TOPN(1, T, Hareket[EkstreSira], DESC), [Bakiye]),
+    "Kapanis bakiyesi", CALCULATE([Kapanış Bakiye], TREATAS(M, Muhatap[MuhatapKey]), Tarih[Yıl] = 2025)
+)

@@ -1,0 +1,29 @@
+model Model
+	culture: tr-TR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: tr-TR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["Platform","Sunucu","HanaBaglanti","FirmaListesi","SapSorgu","Firma","Hesap","Muhatap","Hareket","SonYenileme"]
+
+ref table Firma
+ref table Hesap
+ref table Muhatap
+ref table Hareket
+ref table Tarih
+ref table 'Karşılaştırma Tarihi'
+ref table 'Tutar Türü'
+ref table 'Kapanış Fişleri'
+ref table 'Finansal Satır'
+ref table 'Satır Hesap'
+ref table 'Finansal Ölçüler'
+ref table SonYenileme
+
+ref cultureInfo tr-TR
+

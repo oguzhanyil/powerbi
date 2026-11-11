@@ -1,0 +1,16 @@
+/// Yerel para (OADM.MainCurncy) ya da sistem para (OADM.SysCurrncy).
+table 'Tutar Türü'
+	lineageTag: d65ba2d5-1990-4039-a2c3-f17d5df4e793
+
+	column Tür
+		dataType: string
+		lineageTag: 7c6a8efd-35e4-4fa9-9592-56ff9572d7e3
+		summarizeBy: none
+		sourceColumn: [Tür]
+
+		annotation SummarizationSetBy = User
+
+	partition 'Tutar Türü' = calculated
+		mode: import
+		source = DATATABLE("Tür", STRING, {{"Yerel"}, {"Sistem"}})
+

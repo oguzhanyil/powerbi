@@ -30,3 +30,16 @@ $ git status --short
 **Problem:** Bir test kopyasında, Desktop'ta bir karta **gölge** ekle, kaydet, kapat. `git diff` ile hangi dosyanın hangi satırlarının değiştiğini bul. Sonra `git checkout -- <dosya>` ile geri al.
 
 **Beklenen:** Değişen JSON parçasını buraya not al ve [pbip-tmdl-pbir.md](../power-bi/pbip-tmdl-pbir.md)'deki değer biçimi tablosuyla karşılaştır.
+
+## Alıştırma 4: LFS'siz commit'i düzelt (orta)
+
+**Durum:** Bir modeli yenileyip `cache.abf` ile birlikte commit ettin. Commit'ten **sonra** `git lfs ls-files` çalıştırdın ve çıktı boş geldi. Henüz **push etmedin**.
+
+**Problem:**
+1. Çıktının boş olması ne anlama geliyor? Şimdi push etsen ne olabilir?
+2. `git lfs migrate import` kullanmadan bu commit'i nasıl düzeltirsin? Komutları sırayla yaz.
+3. Aynı hata push'tan **sonra** fark edilseydi, neden bu basit yol yetmezdi?
+
+**İpucu (gerekirse aç):** Commit henüz yalnız senin bilgisayarında. `git reset`'in `--soft` seçeneği dosyalara dokunmadan neyi geri alır?
+
+**Deneme:** [examples/git-lfs-sonradan-kural.ps1](../examples/git-lfs-sonradan-kural.ps1)'i `-deneme` ekiyle kopyala, Senaryo B'yi kendi komutlarınla değiştirip çalıştır. Son satır `True` olmalı.

@@ -1,0 +1,44 @@
+/// Bilanco/gelir tablosunda karsilastirma donemi. Modelde iliskisi YOK; olcu tarihleri TREATAS benzeri filtreyle uygular.
+table 'Karşılaştırma Tarihi'
+	lineageTag: 71119956-3b33-4e16-b378-3534cf963d1d
+
+	column Tarih
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		lineageTag: 760e913b-1a37-4a59-a356-8337a6e6ded4
+		summarizeBy: none
+		sourceColumn: [Tarih]
+
+		annotation SummarizationSetBy = User
+
+	column Yıl = YEAR('Karşılaştırma Tarihi'[Tarih])
+		dataType: int64
+		formatString: 0
+		lineageTag: 9aec87e2-7b33-4e4b-bac5-51ec77705d44
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column Ay = MONTH('Karşılaştırma Tarihi'[Tarih])
+		dataType: int64
+		formatString: 0
+		lineageTag: bb27a40f-36bc-487a-90e6-1fb058dfd0e4
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column Dönem = FORMAT('Karşılaştırma Tarihi'[Tarih], "yyyy-MM")
+		dataType: string
+		lineageTag: a0a6ffc9-40d7-4ff4-94f7-e93bfa1b4108
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	partition 'Karşılaştırma Tarihi' = calculated
+		mode: import
+		source =
+				SELECTCOLUMNS(
+				    CALENDAR(DATE(YEAR(MIN(Hareket[FisTarihi])), 1, 1), DATE(YEAR(MAX(Hareket[FisTarihi])), 12, 31)),
+				    "Tarih", [Date]
+				)
+

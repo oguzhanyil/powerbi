@@ -36,4 +36,5 @@ Alıştırma için örneği **`-deneme`** ekiyle kopyala (`kosul-sirasi-deneme.j
 | [coalesce-tip-onceligi.sql](coalesce-tip-onceligi.sql) | `COALESCE` tip önceliği hatası ve düzeltmesi, `ISNULL` farkı | [coalesce-tip-onceligi](../sql/coalesce-tip-onceligi.md) | LocalDB'de çalıştırıldı |
 | [tablo-satir-kimligi.js](tablo-satir-kimligi.js) | Tablo görselinin görünen kolonlarla gruplamasının taklidi; kimlik kolonu etkisi | [tablo-satir-kimligi](../power-bi/tablo-satir-kimligi.md) | `node` ile çalıştırıldı |
 | [sema-parametre.js](sema-parametre.js) | Parametreyi SQL metnine izinli liste + yer tutucuyla koymak; kontrolsüz birleştirmenin enjeksiyonu | [power-query-parametre](../power-bi/power-query-parametre.md) | `node` ile çalıştırıldı |
+| [git-lfs-sonradan-kural.ps1](git-lfs-sonradan-kural.ps1) | LFS kuralı sonradan eklenince eski commit'in değişmemesi; push öncesi hatalı commit'in düzeltilmesi | [git-temelleri §6](../concepts/git-temelleri.md) | çalıştırıldı (PowerShell 5.1, git-lfs 3.2.0) |
 | [veri/](veri/) | Örneklerin girdi dosyaları (uydurma) | — | — |

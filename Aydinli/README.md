@@ -23,8 +23,8 @@
 3. **ODBC sürücüsü:** `B1CRHPROXY`. SAP Business One istemcisiyle kurulur. `Get-OdbcDriver -Platform 64-bit` listesinde görünmeli.
 4. **Ağ:** Makine HANA sunucusuna (`172.16.4.45:30015`) erişebilmeli.
 5. `Aydinli\DinamikFinans.pbip` dosyasını aç.
-   - Model önbelleği (`.pbi/cache.abf`) git'te **yok**, çünkü gerçek veri içeriyor. Rapor önce boş açılır.
-   - **Yenile**'ye bas; HANA kullanıcı adı ve şifresi sorulur. Şifre dosyaya ve depoya yazılmaz, Desktop'ın kendi kimlik bilgisi deposunda tutulur.
+   - Model önbelleği (`.pbi/cache.abf`) git'te Git LFS ile tutulur (2026-11-10 kararı). Commit edilmişse rapor son yenilenen veriyle açılır; sunucu gerekmez. Klonlamadan önce `git lfs install` yapılmış olmalı.
+   - Güncel veri için **Yenile**'ye bas; HANA kullanıcı adı ve şifresi sorulur. Şifre dosyaya ve depoya yazılmaz, Desktop'ın kendi kimlik bilgisi deposunda tutulur.
 6. Power BI Service'e yayınlanınca zamanlanmış yenileme için **şirket içi veri ağ geçidi** (on-premises data gateway) gerekir. Ağ geçidi makinesinde de `B1CRHPROXY` sürücüsü kurulu olmalı.
 
 ## Dinamik Finans (DinamikFinans.pbip)

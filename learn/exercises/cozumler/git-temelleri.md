@@ -35,3 +35,23 @@ Beklenen fark (karta gölge):
 ```
 
 `visualContainerObjects` içine eklenir: gölge görselin **kabuğuna** ait bir ayar, içeriğine değil. Desktop başka ayarlar da ekleyebilir (ör. gölge rengi, açısı); `git diff` bunları da gösterir. Yamaya yalnız gerekeni almak senin kararın.
+
+## Alıştırma 4
+
+1. **Anlamı:** `cache.abf` normal git nesnesi olarak commit'e girmiş. Ya `.gitattributes` kuralı yoktu ya da dosya kuraldan önce hazırlık alanına alınmıştı. Push edilirse 100 MB üstünde GitHub reddeder. Altındaysa müşteri verisinin tam kopyası kalıcı olarak geçmişe girer.
+2. **Düzeltme:**
+
+   ```bash
+   git reset --soft HEAD~1                  # son commit'i geri al; değişiklikler hazırlık alanında kalır
+   git rm --cached <yol>/.pbi/cache.abf     # dosyayı hazırlıktan çıkar (diskteki dosya silinmez)
+   # .gitattributes içinde kural yoksa ekle:
+   #   **/.pbi/cache.abf filter=lfs diff=lfs merge=lfs -text
+   git add .gitattributes <yol>/.pbi/cache.abf   # kural artık uygulanır
+   git lfs ls-files                         # cache.abf listelenmeli
+   git commit -m "..."
+   ```
+
+   Neden `rm --cached`? `reset --soft` sonrası dosya hazırlıkta hâlâ **LFS'siz** biçimiyle durur. Kuralın uygulanması için dosyanın yeniden `git add` edilmesi gerekir.
+3. **Push'tan sonra:** Hatalı commit artık GitHub'da ve başkaları onu çekmiş olabilir. Yerelde geri almak GitHub'daki kopyayı silmez. Geçmişi değiştirmek için `git lfs migrate import` ile yeniden yazmak, force push yapmak ve herkesin yeniden klonlaması gerekir. Veri zaten dışarı çıktığı için gizlilik açısından da geri dönüşü yoktur.
+
+Doğrulandı: [examples/git-lfs-sonradan-kural.ps1](../../examples/git-lfs-sonradan-kural.ps1) Senaryo B aynı adımları çalıştırır, son satır `True` verir.
