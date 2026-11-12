@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "shpRapor2",
   "position": {
-    "x": 968,
+    "x": 790,
     "y": 212,
-    "z": 250,
+    "z": 280,
     "height": 250,
-    "width": 428,
-    "tabOrder": 250
+    "width": 339,
+    "tabOrder": 280
   },
   "visual": {
     "visualType": "shape",
@@ -140,7 +140,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             }

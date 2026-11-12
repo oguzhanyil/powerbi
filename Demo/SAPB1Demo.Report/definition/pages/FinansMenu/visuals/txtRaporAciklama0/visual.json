@@ -4,10 +4,10 @@
   "position": {
     "x": 100,
     "y": 352,
-    "z": 130,
-    "height": 60,
-    "width": 388,
-    "tabOrder": 130
+    "z": 150,
+    "height": 64,
+    "width": 299,
+    "tabOrder": 150
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Hesap planı hiyerarşisinde devir, borç, alacak ve kapanış bakiyesi; aylık hareket grafiği.",
+                    "value": "Hesap planı hiyerarşisinde devir, borç, alacak ve kapanış bakiyesi; para birimi kolonu.",
                     "textStyle": {
                       "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
                       "fontSize": "11pt",

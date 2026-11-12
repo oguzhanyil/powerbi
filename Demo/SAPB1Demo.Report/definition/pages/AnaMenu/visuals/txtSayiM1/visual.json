@@ -4,10 +4,10 @@
   "position": {
     "x": 454,
     "y": 556,
-    "z": 380,
+    "z": 470,
     "height": 28,
     "width": 300,
-    "tabOrder": 380
+    "tabOrder": 470
   },
   "visual": {
     "visualType": "textbox",
@@ -19,11 +19,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "Hazırlanıyor",
+                    "value": "2 rapor  ›",
                     "textStyle": {
-                      "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
+                      "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
                       "fontSize": "10pt",
-                      "color": "#94A3B8"
+                      "color": "#2563EB",
+                      "fontWeight": "bold"
                     }
                   }
                 ]

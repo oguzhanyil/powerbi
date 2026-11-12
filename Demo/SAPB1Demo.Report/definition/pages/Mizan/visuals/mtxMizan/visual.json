@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "mtxMizan",
   "position": {
     "x": 20,
     "y": 338,
-    "z": 420,
+    "z": 500,
     "height": 722,
     "width": 1240,
-    "tabOrder": 420
+    "tabOrder": 500
   },
   "visual": {
     "visualType": "pivotTable",
@@ -28,8 +28,8 @@
               },
               "queryRef": "Hesap.LV 1",
               "nativeQueryRef": "LV 1",
-              "active": true,
-              "displayName": "Seviye 1"
+              "displayName": "Seviye 1",
+              "active": true
             },
             {
               "field": {
@@ -44,8 +44,8 @@
               },
               "queryRef": "Hesap.LV 2",
               "nativeQueryRef": "LV 2",
-              "active": true,
-              "displayName": "Seviye 2"
+              "displayName": "Seviye 2",
+              "active": true
             },
             {
               "field": {
@@ -60,8 +60,8 @@
               },
               "queryRef": "Hesap.LV 3",
               "nativeQueryRef": "LV 3",
-              "active": true,
-              "displayName": "Seviye 3"
+              "displayName": "Seviye 3",
+              "active": true
             },
             {
               "field": {
@@ -76,8 +76,8 @@
               },
               "queryRef": "Hesap.LV 4",
               "nativeQueryRef": "LV 4",
-              "active": true,
-              "displayName": "Seviye 4"
+              "displayName": "Seviye 4",
+              "active": true
             },
             {
               "field": {
@@ -92,8 +92,8 @@
               },
               "queryRef": "Hesap.LV 5",
               "nativeQueryRef": "LV 5",
-              "active": true,
-              "displayName": "Seviye 5"
+              "displayName": "Seviye 5",
+              "active": true
             },
             {
               "field": {
@@ -108,8 +108,8 @@
               },
               "queryRef": "Hesap.LV 6",
               "nativeQueryRef": "LV 6",
-              "active": true,
-              "displayName": "Seviye 6"
+              "displayName": "Seviye 6",
+              "active": true
             },
             {
               "field": {
@@ -124,8 +124,8 @@
               },
               "queryRef": "Hesap.LV 7",
               "nativeQueryRef": "LV 7",
-              "active": false,
-              "displayName": "Seviye 7"
+              "displayName": "Seviye 7",
+              "active": true
             }
           ]
         },
@@ -188,65 +188,26 @@
               "queryRef": "Hareket.Kapanış Bakiye",
               "nativeQueryRef": "Kapanış Bakiye",
               "displayName": "Kapanış Bakiyesi"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Hareket"
+                    }
+                  },
+                  "Property": "Mizan PB"
+                }
+              },
+              "queryRef": "Hareket.Mizan PB",
+              "nativeQueryRef": "Mizan PB",
+              "displayName": "PB"
             }
           ]
         }
       }
     },
-    "expansionStates": [
-      {
-        "roles": [
-          "Rows"
-        ],
-        "levels": [
-          {
-            "queryRefs": [
-              "Hesap.LV 1"
-            ],
-            "isPinned": true
-          },
-          {
-            "queryRefs": [
-              "Hesap.LV 2"
-            ],
-            "isPinned": true
-          },
-          {
-            "queryRefs": [
-              "Hesap.LV 3"
-            ],
-            "isPinned": true
-          },
-          {
-            "queryRefs": [
-              "Hesap.LV 4"
-            ],
-            "isPinned": true
-          },
-          {
-            "queryRefs": [
-              "Hesap.LV 5"
-            ],
-            "isPinned": true
-          },
-          {
-            "queryRefs": [
-              "Hesap.LV 6"
-            ],
-            "isCollapsed": true,
-            "isPinned": true
-          },
-          {
-            "queryRefs": [
-              "Hesap.LV 7"
-            ],
-            "isCollapsed": true,
-            "isPinned": true
-          }
-        ],
-        "root": {}
-      }
-    ],
     "objects": {
       "columnHeaders": [
         {

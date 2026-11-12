@@ -1,0 +1,238 @@
+/// Muhatap aktiviteleri (OCLG): telefon, toplanti, gorev, not. Tip (OCLT) ve konu (OCLS) adlariyla.
+/// FirsatSonucu: aktivitenin bagli oldugu firsatin durumu (OOPR); firsat yoksa "Fırsat yok".
+table Aktivite
+	lineageTag: a5a4d11b-0bf0-5d9e-aa6d-c9682ed46b47
+
+	measure 'Aktivite Sayısı' = COUNTROWS(Aktivite)
+		formatString: #,0
+		lineageTag: 8d99cc8b-6305-588d-8fc0-0360fb654fd4
+
+	measure 'Tamamlanan Aktivite' = CALCULATE(COUNTROWS(Aktivite), KEEPFILTERS(Aktivite[Durum] = "Tamamlandı"))
+		formatString: #,0
+		lineageTag: b4daa535-27cc-5c5b-a34a-c4420ed530d7
+
+	measure 'Planlanan Aktivite' = CALCULATE(COUNTROWS(Aktivite), KEEPFILTERS(Aktivite[Durum] = "Planlandı"))
+		formatString: #,0
+		lineageTag: 9be26b13-c042-5d0d-ac73-e0471faea71d
+
+	measure 'Geciken Aktivite' = CALCULATE(COUNTROWS(Aktivite), KEEPFILTERS(Aktivite[Durum] = "Gecikmiş"))
+		formatString: #,0
+		lineageTag: 9e5b66e0-727f-5a17-b5bb-b138a77f3e76
+
+	/// Zamani gelmis aktivitelerin (tamamlanan + geciken) tamamlanan payi; ileri tarihli planlar paydaya girmez.
+	measure 'Tamamlanma Oranı' = DIVIDE([Tamamlanan Aktivite], [Tamamlanan Aktivite] + [Geciken Aktivite])
+		formatString: 0.0%
+		lineageTag: d1cfe0df-0b19-51b3-bfd6-40ece9d58531
+
+	measure 'Aktivite Yapılan Müşteri' = DISTINCTCOUNT(Aktivite[MuhatapKey])
+		formatString: #,0
+		lineageTag: f9fdb697-afce-5be9-a269-fad5153f9169
+
+	/// Firsata bagli aktivitelerde firsat basina ortalama aktivite. Firsat sonucuna gore bolunce kazanilan ve kaybedilen
+	/// firsatlara harcanan emek karsilastirilir.
+	measure 'Fırsat Başına Aktivite' = DIVIDE(CALCULATE(COUNTROWS(Aktivite), KEEPFILTERS(NOT ISBLANK(Aktivite[FirsatNo]))), DISTINCTCOUNT(Aktivite[FirsatNo]))
+		formatString: #,0.0
+		lineageTag: a254d208-5942-5a48-8a5b-cd6fc5b87f5e
+
+	column Firma
+		dataType: string
+		isHidden
+		lineageTag: ec8f8360-4b53-5801-9617-7a21106e0af1
+		summarizeBy: none
+		sourceColumn: Firma
+
+		annotation SummarizationSetBy = User
+
+	column AktiviteKey
+		dataType: string
+		isHidden
+		lineageTag: 9554c4e4-b7d7-580d-801d-c03dd6cf17f6
+		summarizeBy: none
+		sourceColumn: AktiviteKey
+
+		annotation SummarizationSetBy = User
+
+	column AktiviteNo
+		dataType: int64
+		formatString: 0
+		lineageTag: 391931ce-835a-53cc-9a71-b6185098a4e9
+		summarizeBy: none
+		sourceColumn: AktiviteNo
+
+		annotation SummarizationSetBy = User
+
+	column MuhatapKey
+		dataType: string
+		isHidden
+		lineageTag: 9e08d398-9190-5e9a-8a29-36e16efe60be
+		summarizeBy: none
+		sourceColumn: MuhatapKey
+
+		annotation SummarizationSetBy = User
+
+	column SatisElemaniKey
+		dataType: string
+		isHidden
+		lineageTag: 08f9400d-e587-51e7-89ab-8a2810492bc2
+		summarizeBy: none
+		sourceColumn: SatisElemaniKey
+
+		annotation SummarizationSetBy = User
+
+	column Tarih
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		lineageTag: e9fd735f-ea54-56aa-a95b-2149d8118d2a
+		summarizeBy: none
+		sourceColumn: Tarih
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = User
+
+	column Tur
+		dataType: string
+		lineageTag: 84299d9b-304b-5a1f-996c-783e7ac0b20d
+		summarizeBy: none
+		sourceColumn: Tur
+		sortByColumn: TurSira
+
+		annotation SummarizationSetBy = User
+
+	column TurSira
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5b6fb4dd-3956-5281-9b38-31d0410ad402
+		summarizeBy: none
+		sourceColumn: TurSira
+
+		annotation SummarizationSetBy = User
+
+	column Tip
+		dataType: string
+		lineageTag: 0bef678d-a62c-571e-8ca0-db7b0112d530
+		summarizeBy: none
+		sourceColumn: Tip
+
+		annotation SummarizationSetBy = User
+
+	column Konu
+		dataType: string
+		lineageTag: 2ee8d5d9-0d13-5018-88b2-ebccca6bdadf
+		summarizeBy: none
+		sourceColumn: Konu
+
+		annotation SummarizationSetBy = User
+
+	column Aciklama
+		dataType: string
+		lineageTag: 242e135f-7419-5e9c-97e5-e4c9198e469d
+		summarizeBy: none
+		sourceColumn: Aciklama
+
+		annotation SummarizationSetBy = User
+
+	column Oncelik
+		dataType: string
+		lineageTag: 705b634f-a5f0-5c24-8a2c-d2661f7ec0d8
+		summarizeBy: none
+		sourceColumn: Oncelik
+		sortByColumn: OncelikSira
+
+		annotation SummarizationSetBy = User
+
+	column OncelikSira
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1f3262d6-ff13-5f0b-93b9-ffebd2ad09e7
+		summarizeBy: none
+		sourceColumn: OncelikSira
+
+		annotation SummarizationSetBy = User
+
+	column Kapali
+		dataType: string
+		lineageTag: e032019a-7b60-548e-b2cd-79f4ec5bf611
+		summarizeBy: none
+		sourceColumn: Kapali
+
+		annotation SummarizationSetBy = User
+
+	column FirsatNo
+		dataType: int64
+		formatString: 0
+		lineageTag: 8cdfff41-5bcd-5a47-80fa-4b3fe8a48118
+		summarizeBy: none
+		sourceColumn: FirsatNo
+
+		annotation SummarizationSetBy = User
+
+	column FirsatSonucu
+		dataType: string
+		lineageTag: 62c578a1-0e90-5430-83d9-d5ee10786725
+		summarizeBy: none
+		sourceColumn: FirsatSonucu
+
+		annotation SummarizationSetBy = User
+
+	column Durum =
+			VAR Bugun = MAX('Yaşlandırma Ayarı'[VarsayilanTarih])
+			RETURN
+			    IF(Aktivite[Kapali] = "Evet", "Tamamlandı", IF(Aktivite[Tarih] > Bugun, "Planlandı", "Gecikmiş"))
+		dataType: string
+		lineageTag: d62cf991-dd55-56e2-9db2-e8824229c7e5
+		summarizeBy: none
+		sortByColumn: DurumSira
+
+		annotation SummarizationSetBy = User
+
+	column DurumSira =
+			VAR Bugun = MAX('Yaşlandırma Ayarı'[VarsayilanTarih])
+			RETURN
+			    IF(Aktivite[Kapali] = "Evet", 3, IF(Aktivite[Tarih] > Bugun, 2, 1))
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d59a2927-869f-574e-91ff-3c8b0ed7c12a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	partition Aktivite = m
+		mode: import
+		source =
+				let
+				    Sql = "SELECT A.""ClgCode"", A.""CardCode"", A.""SlpCode"", A.""CntctDate"", A.""Closed"", A.""Action"", A.""Priority"", A.""Details"", A.""OprId"", T.""Name"" AS ""Tip"", S.""Name"" AS ""Konu"", O.""Status"" AS ""FirsatDurum"" FROM {S}""OCLG"" A LEFT JOIN {S}""OCLT"" T ON T.""Code"" = A.""CntctType"" LEFT JOIN {S}""OCLS"" S ON S.""Code"" = A.""CntctSbjct"" LEFT JOIN {S}""OOPR"" O ON O.""OpprId"" = A.""OprId"" WHERE COALESCE(A.""inactive"", 'N') = 'N'",
+				    Parcalar = List.Transform(FirmaListesi, (f) => Table.AddColumn(SapSorgu(f, Sql), "Firma", each f, type text)),
+				    Birlesik = Table.Combine(Parcalar),
+				    Turler = [C = [Ad = "Telefon", Sira = 1], M = [Ad = "Toplantı", Sira = 2], T = [Ad = "Görev", Sira = 3], E = [Ad = "Not", Sira = 4],
+				        P = [Ad = "Kampanya", Sira = 5], N = [Ad = "Diğer", Sira = 6]],
+				    Oncelikler = [#"0" = [Ad = "Düşük", Sira = 3], #"1" = [Ad = "Normal", Sira = 2], #"2" = [Ad = "Yüksek", Sira = 1]],
+				    Sonuclar = [O = "Açık", W = "Kazanıldı", L = "Kaybedildi"],
+				    Ekle = Table.AddColumn(Birlesik, "Hesaplar", each
+				        let
+				            T = Record.FieldOrDefault(Turler, if [Action] = null then "N" else [Action], [Ad = "Diğer", Sira = 6]),
+				            O = Record.FieldOrDefault(Oncelikler, if [Priority] = null then "1" else [Priority], [Ad = "Normal", Sira = 2])
+				        in [
+				            AktiviteKey = [Firma] & ":" & Text.From([ClgCode]),
+				            MuhatapKey = if [CardCode] = null then null else [Firma] & ":" & [CardCode],
+				            SatisElemaniKey = [Firma] & ":" & Text.From(if [SlpCode] = null then -1 else [SlpCode]),
+				            Tur = T[Ad], TurSira = T[Sira], Oncelik = O[Ad], OncelikSira = O[Sira],
+				            Kapali = if [Closed] = "Y" then "Evet" else "Hayır",
+				            FirsatSonucu = if [OprId] = null then "Fırsat yok" else Record.FieldOrDefault(Sonuclar, if [FirsatDurum] = null then "" else [FirsatDurum], "Fırsat yok")
+				        ]),
+				    Ac = Table.ExpandRecordColumn(Ekle, "Hesaplar", {"AktiviteKey", "MuhatapKey", "SatisElemaniKey", "Tur", "TurSira", "Oncelik", "OncelikSira", "Kapali", "FirsatSonucu"}),
+				    Secim = Table.SelectColumns(Ac, {"Firma", "AktiviteKey", "ClgCode", "MuhatapKey", "SatisElemaniKey", "CntctDate", "Tur", "TurSira", "Tip", "Konu", "Details",
+				        "Oncelik", "OncelikSira", "Kapali", "OprId", "FirsatSonucu"}),
+				    Adlar = Table.RenameColumns(Secim, {{"ClgCode", "AktiviteNo"}, {"CntctDate", "Tarih"}, {"Details", "Aciklama"}, {"OprId", "FirsatNo"}}),
+				    Tipler = Table.TransformColumnTypes(Adlar, {
+				        {"AktiviteKey", type text}, {"AktiviteNo", Int64.Type}, {"MuhatapKey", type text}, {"SatisElemaniKey", type text}, {"Tarih", type date},
+				        {"Tur", type text}, {"TurSira", Int64.Type}, {"Tip", type text}, {"Konu", type text}, {"Aciklama", type text}, {"Oncelik", type text},
+				        {"OncelikSira", Int64.Type}, {"Kapali", type text}, {"FirsatNo", Int64.Type}, {"FirsatSonucu", type text}})
+				in
+				    Tipler
+
+	annotation PBI_ResultType = Table
+

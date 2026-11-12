@@ -34,6 +34,10 @@ Biçim: [SABLON.md](../SABLON.md#alıştırma-dosyası-biçimi).
 | [parent-child-hiyerarsi.md](parent-child-hiyerarsi.md) | Yolu elle kurmak, yetim hesap, devir bakiyesi | 7, 8 | hesap + kod |
 | [filtre-mi-yeniden-kurma.md](filtre-mi-yeniden-kurma.md) | İsteği filtre / yeniden kurma diye ayırmak; kökü değiştirmek | 6, 7 | düşünme + kod |
 | [coalesce-tip-onceligi.md](coalesce-tip-onceligi.md) | `COALESCE`/`ISNULL` sonuç tipini tahmin | 4 | SQL |
+| [deterministik-sahte-veri.md](deterministik-sahte-veri.md) | Tuz seçimi, yeni kural eklemek | 5 | düşünme + SQL |
+| [abc-pareto-ve-segment.md](abc-pareto-ve-segment.md) | Sınıfı elle hesaplamak, analiz tarihini değiştirmek | 8 | hesap + DAX |
+| [gosterilen-kayit-deseni.md](gosterilen-kayit-deseni.md) | Çoklu seçim, detaya git JSON'u | 8, 9 | DAX + okuma |
+| [kur-cevrimi.md](kur-cevrimi.md) | İki yöntemi elle hesaplamak, ters kotasyon | 6, 8 | hesap + kod |
 | [tablo-satir-kimligi.md](tablo-satir-kimligi.md) | "Çift kayıt" şikâyetini SQL ile teşhis; kaybolan satırı tahmin | 7 | SQL + kod |
 | [power-query-parametre.md](power-query-parametre.md) | Yeni şirket eklemek, şirkete özgü sabit, yaklaşım seçimi | 6 | kod + düşünme |
 | [toplam-mutabakati.md](toplam-mutabakati.md) | Değişmezler, doğrulama sorgusu | 11 | düşünme + kod |

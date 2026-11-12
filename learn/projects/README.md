@@ -14,6 +14,7 @@ Gizlilik: rotalar yalnız depo içi dosyalara **bağlantı** verir; sunucu, veri
 | [yonetici-panosu.md](yonetici-panosu.md) | Aynı SQL katmanından beslenen, tamamen kodla üretilmiş çok sayfalı pano | Veriden kod üretme, fabrika fonksiyonları, ölçü aileleri |
 | [satis-kar-zarar-raporu.md](satis-kar-zarar-raporu.md) | İş kuralları DAX'ta, veri doğrudan ERP'den ODBC ile | DAX filtre bağlamı, kural sırası, başlık tablosu ile matris, doğrulama |
 | [dinamik-finans.md](dinamik-finans.md) | Çok firmalı mizan; TMDL + PBIR elle yazıldı | Parent-child hiyerarşi (`PATH`), Power Query'de SQL üretmek, devir ölçüsü |
+| [sap-b1-demo-raporu.md](sap-b1-demo-raporu.md) | Sahte veriyle, modül modül, tamamen tek betikten üretilen ERP raporu | Kur çevrimi, gösterilen kayıt / detaya git, ABC ve segment, deterministik sahte veri |
 
 ## Önerilen sıra
 

@@ -1,0 +1,24 @@
+/// Muhatap karti muhatap secilmeden acildiginda gosterilecek muhatap: satis faturasi toplami en yuksek musteri.
+table 'Kart Ayarı'
+	lineageTag: d6f66abb-7089-5652-a445-730640674e24
+
+	column VarsayilanMuhatap
+		dataType: string
+		isHidden
+		lineageTag: ae5c4e7c-d491-5b3f-b1cc-4d5806a1364c
+		summarizeBy: none
+		sourceColumn: [VarsayilanMuhatap]
+
+		annotation SummarizationSetBy = User
+
+	partition 'Kart Ayarı' = calculated
+		mode: import
+		source =
+				VAR Sayim =
+				    ADDCOLUMNS(
+				        FILTER(VALUES(Muhatap[MuhatapKey]), NOT ISBLANK(Muhatap[MuhatapKey])),
+				        "@Tutar", CALCULATE(SUM('Satış Belge'[Tutar]), 'Satış Belge'[BelgeTuru] = "Fatura")
+				    )
+				RETURN
+				    ROW("VarsayilanMuhatap", MAXX(TOPN(1, Sayim, [@Tutar], DESC, Muhatap[MuhatapKey], ASC), Muhatap[MuhatapKey]))
+

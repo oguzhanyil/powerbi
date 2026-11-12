@@ -10,7 +10,7 @@ annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_ProTooling = ["DevMode"]
 
-annotation PBI_QueryOrder = ["Platform","Sunucu","HanaBaglanti","FirmaListesi","SapSorgu","Firma","Hesap","Muhatap","Hareket","SonYenileme"]
+annotation PBI_QueryOrder = ["Platform","Sunucu","HanaBaglanti","FirmaListesi","SapSorgu","Firma","Hesap","Muhatap","Hareket","Satış Belge","Satınalma Belge","Kalem","Satış Elemanı","Fırsat","Fırsat Aşama","Aktivite","Para Birimi","Kur","SonYenileme"]
 
 ref table Firma
 ref table Hesap
@@ -18,12 +18,28 @@ ref table Muhatap
 ref table Hareket
 ref table Tarih
 ref table 'Karşılaştırma Tarihi'
-ref table 'Tutar Türü'
 ref table 'Kapanış Fişleri'
 ref table 'Finansal Satır'
 ref table 'Satır Hesap'
 ref table 'Finansal Ölçüler'
 ref table SonYenileme
+ref table 'Satış Belge'
+ref table 'Satınalma Belge'
+ref table Kalem
+ref table 'Satış Elemanı'
+ref table 'Vade Aralığı'
+ref table 'Yaşlandırma Yöntemi'
+ref table 'Yaşlandırma Ayarı'
+ref table Fırsat
+ref table 'Fırsat Aşama'
+ref table 'Dönüşüm Adımı'
+ref table 'Ekstre Ayarı'
+ref table 'Para Birimi'
+ref table Kur
+ref table Aktivite
+ref table 'Müşteri Segmenti'
+ref table 'ABC Sınıfı'
+ref table 'Kart Ayarı'
 
 ref cultureInfo tr-TR
 

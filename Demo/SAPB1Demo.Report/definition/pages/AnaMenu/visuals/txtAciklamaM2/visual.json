@@ -4,10 +4,10 @@
   "position": {
     "x": 810,
     "y": 516,
-    "z": 430,
+    "z": 560,
     "height": 44,
     "width": 300,
-    "tabOrder": 430
+    "tabOrder": 560
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Açık belgeler, satış ve satınalma analizi",
+                    "value": "Satış analizi, satınalma akışı, muhasebe mutabakatı",
                     "textStyle": {
                       "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
                       "fontSize": "10pt",

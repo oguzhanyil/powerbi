@@ -32,6 +32,66 @@
       "type": "RegisteredResources",
       "items": [
         {
+          "name": "bant-134e4a-0d9488-22c55e-1920x190.svg",
+          "path": "bant-134e4a-0d9488-22c55e-1920x190.svg",
+          "type": "Image"
+        },
+        {
+          "name": "bant-134e4a-0d9488-22c55e-1920x88.svg",
+          "path": "bant-134e4a-0d9488-22c55e-1920x88.svg",
+          "type": "Image"
+        },
+        {
+          "name": "bant-1e3a8a-2563eb-0ea5e9-1920x190.svg",
+          "path": "bant-1e3a8a-2563eb-0ea5e9-1920x190.svg",
+          "type": "Image"
+        },
+        {
+          "name": "bant-1e3a8a-2563eb-0ea5e9-1920x196.svg",
+          "path": "bant-1e3a8a-2563eb-0ea5e9-1920x196.svg",
+          "type": "Image"
+        },
+        {
+          "name": "bant-1e3a8a-2563eb-0ea5e9-1920x88.svg",
+          "path": "bant-1e3a8a-2563eb-0ea5e9-1920x88.svg",
+          "type": "Image"
+        },
+        {
+          "name": "bant-3b0764-7c3aed-c084fc-1920x190.svg",
+          "path": "bant-3b0764-7c3aed-c084fc-1920x190.svg",
+          "type": "Image"
+        },
+        {
+          "name": "bant-3b0764-7c3aed-c084fc-1920x88.svg",
+          "path": "bant-3b0764-7c3aed-c084fc-1920x88.svg",
+          "type": "Image"
+        },
+        {
+          "name": "bant-7c2d12-ea580c-f59e0b-1920x190.svg",
+          "path": "bant-7c2d12-ea580c-f59e0b-1920x190.svg",
+          "type": "Image"
+        },
+        {
+          "name": "bant-7c2d12-ea580c-f59e0b-1920x88.svg",
+          "path": "bant-7c2d12-ea580c-f59e0b-1920x88.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-activity-2563eb.svg",
+          "path": "ikon-activity-2563eb.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-alarm-clock-e11d48.svg",
+          "path": "ikon-alarm-clock-e11d48.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-badge-percent-0d9488.svg",
+          "path": "ikon-badge-percent-0d9488.svg",
+          "type": "Image"
+        },
+        {
           "name": "ikon-banknote-94a3b8.svg",
           "path": "ikon-banknote-94a3b8.svg",
           "type": "Image"
@@ -49,6 +109,16 @@
         {
           "name": "ikon-building-2-7c3aed.svg",
           "path": "ikon-building-2-7c3aed.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-calendar-check-7c3aed.svg",
+          "path": "ikon-calendar-check-7c3aed.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-calendar-clock-d97706.svg",
+          "path": "ikon-calendar-clock-d97706.svg",
           "type": "Image"
         },
         {
@@ -72,8 +142,88 @@
           "type": "Image"
         },
         {
+          "name": "ikon-circle-check-0d9488.svg",
+          "path": "ikon-circle-check-0d9488.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-circle-check-e11d48.svg",
+          "path": "ikon-circle-check-e11d48.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-circle-dollar-sign-0d9488.svg",
+          "path": "ikon-circle-dollar-sign-0d9488.svg",
+          "type": "Image"
+        },
+        {
           "name": "ikon-circle-dollar-sign-2563eb.svg",
           "path": "ikon-circle-dollar-sign-2563eb.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-circle-dollar-sign-d97706.svg",
+          "path": "ikon-circle-dollar-sign-d97706.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-circle-x-e11d48.svg",
+          "path": "ikon-circle-x-e11d48.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-clipboard-list-2563eb.svg",
+          "path": "ikon-clipboard-list-2563eb.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-clipboard-list-7c3aed.svg",
+          "path": "ikon-clipboard-list-7c3aed.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-clipboard-list-d97706.svg",
+          "path": "ikon-clipboard-list-d97706.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-clipboard-list-e11d48.svg",
+          "path": "ikon-clipboard-list-e11d48.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-clock-2563eb.svg",
+          "path": "ikon-clock-2563eb.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-clock-7c3aed.svg",
+          "path": "ikon-clock-7c3aed.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-clock-e11d48.svg",
+          "path": "ikon-clock-e11d48.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-contact-0d9488.svg",
+          "path": "ikon-contact-0d9488.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-contact-d97706.svg",
+          "path": "ikon-contact-d97706.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-credit-card-2563eb.svg",
+          "path": "ikon-credit-card-2563eb.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-crown-7c3aed.svg",
+          "path": "ikon-crown-7c3aed.svg",
           "type": "Image"
         },
         {
@@ -87,6 +237,21 @@
           "type": "Image"
         },
         {
+          "name": "ikon-filter-7c3aed.svg",
+          "path": "ikon-filter-7c3aed.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-hourglass-d97706.svg",
+          "path": "ikon-hourglass-d97706.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-hourglass-e11d48.svg",
+          "path": "ikon-hourglass-e11d48.svg",
+          "type": "Image"
+        },
+        {
           "name": "ikon-id-card-94a3b8.svg",
           "path": "ikon-id-card-94a3b8.svg",
           "type": "Image"
@@ -97,8 +262,18 @@
           "type": "Image"
         },
         {
+          "name": "ikon-landmark-1e3a8a.svg",
+          "path": "ikon-landmark-1e3a8a.svg",
+          "type": "Image"
+        },
+        {
           "name": "ikon-landmark-2563eb.svg",
           "path": "ikon-landmark-2563eb.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-layers-2563eb.svg",
+          "path": "ikon-layers-2563eb.svg",
           "type": "Image"
         },
         {
@@ -112,8 +287,23 @@
           "type": "Image"
         },
         {
+          "name": "ikon-package-check-0d9488.svg",
+          "path": "ikon-package-check-0d9488.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-package-check-7c3aed.svg",
+          "path": "ikon-package-check-7c3aed.svg",
+          "type": "Image"
+        },
+        {
           "name": "ikon-percent-0d9488.svg",
           "path": "ikon-percent-0d9488.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-percent-7c3aed.svg",
+          "path": "ikon-percent-7c3aed.svg",
           "type": "Image"
         },
         {
@@ -127,8 +317,23 @@
           "type": "Image"
         },
         {
+          "name": "ikon-receipt-2563eb.svg",
+          "path": "ikon-receipt-2563eb.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-receipt-7c3aed.svg",
+          "path": "ikon-receipt-7c3aed.svg",
+          "type": "Image"
+        },
+        {
           "name": "ikon-receipt-d97706.svg",
           "path": "ikon-receipt-d97706.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-scale-0d9488.svg",
+          "path": "ikon-scale-0d9488.svg",
           "type": "Image"
         },
         {
@@ -147,13 +352,28 @@
           "type": "Image"
         },
         {
-          "name": "ikon-shopping-cart-94a3b8.svg",
-          "path": "ikon-shopping-cart-94a3b8.svg",
+          "name": "ikon-shopping-cart-0d9488.svg",
+          "path": "ikon-shopping-cart-0d9488.svg",
           "type": "Image"
         },
         {
-          "name": "ikon-target-94a3b8.svg",
-          "path": "ikon-target-94a3b8.svg",
+          "name": "ikon-shopping-cart-115e59.svg",
+          "path": "ikon-shopping-cart-115e59.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-shopping-cart-2563eb.svg",
+          "path": "ikon-shopping-cart-2563eb.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-target-5b21b6.svg",
+          "path": "ikon-target-5b21b6.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-target-7c3aed.svg",
+          "path": "ikon-target-7c3aed.svg",
           "type": "Image"
         },
         {
@@ -172,13 +392,53 @@
           "type": "Image"
         },
         {
-          "name": "ikon-users-94a3b8.svg",
-          "path": "ikon-users-94a3b8.svg",
+          "name": "ikon-triangle-alert-e11d48.svg",
+          "path": "ikon-triangle-alert-e11d48.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-trophy-0d9488.svg",
+          "path": "ikon-trophy-0d9488.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-trophy-d97706.svg",
+          "path": "ikon-trophy-d97706.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-truck-2563eb.svg",
+          "path": "ikon-truck-2563eb.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-user-plus-0d9488.svg",
+          "path": "ikon-user-plus-0d9488.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-user-x-e11d48.svg",
+          "path": "ikon-user-x-e11d48.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-users-9a3412.svg",
+          "path": "ikon-users-9a3412.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-users-d97706.svg",
+          "path": "ikon-users-d97706.svg",
           "type": "Image"
         },
         {
           "name": "ikon-wallet-0d9488.svg",
           "path": "ikon-wallet-0d9488.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ikon-wallet-d97706.svg",
+          "path": "ikon-wallet-d97706.svg",
           "type": "Image"
         },
         {

@@ -1,0 +1,375 @@
+/// Satis belgeleri satir duzeyinde: fatura (OINV/INV1), iade (ORIN/RIN1, eksi isaretli), siparis (ORDR/RDR1).
+/// Net satis = fatura + iade. Acik siparis = siparis satirinda Durum = O iken OpenSum.
+table 'Satış Belge'
+	lineageTag: 472a42dd-2302-5b3c-aaac-01850b0a6d02
+
+	/// Fatura - iade, KDV haric satir tutari (LineTotal). Para birimi Sistem ise TotalSumSy, diger kodlarda belge tarihi kuruyla cevrilir.
+	measure 'Net Satış' =
+			CALCULATE(SWITCH(SELECTEDVALUE('Para Birimi'[Tür], "Yerel"),
+			    "Sistem", SUM('Satış Belge'[SistemTutar]),
+			    "Kur", SUMX(
+			        SUMMARIZE('Satış Belge', 'Satış Belge'[Firma], 'Satış Belge'[Tarih]),
+			        DIVIDE(
+			            CALCULATE(SUM('Satış Belge'[Tutar])),
+			            LOOKUPVALUE(Kur[YerelKarsilik], Kur[Firma], 'Satış Belge'[Firma], Kur[PB], SELECTEDVALUE('Para Birimi'[Kod]), Kur[Tarih], 'Satış Belge'[Tarih]))),
+			    SUM('Satış Belge'[Tutar])), KEEPFILTERS('Satış Belge'[BelgeTuru] IN {"Fatura", "İade"}))
+		formatString: #,0.00
+		lineageTag: 48293ef6-8eea-504d-858d-6625dc78b630
+
+	measure 'Satış Faturası Tutarı' =
+			CALCULATE(SWITCH(SELECTEDVALUE('Para Birimi'[Tür], "Yerel"),
+			    "Sistem", SUM('Satış Belge'[SistemTutar]),
+			    "Kur", SUMX(
+			        SUMMARIZE('Satış Belge', 'Satış Belge'[Firma], 'Satış Belge'[Tarih]),
+			        DIVIDE(
+			            CALCULATE(SUM('Satış Belge'[Tutar])),
+			            LOOKUPVALUE(Kur[YerelKarsilik], Kur[Firma], 'Satış Belge'[Firma], Kur[PB], SELECTEDVALUE('Para Birimi'[Kod]), Kur[Tarih], 'Satış Belge'[Tarih]))),
+			    SUM('Satış Belge'[Tutar])), KEEPFILTERS('Satış Belge'[BelgeTuru] = "Fatura"))
+		formatString: #,0.00
+		lineageTag: 0393d1c7-1782-5aa4-86a9-9db0ada9d61e
+
+	measure 'Satış İadesi Tutarı' =
+			-CALCULATE(SWITCH(SELECTEDVALUE('Para Birimi'[Tür], "Yerel"),
+			    "Sistem", SUM('Satış Belge'[SistemTutar]),
+			    "Kur", SUMX(
+			        SUMMARIZE('Satış Belge', 'Satış Belge'[Firma], 'Satış Belge'[Tarih]),
+			        DIVIDE(
+			            CALCULATE(SUM('Satış Belge'[Tutar])),
+			            LOOKUPVALUE(Kur[YerelKarsilik], Kur[Firma], 'Satış Belge'[Firma], Kur[PB], SELECTEDVALUE('Para Birimi'[Kod]), Kur[Tarih], 'Satış Belge'[Tarih]))),
+			    SUM('Satış Belge'[Tutar])), KEEPFILTERS('Satış Belge'[BelgeTuru] = "İade"))
+		formatString: #,0.00
+		lineageTag: 5959ed13-b9fb-5a31-8779-748eb5af8ea5
+
+	/// SAP'nin satir bazinda hesapladigi brut kar (GrssProfit = satir tutari - stok maliyeti), iskonto dusulmus.
+	/// Yalniz stok maliyeti olan satirlar: maliyeti 0 olan satirda SAP tutarin tamamini kar sayar, marji sisirir.
+	measure 'Satış Brüt Kârı' =
+			CALCULATE(SWITCH(SELECTEDVALUE('Para Birimi'[Tür], "Yerel"),
+			    "Sistem", SUM('Satış Belge'[BrutKarSistem]),
+			    "Kur", SUMX(
+			        SUMMARIZE('Satış Belge', 'Satış Belge'[Firma], 'Satış Belge'[Tarih]),
+			        DIVIDE(
+			            CALCULATE(SUM('Satış Belge'[BrutKar])),
+			            LOOKUPVALUE(Kur[YerelKarsilik], Kur[Firma], 'Satış Belge'[Firma], Kur[PB], SELECTEDVALUE('Para Birimi'[Kod]), Kur[Tarih], 'Satış Belge'[Tarih]))),
+			    SUM('Satış Belge'[BrutKar])), KEEPFILTERS('Satış Belge'[BelgeTuru] IN {"Fatura", "İade"}), KEEPFILTERS('Satış Belge'[MaliyetVar] = "Evet"))
+		formatString: #,0.00
+		lineageTag: 7f0948a3-0236-5ec5-a6b6-61ba52e4d54e
+
+	/// Brut kar / ayni (maliyetli) satirlarin net satisi. Pay ve payda ayni satirlardan: tutarli marj.
+	measure 'Satış Brüt Kâr Marjı' = DIVIDE([Satış Brüt Kârı], [Maliyetli Net Satış])
+		formatString: 0.0%
+		lineageTag: 9d3539fc-92e8-56b7-9bee-edfab833a5ab
+
+	measure 'Satış Fatura Adedi' = CALCULATE(COUNTROWS(SUMMARIZE('Satış Belge', 'Satış Belge'[Firma], 'Satış Belge'[BelgeNo])), KEEPFILTERS('Satış Belge'[BelgeTuru] = "Fatura"))
+		formatString: #,0
+		lineageTag: c2eceda7-06be-51ea-9279-b01acf64d5d8
+
+	measure 'Ortalama Fatura Tutarı' = DIVIDE([Satış Faturası Tutarı], [Satış Fatura Adedi])
+		formatString: #,0.00
+		lineageTag: be1b523d-0de8-5a0a-910f-288564b0570d
+
+	measure 'Müşteri Sayısı' = CALCULATE(DISTINCTCOUNT('Satış Belge'[MuhatapKey]), KEEPFILTERS('Satış Belge'[BelgeTuru] IN {"Fatura", "İade"}))
+		formatString: #,0
+		lineageTag: 79bda8fd-641a-571f-b3b2-f1da56c64462
+
+	/// Henuz teslim/faturalanmamis siparis tutari (satir OpenSum, satir durumu acik).
+	measure 'Açık Satış Siparişi' =
+			CALCULATE(SWITCH(SELECTEDVALUE('Para Birimi'[Tür], "Yerel"),
+			    "Sistem", SUM('Satış Belge'[AcikSistemTutar]),
+			    "Kur", SUMX(
+			        SUMMARIZE('Satış Belge', 'Satış Belge'[Firma], 'Satış Belge'[Tarih]),
+			        DIVIDE(
+			            CALCULATE(SUM('Satış Belge'[AcikTutar])),
+			            LOOKUPVALUE(Kur[YerelKarsilik], Kur[Firma], 'Satış Belge'[Firma], Kur[PB], SELECTEDVALUE('Para Birimi'[Kod]), Kur[Tarih], 'Satış Belge'[Tarih]))),
+			    SUM('Satış Belge'[AcikTutar])), KEEPFILTERS('Satış Belge'[BelgeTuru] = "Sipariş"), KEEPFILTERS('Satış Belge'[Durum] = "O"))
+		formatString: #,0.00
+		lineageTag: e67f6864-c357-5442-810f-e2a0818d7c17
+
+	measure 'Net Satış İlk 10' =
+			VAR Sira = RANKX(ALLSELECTED(Muhatap[Muhatap]), [Net Satış], , DESC)
+			RETURN
+			    IF(Sira <= 10 && [Net Satış] > 0, [Net Satış])
+		formatString: #,0.00
+		lineageTag: 0e245b32-daca-5d13-a0dd-4626c121e3c0
+
+	/// Mutabakat: ayni gelir hesaplarina satis faturasi (13) ve satis iade faturasi (14) fislerinden yazilan net alacak.
+	/// Belge tablosu ile yevmiye arasinda iliski yok; hesap kodu TREATAS ile tasinir. Firma ve donem filtreleri ikisine de uygulanir.
+	measure 'Satış Muhasebe Tutarı' =
+			VAR Kodlar = CALCULATETABLE(VALUES('Satış Belge'[AnaHesapKodu]), KEEPFILTERS('Satış Belge'[BelgeTuru] IN {"Fatura", "İade"}))
+			RETURN
+			    -CALCULATE([Bakiye], TREATAS(Kodlar, Hareket[AnaHesapKodu]), Hareket[IslemTuru] IN {"13", "14"})
+		formatString: #,0.00
+		lineageTag: 5bfddc20-e9ed-547d-9708-6b1016e03d25
+
+	measure 'Satış Mutabakat Farkı' = [Net Satış] - [Satış Muhasebe Tutarı]
+		formatString: #,0.00;-#,0.00;0
+		lineageTag: b9a4fd16-e85a-5f56-81ad-b9aa3d757212
+
+	measure 'Maliyetli Net Satış' = CALCULATE([Net Satış], KEEPFILTERS('Satış Belge'[MaliyetVar] = "Evet"))
+		formatString: #,0.00
+		lineageTag: b3d03a25-dba5-5d6a-815c-71fab9fcfb29
+
+	/// Net satisin ne kadarinin stok maliyeti bilinen satirlardan geldigi. Dusukse marj kucuk bir orneklemden hesaplanir.
+	measure 'Maliyet Kapsamı' = DIVIDE([Maliyetli Net Satış], [Net Satış])
+		formatString: 0.0%
+		lineageTag: c26d4201-2f83-5a7a-a0e1-6dff5515d17c
+
+	/// Tum belge turleri (siparis, fatura, iade eksi); belge listelerinde kullanilir.
+	measure 'Satış Belge Tutarı' =
+			SWITCH(SELECTEDVALUE('Para Birimi'[Tür], "Yerel"),
+			    "Sistem", SUM('Satış Belge'[SistemTutar]),
+			    "Kur", SUMX(
+			        SUMMARIZE('Satış Belge', 'Satış Belge'[Firma], 'Satış Belge'[Tarih]),
+			        DIVIDE(
+			            CALCULATE(SUM('Satış Belge'[Tutar])),
+			            LOOKUPVALUE(Kur[YerelKarsilik], Kur[Firma], 'Satış Belge'[Firma], Kur[PB], SELECTEDVALUE('Para Birimi'[Kod]), Kur[Tarih], 'Satış Belge'[Tarih]))),
+			    SUM('Satış Belge'[Tutar]))
+		formatString: #,0.00
+		lineageTag: 296c36e2-1b6f-5a97-8a2d-aa29c3f96c98
+
+	column Firma
+		dataType: string
+		isHidden
+		lineageTag: 1ebb768d-7279-51af-94db-df2933eb212e
+		summarizeBy: none
+		sourceColumn: Firma
+
+		annotation SummarizationSetBy = User
+
+	column BelgeTuru
+		dataType: string
+		lineageTag: c444982c-81b6-575d-a8bc-a19de39c0ca9
+		summarizeBy: none
+		sourceColumn: BelgeTuru
+		sortByColumn: BelgeSira
+
+		annotation SummarizationSetBy = User
+
+	column BelgeSira
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c3771c0b-fee2-5aab-ae60-e9447fdf70be
+		summarizeBy: none
+		sourceColumn: BelgeSira
+
+		annotation SummarizationSetBy = User
+
+	column BelgeNo
+		dataType: int64
+		formatString: 0
+		lineageTag: 349d3056-0d0d-59a7-bc34-fffa08946603
+		summarizeBy: none
+		sourceColumn: BelgeNo
+
+		annotation SummarizationSetBy = User
+
+	column Tarih
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		lineageTag: 953a263a-72eb-563f-96b3-2ab949c402de
+		summarizeBy: none
+		sourceColumn: Tarih
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = User
+
+	column VadeTarihi
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		lineageTag: 23db1291-5bc4-5736-a2d7-2b745e3ecb47
+		summarizeBy: none
+		sourceColumn: VadeTarihi
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = User
+
+	column MuhatapKey
+		dataType: string
+		isHidden
+		lineageTag: 62d89058-8162-532a-af28-2e5ec499930b
+		summarizeBy: none
+		sourceColumn: MuhatapKey
+
+		annotation SummarizationSetBy = User
+
+	column MuhatapKodu
+		dataType: string
+		lineageTag: 748f546d-2611-5aae-8da7-67657b698e10
+		summarizeBy: none
+		sourceColumn: MuhatapKodu
+
+		annotation SummarizationSetBy = User
+
+	column SatisElemaniKey
+		dataType: string
+		isHidden
+		lineageTag: f54369f2-31a6-5221-a3f9-b2e17ece482b
+		summarizeBy: none
+		sourceColumn: SatisElemaniKey
+
+		annotation SummarizationSetBy = User
+
+	column KalemKey
+		dataType: string
+		isHidden
+		lineageTag: fae3f0e9-2812-5c85-8053-20d1a414deb9
+		summarizeBy: none
+		sourceColumn: KalemKey
+
+		annotation SummarizationSetBy = User
+
+	column KalemKodu
+		dataType: string
+		lineageTag: 6148a124-2f5b-55a9-986a-9e76ca8fe2ff
+		summarizeBy: none
+		sourceColumn: KalemKodu
+
+		annotation SummarizationSetBy = User
+
+	column KalemAciklama
+		dataType: string
+		lineageTag: d88b0dcc-7d5c-520b-8302-ed3dbf7cd3f3
+		summarizeBy: none
+		sourceColumn: KalemAciklama
+
+		annotation SummarizationSetBy = User
+
+	column AnaHesapKodu
+		dataType: string
+		lineageTag: d42e4974-06d7-54f2-bda4-c0cd722fd649
+		summarizeBy: none
+		sourceColumn: AnaHesapKodu
+
+		annotation SummarizationSetBy = User
+
+	column Miktar
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6543db9e-7122-5f99-955a-a7b8122efdae
+		summarizeBy: none
+		sourceColumn: Miktar
+
+		annotation SummarizationSetBy = User
+
+	column Tutar
+		dataType: double
+		isHidden
+		lineageTag: c34c3419-cd48-53c2-9e8f-3c819f5f588d
+		summarizeBy: none
+		sourceColumn: Tutar
+
+		annotation SummarizationSetBy = User
+
+	column SistemTutar
+		dataType: double
+		isHidden
+		lineageTag: 1e040c6e-446d-5e20-a0d3-a08341a61584
+		summarizeBy: none
+		sourceColumn: SistemTutar
+
+		annotation SummarizationSetBy = User
+
+	column BrutKar
+		dataType: double
+		isHidden
+		lineageTag: 101a576a-7dba-5e6c-924b-56737b0aeeee
+		summarizeBy: none
+		sourceColumn: BrutKar
+
+		annotation SummarizationSetBy = User
+
+	column BrutKarSistem
+		dataType: double
+		isHidden
+		lineageTag: 65db50c7-ea84-5d4c-8ef6-6ab3e909bcce
+		summarizeBy: none
+		sourceColumn: BrutKarSistem
+
+		annotation SummarizationSetBy = User
+
+	column AcikTutar
+		dataType: double
+		isHidden
+		lineageTag: 72f300ee-54ac-51c3-82e5-3ea95b3c62cc
+		summarizeBy: none
+		sourceColumn: AcikTutar
+
+		annotation SummarizationSetBy = User
+
+	column AcikSistemTutar
+		dataType: double
+		isHidden
+		lineageTag: c0f03c3c-6964-541f-a263-0387baaac003
+		summarizeBy: none
+		sourceColumn: AcikSistemTutar
+
+		annotation SummarizationSetBy = User
+
+	column Durum
+		dataType: string
+		lineageTag: 56288c88-189e-5be5-8d27-566566fd2834
+		summarizeBy: none
+		sourceColumn: Durum
+
+		annotation SummarizationSetBy = User
+
+	column MaliyetVar
+		dataType: string
+		lineageTag: 94f2bef4-1e0e-5314-a1cd-1ea2181427a1
+		summarizeBy: none
+		sourceColumn: MaliyetVar
+
+		annotation SummarizationSetBy = User
+
+	partition 'Satış Belge' = m
+		mode: import
+		source =
+				let
+				    Sql = "SELECT 'F' AS ""Tur"", H.""DocNum"", H.""DocDate"", H.""DocDueDate"", H.""CardCode"", H.""SlpCode"", L.""ItemCode"", L.""Dscription"", L.""AcctCode"", L.""Quantity"", L.""LineTotal"", L.""TotalSumSy"", L.""GrssProfit"", L.""GrssProfSC"", L.""OpenSum"", L.""OpenSumSys"", L.""LineStatus"", L.""StockPrice"", CASE WHEN SUM(L.""LineTotal"") OVER (PARTITION BY L.""DocEntry"") = 0 THEN 0 ELSE H.""DiscSum"" / SUM(L.""LineTotal"") OVER (PARTITION BY L.""DocEntry"") END AS ""IskontoOrani"" FROM {S}""OINV"" H INNER JOIN {S}""INV1"" L ON L.""DocEntry"" = H.""DocEntry"" WHERE H.""CANCELED"" = 'N' UNION ALL SELECT 'I' AS ""Tur"", H.""DocNum"", H.""DocDate"", H.""DocDueDate"", H.""CardCode"", H.""SlpCode"", L.""ItemCode"", L.""Dscription"", L.""AcctCode"", L.""Quantity"", L.""LineTotal"", L.""TotalSumSy"", L.""GrssProfit"", L.""GrssProfSC"", L.""OpenSum"", L.""OpenSumSys"", L.""LineStatus"", L.""StockPrice"", CASE WHEN SUM(L.""LineTotal"") OVER (PARTITION BY L.""DocEntry"") = 0 THEN 0 ELSE H.""DiscSum"" / SUM(L.""LineTotal"") OVER (PARTITION BY L.""DocEntry"") END AS ""IskontoOrani"" FROM {S}""ORIN"" H INNER JOIN {S}""RIN1"" L ON L.""DocEntry"" = H.""DocEntry"" WHERE H.""CANCELED"" = 'N' UNION ALL SELECT 'S' AS ""Tur"", H.""DocNum"", H.""DocDate"", H.""DocDueDate"", H.""CardCode"", H.""SlpCode"", L.""ItemCode"", L.""Dscription"", L.""AcctCode"", L.""Quantity"", L.""LineTotal"", L.""TotalSumSy"", L.""GrssProfit"", L.""GrssProfSC"", L.""OpenSum"", L.""OpenSumSys"", L.""LineStatus"", L.""StockPrice"", CASE WHEN SUM(L.""LineTotal"") OVER (PARTITION BY L.""DocEntry"") = 0 THEN 0 ELSE H.""DiscSum"" / SUM(L.""LineTotal"") OVER (PARTITION BY L.""DocEntry"") END AS ""IskontoOrani"" FROM {S}""ORDR"" H INNER JOIN {S}""RDR1"" L ON L.""DocEntry"" = H.""DocEntry"" WHERE H.""CANCELED"" = 'N'",
+				    Parcalar = List.Transform(FirmaListesi, (f) => Table.AddColumn(SapSorgu(f, Sql), "Firma", each f, type text)),
+				    Birlesik = Table.Combine(Parcalar),
+				    Turler = [F = [Ad = "Fatura", Sira = 2, Isaret = 1], I = [Ad = "İade", Sira = 3, Isaret = -1], S = [Ad = "Sipariş", Sira = 1, Isaret = 1]],
+				    Ekle = Table.AddColumn(Birlesik, "Hesaplar", each
+				        let
+				            T = Record.Field(Turler, [Tur]),
+				            I = T[Isaret],
+				            // Iskonto sonrasi carpan: satir tutari x (1 - iskonto orani)
+				            K = 1 - (if [IskontoOrani] = null then 0 else [IskontoOrani])
+				        in [
+				            BelgeTuru = T[Ad],
+				            BelgeSira = T[Sira],
+				            MuhatapKey = [Firma] & ":" & [CardCode],
+				            KalemKey = if [ItemCode] = null then null else [Firma] & ":" & [ItemCode],
+				            SatisElemaniKey = [Firma] & ":" & Text.From([SlpCode]),
+				            AnaHesapKodu = if [AcctCode] = null then null else Text.Start([AcctCode], 3),
+				            Miktar = I * [Quantity],
+				            Tutar = I * [LineTotal] * K,
+				            SistemTutar = I * [TotalSumSy] * K,
+				            // Brut kar da iskonto kadar azalir (maliyet degismez)
+				            BrutKar = I * ([GrssProfit] - [LineTotal] * (1 - K)),
+				            BrutKarSistem = I * ([GrssProfSC] - [TotalSumSy] * (1 - K)),
+				            AcikTutar = [OpenSum] * K,
+				            AcikSistemTutar = [OpenSumSys] * K,
+				            // SAP satirda stok maliyeti yoksa (StockPrice = 0) brut kari satis tutarinin tamami sayar: marja katilmaz
+				            MaliyetVar = if [StockPrice] <> null and [StockPrice] > 0 then "Evet" else "Hayır"
+				        ]),
+				    Ac = Table.ExpandRecordColumn(Ekle, "Hesaplar", {"BelgeTuru", "BelgeSira", "MuhatapKey", "KalemKey", "SatisElemaniKey", "AnaHesapKodu",
+				        "Miktar", "Tutar", "SistemTutar", "BrutKar", "BrutKarSistem", "AcikTutar", "AcikSistemTutar", "MaliyetVar"}),
+				    Secim = Table.SelectColumns(Ac, {"Firma", "BelgeTuru", "BelgeSira", "DocNum", "DocDate", "DocDueDate", "MuhatapKey", "CardCode", "SatisElemaniKey",
+				        "KalemKey", "ItemCode", "Dscription", "AnaHesapKodu", "Miktar", "Tutar", "SistemTutar", "BrutKar", "BrutKarSistem", "AcikTutar", "AcikSistemTutar",
+				        "LineStatus", "MaliyetVar"}),
+				    Adlar = Table.RenameColumns(Secim, {{"DocNum", "BelgeNo"}, {"DocDate", "Tarih"}, {"DocDueDate", "VadeTarihi"}, {"CardCode", "MuhatapKodu"},
+				        {"ItemCode", "KalemKodu"}, {"Dscription", "KalemAciklama"}, {"LineStatus", "Durum"}}),
+				    Tipler = Table.TransformColumnTypes(Adlar, {
+				        {"BelgeTuru", type text}, {"BelgeSira", Int64.Type}, {"BelgeNo", Int64.Type}, {"Tarih", type date}, {"VadeTarihi", type date},
+				        {"MuhatapKey", type text}, {"MuhatapKodu", type text}, {"SatisElemaniKey", type text}, {"KalemKey", type text}, {"KalemKodu", type text},
+				        {"KalemAciklama", type text}, {"AnaHesapKodu", type text}, {"Miktar", type number}, {"Tutar", type number}, {"SistemTutar", type number},
+				        {"BrutKar", type number}, {"BrutKarSistem", type number}, {"AcikTutar", type number}, {"AcikSistemTutar", type number}, {"Durum", type text},
+				        {"MaliyetVar", type text}})
+				in
+				    Tipler
+
+	annotation PBI_ResultType = Table
+

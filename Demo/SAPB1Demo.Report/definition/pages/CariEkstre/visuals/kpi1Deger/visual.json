@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "kpi1Deger",
   "position": {
-    "x": 579,
+    "x": 583,
     "y": 222,
-    "z": 310,
+    "z": 360,
     "height": 90,
-    "width": 363,
-    "tabOrder": 310
+    "width": 359,
+    "tabOrder": 360
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "Hareket"
                     }
                   },
-                  "Property": "Borç"
+                  "Property": "Ekstre Borç"
                 }
               },
-              "queryRef": "Hareket.Borç",
-              "nativeQueryRef": "Borç",
+              "queryRef": "Hareket.Ekstre Borç",
+              "nativeQueryRef": "Ekstre Borç",
               "displayName": "Borç"
             }
           ]

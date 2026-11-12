@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "kpi3Zemin",
   "position": {
-    "x": 1432,
+    "x": 1436,
     "y": 569,
-    "z": 570,
+    "z": 760,
     "height": 52,
     "width": 52,
-    "tabOrder": 570
+    "tabOrder": 760
   },
   "visual": {
     "visualType": "shape",

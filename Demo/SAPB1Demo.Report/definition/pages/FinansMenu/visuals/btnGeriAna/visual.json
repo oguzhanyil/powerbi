@@ -3,11 +3,11 @@
   "name": "btnGeriAna",
   "position": {
     "x": 80,
-    "y": 44,
-    "z": 20,
+    "y": 30,
+    "z": 30,
     "height": 36,
     "width": 160,
-    "tabOrder": 20
+    "tabOrder": 30
   },
   "visual": {
     "visualType": "actionButton",

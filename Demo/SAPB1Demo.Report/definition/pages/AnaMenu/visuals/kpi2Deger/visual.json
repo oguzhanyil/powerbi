@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "kpi2Deger",
   "position": {
-    "x": 1052,
+    "x": 1056,
     "y": 222,
-    "z": 180,
+    "z": 220,
     "height": 90,
-    "width": 332,
-    "tabOrder": 180
+    "width": 328,
+    "tabOrder": 220
   },
   "visual": {
     "visualType": "card",

@@ -1,21 +1,97 @@
-relationship bcac9b5d-dd23-42a5-aaae-fa2ab6ef94bb
+relationship 9486c6b6-9c89-587e-990c-47c90eb741e1
 	fromColumn: Hesap.Firma
 	toColumn: Firma.Firma
 
-relationship 5252ac24-59af-4ce0-a459-98cb9d78485d
+relationship 19cb8cb5-9d14-58f5-aaf9-7f69ed9de3fe
 	fromColumn: Hareket.HesapKey
 	toColumn: Hesap.HesapKey
 
-relationship f201d45d-5937-4571-be2c-56c2cf54a0d6
+relationship a29b3c68-6163-5b52-b55f-1f9b71e94b17
 	fromColumn: Hareket.MuhatapKey
 	toColumn: Muhatap.MuhatapKey
 
-relationship 4963f606-6c38-4cb6-84d8-e167b4af1829
+relationship dbabfade-3dbe-5ee9-9105-48da977a892a
 	joinOnDateBehavior: datePartOnly
 	fromColumn: Hareket.FisTarihi
 	toColumn: Tarih.Tarih
 
-relationship 3d1c966d-3d1a-4b68-929e-08b32916cc15
+relationship bea51359-81ab-532d-89a8-97b5d4051b2d
 	fromColumn: 'Satır Hesap'.SatırKod
 	toColumn: 'Finansal Satır'.SatırKod
+
+relationship f5e3a3f8-541a-5077-b04f-2a94e4a138a8
+	fromColumn: 'Satış Belge'.Firma
+	toColumn: Firma.Firma
+
+relationship f3d8ed16-d8f0-51b2-88f6-72e20ddd4992
+	fromColumn: 'Satış Belge'.MuhatapKey
+	toColumn: Muhatap.MuhatapKey
+
+relationship 196983ca-b3bc-5e5d-ad0d-8767f9635905
+	fromColumn: 'Satış Belge'.KalemKey
+	toColumn: Kalem.KalemKey
+
+relationship bb58f485-cef7-51ac-8832-3d63e8786ee2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Satış Belge'.Tarih
+	toColumn: Tarih.Tarih
+
+relationship afed6fb1-60e4-5466-9bf5-9150a9e7c490
+	fromColumn: 'Satınalma Belge'.Firma
+	toColumn: Firma.Firma
+
+relationship ea1026de-aea9-56e9-aacb-97e5057d0cc8
+	fromColumn: 'Satınalma Belge'.MuhatapKey
+	toColumn: Muhatap.MuhatapKey
+
+relationship c9309093-da98-5c0a-8cb2-2582cd6cbc92
+	fromColumn: 'Satınalma Belge'.KalemKey
+	toColumn: Kalem.KalemKey
+
+relationship 9a94a908-767f-58d8-9ed9-a35fbc26ab66
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Satınalma Belge'.Tarih
+	toColumn: Tarih.Tarih
+
+relationship ae84c630-570a-50c2-ab0c-2c2b7dca482e
+	fromColumn: 'Satış Belge'.SatisElemaniKey
+	toColumn: 'Satış Elemanı'.SatisElemaniKey
+
+relationship 15a0e1ea-09a4-564d-baa6-7373d6b46165
+	fromColumn: Fırsat.Firma
+	toColumn: Firma.Firma
+
+relationship 40151f7c-6f5d-5396-a6bd-f651eb5dde42
+	fromColumn: Fırsat.MuhatapKey
+	toColumn: Muhatap.MuhatapKey
+
+relationship 46c584fc-18d6-525c-9067-d5b38f4b1e5d
+	fromColumn: Fırsat.SatisElemaniKey
+	toColumn: 'Satış Elemanı'.SatisElemaniKey
+
+relationship de4da762-1560-53bc-a598-19df336cb18c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fırsat.Tarih
+	toColumn: Tarih.Tarih
+
+relationship 090ea069-c386-518c-8fb9-625565cacba0
+	fromColumn: 'Fırsat Aşama'.FirsatKey
+	toColumn: Fırsat.FirsatKey
+
+relationship 7e59dbc8-4f05-5dca-866a-8464b93f8828
+	fromColumn: Aktivite.Firma
+	toColumn: Firma.Firma
+
+relationship 7ef2a332-d3ec-50e6-bf19-73f6bef9de81
+	fromColumn: Aktivite.MuhatapKey
+	toColumn: Muhatap.MuhatapKey
+
+relationship 88f4e360-5b08-519a-a551-9d3f6db8a8fb
+	fromColumn: Aktivite.SatisElemaniKey
+	toColumn: 'Satış Elemanı'.SatisElemaniKey
+
+relationship 70f6572d-d2f3-50b5-a34d-95b12d657d29
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Aktivite.Tarih
+	toColumn: Tarih.Tarih
 

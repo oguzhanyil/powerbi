@@ -1,11 +1,11 @@
 /// Bilanco/gelir tablosunda karsilastirma donemi. Modelde iliskisi YOK; olcu tarihleri TREATAS benzeri filtreyle uygular.
 table 'Karşılaştırma Tarihi'
-	lineageTag: 71119956-3b33-4e16-b378-3534cf963d1d
+	lineageTag: 62cc3c34-a7a2-5b65-baf5-948cf4ed50af
 
 	column Tarih
 		dataType: dateTime
 		formatString: dd.MM.yyyy
-		lineageTag: 760e913b-1a37-4a59-a356-8337a6e6ded4
+		lineageTag: 8c428fd7-3d15-5ca5-824b-74a7b64bb29b
 		summarizeBy: none
 		sourceColumn: [Tarih]
 
@@ -14,7 +14,7 @@ table 'Karşılaştırma Tarihi'
 	column Yıl = YEAR('Karşılaştırma Tarihi'[Tarih])
 		dataType: int64
 		formatString: 0
-		lineageTag: 9aec87e2-7b33-4e4b-bac5-51ec77705d44
+		lineageTag: 53d25fbe-12ff-5adf-8f10-12f240c25144
 		summarizeBy: none
 
 		annotation SummarizationSetBy = User
@@ -22,14 +22,14 @@ table 'Karşılaştırma Tarihi'
 	column Ay = MONTH('Karşılaştırma Tarihi'[Tarih])
 		dataType: int64
 		formatString: 0
-		lineageTag: bb27a40f-36bc-487a-90e6-1fb058dfd0e4
+		lineageTag: 81966dbe-7ca1-50f2-8bbb-f11e43583c81
 		summarizeBy: none
 
 		annotation SummarizationSetBy = User
 
 	column Dönem = FORMAT('Karşılaştırma Tarihi'[Tarih], "yyyy-MM")
 		dataType: string
-		lineageTag: a0a6ffc9-40d7-4ff4-94f7-e93bfa1b4108
+		lineageTag: 73f7ecfc-213a-53dc-a174-086745207286
 		summarizeBy: none
 
 		annotation SummarizationSetBy = User
@@ -37,8 +37,8 @@ table 'Karşılaştırma Tarihi'
 	partition 'Karşılaştırma Tarihi' = calculated
 		mode: import
 		source =
-				SELECTCOLUMNS(
-				    CALENDAR(DATE(YEAR(MIN(Hareket[FisTarihi])), 1, 1), DATE(YEAR(MAX(Hareket[FisTarihi])), 12, 31)),
-				    "Tarih", [Date]
-				)
+				VAR Ilk = MINX({MIN(Hareket[FisTarihi]), MIN('Satış Belge'[Tarih]), MIN('Satınalma Belge'[Tarih]), MIN('Fırsat'[Tarih]), MIN(Aktivite[Tarih])}, [Value])
+				VAR Son = MAXX({MAX(Hareket[FisTarihi]), MAX('Satış Belge'[Tarih]), MAX('Satınalma Belge'[Tarih]), MAX('Fırsat'[Tarih]), MAX(Aktivite[Tarih])}, [Value])
+				RETURN
+				    SELECTCOLUMNS(CALENDAR(DATE(YEAR(Ilk), 1, 1), DATE(YEAR(Son), 12, 31)), "Tarih", [Date])
 

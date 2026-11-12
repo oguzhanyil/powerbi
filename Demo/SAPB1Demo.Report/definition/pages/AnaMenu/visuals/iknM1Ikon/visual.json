@@ -4,10 +4,10 @@
   "position": {
     "x": 471,
     "y": 431,
-    "z": 350,
+    "z": 420,
     "height": 26,
     "width": 26,
-    "tabOrder": 350
+    "tabOrder": 420
   },
   "visual": {
     "visualType": "image",
@@ -20,7 +20,7 @@
                 "ResourcePackageItem": {
                   "PackageName": "RegisteredResources",
                   "PackageType": 1,
-                  "ItemName": "ikon-target-94a3b8.svg"
+                  "ItemName": "ikon-target-7c3aed.svg"
                 }
               }
             }

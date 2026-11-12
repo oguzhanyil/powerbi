@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "txtRaporAciklama1",
   "position": {
-    "x": 544,
+    "x": 455,
     "y": 352,
-    "z": 220,
-    "height": 60,
-    "width": 388,
-    "tabOrder": 220
+    "z": 250,
+    "height": 64,
+    "width": 299,
+    "tabOrder": 250
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Aktif ve pasif; karşılaştırma dönemi, fark, sapma; cari oran ve borç / özkaynak.",
+                    "value": "Aktif = pasif; karşılaştırma dönemi, fark, sapma; cari oran ve borç / özkaynak.",
                     "textStyle": {
                       "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
                       "fontSize": "11pt",

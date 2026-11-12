@@ -1,11 +1,11 @@
 /// Sirketler (OADM). Firma = veritabani/sema adi, FirmaAdi = sirket unvani.
 table Firma
-	lineageTag: 5605434d-c7ed-4661-b81b-dd26616d6aef
+	lineageTag: 24b86cd8-952b-5298-9316-3d47bd620d00
 
 	column Firma
 		dataType: string
 		isHidden
-		lineageTag: e72be288-f59e-4210-8c97-5c6d0e15dd1d
+		lineageTag: e0f91bbc-03f0-5e2c-bc7f-eb3ddcf97c97
 		summarizeBy: none
 		sourceColumn: Firma
 
@@ -13,7 +13,7 @@ table Firma
 
 	column FirmaAdi
 		dataType: string
-		lineageTag: ac9d153d-77a4-4b9e-90df-a6c50af62c90
+		lineageTag: ad111c7c-2eeb-5fbc-baa8-94fe96ce3aa3
 		summarizeBy: none
 		sourceColumn: FirmaAdi
 
@@ -21,7 +21,7 @@ table Firma
 
 	column YerelPB
 		dataType: string
-		lineageTag: 3929b122-fa4a-4d54-a229-c1e42fe2fefd
+		lineageTag: e9c8e237-9cab-5718-bd2f-c25cd647e7d4
 		summarizeBy: none
 		sourceColumn: YerelPB
 
@@ -29,7 +29,7 @@ table Firma
 
 	column SistemPB
 		dataType: string
-		lineageTag: 163ad42c-9563-43d5-955e-b786c05e8b8d
+		lineageTag: 174186ae-bd08-5edc-b634-438edd49e1aa
 		summarizeBy: none
 		sourceColumn: SistemPB
 

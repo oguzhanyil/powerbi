@@ -1,12 +1,12 @@
 /// Her finansal satirin topladigi 3 haneli ana hesaplar (SatirKod -> AnaHesapKodu).
 /// Onek eslesmesi: "10" satiri 100..109'u, "1T" 1xx'i toplar. Gelir tablosunda 7xx maliyet hesaplari yansitma tablosuyla 6xx sayilir.
 table 'Satır Hesap'
-	lineageTag: 0afc2651-ee26-4fc5-8866-dfb246837c93
+	lineageTag: b2f44af6-dfa3-59d5-a06c-66f87422fa01
 
 	column SatırKod
 		dataType: string
 		isHidden
-		lineageTag: b32771f8-243b-4d96-8aa3-2e6ae6efed4e
+		lineageTag: e89dce10-74b8-5e17-b2c1-add1d062d0d0
 		summarizeBy: none
 		sourceColumn: [SatırKod]
 
@@ -15,7 +15,7 @@ table 'Satır Hesap'
 	column AnaHesapKodu
 		dataType: string
 		isHidden
-		lineageTag: a7d9e3e6-9bd2-4ea4-a57b-8c731d898f1f
+		lineageTag: b7a16928-c445-517d-b679-91004ddbdef3
 		summarizeBy: none
 		sourceColumn: [AnaHesapKodu]
 
@@ -39,6 +39,10 @@ table 'Satır Hesap'
 				            "SK", STRING, "Önek", STRING,
 				            {
 				                {"2Z", "1"}, {"2Z", "2"}, {"5Z", "3"}, {"5Z", "4"}, {"5Z", "5"},
+				                -- Bilanco esitligi: kapanmamis donem kari (6-7) ozkaynaga (59 grubu, 5T) ve pasif toplamina,
+				                -- 8-9 (mahsuplasma/nazim) kalintisi ayri satirla pasif toplamina girer -> Aktif = Pasif
+				                {"59K", "6"}, {"59K", "7"}, {"59", "6"}, {"59", "7"}, {"5T", "6"}, {"5T", "7"},
+				                {"5Y", "8"}, {"5Y", "9"}, {"5Z", "6"}, {"5Z", "7"}, {"5Z", "8"}, {"5Z", "9"},
 				                {"61T", "60"},
 				                {"61T", "61"},
 				                {"62T", "60"},
@@ -81,7 +85,7 @@ table 'Satır Hesap'
 				    SELECTCOLUMNS(
 				        FILTER(DISTINCT(Hareket[AnaHesapKodu]), NOT ISBLANK(Hareket[AnaHesapKodu])),
 				        "Kod", Hareket[AnaHesapKodu],
-				        "Etkin", SWITCH(Hareket[AnaHesapKodu], "720", "620", "721", "620", "730", "620", "731", "620", "740", "622", "741", "622", "750", "630", "751", "630", "760", "631", "761", "631", "770", "632", "771", "632", "780", "660", "781", "660", Hareket[AnaHesapKodu])
+				        "Etkin", SWITCH(Hareket[AnaHesapKodu], "710", "620", "711", "620", "720", "620", "721", "620", "730", "620", "731", "620", "740", "622", "741", "622", "750", "630", "751", "630", "760", "631", "761", "631", "770", "632", "771", "632", "780", "660", "781", "660", Hareket[AnaHesapKodu])
 				    )
 				RETURN
 				    SELECTCOLUMNS(

@@ -1,0 +1,67 @@
+// =====================================================================================
+//  ORNEK: ABC (Pareto) sinifi ve son alim gunune gore musteri segmenti
+//  Ders : learn/power-bi/abc-pareto-ve-segment.md
+//  Calistir: Power BI Desktop (herhangi bir dosya) -> DAX sorgu gorunumu -> bu metni yapistir -> Calistir.
+//  Veriyi kendisi uretir (DEFINE TABLE); acik dosyanin modeline dokunmaz.
+//
+//  Senaryo (uydurma): 5 musteri, toplam satis 1.000. Paylar %50, %30, %15, %4, %1.
+//  A = satisin ilk %80'ini olusturanlar, B = sonraki %15, C = kalan %5.
+// =====================================================================================
+DEFINE
+    TABLE Satis =
+        DATATABLE (
+            "Musteri", STRING, "Tarih", DATETIME, "Tutar", DOUBLE,
+            {
+                { "Akasya", "2025-01-10", 400 }, { "Akasya", "2025-06-02", 100 },
+                { "Begonya", "2025-03-15", 300 },
+                { "Cinar", "2025-05-20", 150 },
+                { "Defne", "2024-11-05", 40 },
+                { "Elma", "2025-06-25", 10 }
+            }
+        )
+    // Iliskisiz secim tablolari: olcu secili satirin Min/Max degerini okur
+    TABLE Sinif =
+        DATATABLE ( "Ad", STRING, "Min", DOUBLE, "Max", DOUBLE, { { "A", 0, 0.8 }, { "B", 0.8, 0.95 }, { "C", 0.95, 2 } } )
+    TABLE Segment =
+        DATATABLE (
+            "Ad", STRING, "Min", INTEGER, "Max", INTEGER,
+            { { "1 Aktif (0-90)", 0, 90 }, { "2 Yavaslayan (91-180)", 91, 180 }, { "3 Risk (181-365)", 181, 365 }, { "4 Kayip (365+)", 366, 100000 } }
+        )
+
+    MEASURE Satis[Net] = SUM ( Satis[Tutar] )
+
+    // Kendisinden BUYUK musterilerin payi (kendisi haric). A sinifi: bu pay %80'in altinda.
+    MEASURE Satis[OncekiPay] =
+        VAR Cur = [Net]
+        VAR T = ADDCOLUMNS ( ALLSELECTED ( Satis[Musteri] ), "@s", [Net] )   // gorseldeki tum musteriler
+        RETURN DIVIDE ( SUMX ( FILTER ( T, [@s] > Cur ), [@s] ) + 0, SUMX ( T, [@s] ) )   // + 0: en buyukte bos degil 0
+
+    MEASURE Satis[Sinif] =
+        VAR p = [OncekiPay]
+        RETURN MAXX ( FILTER ( Sinif, Sinif[Min] <= p && p < Sinif[Max] ), Sinif[Ad] )
+
+    // HATALI: >= ile musteri kendini de sayar (kumulatif pay). Satisin ilk %80'ine giren
+    // Begonya'nin kumulatif payi tam 0,80 olur ve B'ye duser.
+    MEASURE Satis[SinifHatali] =
+        VAR Cur = [Net]
+        VAR T = ADDCOLUMNS ( ALLSELECTED ( Satis[Musteri] ), "@s", [Net] )
+        VAR p = DIVIDE ( SUMX ( FILTER ( T, [@s] >= Cur ), [@s] ), SUMX ( T, [@s] ) )
+        RETURN MAXX ( FILTER ( Sinif, Sinif[Min] <= p && p < Sinif[Max] ), Sinif[Ad] )
+
+    // Segment: analiz tarihine kadarki son alimdan gecen gun, secili segmentin [Min, Max] araliginda mi?
+    MEASURE Satis[SegmentMusteri] =
+        VAR Ref = DATE ( 2025, 6, 30 )
+        VAR Alt = MIN ( Segment[Min] )
+        VAR Ust = MAX ( Segment[Max] )
+        VAR M = ADDCOLUMNS ( VALUES ( Satis[Musteri] ), "@Son", CALCULATE ( MAX ( Satis[Tarih] ), Satis[Tarih] <= Ref ) )
+        RETURN COUNTROWS ( FILTER ( M, NOT ISBLANK ( [@Son] ) && INT ( Ref - [@Son] ) >= Alt && INT ( Ref - [@Son] ) <= Ust ) )
+
+// Beklenen: Akasya A, Begonya A, Cinar B, Defne C, Elma C.  Hatali olcude Begonya B, Cinar C olur.
+EVALUATE
+SUMMARIZECOLUMNS ( Satis[Musteri], "Net", [Net], "OncekiPay", [OncekiPay], "Sinif", [Sinif], "SinifHatali", [SinifHatali] )
+ORDER BY [Net] DESC
+
+// Beklenen (30.06.2025): Aktif 3 (Akasya 28 gun, Cinar 41, Elma 5), Yavaslayan 1 (Begonya 107), Risk 1 (Defne 237). Kayip satiri yok.
+EVALUATE
+SUMMARIZECOLUMNS ( Segment[Ad], "Musteri", [SegmentMusteri] )
+ORDER BY Segment[Ad]

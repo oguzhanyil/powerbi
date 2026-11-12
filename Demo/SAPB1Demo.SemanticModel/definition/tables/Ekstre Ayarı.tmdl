@@ -1,0 +1,24 @@
+/// Cari ekstre sayfasi ilk acildiginda (muhatap secilmemisken) gosterilecek cari: en cok yevmiye satiri olan muhatap.
+table 'Ekstre Ayarı'
+	lineageTag: e46c866b-8910-5bfb-8b8a-bd72079862b9
+
+	column VarsayilanMuhatap
+		dataType: string
+		isHidden
+		lineageTag: 752c25e0-6c15-5633-bee7-c207ee64ba1a
+		summarizeBy: none
+		sourceColumn: [VarsayilanMuhatap]
+
+		annotation SummarizationSetBy = User
+
+	partition 'Ekstre Ayarı' = calculated
+		mode: import
+		source =
+				VAR Sayim =
+				    ADDCOLUMNS(
+				        FILTER(VALUES(Muhatap[MuhatapKey]), NOT ISBLANK(Muhatap[MuhatapKey])),
+				        "@Satir", CALCULATE(COUNTROWS(Hareket))
+				    )
+				RETURN
+				    ROW("VarsayilanMuhatap", MAXX(TOPN(1, Sayim, [@Satir], DESC, Muhatap[MuhatapKey], ASC), Muhatap[MuhatapKey]))
+

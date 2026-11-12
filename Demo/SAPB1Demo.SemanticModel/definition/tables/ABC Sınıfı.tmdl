@@ -1,0 +1,57 @@
+/// Pareto siniflari: musteri, kendisinden buyuk musterilerin net satis payi [Min, Max) araligindaysa o siniftadir.
+table 'ABC Sınıfı'
+	lineageTag: a7a6bbf2-67c2-5e07-9e6b-0687bd4baf37
+
+	column Sıra
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7ca35f60-5ec5-561e-a8ea-3156d7a6438c
+		summarizeBy: none
+		sourceColumn: [Sıra]
+
+		annotation SummarizationSetBy = User
+
+	column Sınıf
+		dataType: string
+		lineageTag: 08f52ef6-9312-5c67-91b9-869168166611
+		summarizeBy: none
+		sourceColumn: [Sınıf]
+		sortByColumn: Sıra
+
+		annotation SummarizationSetBy = User
+
+	column Kısa
+		dataType: string
+		isHidden
+		lineageTag: 0b387f87-9665-5cfc-bd09-cd762d271f8f
+		summarizeBy: none
+		sourceColumn: [Kısa]
+
+		annotation SummarizationSetBy = User
+
+	column Min
+		dataType: double
+		isHidden
+		lineageTag: 01060113-29a9-5184-9711-ef23effe11b2
+		summarizeBy: none
+		sourceColumn: [Min]
+
+		annotation SummarizationSetBy = User
+
+	column Max
+		dataType: double
+		isHidden
+		lineageTag: 42fa5453-2bd2-5b30-931d-dae49856ebd9
+		summarizeBy: none
+		sourceColumn: [Max]
+
+		annotation SummarizationSetBy = User
+
+	partition 'ABC Sınıfı' = calculated
+		mode: import
+		source =
+				DATATABLE("Sıra", INTEGER, "Sınıf", STRING, "Kısa", STRING, "Min", DOUBLE, "Max", DOUBLE, {
+				    {1, "A · satışın ilk %80 kısmı", "A", 0, 0.8}, {2, "B · sonraki %15", "B", 0.8, 0.95}, {3, "C · son %5", "C", 0.95, 2}
+				})
+

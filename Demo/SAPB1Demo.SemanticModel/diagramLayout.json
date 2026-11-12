@@ -163,6 +163,136 @@
             "width": 234
           },
           "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3283.6068878620581,
+            "y": 335.40354618901085
+          },
+          "nodeIndex": "Kalem",
+          "nodeLineageTag": "094aed0f-2dc8-5ef6-b403-f0a1238f8f05",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2999.427472192172,
+            "y": 430.72185812506939
+          },
+          "nodeIndex": "Satınalma Belge",
+          "nodeLineageTag": "3e05e79a-f9a4-567b-9287-4ba92aa36299",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3567.8039273925428,
+            "y": 137.5059956667925
+          },
+          "nodeIndex": "Satış Belge",
+          "nodeLineageTag": "472a42dd-2302-5b3c-aaac-01850b0a6d02",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3852.0043493579519,
+            "y": 96.63476135962037
+          },
+          "nodeIndex": "Satış Elemanı",
+          "nodeLineageTag": "5cdebf75-686a-5214-8aeb-4429527c6561",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4086.0043493579519,
+            "y": 375.67830974234488
+          },
+          "nodeIndex": "Vade Aralığı",
+          "nodeLineageTag": "5c523dd5-28c6-5fd3-874a-d4588e84a5e6",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4370.0043493579524,
+            "y": 363.67830974234488
+          },
+          "nodeIndex": "Yaşlandırma Ayarı",
+          "nodeLineageTag": "3462fd1d-f647-54a2-be58-103827795b54",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4654.0043493579524,
+            "y": 363.67830974234488
+          },
+          "nodeIndex": "Yaşlandırma Yöntemi",
+          "nodeLineageTag": "ac8681ab-9b37-5604-83c5-e74179cb831c",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5456.0043493579524,
+            "y": 399.67830974234488
+          },
+          "nodeIndex": "Dönüşüm Adımı",
+          "nodeLineageTag": "8f25eb56-53da-5dea-b6fd-26375d69c112",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5222.0043493579524,
+            "y": 263.67830974234488
+          },
+          "nodeIndex": "Fırsat",
+          "nodeLineageTag": "a22d3274-366c-587e-9114-a4d49cfc8b0e",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4938.0043493579524,
+            "y": 263.67830974234488
+          },
+          "nodeIndex": "Fırsat Aşama",
+          "nodeLineageTag": "adeb42c8-2622-5148-9fb7-4547cf6c8b61",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "All tables",

@@ -4,10 +4,10 @@
   "position": {
     "x": 1166,
     "y": 516,
-    "z": 490,
+    "z": 660,
     "height": 44,
     "width": 300,
-    "tabOrder": 490
+    "tabOrder": 660
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Aktivite, müşteri, tedarikçi, tahsilat",
+                    "value": "Müşteri analizi, muhatap kartı (360°), aktiviteler",
                     "textStyle": {
                       "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
                       "fontSize": "10pt",

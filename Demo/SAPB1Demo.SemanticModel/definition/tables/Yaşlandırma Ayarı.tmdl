@@ -1,0 +1,27 @@
+/// Varsayilan yaslandirma tarihi = son cari hareket tarihi; ancak kendinden onceki cari hareket gununden
+/// 90 gunden fazla kopuk tarihler (yanlis yil girilmis tek tuk belgeler) uc deger sayilip atlanir.
+table 'Yaşlandırma Ayarı'
+	lineageTag: 3462fd1d-f647-54a2-be58-103827795b54
+
+	column VarsayilanTarih
+		dataType: dateTime
+		isHidden
+		formatString: dd.MM.yyyy
+		lineageTag: d07a4bce-d855-50c7-8216-22b5a44efc2e
+		summarizeBy: none
+		sourceColumn: [VarsayilanTarih]
+
+		annotation SummarizationSetBy = User
+
+	partition 'Yaşlandırma Ayarı' = calculated
+		mode: import
+		source =
+				VAR Gunler = CALCULATETABLE(VALUES(Hareket[FisTarihi]), NOT ISBLANK(Hareket[MuhatapKey]))
+				VAR Bitisik =
+				    FILTER(Gunler,
+				        VAR Gun = Hareket[FisTarihi]
+				        VAR Onceki = MAXX(FILTER(Gunler, Hareket[FisTarihi] < Gun), Hareket[FisTarihi])
+				        RETURN NOT ISBLANK(Onceki) && Gun - Onceki <= 90)
+				RETURN
+				    ROW("VarsayilanTarih", MAXX(Bitisik, Hareket[FisTarihi]))
+

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "btnRapor3",
   "position": {
-    "x": 1412,
+    "x": 1145,
     "y": 212,
-    "z": 420,
+    "z": 470,
     "height": 250,
-    "width": 428,
-    "tabOrder": 420
+    "width": 339,
+    "tabOrder": 470
   },
   "visual": {
     "visualType": "actionButton",

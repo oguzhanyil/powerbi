@@ -2,33 +2,62 @@
 EVALUATE
 ROW(
     "Firma", COUNTROWS(Firma), "Hesap", COUNTROWS(Hesap), "Muhatap", COUNTROWS(Muhatap), "Hareket", COUNTROWS(Hareket),
+    "Satis Belge", COUNTROWS('Satış Belge'), "Satinalma Belge", COUNTROWS('Satınalma Belge'), "Kalem", COUNTROWS(Kalem),
     "Finansal Satir", COUNTROWS('Finansal Satır'), "Satir Hesap", COUNTROWS('Satır Hesap')
 )
 -- #### 2) Mizan dengesi (tum donem): borc = alacak olmali
 EVALUATE
 ROW("Borc", [Yerel Borç], "Alacak", [Yerel Alacak], "Fark", [Yerel Borç] - [Yerel Alacak], "Fis", [Fiş Sayısı])
--- #### 3) Bilanco ve gelir tablosu toplam satirlari, 2025 (bilanco: 31.12.2025'e kadar kumulatif)
+-- #### 3) Bilanco esitligi: Aktif = Pasif olmali (fark 0), 2024 ve 2025 yil sonu
+EVALUATE
+ADDCOLUMNS(
+    DATATABLE("Yil", INTEGER, {{2024}, {2025}}),
+    "Aktif", CALCULATE([Toplam Aktif], Tarih[Yıl] = EARLIER([Yil])),
+    "Pasif", CALCULATE([Toplam Pasif], Tarih[Yıl] = EARLIER([Yil])),
+    "Fark", CALCULATE([Aktif Pasif Farkı], Tarih[Yıl] = EARLIER([Yil])),
+    "Ozkaynak", CALCULATE([Özkaynaklar], Tarih[Yıl] = EARLIER([Yil])),
+    "Net kar", CALCULATE([Dönem Net Kârı], Tarih[Yıl] = EARLIER([Yil])),
+    "Cari oran", CALCULATE([Cari Oran], Tarih[Yıl] = EARLIER([Yil]))
+)
+-- #### 4) Bilanco ozel satirlari, 2025: 59K (kapanmamis kar) = 69T (net kar) olmali; 5Y = 8-9 kalintisi
 EVALUATE
 SUMMARIZECOLUMNS(
     'Finansal Satır'[SatırKod], 'Finansal Satır'[Satır],
-    TREATAS({"1T", "2T", "2Z", "3T", "4T", "5T", "5Z", "61T", "62T", "63T", "66T", "68T", "69T"}, 'Finansal Satır'[SatırKod]),
+    TREATAS({"1T", "2T", "2Z", "3T", "4T", "59", "59K", "5T", "5Y", "5Z", "61T", "69T"}, 'Finansal Satır'[SatırKod]),
     TREATAS({2025}, Tarih[Yıl]),
     "Tutar", [Rapor Dönemi]
 )
 ORDER BY 'Finansal Satır'[SatırKod]
--- #### 4) KPI'lar, 2025
+-- #### 5) Yaslandirma (varsayilan tarih, hareket bakiyesi, yerel): musteri ve tedarikci kovalari
 EVALUATE
-CALCULATETABLE(
-    ROW(
-        "Toplam Aktif", [Toplam Aktif], "Toplam Pasif", [Toplam Pasif], "Aktif-Pasif farki", [Aktif Pasif Farkı],
-        "Cari Oran", [Cari Oran], "Borc/Ozkaynak", [Borç / Özkaynak],
-        "Net Satislar", [Net Satışlar], "Brut Kar Marji", [Brüt Kâr Marjı], "Donem Net Kari", [Dönem Net Kârı]
-    ),
-    Tarih[Yıl] = 2025
-)
--- #### 5) Cari ekstre: en cok hareketli muhatapta son satirin yuruyen bakiyesi = kapanis bakiyesi olmali (2025)
+VAR T = SUMMARIZECOLUMNS('Vade Aralığı'[Sıra], 'Vade Aralığı'[Aralık],
+    "Musteri", CALCULATE([Yaşlandırma Tutarı], KEEPFILTERS(Muhatap[MuhatapTuru] = "Müşteri")),
+    "Tedarikci", CALCULATE([Yaşlandırma Tutarı], KEEPFILTERS(Muhatap[MuhatapTuru] = "Tedarikçi")))
+RETURN T
+ORDER BY 'Vade Aralığı'[Sıra]
+-- #### 6) Yaslandirma KPI'lari
+EVALUATE
+ROW("Tarih", [Yaşlandırma Tarihi], "Acik alacak", [Açık Alacak], "Vadesi gecmis", [Vadesi Geçmiş Alacak], "Oran", [Vadesi Geçmiş Oranı],
+    "Ort gecikme", [Ortalama Gecikme Gün], "Acik borc", [Açık Borç], "Acik kalem yontemi", CALCULATE([Açık Alacak], 'Yaşlandırma Yöntemi'[Yöntem] = "Açık kalem"))
+-- #### 7) Satis: belge - muhasebe mutabakati, hesap bazinda (tum donem)
+EVALUATE
+SUMMARIZECOLUMNS('Satış Belge'[AnaHesapKodu], "Belge", [Net Satış], "Muhasebe", [Satış Muhasebe Tutarı], "Fark", [Satış Mutabakat Farkı])
+-- #### 8) Satis KPI'lari
+EVALUATE
+ROW("Net satis", [Net Satış], "Fatura", [Satış Faturası Tutarı], "Iade", [Satış İadesi Tutarı], "Brut kar", [Satış Brüt Kârı], "Marj", [Satış Brüt Kâr Marjı],
+    "Fatura adedi", [Satış Fatura Adedi], "Acik siparis", [Açık Satış Siparişi], "Musteri", [Müşteri Sayısı],
+    "Gelir tablosu net satis", [Net Satışlar])
+-- #### 9) Satinalma: belge - muhasebe mutabakati, hesap bazinda (tum donem)
+EVALUATE
+SUMMARIZECOLUMNS('Satınalma Belge'[AnaHesapKodu], "Belge", [Alış Faturası Tutarı], "Muhasebe", [Alış Muhasebe Tutarı], "Fark", [Alış Mutabakat Farkı])
+-- #### 10) Satinalma KPI'lari ve huni
+EVALUATE
+SUMMARIZECOLUMNS('Satınalma Belge'[BelgeTuru], "Tutar", [Satınalma Tutarı], "Acik siparis", [Açık Satınalma Siparişi], "Tedarikci", [Tedarikçi Sayısı])
+-- #### 11) Cari ekstre: en cok hareketli muhatapta son satirin yuruyen bakiyesi = kapanis bakiyesi olmali (2025)
+-- Bos uye haric: muhatabi olmayan yevmiye satirlari (~%95) Muhatap'in bos uyesine baglanir; TOPN onu secerse
+-- sorgu tum yevmiyenin ekstresini hesaplamaya calisir ve bitmez.
 DEFINE
-    VAR M = SELECTCOLUMNS(TOPN(1, ADDCOLUMNS(VALUES(Muhatap[MuhatapKey]), "n", CALCULATE(COUNTROWS(Hareket))), [n], DESC), "k", Muhatap[MuhatapKey])
+    VAR M = SELECTCOLUMNS(TOPN(1, FILTER(ADDCOLUMNS(VALUES(Muhatap[MuhatapKey]), "n", CALCULATE(COUNTROWS(Hareket))), NOT ISBLANK(Muhatap[MuhatapKey])), [n], DESC), "k", Muhatap[MuhatapKey])
     VAR T = SUMMARIZECOLUMNS(Hareket[EkstreSira], TREATAS(M, Muhatap[MuhatapKey]), TREATAS({2025}, Tarih[Yıl]), "Bakiye", [Ekstre Bakiye])
 EVALUATE
 ROW(
@@ -36,3 +65,28 @@ ROW(
     "Son satir bakiyesi", MAXX(TOPN(1, T, Hareket[EkstreSira], DESC), [Bakiye]),
     "Kapanis bakiyesi", CALCULATE([Kapanış Bakiye], TREATAS(M, Muhatap[MuhatapKey]), Tarih[Yıl] = 2025)
 )
+-- #### 12) Satis firsatlari: duruma gore adet/tutar, kazanma orani, bagli siparis = kazanilan olmali
+EVALUATE
+SUMMARIZECOLUMNS('Fırsat'[Durum], "Adet", [Fırsat Sayısı], "Tutar", [Fırsat Tutarı])
+-- #### 13) Firsat KPI'lari ve finans bagi
+EVALUATE
+ROW("Kazanma orani", [Kazanma Oranı], "Agirlikli", [Ağırlıklı Beklenen Gelir], "Kazanilan", [Kazanılan Tutar],
+    "Bagli siparis", [Bağlı Sipariş Tutarı], "Fark", [Kazanılan Tutar] - [Bağlı Sipariş Tutarı])
+-- #### 14) Aktiviteler: duruma gore adet (sahte-aktiviteler.sql ozetiyle ayni olmali)
+EVALUATE
+SUMMARIZECOLUMNS(Aktivite[Durum], "Adet", [Aktivite Sayısı], "Muhatap", [Aktivite Yapılan Müşteri])
+-- #### 15) Musteri analizi: segment toplami = ABC toplami = satisli musteri; ABC net satis toplami = Net Satis
+EVALUATE
+CALCULATETABLE(
+    ROW("Musteri", [Müşteri Sayısı],
+        "Segment toplami", SUMX(VALUES('Müşteri Segmenti'[Segment]), [Segment Müşteri Sayısı]),
+        "ABC toplami", SUMX(VALUES('ABC Sınıfı'[Sınıf]), [ABC Müşteri Sayısı]),
+        "Net satis", [Net Satış], "ABC net satis", SUMX(VALUES('ABC Sınıfı'[Sınıf]), [ABC Net Satış])),
+    Muhatap[MuhatapTuru] = "Müşteri")
+-- #### 16) Muhatap karti: varsayilan muhatabin bakiyesi ve satisi bagimsiz hesapla ayni olmali
+EVALUATE
+VAR K = [Kart Muhatap]
+VAR Ref = [Analiz Tarihi]
+RETURN
+ROW("Muhatap", K, "Kart bakiye", [Kart Bakiye], "Kontrol", CALCULATE([Bakiye], Hareket[MuhatapKey] = K, Hareket[FisTarihi] <= Ref),
+    "Kart net satis", [Kart Net Satış], "Kontrol satis", CALCULATE([Net Satış], 'Satış Belge'[MuhatapKey] = K))

@@ -1,6 +1,6 @@
 /// Bilanco ve gelir tablosu olculeri. Bilanco: secili bitis tarihine kadar KUMULATIF bakiye. Gelir tablosu: secili donemin hareketi.
 table 'Finansal Ölçüler'
-	lineageTag: fa1489da-21ad-403a-9d8c-85be0e50135c
+	lineageTag: 88910b26-a238-504d-b75f-43f13bc8c2f9
 
 	measure 'Rapor Dönemi' =
 			VAR Tur = SELECTEDVALUE('Finansal Satır'[Tür])
@@ -15,7 +15,7 @@ table 'Finansal Ölçüler'
 			RETURN
 			    IF(NOT HASONEVALUE('Finansal Satır'[SatırKod]) || Tur = "Başlık", BLANK(), Carpan * Deger)
 		formatString: #,0.00;-#,0.00;-
-		lineageTag: 24f8a918-5245-40bd-862b-6330f70c8862
+		lineageTag: 2783248a-3dfc-5363-95b8-f76a6f022de8
 
 	measure 'Karşılaştırma Dönemi' =
 			VAR Tur = SELECTEDVALUE('Finansal Satır'[Tür])
@@ -31,91 +31,88 @@ table 'Finansal Ölçüler'
 			RETURN
 			    IF(NOT HASONEVALUE('Finansal Satır'[SatırKod]) || Tur = "Başlık", BLANK(), Carpan * Deger)
 		formatString: #,0.00;-#,0.00;-
-		lineageTag: 948acca5-8b73-4da5-b24c-b76c7bf9cb8d
+		lineageTag: 1617e829-21d7-5177-8d71-57554b8ceb65
 
 	measure Fark = IF(ISBLANK([Rapor Dönemi]) && ISBLANK([Karşılaştırma Dönemi]), BLANK(), [Rapor Dönemi] - [Karşılaştırma Dönemi])
 		formatString: #,0.00;-#,0.00;-
-		lineageTag: 2e76906d-8ce0-4de4-b170-ab311703f311
+		lineageTag: d2a1cc87-8880-507a-a9f6-49432291ba7b
 
 	measure 'Sapma %' = DIVIDE([Fark], ABS([Karşılaştırma Dönemi]))
 		formatString: 0.0%;-0.0%;-
-		lineageTag: 6b912a18-46b5-45aa-b25b-ae817bb4c69f
+		lineageTag: 4d95abb5-1424-58ee-b1a4-a1177330e1c4
 
 	measure 'Rapor Dönemi Metni' =
 			"Rapor dönemi: " & FORMAT(MIN(Tarih[Tarih]), "dd.MM.yyyy") & " – " & FORMAT(MAX(Tarih[Tarih]), "dd.MM.yyyy")
 			    & "     Karşılaştırma: " & FORMAT(MIN('Karşılaştırma Tarihi'[Tarih]), "dd.MM.yyyy") & " – " & FORMAT(MAX('Karşılaştırma Tarihi'[Tarih]), "dd.MM.yyyy")
-		lineageTag: c7a6cf4c-7937-48b1-a4c8-0793210e1326
+		lineageTag: 7a1c4545-04f4-544b-b124-6aee19def889
 
-	/// Aktif - Pasif (1-5 li hesaplarin bakiyesi). Donem kari henuz kapatilmadiysa 6-7 li hesaplarin bakiyesi kadar fark cikar.
-	measure 'Aktif Pasif Farkı' =
-			VAR Son = MAX(Tarih[Tarih])
-			VAR Toplam = CALCULATE([Finans Bakiye], Hareket[AnaHesapKodu] >= "1", Hareket[AnaHesapKodu] < "6", REMOVEFILTERS(Tarih), Tarih[Tarih] <= Son)
-			RETURN
-			    Toplam
+	/// Kontrol olcusu, 0 olmali. Pasif toplami kapanmamis donem karini (6-7) ve 8-9 kalintisini da icerdigi icin
+	/// her fis dengeli oldukca Aktif = Pasif. 0 degilse dengesiz fis ya da eslenmemis hesap sinifi vardir.
+	measure 'Aktif Pasif Farkı' = [Toplam Aktif] - [Toplam Pasif]
 		formatString: #,0.00;-#,0.00;0
-		lineageTag: f2c2452f-8136-4790-a19e-e4f1f731dba7
+		lineageTag: 43710160-3cf9-53f7-b6e8-b36ee3cced9e
 
 	measure 'Toplam Aktif' = CALCULATE([Rapor Dönemi], 'Finansal Satır'[SatırKod] = "2Z")
 		formatString: #,0;-#,0;0
-		lineageTag: f2d90521-2363-49fb-a2f4-dbebad05a5d7
+		lineageTag: 943adc09-992f-5757-b791-d8381bd8e17d
 
 	measure 'Toplam Pasif' = CALCULATE([Rapor Dönemi], 'Finansal Satır'[SatırKod] = "5Z")
 		formatString: #,0;-#,0;0
-		lineageTag: 0667db22-0fa4-4e8b-bed1-c83be7df60ea
+		lineageTag: 278c9f4a-ae07-5659-8b9f-a64bc4218be6
 
 	measure 'Dönen Varlıklar' = CALCULATE([Rapor Dönemi], 'Finansal Satır'[SatırKod] = "1T")
 		formatString: #,0;-#,0;0
-		lineageTag: bf119d3f-b327-4ec8-9008-513e6be31540
+		lineageTag: 3346bf36-b14a-501a-8f55-49f38e2a2ff8
 
 	measure 'Kısa Vadeli Yabancı Kaynaklar' = CALCULATE([Rapor Dönemi], 'Finansal Satır'[SatırKod] = "3T")
 		formatString: #,0;-#,0;0
-		lineageTag: d34575de-b926-47b6-9a75-d4bf9bff4293
+		lineageTag: b1d80434-b100-55fb-a07a-d6b466027050
 
 	measure 'Uzun Vadeli Yabancı Kaynaklar' = CALCULATE([Rapor Dönemi], 'Finansal Satır'[SatırKod] = "4T")
 		formatString: #,0;-#,0;0
-		lineageTag: 7639382f-c4ea-4aad-bfe8-2f0878e400b4
+		lineageTag: 9dbfa446-b27e-5a7d-9338-21ce36e32d57
 
 	measure Özkaynaklar = CALCULATE([Rapor Dönemi], 'Finansal Satır'[SatırKod] = "5T")
 		formatString: #,0;-#,0;0
-		lineageTag: 0d0226a7-c9e7-406c-911f-228e1059a2f1
+		lineageTag: 724fe8fc-0b3c-5848-9de4-2c5e6aeddb2e
 
 	measure 'Net Satışlar' = CALCULATE([Rapor Dönemi], 'Finansal Satır'[SatırKod] = "61T")
 		formatString: #,0;-#,0;0
-		lineageTag: 6efc14fa-6db9-4677-a4a4-ed090478e9b2
+		lineageTag: c5b0eadc-980b-581a-be6d-1212c388751e
 
 	measure 'Brüt Satış Kârı' = CALCULATE([Rapor Dönemi], 'Finansal Satır'[SatırKod] = "62T")
 		formatString: #,0;-#,0;0
-		lineageTag: 5bedd9b4-1bd7-4ec7-a8ea-0011e66e7c09
+		lineageTag: 8ee789a0-c6ca-50b1-ae88-a641edba6bfd
 
 	measure 'Faaliyet Kârı' = CALCULATE([Rapor Dönemi], 'Finansal Satır'[SatırKod] = "63T")
 		formatString: #,0;-#,0;0
-		lineageTag: c5f67d55-ccc7-4c73-a6e6-b17ca9c8b948
+		lineageTag: 6b143f90-efa9-587a-aef3-c7a39acc5493
 
 	measure 'Dönem Net Kârı' = CALCULATE([Rapor Dönemi], 'Finansal Satır'[SatırKod] = "69T")
 		formatString: #,0;-#,0;0
-		lineageTag: 24346f44-fc1f-497c-b9a3-8ff73934641f
+		lineageTag: 042f698a-8f42-5152-80ef-71ee07d505b4
 
 	/// Donen varliklar / kisa vadeli yabanci kaynaklar.
 	measure 'Cari Oran' = DIVIDE([Dönen Varlıklar], [Kısa Vadeli Yabancı Kaynaklar])
 		formatString: 0.00
-		lineageTag: d3b8bd4e-75d1-41d5-a1bd-255c69fc5c09
+		lineageTag: 3f31784d-02d1-505e-a758-8d6a81d4f66b
 
 	measure 'Borç / Özkaynak' = DIVIDE([Kısa Vadeli Yabancı Kaynaklar] + [Uzun Vadeli Yabancı Kaynaklar], [Özkaynaklar])
 		formatString: 0.00
-		lineageTag: 827a8974-53aa-4929-b9fa-3ef1581f5aa6
+		lineageTag: 3f33f89c-e2fc-575a-b879-ad91cbe5da16
 
 	measure 'Brüt Kâr Marjı' = DIVIDE([Brüt Satış Kârı], [Net Satışlar])
 		formatString: 0.0%
-		lineageTag: 418ae498-a608-482a-b1e4-5ba43a7e9d7f
+		lineageTag: 150caff0-90c4-5414-bf7d-bdd8deb130dc
 
 	measure 'Net Kâr Marjı' = DIVIDE([Dönem Net Kârı], [Net Satışlar])
 		formatString: 0.0%
-		lineageTag: 27663173-015d-47b2-9eb0-6224acb88d7c
+		lineageTag: 89f3e2a7-7761-5841-97d5-12aeb48922ad
 
 	column Gizli
 		dataType: string
 		isHidden
-		lineageTag: 32aa33ce-2965-4444-99be-f6fd210f6d1a
+		lineageTag: 2db11be6-eeed-5328-a202-f31cf6ef13eb
 		summarizeBy: none
 		sourceColumn: [Gizli]
 

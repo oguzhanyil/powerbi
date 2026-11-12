@@ -1,0 +1,50 @@
+/// Son satis faturasindan analiz tarihine gecen gune gore musteri segmentleri. Modelde iliskisi YOK.
+table 'Müşteri Segmenti'
+	lineageTag: 66237c18-3009-58db-9df0-52cc79c35cda
+
+	column Sıra
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8938e2f4-613d-53d9-ace2-89bb488ba815
+		summarizeBy: none
+		sourceColumn: [Sıra]
+
+		annotation SummarizationSetBy = User
+
+	column Segment
+		dataType: string
+		lineageTag: ed219ba4-83fd-59e4-a525-7d31a198a184
+		summarizeBy: none
+		sourceColumn: [Segment]
+		sortByColumn: Sıra
+
+		annotation SummarizationSetBy = User
+
+	column Min
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a4ab04bd-802d-5117-b260-3e1e86d9298c
+		summarizeBy: none
+		sourceColumn: [Min]
+
+		annotation SummarizationSetBy = User
+
+	column Max
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fac044d7-c99f-50ae-99d4-e365746d872f
+		summarizeBy: none
+		sourceColumn: [Max]
+
+		annotation SummarizationSetBy = User
+
+	partition 'Müşteri Segmenti' = calculated
+		mode: import
+		source =
+				DATATABLE("Sıra", INTEGER, "Segment", STRING, "Min", INTEGER, "Max", INTEGER, {
+				    {1, "Aktif (0-90 gün)", 0, 90}, {2, "Yavaşlayan (91-180 gün)", 91, 180}, {3, "Risk altında (181-365 gün)", 181, 365}, {4, "Kayıp (365+ gün)", 366, 100000}
+				})
+

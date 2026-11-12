@@ -1,0 +1,27 @@
+/// Firsattan teslimata huni adimlari (iliskisiz secim tablosu; olcu SWITCH ile ilgili tutari dondurur).
+table 'Dönüşüm Adımı'
+	lineageTag: 8f25eb56-53da-5dea-b6fd-26375d69c112
+
+	column Sıra
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 85cc74b4-6e56-54c9-a575-afe704bf7f94
+		summarizeBy: none
+		sourceColumn: [Sıra]
+
+		annotation SummarizationSetBy = User
+
+	column Adım
+		dataType: string
+		lineageTag: accf9e07-c619-5373-98d4-b0efdc3a3e2d
+		summarizeBy: none
+		sourceColumn: [Adım]
+		sortByColumn: Sıra
+
+		annotation SummarizationSetBy = User
+
+	partition 'Dönüşüm Adımı' = calculated
+		mode: import
+		source = DATATABLE("Sıra", INTEGER, "Adım", STRING, {{1, "Kazanılan fırsat"}, {2, "Siparişe bağlanan"}, {3, "Teslim edilen"}})
+

@@ -1,0 +1,46 @@
+/// Satis calisanlari (OSLP). -1 = "satis calisani yok".
+table 'Satış Elemanı'
+	lineageTag: 5cdebf75-686a-5214-8aeb-4429527c6561
+
+	column Firma
+		dataType: string
+		isHidden
+		lineageTag: 3db9fb92-136e-56b4-9a46-52371eaae8bb
+		summarizeBy: none
+		sourceColumn: Firma
+
+		annotation SummarizationSetBy = User
+
+	column SatisElemaniKey
+		dataType: string
+		isHidden
+		lineageTag: 56456903-0b41-5052-8304-ce6bdc59ce77
+		summarizeBy: none
+		sourceColumn: SatisElemaniKey
+
+		annotation SummarizationSetBy = User
+
+	column SatisElemani
+		dataType: string
+		lineageTag: 004f5cb9-7e87-5124-b57a-1087507da674
+		summarizeBy: none
+		sourceColumn: SatisElemani
+
+		annotation SummarizationSetBy = User
+
+	partition 'Satış Elemanı' = m
+		mode: import
+		source =
+				let
+				    Sql = "SELECT ""SlpCode"", ""SlpName"" FROM {S}""OSLP""",
+				    Parcalar = List.Transform(FirmaListesi, (f) => Table.AddColumn(SapSorgu(f, Sql), "Firma", each f, type text)),
+				    Birlesik = Table.Combine(Parcalar),
+				    Anahtar = Table.AddColumn(Birlesik, "SatisElemaniKey", each [Firma] & ":" & Text.From([SlpCode]), type text),
+				    Secim = Table.SelectColumns(Anahtar, {"Firma", "SatisElemaniKey", "SlpName"}),
+				    Adlar = Table.RenameColumns(Secim, {{"SlpName", "SatisElemani"}}),
+				    Tipler = Table.TransformColumnTypes(Adlar, {{"SatisElemani", type text}})
+				in
+				    Tipler
+
+	annotation PBI_ResultType = Table
+

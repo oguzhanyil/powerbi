@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "shpEtiket0",
   "position": {
-    "x": 374,
-    "y": 248,
-    "z": 100,
+    "x": 295,
+    "y": 250,
+    "z": 120,
     "height": 28,
-    "width": 110,
-    "tabOrder": 100
+    "width": 104,
+    "tabOrder": 120
   },
   "visual": {
     "visualType": "shape",

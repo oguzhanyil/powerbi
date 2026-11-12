@@ -1,0 +1,69 @@
+/// Gunluk kurlar (ORTT), firma ve para birimi basina bosluksuz. Cevrim: yabanci tutar = yerel tutar / YerelKarsilik.
+table Kur
+	lineageTag: f62f80de-8012-5e8d-893a-ea69563d7072
+
+	column Firma
+		dataType: string
+		isHidden
+		lineageTag: f56c3b55-d44f-5ccd-85fe-ca957fcaa072
+		summarizeBy: none
+		sourceColumn: Firma
+
+		annotation SummarizationSetBy = User
+
+	column PB
+		dataType: string
+		lineageTag: 80574532-0f99-5f8a-bff4-afe926a7eb28
+		summarizeBy: none
+		sourceColumn: PB
+
+		annotation SummarizationSetBy = User
+
+	column Tarih
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		lineageTag: 5ce2f836-d34a-5728-ae66-b47d0d8eb1b4
+		summarizeBy: none
+		sourceColumn: Tarih
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = User
+
+	column YerelKarsilik
+		dataType: double
+		formatString: #,0.0000
+		lineageTag: bc7c450d-5617-581c-bfdf-3ad53f10581e
+		summarizeBy: none
+		sourceColumn: YerelKarsilik
+
+		annotation SummarizationSetBy = User
+
+	partition Kur = m
+		mode: import
+		source =
+				let
+				    Sql = "SELECT R.""RateDate"", R.""Currency"", R.""Rate"", A.""DirectRate"" FROM {S}""ORTT"" R CROSS JOIN {S}""OADM"" A WHERE R.""Rate"" > 0",
+				    Parcalar = List.Transform(FirmaListesi, (f) => Table.AddColumn(SapSorgu(f, Sql), "Firma", each f, type text)),
+				    Birlesik = Table.Combine(Parcalar),
+				    Tipli = Table.TransformColumnTypes(Birlesik, {{"RateDate", type date}, {"Currency", type text}, {"Rate", type number}, {"DirectRate", type text}}),
+				    Karsilik = Table.AddColumn(Tipli, "YerelKarsilik", each if [DirectRate] = "N" then 1 / [Rate] else [Rate], type number),
+				    Gruplar = Table.Group(Karsilik, {"Firma", "Currency"}, {{"Satirlar", each _, type table}}),
+				    Gunluk = Table.AddColumn(Gruplar, "Gunluk", each
+				        let
+				            T = [Satirlar],
+				            Ilk = List.Min(T[RateDate]),
+				            Son = Date.EndOfYear(Date.AddYears(List.Max(T[RateDate]), 1)),
+				            Gunler = Table.FromList(List.Dates(Ilk, Duration.Days(Son - Ilk) + 1, #duration(1, 0, 0, 0)), Splitter.SplitByNothing(), {"Tarih"}),
+				            Birles = Table.Join(Gunler, "Tarih", Table.SelectColumns(T, {"RateDate", "YerelKarsilik"}), "RateDate", JoinKind.LeftOuter),
+				            Dolu = Table.FillDown(Table.Sort(Birles, {"Tarih"}), {"YerelKarsilik"})
+				        in
+				            Table.SelectColumns(Dolu, {"Tarih", "YerelKarsilik"})),
+				    Ac = Table.ExpandTableColumn(Table.SelectColumns(Gunluk, {"Firma", "Currency", "Gunluk"}), "Gunluk", {"Tarih", "YerelKarsilik"}),
+				    Adlar = Table.RenameColumns(Ac, {{"Currency", "PB"}}),
+				    Tipler = Table.TransformColumnTypes(Adlar, {{"PB", type text}, {"Tarih", type date}, {"YerelKarsilik", type number}})
+				in
+				    Tipler
+
+	annotation PBI_ResultType = Table
+

@@ -4,10 +4,10 @@
   "position": {
     "x": 130,
     "y": 46,
-    "z": 30,
+    "z": 40,
     "height": 40,
     "width": 900,
-    "tabOrder": 30
+    "tabOrder": 40
   },
   "visual": {
     "visualType": "textbox",
@@ -23,7 +23,7 @@
                     "textStyle": {
                       "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
                       "fontSize": "13pt",
-                      "color": "#0F172A",
+                      "color": "#FFFFFF",
                       "fontWeight": "bold"
                     }
                   },
@@ -32,7 +32,7 @@
                     "textStyle": {
                       "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
                       "fontSize": "13pt",
-                      "color": "#64748B"
+                      "color": "#DBEAFE"
                     }
                   }
                 ]

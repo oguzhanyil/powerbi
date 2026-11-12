@@ -2,7 +2,10 @@
    Demo veritabaninda kisisel ve ticari kimlik bilgilerini maskeler.
 
    Calistir (yuklemeden SONRA, depo kokunden):
-     sqlcmd -S "(localdb)\MSSQLLocalDB" -E -b -d DEMO_FIRMA1 -i Demo/sql/maskele.sql
+     sqlcmd -S "(localdb)\MSSQLLocalDB" -E -b -f 65001 -d DEMO_FIRMA1 -i Demo/sql/maskele.sql
+
+   -f 65001 SART: dosya UTF-8'dir (BOM'suz). Verilmezse sqlcmd dosyayi ANSI kod sayfasiyla okur,
+   N'A.Ş.' gibi Turkce harfler veritabanina "A.Å." olarak bozuk yazilir.
 
    Ilke:
      - Kodlar (CardCode, AcctCode, ItemCode...), tutarlar ve tarihler DEGISMEZ: iliskiler ve

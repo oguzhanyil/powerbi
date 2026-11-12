@@ -1,10 +1,10 @@
 /// Kapanis fisleri (islem turu -3) bilanco / gelir tablosuna dahil mi.
 table 'Kapanış Fişleri'
-	lineageTag: e883eb85-34fe-4094-a4cf-645ea9f51851
+	lineageTag: cacf1261-3b96-586c-87af-4d60262236c3
 
 	column Seçim
 		dataType: string
-		lineageTag: c40de381-a8fb-4de9-b662-5dd1c4048677
+		lineageTag: 3aad14ec-6f21-5a62-a761-bcbf14c90474
 		summarizeBy: none
 		sourceColumn: [Seçim]
 
