@@ -3,11 +3,11 @@
   "name": "txtKarsilama",
   "position": {
     "x": 80,
-    "y": 104,
-    "z": 50,
+    "y": 96,
+    "z": 60,
     "height": 56,
     "width": 1200,
-    "tabOrder": 50
+    "tabOrder": 60
   },
   "visual": {
     "visualType": "textbox",
@@ -23,7 +23,7 @@
                     "textStyle": {
                       "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
                       "fontSize": "28pt",
-                      "color": "#0F172A",
+                      "color": "#FFFFFF",
                       "fontWeight": "bold"
                     }
                   }

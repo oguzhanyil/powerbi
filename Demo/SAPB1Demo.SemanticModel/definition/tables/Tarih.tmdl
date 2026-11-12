@@ -1,12 +1,12 @@
 table Tarih
-	lineageTag: 7cebbf76-6d43-4d49-84f4-ac5b969ce71a
+	lineageTag: f4abf080-f365-59c0-8fed-5a246154acab
 	dataCategory: Time
 
 	column Tarih
 		dataType: dateTime
 		isKey
 		formatString: dd.MM.yyyy
-		lineageTag: 2402a739-94c3-4ae9-900a-50a540bbaba3
+		lineageTag: 898f9e8f-806b-5be8-8020-49c016cbe8a6
 		summarizeBy: none
 		sourceColumn: [Tarih]
 
@@ -15,7 +15,7 @@ table Tarih
 	column Yıl = YEAR(Tarih[Tarih])
 		dataType: int64
 		formatString: 0
-		lineageTag: 612f49a8-48ab-4a7f-a6b5-f4e651e6b8ad
+		lineageTag: b113e844-2547-5b8d-92a0-5ff0a1dac8c2
 		summarizeBy: none
 
 		annotation SummarizationSetBy = User
@@ -23,14 +23,14 @@ table Tarih
 	column Ay = MONTH(Tarih[Tarih])
 		dataType: int64
 		formatString: 0
-		lineageTag: 37a2b5a8-7664-4e95-ad28-6fbddeb04fce
+		lineageTag: 848c857c-0c2e-55c0-98f3-ef5f2ae33836
 		summarizeBy: none
 
 		annotation SummarizationSetBy = User
 
 	column Dönem = FORMAT(Tarih[Tarih], "yyyy-MM")
 		dataType: string
-		lineageTag: e6af7b51-2be4-4a12-9e48-a0d725744be4
+		lineageTag: 41ef2730-fae0-558c-bfd8-5f3de06a0330
 		summarizeBy: none
 
 		annotation SummarizationSetBy = User
@@ -38,8 +38,8 @@ table Tarih
 	partition Tarih = calculated
 		mode: import
 		source =
-				SELECTCOLUMNS(
-				    CALENDAR(DATE(YEAR(MIN(Hareket[FisTarihi])), 1, 1), DATE(YEAR(MAX(Hareket[FisTarihi])), 12, 31)),
-				    "Tarih", [Date]
-				)
+				VAR Ilk = MINX({MIN(Hareket[FisTarihi]), MIN('Satış Belge'[Tarih]), MIN('Satınalma Belge'[Tarih]), MIN('Fırsat'[Tarih]), MIN(Aktivite[Tarih])}, [Value])
+				VAR Son = MAXX({MAX(Hareket[FisTarihi]), MAX('Satış Belge'[Tarih]), MAX('Satınalma Belge'[Tarih]), MAX('Fırsat'[Tarih]), MAX(Aktivite[Tarih])}, [Value])
+				RETURN
+				    SELECTCOLUMNS(CALENDAR(DATE(YEAR(Ilk), 1, 1), DATE(YEAR(Son), 12, 31)), "Tarih", [Date])
 

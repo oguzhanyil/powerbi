@@ -4,10 +4,10 @@
   "position": {
     "x": 98,
     "y": 516,
-    "z": 300,
+    "z": 360,
     "height": 44,
     "width": 300,
-    "tabOrder": 300
+    "tabOrder": 360
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Mizan, bilanço, gelir tablosu, cari ekstre",
+                    "value": "Mizan, bilanço, gelir tablosu, cari ekstre, yaşlandırma",
                     "textStyle": {
                       "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
                       "fontSize": "10pt",

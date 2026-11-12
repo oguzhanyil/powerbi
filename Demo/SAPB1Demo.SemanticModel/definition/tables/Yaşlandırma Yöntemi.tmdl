@@ -1,0 +1,17 @@
+/// Hareket bakiyesi (eklenti varsayilani, Konsolide = N): tum hareketler kendi vadesine gore.
+/// Açık kalem (Konsolide = Y): yalniz kapanmamis tutarlar (JDT1.BalDue*).
+table 'Yaşlandırma Yöntemi'
+	lineageTag: ac8681ab-9b37-5604-83c5-e74179cb831c
+
+	column Yöntem
+		dataType: string
+		lineageTag: eafb0a1a-7537-5e01-ab0b-629012d6ff00
+		summarizeBy: none
+		sourceColumn: [Yöntem]
+
+		annotation SummarizationSetBy = User
+
+	partition 'Yaşlandırma Yöntemi' = calculated
+		mode: import
+		source = DATATABLE("Yöntem", STRING, {{"Hareket bakiyesi"}, {"Açık kalem"}})
+

@@ -3,11 +3,11 @@
   "name": "txtGeriAna",
   "position": {
     "x": 80,
-    "y": 44,
-    "z": 10,
+    "y": 30,
+    "z": 20,
     "height": 36,
     "width": 300,
-    "tabOrder": 10
+    "tabOrder": 20
   },
   "visual": {
     "visualType": "textbox",
@@ -23,7 +23,7 @@
                     "textStyle": {
                       "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
                       "fontSize": "12pt",
-                      "color": "#2563EB"
+                      "color": "#E0F2FE"
                     }
                   }
                 ]

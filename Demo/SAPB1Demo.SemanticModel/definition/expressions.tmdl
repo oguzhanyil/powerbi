@@ -1,18 +1,18 @@
 /// Kaynak platform: "MSSQL" (SQL Server; demo LocalDB) ya da "HANA".
 expression Platform = "MSSQL" meta [IsParameterQuery=true, List={"MSSQL", "HANA"}, DefaultValue="MSSQL", Type="Text", IsParameterQueryRequired=true]
-	lineageTag: 84bd3aeb-ee9b-4df5-9c4a-c8a05ebf41c2
+	lineageTag: c50aef28-777c-5349-819c-462168b67b1a
 
 	annotation PBI_ResultType = Text
 
 /// SQL Server sunucusu (Platform = MSSQL). Demo: LocalDB.
 expression Sunucu = "(localdb)\MSSQLLocalDB" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
-	lineageTag: 1d19d513-1f3c-4b69-9651-7ec7efb90140
+	lineageTag: 0ba00943-d880-5f92-92ce-c13c9506445c
 
 	annotation PBI_ResultType = Text
 
 /// HANA ODBC baglanti metni (Platform = HANA). Kullanici/sifre Desktop'ta sorulur.
 expression HanaBaglanti = "DRIVER={B1CRHPROXY};SERVERNODE=localhost:30015;" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
-	lineageTag: 8b41a57e-10fb-4263-9d72-24230d513aea
+	lineageTag: cd60379f-08b2-5a9c-8815-d7e837eb393e
 
 	annotation PBI_ResultType = Text
 
@@ -22,7 +22,7 @@ expression FirmaListesi =
 		    Kaynak = {"DEMO_FIRMA1"}
 		in
 		    Kaynak
-	lineageTag: 603c6798-5baa-459a-ad84-18aa41f2ce3d
+	lineageTag: 8c4d6d31-b928-5311-8d3a-0fcad3a9e64a
 
 	annotation PBI_ResultType = List
 
@@ -38,7 +38,7 @@ expression SapSorgu =
 		        else Sql.Database(Sunucu, firma, [Query = Metin, CreateNavigationProperties = false])
 		in
 		    Sonuc
-	lineageTag: 5e6869ad-4fb1-4e71-9270-a2dae60847e4
+	lineageTag: 60f94a0e-0d1e-57f3-a5fc-31d8011ae618
 
 	annotation PBI_ResultType = Function
 

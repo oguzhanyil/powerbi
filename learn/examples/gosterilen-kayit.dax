@@ -1,0 +1,56 @@
+// =====================================================================================
+//  ORNEK: "Gosterilen kayit" deseni — secim yoksa varsayilan musteri, tablo yalniz onun satirlarini gosterir
+//  Ders : learn/power-bi/gosterilen-kayit-deseni.md
+//  Calistir: Power BI Desktop (herhangi bir dosya) -> DAX sorgu gorunumu -> bu metni yapistir -> Calistir.
+//  Veriyi kendisi uretir (DEFINE TABLE); acik dosyanin modeline dokunmaz.
+//
+//  Musteri: dilimleyicinin bagli oldugu BOYUT tablosu (gercek modeldeki Muhatap'in yerine).
+//  Belge  : olgu tablosu. Sorgu icinde iliski kurulamadigi icin boyut secimi TREATAS ile tasinir.
+//  Onemli nokta: tablo satiri (BelgeNo) olgu tablosunu suzer, BOYUT tablosunu suzmez. Bu yuzden
+//  "tek musteri secili mi?" sorusu boyutta sorulur; olguda sorulursa her satir "tek musteri" gorunur.
+// =====================================================================================
+DEFINE
+    TABLE Musteri = DATATABLE ( "Ad", STRING, { { "Akasya" }, { "Begonya" }, { "Cinar" } } )
+    TABLE Belge =
+        DATATABLE (
+            "BelgeNo", INTEGER, "Musteri", STRING, "Tutar", DOUBLE,
+            { { 1, "Akasya", 100 }, { 2, "Begonya", 900 }, { 3, "Akasya", 50 }, { 4, "Cinar", 20 }, { 5, "Begonya", 300 } }
+        )
+    // Varsayilan: en yuksek tutarli musteri. Gercek modelde bu bir HESAPLANMIS TABLODUR: yenilemede bir kez,
+    // filtresiz hesaplanir; olcu yalniz okur. Sorgu icindeki tablo baska bir sorgu tablosundan turetilemedigi
+    // icin burada olcu olarak yazildi. Olcu her hucrenin filtresinde calisir: REMOVEFILTERS(Belge) olmasa,
+    // BelgeNo = 1 satirinda yalniz o belgenin musterisi gorunur ve "varsayilan" her satirda satirin kendi musterisi olur.
+    MEASURE Belge[Varsayilan] =
+        CALCULATE (
+            MAXX ( TOPN ( 1, ADDCOLUMNS ( VALUES ( Belge[Musteri] ), "@t", CALCULATE ( SUM ( Belge[Tutar] ) ) ), [@t], DESC ), Belge[Musteri] ),
+            REMOVEFILTERS ( Belge )
+        )
+
+    MEASURE Belge[Gosterilen] =
+        IF ( HASONEVALUE ( Musteri[Ad] ), VALUES ( Musteri[Ad] ), [Varsayilan] )
+
+    // Dogru: musteri filtresi kaldirilir, gosterilen musteriye indirilir. Baska musterinin belgesinde bos doner
+    // -> tablo gorseli tum olculeri bos olan satiri gostermez.
+    MEASURE Belge[KartTutar] =
+        VAR K = [Gosterilen]
+        RETURN CALCULATE ( SUM ( Belge[Tutar] ), Belge[Musteri] = K )
+
+    // HATALI: secim olgu kolonunda soruluyor. Her belge satirinda Belge[Musteri] tek degerlidir,
+    // "secim var" sanilir ve her satir kendi musterisini gosterir: tablo tum musterilerle dolar.
+    MEASURE Belge[KartHatali] =
+        VAR K = IF ( HASONEVALUE ( Belge[Musteri] ), VALUES ( Belge[Musteri] ), [Varsayilan] )
+        RETURN CALCULATE ( SUM ( Belge[Tutar] ), Belge[Musteri] = K )
+
+// 1) Secim yok: Gosterilen = Begonya (1.200). KartTutar yalniz belge 2 ve 5'te dolu; KartHatali her satirda dolu.
+EVALUATE
+SUMMARIZECOLUMNS ( Belge[BelgeNo], "KartTutar", [KartTutar], "KartHatali", [KartHatali] )
+ORDER BY Belge[BelgeNo]
+
+// 2) Dilimleyicide Akasya secili (Musteri boyutunda tek deger): yalniz belge 1 ve 3 doner.
+//    Tablo gorseli de boyle davranir: olcusu bos olan satiri gostermez.
+EVALUATE
+CALCULATETABLE (
+    SUMMARIZECOLUMNS ( Belge[BelgeNo], "KartTutar", [KartTutar] ),
+    TREATAS ( { "Akasya" }, Musteri[Ad] )
+)
+ORDER BY Belge[BelgeNo]

@@ -1,0 +1,61 @@
+/// Para birimi secici. Tur: Yerel (OADM.MainCurncy), Sistem (OADM.SysCurrncy) ya da Kur (OCRN; yerel tutar ORTT kuruyla cevrilir).
+/// Yalniz ORTT'de kuru olan para birimleri listelenir. Birden cok firmada ilk firmanin yerel/sistem para birimi esas alinir.
+table 'Para Birimi'
+	lineageTag: 06b7308b-9824-59be-b078-df6414b7484f
+
+	column Seçim
+		dataType: string
+		lineageTag: 9948efb0-646e-5314-9c75-a1233aef0273
+		summarizeBy: none
+		sourceColumn: Seçim
+		sortByColumn: Sıra
+
+		annotation SummarizationSetBy = User
+
+	column Sıra
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 76d9f847-4c3e-5f4f-bf6a-69f2c73c87ea
+		summarizeBy: none
+		sourceColumn: Sıra
+
+		annotation SummarizationSetBy = User
+
+	column Tür
+		dataType: string
+		isHidden
+		lineageTag: 578fa819-e133-5f05-9963-c0b098e9f0df
+		summarizeBy: none
+		sourceColumn: Tür
+
+		annotation SummarizationSetBy = User
+
+	column Kod
+		dataType: string
+		lineageTag: 08c45f7d-657d-57d8-affc-eae5d58797b1
+		summarizeBy: none
+		sourceColumn: Kod
+
+		annotation SummarizationSetBy = User
+
+	partition 'Para Birimi' = m
+		mode: import
+		source =
+				let
+				    Sql = "SELECT 1 AS ""Grup"", 'Yerel' AS ""Tur"", A.""MainCurncy"" AS ""Kod"", '' AS ""Ad"" FROM {S}""OADM"" A UNION ALL SELECT 2, 'Sistem', A.""SysCurrncy"", '' FROM {S}""OADM"" A UNION ALL SELECT 3, 'Kur', C.""CurrCode"", C.""CurrName"" FROM {S}""OCRN"" C CROSS JOIN {S}""OADM"" A WHERE C.""CurrCode"" <> A.""MainCurncy"" AND C.""CurrCode"" <> A.""SysCurrncy"" AND EXISTS (SELECT 1 FROM {S}""ORTT"" R WHERE R.""Currency"" = C.""CurrCode"" AND R.""Rate"" > 0)",
+				    Parcalar = List.Transform(FirmaListesi, (f) => Table.AddColumn(SapSorgu(f, Sql), "Firma", each f, type text)),
+				    Birlesik = Table.Combine(Parcalar),
+				    Tekil = Table.Distinct(Table.SelectColumns(Birlesik, {"Grup", "Tur", "Kod", "Ad"}), {"Tur", "Kod"}),
+				    Sirali = Table.AddIndexColumn(Table.Sort(Tekil, {{"Grup", Order.Ascending}, {"Kod", Order.Ascending}}), "Sıra", 1, 1, Int64.Type),
+				    Satirlar = Table.FromRecords(Table.TransformRows(Sirali, each [
+				        Sıra = [Sıra], Tür = [Tur], Kod = [Kod],
+				        Seçim = if [Tur] = "Yerel" then "Yerel para birimi (" & [Kod] & ")"
+				            else if [Tur] = "Sistem" then "Sistem para birimi (" & [Kod] & ")"
+				            else [Kod] & " · " & (if [Ad] = null then "" else [Ad])])),
+				    Tipler = Table.TransformColumnTypes(Satirlar, {{"Sıra", Int64.Type}, {"Tür", type text}, {"Kod", type text}, {"Seçim", type text}})
+				in
+				    Tipler
+
+	annotation PBI_ResultType = Table
+

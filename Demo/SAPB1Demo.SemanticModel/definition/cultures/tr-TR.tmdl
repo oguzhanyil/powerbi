@@ -257,17 +257,17 @@ cultureInfo tr-TR
 			        }
 			      ]
 			    },
-			    "hareket.fiş_sayısı": {
+			    "hareket.ticari_alacak": {
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "Hareket",
-			          "ConceptualProperty": "Fiş Sayısı"
+			          "ConceptualProperty": "Ticari Alacak"
 			        }
 			      },
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Yevmiye fişi": {
+			          "Ticari alacak (120)": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -277,7 +277,7 @@ cultureInfo tr-TR
 			          }
 			        },
 			        {
-			          "Fiş sayısı": {
+			          "Alacak (120)": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -382,6 +382,90 @@ cultureInfo tr-TR
 			        }
 			      ]
 			    },
+			    "hareket.fiş_sayısı": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hareket",
+			          "ConceptualProperty": "Fiş Sayısı"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Fiş sayısı": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "hareket.mizan_pb": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hareket",
+			          "ConceptualProperty": "Mizan PB"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "PB": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "hareket.ekstre_borç": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hareket",
+			          "ConceptualProperty": "Ekstre Borç"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Borç": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "hareket.ekstre_alacak": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hareket",
+			          "ConceptualProperty": "Ekstre Alacak"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Alacak": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
 			    "hareket.ekstre_devir": {
 			      "Definition": {
 			        "Binding": {
@@ -393,6 +477,27 @@ cultureInfo tr-TR
 			      "Terms": [
 			        {
 			          "Devir": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "hareket.ekstre_kapanış": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hareket",
+			          "ConceptualProperty": "Ekstre Kapanış"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Bakiye": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -550,11 +655,32 @@ cultureInfo tr-TR
 			        }
 			      ]
 			    },
-			    "hareket.parabirimi": {
+			    "hareket.ekstre_bakiye": {
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "Hareket",
-			          "ConceptualProperty": "ParaBirimi"
+			          "ConceptualProperty": "Ekstre Bakiye"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Bakiye": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "hareket.ekstre_pb": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hareket",
+			          "ConceptualProperty": "Ekstre PB"
 			        }
 			      },
 			      "State": "Generated",
@@ -571,17 +697,226 @@ cultureInfo tr-TR
 			        }
 			      ]
 			    },
-			    "hareket.ekstre_bakiye": {
+			    "hareket.i̇şlem_pb": {
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "Hareket",
-			          "ConceptualProperty": "Ekstre Bakiye"
+			          "ConceptualProperty": "İşlem PB"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "İşlem PB": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "hareket.ekstre_döviz_tutar": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hareket",
+			          "ConceptualProperty": "Ekstre Döviz Tutar"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Döviz Tutarı": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "hareket.vadesi_geçmiş_alacak_i̇lk_10": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hareket",
+			          "ConceptualProperty": "Vadesi Geçmiş Alacak İlk 10"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Vadesi geçmiş": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "hareket.açık_alacak": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hareket",
+			          "ConceptualProperty": "Açık Alacak"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Açık alacak": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Açık alacak (müşteri)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "hareket.açık_borç": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hareket",
+			          "ConceptualProperty": "Açık Borç"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Açık borç": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Açık borç (tedarikçi)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "hareket.vadesi_geçmiş_alacak": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hareket",
+			          "ConceptualProperty": "Vadesi Geçmiş Alacak"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Vadesi geçmiş alacak": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "hareket.vadesi_geçmiş_oranı": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hareket",
+			          "ConceptualProperty": "Vadesi Geçmiş Oranı"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Vadesi geçmiş oranı": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "hareket.ortalama_gecikme_gün": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hareket",
+			          "ConceptualProperty": "Ortalama Gecikme Gün"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Ort. gecikme (gün, tutar ağırlıklı)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "hareket.yaşlandırma_tutarı": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hareket",
+			          "ConceptualProperty": "Yaşlandırma Tutarı"
 			        }
 			      },
 			      "State": "Generated",
 			      "Terms": [
 			        {
 			          "Bakiye": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "hareket.anahesapkodu": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hareket",
+			          "ConceptualProperty": "AnaHesapKodu"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Kontrol hesabı": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -770,6 +1105,27 @@ cultureInfo tr-TR
 			        }
 			      ]
 			    },
+			    "para_birimi.seçim": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Para Birimi",
+			          "ConceptualProperty": "Seçim"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Para birimi": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
 			    "tarih.tarih": {
 			      "Definition": {
 			        "Binding": {
@@ -788,20 +1144,19 @@ cultureInfo tr-TR
 			            },
 			            "Weight": 0.9
 			          }
-			        }
-			      ]
-			    },
-			    "tutar_türü.tür": {
-			      "Definition": {
-			        "Binding": {
-			          "ConceptualEntity": "Tutar Türü",
-			          "ConceptualProperty": "Tür"
-			        }
-			      },
-			      "State": "Generated",
-			      "Terms": [
+			        },
 			        {
-			          "Para birimi": {
+			          "Yaşlandırma tarihi (bitiş günü)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Kapanış / beklenen kapanış": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -934,6 +1289,26 @@ cultureInfo tr-TR
 			            },
 			            "Weight": 0.9
 			          }
+			        },
+			        {
+			          "Muhatap": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Tedarikçi (kod veya ad yazın)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },
@@ -948,6 +1323,2127 @@ cultureInfo tr-TR
 			      "Terms": [
 			        {
 			          "Muhatap türü": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "muhatap.yeni_müşteri": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Muhatap",
+			          "ConceptualProperty": "Yeni Müşteri"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Yeni müşteri": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Yeni müşteri (ilk faturası dönemde)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "muhatap.i̇lk_10_müşteri_payı": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Muhatap",
+			          "ConceptualProperty": "İlk 10 Müşteri Payı"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "İlk 10 müşterinin satış payı": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "İlk 10 müşterinin payı": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "muhatap.ulke": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Muhatap",
+			          "ConceptualProperty": "Ulke"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Ülke": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "muhatap.kümülatif_satış_payı": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Muhatap",
+			          "ConceptualProperty": "Kümülatif Satış Payı"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Kümülatif pay": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "muhatap.segment_müşteri_sayısı": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Muhatap",
+			          "ConceptualProperty": "Segment Müşteri Sayısı"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Müşteri": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "muhatap.abc_müşteri_sayısı": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Muhatap",
+			          "ConceptualProperty": "ABC Müşteri Sayısı"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Müşteri": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "muhatap.müşteri_başına_satış": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Muhatap",
+			          "ConceptualProperty": "Müşteri Başına Satış"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Müşteri başına net satış": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "muhatap.risk_altındaki_müşteri": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Muhatap",
+			          "ConceptualProperty": "Risk Altındaki Müşteri"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Risk altı + kayıp (181+ gün)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "muhatap.müşteri_abc_sınıfı": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Muhatap",
+			          "ConceptualProperty": "Müşteri ABC Sınıfı"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ABC": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "muhatap.müşteri_segmenti": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Muhatap",
+			          "ConceptualProperty": "Müşteri Segmenti"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Segment": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "muhatap.son_satış_tarihi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Muhatap",
+			          "ConceptualProperty": "Son Satış Tarihi"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Son satış": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "muhatap.kart_net_satış": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Muhatap",
+			          "ConceptualProperty": "Kart Net Satış"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Net satış": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Net satış (dönem)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "muhatap.kart_alış": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Muhatap",
+			          "ConceptualProperty": "Kart Alış"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Alış faturası": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Alış faturası (dönem)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "muhatap.kart_bakiye": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Muhatap",
+			          "ConceptualProperty": "Kart Bakiye"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Ay sonu bakiye": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Cari bakiye (analiz tarihi, borç +)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "muhatap.kart_yaşlandırma": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Muhatap",
+			          "ConceptualProperty": "Kart Yaşlandırma"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Bakiye": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "muhatap.kart_i̇lk_i̇şlem": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Muhatap",
+			          "ConceptualProperty": "Kart İlk İşlem"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "İlk cari hareket": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "muhatap.kart_son_i̇şlem": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Muhatap",
+			          "ConceptualProperty": "Kart Son İşlem"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Son cari hareket": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "muhatap.kart_fatura_adedi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Muhatap",
+			          "ConceptualProperty": "Kart Fatura Adedi"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Satış faturası (dönem)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "muhatap.kart_açık_fırsat": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Muhatap",
+			          "ConceptualProperty": "Kart Açık Fırsat"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Açık fırsat tutarı": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "muhatap.kart_son_aktivite": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Muhatap",
+			          "ConceptualProperty": "Kart Son Aktivite"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Son aktivite": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "muhatap.kart_bekleyen_aktivite": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Muhatap",
+			          "ConceptualProperty": "Kart Bekleyen Aktivite"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Bekleyen ilk aktivite": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "muhatap.kart_vadesi_geçmiş": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Muhatap",
+			          "ConceptualProperty": "Kart Vadesi Geçmiş"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Vadesi geçmiş bakiye": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "muhatap.kart_açık_sipariş": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Muhatap",
+			          "ConceptualProperty": "Kart Açık Sipariş"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Açık sipariş (satış + satınalma)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "muhatap.kart_aktivite": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Muhatap",
+			          "ConceptualProperty": "Kart Aktivite"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Adet": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "muhatap.kart_satış_belgesi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Muhatap",
+			          "ConceptualProperty": "Kart Satış Belgesi"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tutar": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "muhatap.kart_fırsat": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Muhatap",
+			          "ConceptualProperty": "Kart Fırsat"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tutar": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "vade_aralığı.aralık": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Vade Aralığı",
+			          "ConceptualProperty": "Aralık"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Vade aralığı": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "yaşlandırma_yöntemi.yöntem": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Yaşlandırma Yöntemi",
+			          "ConceptualProperty": "Yöntem"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Yöntem": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "satış_belge.net_satış": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Satış Belge",
+			          "ConceptualProperty": "Net Satış"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Net satış": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Net satış (faturalar)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Net satış (iskonto sonrası)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Belge": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "satış_belge.satış_brüt_kâr_marjı": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Satış Belge",
+			          "ConceptualProperty": "Satış Brüt Kâr Marjı"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Brüt kâr marjı": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Brüt kâr marjı (maliyetli satırlar)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Marj": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "satış_belge.net_satış_i̇lk_10": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Satış Belge",
+			          "ConceptualProperty": "Net Satış İlk 10"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Net satış": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "satış_belge.maliyet_kapsamı": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Satış Belge",
+			          "ConceptualProperty": "Maliyet Kapsamı"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Maliyet kapsamı": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "satış_belge.satış_fatura_adedi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Satış Belge",
+			          "ConceptualProperty": "Satış Fatura Adedi"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Fatura adedi": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "satış_belge.açık_satış_siparişi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Satış Belge",
+			          "ConceptualProperty": "Açık Satış Siparişi"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Açık satış siparişi": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "satış_belge.anahesapkodu": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Satış Belge",
+			          "ConceptualProperty": "AnaHesapKodu"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Hesap": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "satış_belge.satış_muhasebe_tutarı": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Satış Belge",
+			          "ConceptualProperty": "Satış Muhasebe Tutarı"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Muhasebe": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "satış_belge.satış_mutabakat_farkı": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Satış Belge",
+			          "ConceptualProperty": "Satış Mutabakat Farkı"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Fark": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "satış_belge.müşteri_sayısı": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Satış Belge",
+			          "ConceptualProperty": "Müşteri Sayısı"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Faturalı müşteri": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "satış_belge.belgeturu": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Satış Belge",
+			          "ConceptualProperty": "BelgeTuru"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Belge": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "satış_belge.belgeno": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Satış Belge",
+			          "ConceptualProperty": "BelgeNo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "No": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "satış_belge.tarih": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Satış Belge",
+			          "ConceptualProperty": "Tarih"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tarih": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "satış_belge.vadetarihi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Satış Belge",
+			          "ConceptualProperty": "VadeTarihi"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Vade": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "satınalma_belge.alış_faturası_tutarı": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Satınalma Belge",
+			          "ConceptualProperty": "Alış Faturası Tutarı"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Alış faturası": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Alış faturaları": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Fatura": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Belge": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "satınalma_belge.açık_satınalma_siparişi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Satınalma Belge",
+			          "ConceptualProperty": "Açık Satınalma Siparişi"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Açık satınalma siparişi": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Açık sipariş": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "satınalma_belge.satınalma_siparişi_tutarı": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Satınalma Belge",
+			          "ConceptualProperty": "Satınalma Siparişi Tutarı"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Sipariş": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "satınalma_belge.mal_girişi_tutarı": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Satınalma Belge",
+			          "ConceptualProperty": "Mal Girişi Tutarı"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Mal girişi": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "satınalma_belge.alış_faturası_i̇lk_10": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Satınalma Belge",
+			          "ConceptualProperty": "Alış Faturası İlk 10"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Alış faturası": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "satınalma_belge.belgeturu": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Satınalma Belge",
+			          "ConceptualProperty": "BelgeTuru"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Belge türü": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "satınalma_belge.satınalma_tutarı": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Satınalma Belge",
+			          "ConceptualProperty": "Satınalma Tutarı"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tutar": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "satınalma_belge.sipariş_karşılama_oranı": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Satınalma Belge",
+			          "ConceptualProperty": "Sipariş Karşılama Oranı"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Sipariş karşılama oranı": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "satınalma_belge.anahesapkodu": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Satınalma Belge",
+			          "ConceptualProperty": "AnaHesapKodu"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Hesap": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "satınalma_belge.alış_muhasebe_tutarı": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Satınalma Belge",
+			          "ConceptualProperty": "Alış Muhasebe Tutarı"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Muhasebe": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "satınalma_belge.alış_mutabakat_farkı": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Satınalma Belge",
+			          "ConceptualProperty": "Alış Mutabakat Farkı"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Fark": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "satış_elemanı.satiselemani": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Satış Elemanı",
+			          "ConceptualProperty": "SatisElemani"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Satış elemanı": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "kalem.kalemgrubu": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Kalem",
+			          "ConceptualProperty": "KalemGrubu"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Kalem grubu": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fırsat.kazanılan_tutar": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fırsat",
+			          "ConceptualProperty": "Kazanılan Tutar"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Kazanılan tutar": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Kazanılan": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fırsat.kazanma_oranı": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fırsat",
+			          "ConceptualProperty": "Kazanma Oranı"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Kazanma oranı": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fırsat.açık_fırsat_tutarı": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fırsat",
+			          "ConceptualProperty": "Açık Fırsat Tutarı"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Açık fırsat tutarı": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Tutar": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Açık fırsat": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fırsat.ağırlıklı_beklenen_gelir": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fırsat",
+			          "ConceptualProperty": "Ağırlıklı Beklenen Gelir"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Ağırlıklı beklenen gelir": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Ağırlıklı": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fırsat.ortalama_satış_döngüsü": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fırsat",
+			          "ConceptualProperty": "Ortalama Satış Döngüsü"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Ort. satış döngüsü (gün)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fırsat.asama": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fırsat",
+			          "ConceptualProperty": "Asama"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Aşama": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fırsat.açık_fırsat_sayısı": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fırsat",
+			          "ConceptualProperty": "Açık Fırsat Sayısı"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Açık fırsat": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fırsat.kaynak": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fırsat",
+			          "ConceptualProperty": "Kaynak"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Kaynak": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fırsat.sektor": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fırsat",
+			          "ConceptualProperty": "Sektor"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Sektör": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fırsat.firsatno": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fırsat",
+			          "ConceptualProperty": "FirsatNo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "No": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fırsat.firsatadi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fırsat",
+			          "ConceptualProperty": "FirsatAdi"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Fırsat": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fırsat.beklenenkapanis": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fırsat",
+			          "ConceptualProperty": "BeklenenKapanis"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Beklenen kapanış": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fırsat.kaybedilen_tutar": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fırsat",
+			          "ConceptualProperty": "Kaybedilen Tutar"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Kaybedilen": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Kaybedilen tutar": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fırsat.durum": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fırsat",
+			          "ConceptualProperty": "Durum"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Durum": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fırsat.fırsat_tutarı": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fırsat",
+			          "ConceptualProperty": "Fırsat Tutarı"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tutar": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fırsat.dönüşüm_tutarı": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fırsat",
+			          "ConceptualProperty": "Dönüşüm Tutarı"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tutar": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fırsat.bağlı_sipariş_tutarı": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fırsat",
+			          "ConceptualProperty": "Bağlı Sipariş Tutarı"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Siparişe bağlanan": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fırsat.teslim_edilen_bağlı": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fırsat",
+			          "ConceptualProperty": "Teslim Edilen (Bağlı)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Teslim edilen (sipariş − açık)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fırsat.tarih": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fırsat",
+			          "ConceptualProperty": "Tarih"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tarih": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fırsat_aşama.asama": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fırsat Aşama",
+			          "ConceptualProperty": "Asama"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Aşama": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fırsat_aşama.aşamaya_ulaşan_fırsat": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fırsat Aşama",
+			          "ConceptualProperty": "Aşamaya Ulaşan Fırsat"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Fırsat": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dönüşüm_adımı.adım": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dönüşüm Adımı",
+			          "ConceptualProperty": "Adım"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Adım": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aktivite.geciken_aktivite": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Aktivite",
+			          "ConceptualProperty": "Geciken Aktivite"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Geciken aktivite": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Geciken": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aktivite.tarih": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Aktivite",
+			          "ConceptualProperty": "Tarih"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tarih": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aktivite.tur": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Aktivite",
+			          "ConceptualProperty": "Tur"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tür": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Aktivite türü": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aktivite.konu": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Aktivite",
+			          "ConceptualProperty": "Konu"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Konu": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aktivite.durum": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Aktivite",
+			          "ConceptualProperty": "Durum"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Durum": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aktivite.aktivite_sayısı": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Aktivite",
+			          "ConceptualProperty": "Aktivite Sayısı"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Aktivite": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aktivite.tamamlanan_aktivite": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Aktivite",
+			          "ConceptualProperty": "Tamamlanan Aktivite"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tamamlanan": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aktivite.planlanan_aktivite": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Aktivite",
+			          "ConceptualProperty": "Planlanan Aktivite"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Planlanan": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aktivite.firsatsonucu": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Aktivite",
+			          "ConceptualProperty": "FirsatSonucu"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Fırsat sonucu": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aktivite.fırsat_başına_aktivite": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Aktivite",
+			          "ConceptualProperty": "Fırsat Başına Aktivite"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Aktivite / fırsat": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aktivite.tamamlanma_oranı": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Aktivite",
+			          "ConceptualProperty": "Tamamlanma Oranı"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tamamlanma oranı (zamanı gelenler)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aktivite.oncelik": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Aktivite",
+			          "ConceptualProperty": "Oncelik"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Öncelik": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "müşteri_segmenti.segment": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Müşteri Segmenti",
+			          "ConceptualProperty": "Segment"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Segment": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "abc_sınıfı.sınıf": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ABC Sınıfı",
+			          "ConceptualProperty": "Sınıf"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Sınıf": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",

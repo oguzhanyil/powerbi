@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "kpi3Deger",
   "position": {
-    "x": 1529,
+    "x": 1533,
     "y": 222,
-    "z": 390,
+    "z": 460,
     "height": 90,
-    "width": 363,
-    "tabOrder": 390
+    "width": 359,
+    "tabOrder": 460
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "Hareket"
                     }
                   },
-                  "Property": "Kapanış Bakiye"
+                  "Property": "Ekstre Kapanış"
                 }
               },
-              "queryRef": "Hareket.Kapanış Bakiye",
-              "nativeQueryRef": "Kapanış Bakiye",
+              "queryRef": "Hareket.Ekstre Kapanış",
+              "nativeQueryRef": "Ekstre Kapanış",
               "displayName": "Bakiye"
             }
           ]

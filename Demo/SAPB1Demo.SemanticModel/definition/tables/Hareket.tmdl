@@ -1,36 +1,53 @@
 /// Yevmiye satirlari (JDT1 + OJDT), tum firmalar. Tutarlar yerel para (Borc/Alacak), sistem para (SistemBorc/Alacak) ve doviz.
 /// Muhatap satiri: ShortName <> Account (ShortName muhatap kodudur).
 table Hareket
-	lineageTag: 50f3a5d6-1c7e-4178-ac0b-2b7794d2af97
+	lineageTag: ad6af16f-eda2-5b02-90be-15895e7f8fb7
 
 	measure 'Yerel Borç' = SUM(Hareket[BorcTutar])
 		formatString: #,0.00
-		lineageTag: 0291e92f-01ca-47fe-8eb7-67c897d6861f
+		lineageTag: 82525514-0e4a-55c9-a116-3c5c3b167a8d
 
 	measure 'Yerel Alacak' = SUM(Hareket[AlacakTutar])
 		formatString: #,0.00
-		lineageTag: 5082b096-b9e5-4482-a9a7-d56c9bcb3436
+		lineageTag: c4af12e7-bc8f-519d-8cb9-34d6c9db746f
 
 	measure 'Sistem Borç' = SUM(Hareket[SistemBorc])
 		formatString: #,0.00
-		lineageTag: 04067ed7-b6eb-4db2-854e-0ea1661cf341
+		lineageTag: 1a762431-ba17-5ea3-bad3-3324841b61e2
 
 	measure 'Sistem Alacak' = SUM(Hareket[SistemAlacak])
 		formatString: #,0.00
-		lineageTag: 8dac3642-df7b-4c6b-a860-385d8531bdc9
+		lineageTag: 03b41666-eb4b-5dd0-87b0-7981411e3036
 
-	/// Tutar Turu dilimleyicisine gore yerel ya da sistem para birimi. Secim yoksa yerel.
-	measure Borç = IF(SELECTEDVALUE('Tutar Türü'[Tür], "Yerel") = "Sistem", [Sistem Borç], [Yerel Borç])
+	/// Para Birimi secimine gore: yerel, sistem ya da yerel tutarin islem gunu kuruyla cevrilmisi. Secim yoksa yerel.
+	/// Raporun neredeyse tum tutarlari (bakiye, devir, bilanco, gelir tablosu) bu olcuden turetilir.
+	measure Borç =
+			SWITCH(SELECTEDVALUE('Para Birimi'[Tür], "Yerel"),
+			    "Sistem", SUM(Hareket[SistemBorc]),
+			    "Kur", SUMX(
+			        SUMMARIZE(Hareket, Hareket[Firma], Hareket[FisTarihi]),
+			        DIVIDE(
+			            CALCULATE(SUM(Hareket[BorcTutar])),
+			            LOOKUPVALUE(Kur[YerelKarsilik], Kur[Firma], Hareket[Firma], Kur[PB], SELECTEDVALUE('Para Birimi'[Kod]), Kur[Tarih], Hareket[FisTarihi]))),
+			    SUM(Hareket[BorcTutar]))
 		formatString: #,0.00
-		lineageTag: e0747ff4-c43f-4561-8ff6-608082401f13
+		lineageTag: 494559da-8b77-59f6-a72f-1a7046bd279f
 
-	measure Alacak = IF(SELECTEDVALUE('Tutar Türü'[Tür], "Yerel") = "Sistem", [Sistem Alacak], [Yerel Alacak])
+	measure Alacak =
+			SWITCH(SELECTEDVALUE('Para Birimi'[Tür], "Yerel"),
+			    "Sistem", SUM(Hareket[SistemAlacak]),
+			    "Kur", SUMX(
+			        SUMMARIZE(Hareket, Hareket[Firma], Hareket[FisTarihi]),
+			        DIVIDE(
+			            CALCULATE(SUM(Hareket[AlacakTutar])),
+			            LOOKUPVALUE(Kur[YerelKarsilik], Kur[Firma], Hareket[Firma], Kur[PB], SELECTEDVALUE('Para Birimi'[Kod]), Kur[Tarih], Hareket[FisTarihi]))),
+			    SUM(Hareket[AlacakTutar]))
 		formatString: #,0.00
-		lineageTag: 24178918-5b1a-40d6-acc2-7b273a78f209
+		lineageTag: a541163b-0ea2-5296-8113-259e8805adf7
 
 	measure Bakiye = [Borç] - [Alacak]
 		formatString: #,0.00
-		lineageTag: 892d98e4-c20f-4b8d-b41e-01805c8cb8f5
+		lineageTag: 1ac5cc11-9340-5a00-99c9-bbd512fe094f
 
 	/// Secili donemin ilk gununden onceki tum hareketlerin bakiyesi (tarih filtresi kaldirilip "ilk gunden once" konur).
 	measure 'Devir Bakiye' =
@@ -38,48 +55,81 @@ table Hareket
 			RETURN
 			    CALCULATE([Bakiye], REMOVEFILTERS(Tarih), Tarih[Tarih] < IlkGun)
 		formatString: #,0.00
-		lineageTag: beeb1be1-a0b2-4454-8990-92616d7f71fc
+		lineageTag: 99fea48e-f34b-5e53-b75e-d57e8b3578a4
 
 	measure 'Kapanış Bakiye' = [Devir Bakiye] + [Bakiye]
 		formatString: #,0.00
-		lineageTag: ea6e97b8-f740-4d71-a6d0-ce3af9595993
+		lineageTag: 26bd7ca9-c159-5c8e-bedd-5520ad8da6d4
 
 	measure 'Döviz Bakiye' = SUM(Hareket[DovizBorc]) - SUM(Hareket[DovizAlacak])
 		formatString: #,0.00
-		lineageTag: 5cf1a023-1892-406a-9512-1b019a7b1817
+		lineageTag: 06829fa7-0d7c-5240-b8bb-39066f4a26cf
 
 	/// Firma + fis no: fis numaralari her sirkette 1'den basladigi icin tek basina tekil degil.
 	measure 'Fiş Sayısı' = COUNTROWS(SUMMARIZE(Hareket, Hareket[Firma], Hareket[FisNo]))
 		formatString: #,0
-		lineageTag: 8b5029dd-1f6e-458e-835d-c24d3342c329
+		lineageTag: 63a45cc5-f0fc-503b-b7f5-946cb8f21dd5
 
-	/// Bilanco / gelir tablosu tabani: kapanis fisleri (islem turu -3) varsayilan olarak HARIC.
-	/// Kapanis fisi 6 ve 7 li hesaplari sifirlar; dahil edilirse yil sonunda gelir tablosu 0 gorunur.
+	/// Bilanco / gelir tablosu tabani. "Hariç" (varsayilan): yalniz RAPOR BITIS TARIHINDEKI (ve sonrasindaki)
+	/// kapanis fisleri (islem turu -3) haric; onceki yillarin kapanislari DAHIL.
+	/// Neden: SAP B1 yil devrinde 31.12 kapanis (-3) + 01.01 acilis (-2) fisi uretir. Tum kapanislar haric tutulursa
+	/// onceki yilin bakiyeleri kapanmamis gorunur, ustune yeni yil acilisi eklenir: acilis bakiyeleri IKI KEZ sayilir.
+	/// Rapor sonundaki kapanis ise haric kalmali: dahil edilirse yil sonu bilancosu / gelir tablosu sifir gorunur.
+	/// Son = MAX(Tarih): bilancoda (Tarih <= Son) rapor bitisi, gelir tablosunda donem sonu.
 	measure 'Finans Bakiye' =
 			VAR Kapanis = SELECTEDVALUE('Kapanış Fişleri'[Seçim], "Hariç")
+			VAR Son = MAX(Tarih[Tarih])
 			RETURN
-			    IF(Kapanis = "Dahil", [Bakiye], CALCULATE([Bakiye], Hareket[KapanisFisi] = "Hayır"))
+			    IF(Kapanis = "Dahil", [Bakiye],
+			        CALCULATE([Bakiye],
+			            KEEPFILTERS(FILTER(ALL(Hareket[KapanisFisi], Hareket[FisTarihi]),
+			                Hareket[KapanisFisi] = "Hayır" || Hareket[FisTarihi] < Son))))
 		formatString: #,0.00
-		lineageTag: a64e38a6-238e-4ddb-b000-5f7e323df11b
+		lineageTag: daf2699f-8688-53b1-90dc-7f6f5f6c2e30
 
-	/// Cari ekstrede yuruyen bakiye: donem oncesi devir + bu satira kadar (tarih, fis, satir sirasiyla) donem hareketleri.
-	/// ALLSELECTED(Hareket): tablodaki satir filtresini kaldirir, dilimleyicileri (muhatap, tarih) korur.
+	/// Cari ekstrede yuruyen bakiye = etkin carinin bu satira kadar (tarih, fis, satir sirasiyla) TUM hareketleri;
+	/// donem oncesi satirlar da dahil oldugu icin devir kendiliginden icindedir.
+	/// Satirlar: ALLSELECTED(Hareket) tablodaki satir filtresini kaldirir, dilimleyicileri korur; REMOVEFILTERS(Tarih)
+	/// donem oncesini (devri) ekler; MuhatapKey = K tek cariye indirir. Sonuc birkac yuz satirlik kucuk tablodur.
+	/// Neden CALCULATE([Bakiye], Hareket[EkstreSira] <= Sira) degil: her satirda 373 bin farkli degerli sutuna
+	/// aralik filtresi kurar; 184 satirlik ekstre 58 sn surdu, bu yontemle 74 ms.
+	/// Satir baska cariye aitse Sira bostur, Satirlar hic hesaplanmaz (degisken tembel degerlendirilir).
+	/// Yerel/Sistem secimi [Borç]/[Alacak] olculeriyle ayni kural: secim yoksa yerel.
 	measure 'Ekstre Bakiye' =
-			VAR Sira = MAX(Hareket[EkstreSira])
-			VAR IlkGun = MIN(Tarih[Tarih])
-			VAR Devir = CALCULATE([Bakiye], ALLSELECTED(Hareket), REMOVEFILTERS(Tarih), Tarih[Tarih] < IlkGun)
-			VAR Donem = CALCULATE([Bakiye], ALLSELECTED(Hareket), Hareket[EkstreSira] <= Sira)
+			VAR K = [Ekstre Muhatap]
+			VAR Sira = CALCULATE(MAX(Hareket[EkstreSira]), KEEPFILTERS(Hareket[MuhatapKey] = K))
+			VAR Tur = SELECTEDVALUE('Para Birimi'[Tür], "Yerel")
+			VAR PB = SELECTEDVALUE('Para Birimi'[Kod])
+			VAR Satirlar =
+			    CALCULATETABLE(
+			        SELECTCOLUMNS(Hareket,
+			            "@Sira", Hareket[EkstreSira],
+			            "@Yerel", Hareket[BorcTutar] - Hareket[AlacakTutar],
+			            "@Sistem", Hareket[SistemBorc] - Hareket[SistemAlacak],
+			            "@Firma", Hareket[Firma],
+			            "@Tarih", Hareket[FisTarihi]),
+			        ALLSELECTED(Hareket),
+			        REMOVEFILTERS(Tarih),
+			        Hareket[MuhatapKey] = K
+			    )
 			RETURN
-			    IF(ISBLANK(Sira), BLANK(), Devir + Donem)
+			    IF(ISBLANK(Sira), BLANK(),
+			        SUMX(FILTER(Satirlar, [@Sira] <= Sira),
+			            SWITCH(Tur,
+			                "Sistem", [@Sistem],
+			                "Kur", DIVIDE([@Yerel], LOOKUPVALUE(Kur[YerelKarsilik], Kur[Firma], [@Firma], Kur[PB], PB, Kur[Tarih], [@Tarih])),
+			                [@Yerel])))
 		formatString: #,0.00
-		lineageTag: b4f947f6-d20c-4f9a-a9f7-085fcdeec2e1
+		lineageTag: 6c353ac7-cd78-5fae-9b27-b119fdcdb09b
 
+	/// Etkin carinin donem oncesi bakiyesi.
 	measure 'Ekstre Devir' =
+			VAR K = [Ekstre Muhatap]
 			VAR IlkGun = MIN(Tarih[Tarih])
 			RETURN
-			    CALCULATE([Bakiye], REMOVEFILTERS(Tarih), Tarih[Tarih] < IlkGun)
+			    CALCULATE([Bakiye], REMOVEFILTERS(Tarih), Tarih[Tarih] < IlkGun, KEEPFILTERS(Hareket[MuhatapKey] = K))
 		formatString: #,0.00
-		lineageTag: a35d5a66-2ad8-4752-a153-4b73dd9ac53f
+		lineageTag: a9301aaf-f467-5f55-a68e-a4a4a300699f
 
 	measure 'Seçim Özeti' =
 			VAR SeciliFirma = COUNTROWS(VALUES(Firma[FirmaAdi]))
@@ -88,12 +138,216 @@ table Hareket
 			VAR Son = IF(ISFILTERED(Tarih), MAX(Tarih[Tarih]), CALCULATE(MAX(Hareket[FisTarihi]), REMOVEFILTERS(Tarih)))
 			RETURN
 			    FirmaMetni & "   |   " & FORMAT(Ilk, "dd.MM.yyyy") & " – " & FORMAT(Son, "dd.MM.yyyy")
-		lineageTag: da9402ce-5ea2-4edd-9c3b-13600dfa3b9a
+		lineageTag: 91340280-c1f8-5a21-b27b-e5a990564174
+
+	/// Etkin cari: dilimleyiciden tek cari secildiyse o. Secim yoksa en cok hareketi olan cari (Ekstre Ayarı, yenilemede
+	/// bir kez hesaplanir); filtreler onu disarida birakirsa secimdeki ilk cari.
+	/// ALLSELECTED(Hareket): tablo satirinin filtresini yok sayar; her satirda ayni cari.
+	measure 'Ekstre Muhatap' =
+			VAR Varsayilan = MAX('Ekstre Ayarı'[VarsayilanMuhatap])
+			VAR VarsayilanVar = CALCULATE(COUNTROWS(Hareket), ALLSELECTED(Hareket), Hareket[MuhatapKey] = Varsayilan) > 0
+			VAR Ilk = CALCULATE(MIN(Hareket[MuhatapKey]), ALLSELECTED(Hareket))
+			RETURN
+			    IF(NOT HASONEVALUE(Muhatap[MuhatapKey]) && VarsayilanVar, Varsayilan, Ilk)
+		lineageTag: 3f441306-80e6-592a-94a0-f5daa1a37a73
+
+	/// Baglamda etkin cariye ait hareket satiri sayisi. Tablo satiri baska cariye aitse bos: o satir tabloya gelmez.
+	measure 'Ekstre Satır' =
+			VAR K = [Ekstre Muhatap]
+			RETURN
+			    CALCULATE(COUNTROWS(Hareket), KEEPFILTERS(Hareket[MuhatapKey] = K))
+		formatString: 0
+		lineageTag: 222b144e-ab00-5d31-9dec-3d3f71982b2e
+
+	/// Etkin carinin borcu. KEEPFILTERS: tablo satirindaki filtreyle KESISIR (degistirmez); satir baska cariye
+	/// aitse kesisim bostur, olcu bos doner ve satir tabloda gorunmez.
+	measure 'Ekstre Borç' =
+			VAR K = [Ekstre Muhatap]
+			RETURN
+			    CALCULATE([Borç], KEEPFILTERS(Hareket[MuhatapKey] = K))
+		formatString: #,0.00
+		lineageTag: 171bc524-9b9e-5050-80cf-01b5023d69fb
+
+	measure 'Ekstre Alacak' =
+			VAR K = [Ekstre Muhatap]
+			RETURN
+			    CALCULATE([Alacak], KEEPFILTERS(Hareket[MuhatapKey] = K))
+		formatString: #,0.00
+		lineageTag: 2f80b347-5bfb-5e57-ad6e-e0f097b607c6
+
+	/// Ekstre tutarlarinin para birimi: Yerel -> firmanin yerel, Sistem -> sistem para birimi (OADM), Kur -> secilen kod.
+	/// Firma, Hareket'e Hesap uzerinden bagli; satirin firmasi TREATAS ile Firma tablosuna tasinir.
+	measure 'Ekstre PB' =
+			VAR Firmalar = VALUES(Hareket[Firma])
+			VAR PB =
+			    SWITCH(SELECTEDVALUE('Para Birimi'[Tür], "Yerel"),
+			        "Sistem", CALCULATE(MAX(Firma[SistemPB]), TREATAS(Firmalar, Firma[Firma])),
+			        "Kur", SELECTEDVALUE('Para Birimi'[Kod]),
+			        CALCULATE(MAX(Firma[YerelPB]), TREATAS(Firmalar, Firma[Firma])))
+			RETURN
+			    IF([Ekstre Satır] > 0, PB)
+		lineageTag: c91dbb45-79de-5d14-be74-839976e8cf0d
+
+	/// Satirin islem para birimi: JDT1.FCCurrency; bossa satir yalniz yerel parayla islenmistir, yerel PB yazilir.
+	/// DAX'ta BLANK() = "" dogrudur; bos ve null ayni dala duser.
+	measure 'İşlem PB' =
+			VAR Doviz = MAX(Hareket[ParaBirimi])
+			VAR Yerel = CALCULATE(MAX(Firma[YerelPB]), TREATAS(VALUES(Hareket[Firma]), Firma[Firma]))
+			RETURN
+			    IF([Ekstre Satır] > 0, IF(Doviz = "", Yerel, Doviz))
+		lineageTag: 666ec14c-1d58-5af1-a477-8bc6aea1f054
+
+	/// Dovizli satirin doviz tutari (borc +, alacak -). Yerel parali satirda bos.
+	measure 'Ekstre Döviz Tutar' =
+			VAR K = [Ekstre Muhatap]
+			VAR Tutar = CALCULATE(SUM(Hareket[DovizBorc]) - SUM(Hareket[DovizAlacak]), KEEPFILTERS(Hareket[MuhatapKey] = K))
+			RETURN
+			    IF(Tutar <> 0, Tutar)
+		formatString: #,0.00
+		lineageTag: a059fcce-5643-57e4-878a-4c25484d4e01
+
+	/// Etkin carinin donem sonu bakiyesi = devir + donem hareketi.
+	measure 'Ekstre Kapanış' =
+			VAR K = [Ekstre Muhatap]
+			RETURN
+			    [Ekstre Devir] + CALCULATE([Bakiye], KEEPFILTERS(Hareket[MuhatapKey] = K))
+		formatString: #,0.00
+		lineageTag: c908163c-ad3c-5f49-93a1-564f4132808b
+
+	/// Cari ekstre sayfasindaki bilgi satiri: hangi carinin gosterildigini ve otomatik secim olup olmadigini yazar.
+	measure 'Ekstre Başlık' =
+			VAR K = [Ekstre Muhatap]
+			VAR Ad = LOOKUPVALUE(Muhatap[Muhatap], Muhatap[MuhatapKey], K)
+			VAR Neden = IF(K = MAX('Ekstre Ayarı'[VarsayilanMuhatap]), "en çok hareketi olan cari", "seçimdeki ilk cari")
+			RETURN
+			    IF(ISBLANK(K), "Seçili dönemde hareketi olan cari yok",
+			        "Gösterilen cari: " & Ad & IF(HASONEVALUE(Muhatap[MuhatapKey]), "", "   (otomatik: " & Neden & ", değiştirmek için Muhatap'tan seçin)"))
+		lineageTag: 2f950c6a-9b68-57b7-8cef-3a4011a219ca
+
+	/// Mizan satirinin para birimi (Yerel -> firmanin yerel, Sistem -> sistem PB, Kur -> secilen kod).
+	/// Satirin firmasi Hesap[Firma]dan alinir; birden fazla firma farkli PB ile birlikteyse virgulle listelenir.
+	/// Hareketi olmayan hesapta bos: matriste yeni satir olusturmaz.
+	measure 'Mizan PB' =
+			VAR Firmalar = VALUES(Hesap[Firma])
+			VAR PB =
+			    SWITCH(SELECTEDVALUE('Para Birimi'[Tür], "Yerel"),
+			        "Sistem", CALCULATE(CONCATENATEX(VALUES(Firma[SistemPB]), Firma[SistemPB], ", "), TREATAS(Firmalar, Firma[Firma])),
+			        "Kur", SELECTEDVALUE('Para Birimi'[Kod]),
+			        CALCULATE(CONCATENATEX(VALUES(Firma[YerelPB]), Firma[YerelPB], ", "), TREATAS(Firmalar, Firma[Firma])))
+			RETURN
+			    IF(ISBLANK([Borç]) && ISBLANK([Alacak]) && ISBLANK([Devir Bakiye]), BLANK(), PB)
+		lineageTag: 1a9db9de-f95b-536f-b5d3-5ed1315ae42e
+
+	/// Kovalara ayirmada "bugun" kabul edilen tarih. Donem dilimleyicisinin bitis gunu; secim yoksa varsayilan.
+	measure 'Yaşlandırma Tarihi' = IF(ISFILTERED(Tarih), MAX(Tarih[Tarih]), MAX('Yaşlandırma Ayarı'[VarsayilanTarih]))
+		formatString: dd.MM.yyyy
+		lineageTag: 4147c00c-b7f4-5d9b-bba0-19b71a446a24
+
+	/// Yonteme ve para birimine gore satir tutari (borc +). Kovaya ayirma yapmaz; [Yaşlandırma Tutarı] kullanir.
+	measure 'Yaşlandırma Bakiyesi' =
+			VAR AcikKalem = SELECTEDVALUE('Yaşlandırma Yöntemi'[Yöntem], "Hareket bakiyesi") = "Açık kalem"
+			RETURN
+			    IF(AcikKalem,
+			        SWITCH(SELECTEDVALUE('Para Birimi'[Tür], "Yerel"),
+			    "Sistem", SUM(Hareket[AcikSistemBorc]),
+			    "Kur", SUMX(
+			        SUMMARIZE(Hareket, Hareket[Firma], Hareket[FisTarihi]),
+			        DIVIDE(
+			            CALCULATE(SUM(Hareket[AcikBorc])),
+			            LOOKUPVALUE(Kur[YerelKarsilik], Kur[Firma], Hareket[Firma], Kur[PB], SELECTEDVALUE('Para Birimi'[Kod]), Kur[Tarih], Hareket[FisTarihi]))),
+			    SUM(Hareket[AcikBorc]))
+			        - SWITCH(SELECTEDVALUE('Para Birimi'[Tür], "Yerel"),
+			    "Sistem", SUM(Hareket[AcikSistemAlacak]),
+			    "Kur", SUMX(
+			        SUMMARIZE(Hareket, Hareket[Firma], Hareket[FisTarihi]),
+			        DIVIDE(
+			            CALCULATE(SUM(Hareket[AcikAlacak])),
+			            LOOKUPVALUE(Kur[YerelKarsilik], Kur[Firma], Hareket[Firma], Kur[PB], SELECTEDVALUE('Para Birimi'[Kod]), Kur[Tarih], Hareket[FisTarihi]))),
+			    SUM(Hareket[AcikAlacak])),
+			        [Borç] - [Alacak])
+		formatString: #,0.00
+		lineageTag: f60b9f54-e193-52cf-83b8-fbe102f6d93f
+
+	/// Yaslandirma tarihine kadar kesilmis cari satirlari, vade gecikmesi kovanin [Min, Max] araliginda olanlar.
+	/// Kova secili degilse Min/Max tum araligi kapsar: toplam cari bakiye. Kesisim bossa (ornek: vadesi gelmemis
+	/// kovasinda "vadesi gecmis" olcusu) Alt bostur ve olcu bos doner.
+	/// Filtre vade tarihinin farkli degerleri uzerinde (birkac yuz deger), satirlar uzerinde degil: hizli.
+	measure 'Yaşlandırma Tutarı' =
+			VAR Referans = [Yaşlandırma Tarihi]
+			VAR Alt = MIN('Vade Aralığı'[Min])
+			VAR Ust = MAX('Vade Aralığı'[Max])
+			RETURN
+			    IF(ISBLANK(Alt), BLANK(),
+			        CALCULATE(
+			            [Yaşlandırma Bakiyesi],
+			            REMOVEFILTERS(Tarih),
+			            Hareket[FisTarihi] <= Referans,
+			            KEEPFILTERS(FILTER(ALL(Hareket[VadeTarihi]),
+			                VAR Gecikme = INT(Referans - Hareket[VadeTarihi])
+			                RETURN Gecikme >= Alt && Gecikme <= Ust))))
+		formatString: #,0.00
+		lineageTag: 76e56482-1f54-58a5-a444-d203ac4b3f80
+
+	/// Musteri bakiyesi (bizim alacagimiz).
+	measure 'Açık Alacak' = CALCULATE([Yaşlandırma Tutarı], KEEPFILTERS(Muhatap[MuhatapTuru] = "Müşteri"))
+		formatString: #,0.00
+		lineageTag: 3b81df28-5a5e-5174-8a95-a831dbb0fd42
+
+	/// Tedarikci bakiyesi (bizim borcumuz), pozitif gosterilir.
+	measure 'Açık Borç' = -CALCULATE([Yaşlandırma Tutarı], KEEPFILTERS(Muhatap[MuhatapTuru] = "Tedarikçi"))
+		formatString: #,0.00
+		lineageTag: 11bd99cf-de38-55af-8580-5ddfd1895920
+
+	/// Gecikmesi 0 gun ve uzeri (vadesi bugun dolan dahil, eklentideki A1..A6).
+	measure 'Vadesi Geçmiş Alacak' = CALCULATE([Açık Alacak], KEEPFILTERS('Vade Aralığı'[Sıra] >= 1))
+		formatString: #,0.00
+		lineageTag: 2880a540-7f3c-58c1-bdf6-afa632ba2a43
+
+	measure 'Vadesi Geçmiş Borç' = CALCULATE([Açık Borç], KEEPFILTERS('Vade Aralığı'[Sıra] >= 1))
+		formatString: #,0.00
+		lineageTag: 803a42e5-adbe-52cd-8bd7-1e8da489abba
+
+	measure 'Vadesi Geçmiş Oranı' = DIVIDE([Vadesi Geçmiş Alacak], [Açık Alacak])
+		formatString: 0.0%
+		lineageTag: 59c8e01c-9e3d-5d20-a4c4-f9d55e250f82
+
+	/// Vadesi gecmis musteri alacaginin tutar agirlikli ortalama gecikmesi (gun): her vade tarihi icin tutar x gun.
+	measure 'Ortalama Gecikme Gün' =
+			VAR Referans = [Yaşlandırma Tarihi]
+			VAR Vadeler = FILTER(ADDCOLUMNS(ALL(Hareket[VadeTarihi]), "@Gun", INT(Referans - Hareket[VadeTarihi])), [@Gun] > 0)
+			VAR Tutarli = FILTER(ADDCOLUMNS(Vadeler, "@Tutar", CALCULATE([Açık Alacak])), [@Tutar] > 0)
+			RETURN
+			    DIVIDE(SUMX(Tutarli, [@Tutar] * [@Gun]), SUMX(Tutarli, [@Tutar]))
+		formatString: #,0
+		lineageTag: c5350cc0-4ff4-5bdf-b8a7-f28f1994eb3c
+
+	/// Grafikte yalniz ilk 10 muhatap: digerleri bos doner, bos degerli cubuk cizilmez (gorsel TopN filtresine gerek kalmaz).
+	measure 'Vadesi Geçmiş Alacak İlk 10' =
+			VAR Sira = RANKX(ALLSELECTED(Muhatap[Muhatap]), [Vadesi Geçmiş Alacak], , DESC)
+			RETURN
+			    IF(Sira <= 10 && [Vadesi Geçmiş Alacak] > 0, [Vadesi Geçmiş Alacak])
+		formatString: #,0.00
+		lineageTag: df07e6e8-c407-5037-9c15-ff718c47fb36
+
+	/// Sayfadaki bilgi satiri: hangi tarihe ve yonteme gore yaslandirildigi.
+	measure 'Yaşlandırma Bilgisi' =
+			VAR Referans = [Yaşlandırma Tarihi]
+			VAR Kaynak = IF(ISFILTERED(Tarih), "dönem filtresinin son günü", "son cari hareket tarihi, otomatik")
+			VAR Yontem = SELECTEDVALUE('Yaşlandırma Yöntemi'[Yöntem], "Hareket bakiyesi")
+			RETURN
+			    "Yaşlandırma tarihi: " & FORMAT(Referans, "dd.MM.yyyy") & " (" & Kaynak & ")   ·   Yöntem: " & Yontem
+			        & "   ·   Aralıklar: 0-30 / 31-60 / 61-90 / 91-120 / 121-150 / 150+ gün"
+		lineageTag: 69e1eb64-f168-5101-a828-ba96e521c581
+
+	/// Yalniz 120 Alicilar hesabindaki musteri bakiyesi (avanslar haric). Ana menu ozetinde kullanilir.
+	measure 'Ticari Alacak' = CALCULATE([Açık Alacak], KEEPFILTERS(Hareket[AnaHesapKodu] = "120"))
+		formatString: #,0.00
+		lineageTag: b050fec8-01e3-56e2-831c-79e92989d81f
 
 	column Firma
 		dataType: string
 		isHidden
-		lineageTag: 7acac889-d60b-4831-8f0c-a04ab0e5e4f6
+		lineageTag: 4337de75-b1bb-54bd-893e-74f4a2dec4b3
 		summarizeBy: none
 		sourceColumn: Firma
 
@@ -102,7 +356,7 @@ table Hareket
 	column HesapKey
 		dataType: string
 		isHidden
-		lineageTag: f50ac797-def0-405d-84d4-765ea6679b44
+		lineageTag: 32f2e35a-d669-5dea-a38f-0f7847db61aa
 		summarizeBy: none
 		sourceColumn: HesapKey
 
@@ -111,7 +365,7 @@ table Hareket
 	column MuhatapKey
 		dataType: string
 		isHidden
-		lineageTag: 95ff991a-ff90-491b-b7c9-7442f0f15057
+		lineageTag: ecfd35eb-7d8a-52db-b23c-8cfa5f0654cb
 		summarizeBy: none
 		sourceColumn: MuhatapKey
 
@@ -119,7 +373,7 @@ table Hareket
 
 	column HesapKodu
 		dataType: string
-		lineageTag: 69df0798-f781-44b8-8fea-5346b01ea56d
+		lineageTag: d62021ca-ffae-5169-8cb9-0d2702f2ef1a
 		summarizeBy: none
 		sourceColumn: HesapKodu
 
@@ -127,7 +381,7 @@ table Hareket
 
 	column AnaHesapKodu
 		dataType: string
-		lineageTag: da4e54b4-7a4d-4d61-8132-b62156b4a6ce
+		lineageTag: 2cc7b0bb-9f81-59d8-8395-560d097977fe
 		summarizeBy: none
 		sourceColumn: AnaHesapKodu
 
@@ -135,7 +389,7 @@ table Hareket
 
 	column MuhatapKodu
 		dataType: string
-		lineageTag: e1b80d07-d811-40d1-8e64-2a7ac1d3d7eb
+		lineageTag: 98961af6-5033-5a46-95d5-e47e5a03112a
 		summarizeBy: none
 		sourceColumn: MuhatapKodu
 
@@ -143,7 +397,7 @@ table Hareket
 
 	column KarsiHesap
 		dataType: string
-		lineageTag: a38fbd7e-e644-426e-90af-3b307dd26f78
+		lineageTag: 45fa4442-caa7-56b1-8e72-0ae14902714e
 		summarizeBy: none
 		sourceColumn: KarsiHesap
 
@@ -152,7 +406,7 @@ table Hareket
 	column FisTarihi
 		dataType: dateTime
 		formatString: dd.MM.yyyy
-		lineageTag: 15e186bd-620a-4dcb-964d-4e360dc00624
+		lineageTag: 5324f3a8-d3d3-5bd5-8043-b028921656f8
 		summarizeBy: none
 		sourceColumn: FisTarihi
 
@@ -163,7 +417,7 @@ table Hareket
 	column BelgeTarihi
 		dataType: dateTime
 		formatString: dd.MM.yyyy
-		lineageTag: 377ab5f6-d358-4bfa-8b5c-ac902b66bce4
+		lineageTag: a98a2660-b507-59f8-ac2f-ace5914837ac
 		summarizeBy: none
 		sourceColumn: BelgeTarihi
 
@@ -174,7 +428,7 @@ table Hareket
 	column VadeTarihi
 		dataType: dateTime
 		formatString: dd.MM.yyyy
-		lineageTag: 847a3c36-1b5a-4e65-8ee5-85387d036125
+		lineageTag: 0b9da87c-d98a-51d5-8b86-1f793777496b
 		summarizeBy: none
 		sourceColumn: VadeTarihi
 
@@ -185,7 +439,7 @@ table Hareket
 	column FisNo
 		dataType: int64
 		formatString: 0
-		lineageTag: a33afc08-ba5d-461e-9ce2-128e1cdd5619
+		lineageTag: 5444287d-a5e4-57d1-9ffd-d2b93b0188b2
 		summarizeBy: none
 		sourceColumn: FisNo
 
@@ -194,7 +448,7 @@ table Hareket
 	column SatirNo
 		dataType: int64
 		formatString: 0
-		lineageTag: 546ecf05-f8fe-41a0-b10c-231530e5fbe0
+		lineageTag: a8c1d8d9-d6c3-5702-af9d-72588f7d360a
 		summarizeBy: none
 		sourceColumn: SatirNo
 
@@ -202,7 +456,7 @@ table Hareket
 
 	column IslemTuru
 		dataType: string
-		lineageTag: e16e0db5-011c-4c06-a5fa-923357aea8b6
+		lineageTag: c914564c-5146-5e2d-b1b6-e4387f2f17b7
 		summarizeBy: none
 		sourceColumn: IslemTuru
 
@@ -210,7 +464,7 @@ table Hareket
 
 	column IslemTuruAdi
 		dataType: string
-		lineageTag: ab250f8d-738f-4831-9168-2bafce7009e7
+		lineageTag: 326d3cbc-a986-5892-936c-f9dd5c8d5ac6
 		summarizeBy: none
 		sourceColumn: IslemTuruAdi
 
@@ -218,7 +472,7 @@ table Hareket
 
 	column BelgeNo
 		dataType: string
-		lineageTag: 63efd5cf-2405-46d6-993f-8ec593e82846
+		lineageTag: c9046de0-0627-5ee9-8fb5-92ad12f1faa8
 		summarizeBy: none
 		sourceColumn: BelgeNo
 
@@ -226,7 +480,7 @@ table Hareket
 
 	column Aciklama
 		dataType: string
-		lineageTag: af891192-9e94-4cc6-b24b-91c5c0e2328b
+		lineageTag: f932465e-97e4-5df1-b413-2ee7f95a76e4
 		summarizeBy: none
 		sourceColumn: Aciklama
 
@@ -235,7 +489,7 @@ table Hareket
 	column BorcTutar
 		dataType: double
 		isHidden
-		lineageTag: c6116b60-1b13-45c7-a059-ded5b8755c26
+		lineageTag: 25ee21c7-a538-53f9-96fc-b6e79840959b
 		summarizeBy: none
 		sourceColumn: BorcTutar
 
@@ -244,7 +498,7 @@ table Hareket
 	column AlacakTutar
 		dataType: double
 		isHidden
-		lineageTag: db31749a-abde-4038-8a8d-2e60c4f7d024
+		lineageTag: 86779bd7-ffe4-5bd7-ab55-4694ca6a360d
 		summarizeBy: none
 		sourceColumn: AlacakTutar
 
@@ -253,7 +507,7 @@ table Hareket
 	column SistemBorc
 		dataType: double
 		isHidden
-		lineageTag: 7128fae8-2934-40bf-981c-5eeff7c51779
+		lineageTag: e6506a03-4fa4-5510-9544-f042da726358
 		summarizeBy: none
 		sourceColumn: SistemBorc
 
@@ -262,7 +516,7 @@ table Hareket
 	column SistemAlacak
 		dataType: double
 		isHidden
-		lineageTag: 5781d36d-0ae9-46a1-a4d9-ad3e2ddd30c7
+		lineageTag: 69cc244a-5c21-54af-95bf-b50a8da961b3
 		summarizeBy: none
 		sourceColumn: SistemAlacak
 
@@ -271,7 +525,7 @@ table Hareket
 	column DovizBorc
 		dataType: double
 		isHidden
-		lineageTag: 605e78a7-6fef-44a5-a13b-51ac1ca44977
+		lineageTag: 32fc7f40-f7e0-5d2d-abd3-55b5e4ce4040
 		summarizeBy: none
 		sourceColumn: DovizBorc
 
@@ -280,7 +534,7 @@ table Hareket
 	column DovizAlacak
 		dataType: double
 		isHidden
-		lineageTag: d47c3ff4-d1db-42bb-b98a-8b975e5a9fe5
+		lineageTag: 504756e2-e285-58d1-abc8-dd40e495cf75
 		summarizeBy: none
 		sourceColumn: DovizAlacak
 
@@ -288,7 +542,7 @@ table Hareket
 
 	column ParaBirimi
 		dataType: string
-		lineageTag: 8f0fbb0f-9e40-447c-9b23-0ee91e7a0416
+		lineageTag: 78edbb1d-6480-5850-9618-dd87a209cdb8
 		summarizeBy: none
 		sourceColumn: ParaBirimi
 
@@ -296,7 +550,7 @@ table Hareket
 
 	column KapanisFisi
 		dataType: string
-		lineageTag: 464603c0-3f6c-4bef-a116-14a8a6c0f976
+		lineageTag: 71579be4-5073-5e66-b18e-0bf209232f5e
 		summarizeBy: none
 		sourceColumn: KapanisFisi
 
@@ -304,7 +558,7 @@ table Hareket
 
 	column DuzeltmeKaydi
 		dataType: string
-		lineageTag: 9e6d9724-2e1e-4aef-9658-fecbc541aa5e
+		lineageTag: 810b4e50-a9e4-569b-8cb4-b8a0d1374ca7
 		summarizeBy: none
 		sourceColumn: DuzeltmeKaydi
 
@@ -312,7 +566,7 @@ table Hareket
 
 	column TersKayit
 		dataType: string
-		lineageTag: 34d2b240-6bd5-4f20-8807-282ba49535d7
+		lineageTag: e633e0b1-9983-5cb5-9afc-354f821cbb89
 		summarizeBy: none
 		sourceColumn: TersKayit
 
@@ -321,7 +575,7 @@ table Hareket
 	column Sube
 		dataType: int64
 		formatString: 0
-		lineageTag: 615f661e-061a-4d17-a64d-1edad2825b6d
+		lineageTag: a4de7b6d-1ce4-5851-b785-d25596eb59dd
 		summarizeBy: none
 		sourceColumn: Sube
 
@@ -329,7 +583,7 @@ table Hareket
 
 	column Proje
 		dataType: string
-		lineageTag: d5ebd1a2-f7de-43f3-8112-e470cd23d513
+		lineageTag: 211f3195-4890-54c0-8937-c6f5f69867a2
 		summarizeBy: none
 		sourceColumn: Proje
 
@@ -339,8 +593,44 @@ table Hareket
 		dataType: int64
 		isHidden
 		formatString: 0
-		lineageTag: 2cd0ce6f-d48c-4163-bf3c-ec2884bf24b2
+		lineageTag: cb51fd20-be7f-570a-a0e7-640e6edd0fc0
 		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column AcikBorc
+		dataType: double
+		isHidden
+		lineageTag: aef86dcf-e8e9-54c0-a256-6bcbfb99c77f
+		summarizeBy: none
+		sourceColumn: AcikBorc
+
+		annotation SummarizationSetBy = User
+
+	column AcikAlacak
+		dataType: double
+		isHidden
+		lineageTag: 98a3b7a2-fdbd-5db3-a3ae-d6992791e197
+		summarizeBy: none
+		sourceColumn: AcikAlacak
+
+		annotation SummarizationSetBy = User
+
+	column AcikSistemBorc
+		dataType: double
+		isHidden
+		lineageTag: 533885be-cdcb-58a9-b600-642a8ce66668
+		summarizeBy: none
+		sourceColumn: AcikSistemBorc
+
+		annotation SummarizationSetBy = User
+
+	column AcikSistemAlacak
+		dataType: double
+		isHidden
+		lineageTag: 9139b7e2-d168-52b1-a492-af7c81c3ed7a
+		summarizeBy: none
+		sourceColumn: AcikSistemAlacak
 
 		annotation SummarizationSetBy = User
 
@@ -348,7 +638,7 @@ table Hareket
 		mode: import
 		source =
 				let
-				    Sql = "SELECT T1.""TransId"", T1.""Line_ID"", T1.""Account"", T1.""ShortName"", T1.""ContraAct"", T0.""RefDate"", T0.""TaxDate"", T1.""DueDate"", T0.""TransType"", T0.""BaseRef"", T1.""LineMemo"", T1.""Debit"", T1.""Credit"", T1.""SYSDeb"", T1.""SYSCred"", T1.""FCDebit"", T1.""FCCredit"", T1.""FCCurrency"", T0.""AdjTran"", T0.""StornoToTr"", T1.""BPLId"", T1.""Project"" FROM {S}""JDT1"" T1 INNER JOIN {S}""OJDT"" T0 ON T0.""TransId"" = T1.""TransId""",
+				    Sql = "SELECT T1.""TransId"", T1.""Line_ID"", T1.""Account"", T1.""ShortName"", T1.""ContraAct"", T0.""RefDate"", T0.""TaxDate"", T1.""DueDate"", T0.""TransType"", T0.""BaseRef"", T1.""LineMemo"", T1.""Debit"", T1.""Credit"", T1.""SYSDeb"", T1.""SYSCred"", T1.""FCDebit"", T1.""FCCredit"", T1.""FCCurrency"", T0.""AdjTran"", T0.""StornoToTr"", T1.""BPLId"", T1.""Project"", T1.""BalDueDeb"", T1.""BalDueCred"", T1.""BalScDeb"", T1.""BalScCred"" FROM {S}""JDT1"" T1 INNER JOIN {S}""OJDT"" T0 ON T0.""TransId"" = T1.""TransId""",
 				    Parcalar = List.Transform(FirmaListesi, (f) => Table.AddColumn(SapSorgu(f, Sql), "Firma", each f, type text)),
 				    Birlesik = Table.Combine(Parcalar),
 				    IslemAdlari = [#"13" = "Satış Faturası", #"14" = "Satış İade Faturası", #"15" = "Teslimat", #"16" = "Satış İadesi", #"18" = "Satınalma Faturası", #"19" = "Satınalma İade Faturası", #"20" = "Mal Girişi (Satınalma)", #"21" = "Mal İadesi", #"24" = "Gelen Ödeme", #"46" = "Giden Ödeme", #"30" = "Yevmiye Kaydı", #"59" = "Stok Girişi", #"60" = "Stok Çıkışı", #"67" = "Stok Nakli", #"69" = "İthalat Masrafı", #"162" = "Stok Yeniden Değerleme", #"202" = "Üretim Emri", #"203" = "Satış Peşinat Faturası", #"204" = "Satınalma Peşinat Faturası", #"321" = "Mutabakat", #"-2" = "Açılış Bakiyesi", #"-3" = "Kapanış Bakiyesi"],
@@ -365,18 +655,20 @@ table Hareket
 				    Ac = Table.ExpandRecordColumn(Ekle, "Hesaplar", {"HesapKey", "MuhatapKey", "MuhatapKodu", "AnaHesapKodu", "IslemTuruAdi", "KapanisFisi", "DuzeltmeKaydi", "TersKayit"}),
 				    Secim = Table.SelectColumns(Ac, {"Firma", "HesapKey", "MuhatapKey", "Account", "AnaHesapKodu", "MuhatapKodu", "ContraAct", "RefDate", "TaxDate", "DueDate",
 				        "TransId", "Line_ID", "TransType", "IslemTuruAdi", "BaseRef", "LineMemo", "Debit", "Credit", "SYSDeb", "SYSCred", "FCDebit", "FCCredit", "FCCurrency",
-				        "KapanisFisi", "DuzeltmeKaydi", "TersKayit", "BPLId", "Project"}),
+				        "KapanisFisi", "DuzeltmeKaydi", "TersKayit", "BPLId", "Project", "BalDueDeb", "BalDueCred", "BalScDeb", "BalScCred"}),
 				    Adlar = Table.RenameColumns(Secim, {{"Account", "HesapKodu"}, {"ContraAct", "KarsiHesap"}, {"RefDate", "FisTarihi"}, {"TaxDate", "BelgeTarihi"},
 				        {"DueDate", "VadeTarihi"}, {"TransId", "FisNo"}, {"Line_ID", "SatirNo"}, {"TransType", "IslemTuru"}, {"BaseRef", "BelgeNo"}, {"LineMemo", "Aciklama"},
 				        {"Debit", "BorcTutar"}, {"Credit", "AlacakTutar"}, {"SYSDeb", "SistemBorc"}, {"SYSCred", "SistemAlacak"}, {"FCDebit", "DovizBorc"},
-				        {"FCCredit", "DovizAlacak"}, {"FCCurrency", "ParaBirimi"}, {"BPLId", "Sube"}, {"Project", "Proje"}}),
+				        {"FCCredit", "DovizAlacak"}, {"FCCurrency", "ParaBirimi"}, {"BPLId", "Sube"}, {"Project", "Proje"},
+				        {"BalDueDeb", "AcikBorc"}, {"BalDueCred", "AcikAlacak"}, {"BalScDeb", "AcikSistemBorc"}, {"BalScCred", "AcikSistemAlacak"}}),
 				    Tipler = Table.TransformColumnTypes(Adlar, {
 				        {"HesapKodu", type text}, {"AnaHesapKodu", type text}, {"MuhatapKodu", type text}, {"KarsiHesap", type text},
 				        {"FisTarihi", type date}, {"BelgeTarihi", type date}, {"VadeTarihi", type date}, {"FisNo", Int64.Type}, {"SatirNo", Int64.Type},
 				        {"IslemTuru", type text}, {"IslemTuruAdi", type text}, {"BelgeNo", type text}, {"Aciklama", type text},
 				        {"BorcTutar", type number}, {"AlacakTutar", type number}, {"SistemBorc", type number}, {"SistemAlacak", type number},
 				        {"DovizBorc", type number}, {"DovizAlacak", type number}, {"ParaBirimi", type text}, {"KapanisFisi", type text},
-				        {"DuzeltmeKaydi", type text}, {"TersKayit", type text}, {"Sube", Int64.Type}, {"Proje", type text}})
+				        {"DuzeltmeKaydi", type text}, {"TersKayit", type text}, {"Sube", Int64.Type}, {"Proje", type text},
+				        {"AcikBorc", type number}, {"AcikAlacak", type number}, {"AcikSistemBorc", type number}, {"AcikSistemAlacak", type number}})
 				in
 				    Tipler
 

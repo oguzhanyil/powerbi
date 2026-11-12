@@ -4,10 +4,10 @@
   "position": {
     "x": 1500,
     "y": 50,
-    "z": 40,
+    "z": 50,
     "height": 36,
     "width": 360,
-    "tabOrder": 40
+    "tabOrder": 50
   },
   "visual": {
     "visualType": "card",
@@ -42,7 +42,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#64748B'"
+                      "Value": "'#E0F2FE'"
                     }
                   }
                 }

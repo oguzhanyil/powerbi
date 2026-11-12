@@ -6,7 +6,7 @@
     "y": 46,
     "z": 60,
     "height": 34,
-    "width": 760,
+    "width": 900,
     "tabOrder": 60
   },
   "visual": {
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Bir muhatap seçin  ·  bakiye: dönem öncesi devir + satıra kadar hareketler",
+                    "value": "Muhatap seçin (seçim yoksa ilk cari gösterilir)  ·  bakiye: dönem öncesi devir + satıra kadar hareketler",
                     "textStyle": {
                       "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
                       "fontSize": "10pt",
-                      "color": "#94A3B8"
+                      "color": "#E0F2FE"
                     }
                   }
                 ]

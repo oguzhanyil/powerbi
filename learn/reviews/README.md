@@ -45,3 +45,4 @@ Not: Bu klasördeki kayıtlar ve bu README tarama desenlerini içerdiği için k
 | 2026-10-26 | [Parent-child hiyerarşi](2026-10-26-parent-child-hiyerarsi.md): 1 ders, 1 örnek, 1 alıştırma seti, 1 rota |
 | 2026-10-30 | [Kadoğlu teknik düzeltmeler ve şirket parametresi](2026-10-30-kadoglu-sirket-parametresi.md): 1 ders, 1 örnek, 1 alıştırma seti; rota güncellendi |
 | 2026-11-10 | [Git LFS ve sonradan eklenen kural](2026-11-10-git-lfs.md): ders bölümü, 1 örnek, 1 alıştırma |
+| 2026-11-12 | [Muhatap analizi, kur çevrimi, deterministik sahte veri](2026-11-11-muhatap-kur-abc.md): 4 ders, 4 örnek, 4 alıştırma seti, 1 rota |

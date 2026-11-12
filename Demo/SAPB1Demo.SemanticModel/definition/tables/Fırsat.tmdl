@@ -1,0 +1,364 @@
+/// Satis firsatlari (OOPR). Durum: Acik (O) / Kazanildi (W) / Kaybedildi (L). Tutar = potansiyel tutar (MaxSum),
+/// agirlikli tutar = tutar x asama kapanis yuzdesi (WtSum). SiparisNo: kazanilan firsatin bagli oldugu satis siparisi (OPR1, ObjType 17).
+table Fırsat
+	lineageTag: a22d3274-366c-587e-9114-a4d49cfc8b0e
+
+	measure 'Fırsat Sayısı' = COUNTROWS('Fırsat')
+		formatString: #,0
+		lineageTag: 41698771-c905-5f1d-acd9-4b47c5377a9f
+
+	/// Durumdan bagimsiz potansiyel tutar (halka grafikte duruma gore bolunur).
+	measure 'Fırsat Tutarı' =
+			SWITCH(SELECTEDVALUE('Para Birimi'[Tür], "Yerel"),
+			    "Sistem", SUM('Fırsat'[SistemTutar]),
+			    "Kur", SUMX(
+			        SUMMARIZE('Fırsat', 'Fırsat'[Firma], 'Fırsat'[Tarih]),
+			        DIVIDE(
+			            CALCULATE(SUM('Fırsat'[Tutar])),
+			            LOOKUPVALUE(Kur[YerelKarsilik], Kur[Firma], 'Fırsat'[Firma], Kur[PB], SELECTEDVALUE('Para Birimi'[Kod]), Kur[Tarih], 'Fırsat'[Tarih]))),
+			    SUM('Fırsat'[Tutar]))
+		formatString: #,0.00
+		lineageTag: cf3af5cc-7aeb-5b38-80a5-7be489fb8ea0
+
+	measure 'Açık Fırsat Tutarı' = CALCULATE([Fırsat Tutarı], KEEPFILTERS('Fırsat'[Durum] = "Açık"))
+		formatString: #,0.00
+		lineageTag: f3bf67a6-393d-5e28-ae0d-1d6a7faaac3f
+
+	measure 'Açık Fırsat Sayısı' = CALCULATE([Fırsat Sayısı], KEEPFILTERS('Fırsat'[Durum] = "Açık"))
+		formatString: #,0
+		lineageTag: ee0f2ddd-37fd-5494-8c79-5f843b822067
+
+	/// Acik firsatlarin tutar x asama kapanis yuzdesi toplami: huninin "gercekci" beklentisi.
+	measure 'Ağırlıklı Beklenen Gelir' =
+			CALCULATE(SWITCH(SELECTEDVALUE('Para Birimi'[Tür], "Yerel"),
+			    "Sistem", SUM('Fırsat'[AgirlikliSistemTutar]),
+			    "Kur", SUMX(
+			        SUMMARIZE('Fırsat', 'Fırsat'[Firma], 'Fırsat'[Tarih]),
+			        DIVIDE(
+			            CALCULATE(SUM('Fırsat'[AgirlikliTutar])),
+			            LOOKUPVALUE(Kur[YerelKarsilik], Kur[Firma], 'Fırsat'[Firma], Kur[PB], SELECTEDVALUE('Para Birimi'[Kod]), Kur[Tarih], 'Fırsat'[Tarih]))),
+			    SUM('Fırsat'[AgirlikliTutar])), KEEPFILTERS('Fırsat'[Durum] = "Açık"))
+		formatString: #,0.00
+		lineageTag: e7ba755c-a583-5842-aab2-485c3f765034
+
+	measure 'Kazanılan Tutar' = CALCULATE([Fırsat Tutarı], KEEPFILTERS('Fırsat'[Durum] = "Kazanıldı"))
+		formatString: #,0.00
+		lineageTag: a3fca77e-bab1-57a8-94bf-f421afd022fc
+
+	measure 'Kaybedilen Tutar' = CALCULATE([Fırsat Tutarı], KEEPFILTERS('Fırsat'[Durum] = "Kaybedildi"))
+		formatString: #,0.00
+		lineageTag: 9644a074-6c32-5c58-a6d0-278ef6cef86f
+
+	/// Kapanan (kazanilan + kaybedilen) firsatlarin adet olarak kazanilan payi. Acik firsatlar paydaya girmez.
+	measure 'Kazanma Oranı' =
+			VAR Kazanilan = CALCULATE([Fırsat Sayısı], KEEPFILTERS('Fırsat'[Durum] = "Kazanıldı"))
+			VAR Kapanan = CALCULATE([Fırsat Sayısı], KEEPFILTERS('Fırsat'[Durum] IN {"Kazanıldı", "Kaybedildi"}))
+			RETURN
+			    DIVIDE(Kazanilan, Kapanan)
+		formatString: 0.0%
+		lineageTag: 0780d271-a961-5531-bfb3-5c69a6478a5f
+
+	/// Kapanan firsatlarda acilistan kapanisa ortalama gun.
+	measure 'Ortalama Satış Döngüsü' = CALCULATE(AVERAGE('Fırsat'[DonguGun]), KEEPFILTERS('Fırsat'[Durum] <> "Açık"))
+		formatString: #,0
+		lineageTag: 5bdc5d9a-271e-57a7-9b78-752400cb85e7
+
+	/// Finans bagi: kazanilan firsatlarin bagli oldugu satis siparislerinin (Satış Belge) tutari.
+	/// Firsat ile belge arasinda iliski yok; siparis numarasi TREATAS ile tasinir. Siparis listesi zaten firsatin
+	/// muhatap/eleman/donem secimine gore suzuldugu icin belge tarafindaki bu filtreler kaldirilir (cifte suzme olmasin).
+	measure 'Bağlı Sipariş Tutarı' =
+			VAR Siparisler = CALCULATETABLE(VALUES('Fırsat'[SiparisNo]), KEEPFILTERS('Fırsat'[Durum] = "Kazanıldı"))
+			RETURN
+			    CALCULATE(SWITCH(SELECTEDVALUE('Para Birimi'[Tür], "Yerel"),
+			    "Sistem", SUM('Satış Belge'[SistemTutar]),
+			    "Kur", SUMX(
+			        SUMMARIZE('Satış Belge', 'Satış Belge'[Firma], 'Satış Belge'[Tarih]),
+			        DIVIDE(
+			            CALCULATE(SUM('Satış Belge'[Tutar])),
+			            LOOKUPVALUE(Kur[YerelKarsilik], Kur[Firma], 'Satış Belge'[Firma], Kur[PB], SELECTEDVALUE('Para Birimi'[Kod]), Kur[Tarih], 'Satış Belge'[Tarih]))),
+			    SUM('Satış Belge'[Tutar])),
+			        TREATAS(Siparisler, 'Satış Belge'[BelgeNo]), 'Satış Belge'[BelgeTuru] = "Sipariş",
+			        REMOVEFILTERS(Tarih), REMOVEFILTERS(Muhatap), REMOVEFILTERS('Satış Elemanı'), REMOVEFILTERS(Kalem))
+		formatString: #,0.00
+		lineageTag: da0f6ab8-7d6a-50c6-8b8f-001ec1494e7b
+
+	measure 'Bağlı Açık Sipariş' =
+			VAR Siparisler = CALCULATETABLE(VALUES('Fırsat'[SiparisNo]), KEEPFILTERS('Fırsat'[Durum] = "Kazanıldı"))
+			RETURN
+			    CALCULATE(SWITCH(SELECTEDVALUE('Para Birimi'[Tür], "Yerel"),
+			    "Sistem", SUM('Satış Belge'[AcikSistemTutar]),
+			    "Kur", SUMX(
+			        SUMMARIZE('Satış Belge', 'Satış Belge'[Firma], 'Satış Belge'[Tarih]),
+			        DIVIDE(
+			            CALCULATE(SUM('Satış Belge'[AcikTutar])),
+			            LOOKUPVALUE(Kur[YerelKarsilik], Kur[Firma], 'Satış Belge'[Firma], Kur[PB], SELECTEDVALUE('Para Birimi'[Kod]), Kur[Tarih], 'Satış Belge'[Tarih]))),
+			    SUM('Satış Belge'[AcikTutar])),
+			        TREATAS(Siparisler, 'Satış Belge'[BelgeNo]), 'Satış Belge'[BelgeTuru] = "Sipariş", 'Satış Belge'[Durum] = "O",
+			        REMOVEFILTERS(Tarih), REMOVEFILTERS(Muhatap), REMOVEFILTERS('Satış Elemanı'), REMOVEFILTERS(Kalem))
+		formatString: #,0.00
+		lineageTag: 20800198-7868-56eb-b714-ec856513559e
+
+	/// Bagli siparislerin teslim/faturalama icin kapanmis kismi (siparis - acik siparis).
+	measure 'Teslim Edilen (Bağlı)' = [Bağlı Sipariş Tutarı] - [Bağlı Açık Sipariş]
+		formatString: #,0.00
+		lineageTag: 8975ed92-21cc-544c-8537-98f4928114a9
+
+	/// Fırsattan teslimata huni: adim tablosundaki satira gore ilgili olcu.
+	measure 'Dönüşüm Tutarı' =
+			SWITCH(SELECTEDVALUE('Dönüşüm Adımı'[Sıra]),
+			    1, [Kazanılan Tutar],
+			    2, [Bağlı Sipariş Tutarı],
+			    3, [Teslim Edilen (Bağlı)])
+		formatString: #,0.00
+		lineageTag: 0bcb5ed0-eab4-5ef0-9bc2-cb97bf32c438
+
+	column Firma
+		dataType: string
+		isHidden
+		lineageTag: 81539aa4-58a2-5ce5-bbec-248385a5ac21
+		summarizeBy: none
+		sourceColumn: Firma
+
+		annotation SummarizationSetBy = User
+
+	column FirsatKey
+		dataType: string
+		isHidden
+		lineageTag: a6ce00d7-b374-5ec5-bd89-cc4726a108a3
+		summarizeBy: none
+		sourceColumn: FirsatKey
+
+		annotation SummarizationSetBy = User
+
+	column FirsatNo
+		dataType: int64
+		formatString: 0
+		lineageTag: 58c264ad-2f5c-5b80-b90f-f0ca1a872c7a
+		summarizeBy: none
+		sourceColumn: FirsatNo
+
+		annotation SummarizationSetBy = User
+
+	column FirsatAdi
+		dataType: string
+		lineageTag: b2ea0ba9-3801-5ee3-8e38-2f252d70346e
+		summarizeBy: none
+		sourceColumn: FirsatAdi
+
+		annotation SummarizationSetBy = User
+
+	column MuhatapKey
+		dataType: string
+		isHidden
+		lineageTag: 585e6839-01cd-523f-8321-fe4851898a56
+		summarizeBy: none
+		sourceColumn: MuhatapKey
+
+		annotation SummarizationSetBy = User
+
+	column SatisElemaniKey
+		dataType: string
+		isHidden
+		lineageTag: 013150a3-b5a7-5ff6-9376-a83e919df26b
+		summarizeBy: none
+		sourceColumn: SatisElemaniKey
+
+		annotation SummarizationSetBy = User
+
+	column AcilisTarihi
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		lineageTag: a797fc1d-5505-557c-8c1f-802403e326b3
+		summarizeBy: none
+		sourceColumn: AcilisTarihi
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = User
+
+	column BeklenenKapanis
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		lineageTag: e5b0d860-3502-554d-9d4f-c5e85d637cd9
+		summarizeBy: none
+		sourceColumn: BeklenenKapanis
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = User
+
+	column KapanisTarihi
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		lineageTag: 8894b576-6a52-5816-9989-5d8fb46934e2
+		summarizeBy: none
+		sourceColumn: KapanisTarihi
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = User
+
+	column Tarih
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		lineageTag: c4b8ff12-a3b3-5740-b252-2b1f135f99af
+		summarizeBy: none
+		sourceColumn: Tarih
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = User
+
+	column Tutar
+		dataType: double
+		isHidden
+		lineageTag: a26ece4f-4ac3-5353-8138-94dc854201b0
+		summarizeBy: none
+		sourceColumn: Tutar
+
+		annotation SummarizationSetBy = User
+
+	column SistemTutar
+		dataType: double
+		isHidden
+		lineageTag: cd5e88f7-6fca-5d16-8079-1fc75097cf63
+		summarizeBy: none
+		sourceColumn: SistemTutar
+
+		annotation SummarizationSetBy = User
+
+	column AgirlikliTutar
+		dataType: double
+		isHidden
+		lineageTag: 36182a2f-0ecb-5d63-acaf-54ff9cb7db48
+		summarizeBy: none
+		sourceColumn: AgirlikliTutar
+
+		annotation SummarizationSetBy = User
+
+	column AgirlikliSistemTutar
+		dataType: double
+		isHidden
+		lineageTag: dbb8af0a-9b72-5daf-92f2-69412af9146e
+		summarizeBy: none
+		sourceColumn: AgirlikliSistemTutar
+
+		annotation SummarizationSetBy = User
+
+	column KapanisYuzde
+		dataType: double
+		formatString: 0
+		lineageTag: 060a6351-9b1b-5468-bdcc-53ffec748c7e
+		summarizeBy: none
+		sourceColumn: KapanisYuzde
+
+		annotation SummarizationSetBy = User
+
+	column Durum
+		dataType: string
+		lineageTag: 9918d476-161a-5390-adb5-8b39a1bb3859
+		summarizeBy: none
+		sourceColumn: Durum
+		sortByColumn: DurumSira
+
+		annotation SummarizationSetBy = User
+
+	column DurumSira
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2d83a5c4-8d4e-58ea-bed3-62802d74c5d3
+		summarizeBy: none
+		sourceColumn: DurumSira
+
+		annotation SummarizationSetBy = User
+
+	column Asama
+		dataType: string
+		lineageTag: 11e86d41-a2df-5f2f-a3ff-621b9e0d20d5
+		summarizeBy: none
+		sourceColumn: Asama
+		sortByColumn: AsamaSira
+
+		annotation SummarizationSetBy = User
+
+	column AsamaSira
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bd66a774-5605-54e1-b88e-ea7875b92351
+		summarizeBy: none
+		sourceColumn: AsamaSira
+
+		annotation SummarizationSetBy = User
+
+	column Kaynak
+		dataType: string
+		lineageTag: 03325197-adea-5e62-bf29-227463b92f31
+		summarizeBy: none
+		sourceColumn: Kaynak
+
+		annotation SummarizationSetBy = User
+
+	column Sektor
+		dataType: string
+		lineageTag: 5127df1f-e7b4-58b1-af7c-22ec59cf005b
+		summarizeBy: none
+		sourceColumn: Sektor
+
+		annotation SummarizationSetBy = User
+
+	column SiparisNo
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e94839e-67e4-5820-9df8-f25c19d979d3
+		summarizeBy: none
+		sourceColumn: SiparisNo
+
+		annotation SummarizationSetBy = User
+
+	column DonguGun
+		dataType: int64
+		formatString: 0
+		lineageTag: c41648c2-4b97-5136-95cb-79d0d4fb0175
+		summarizeBy: none
+		sourceColumn: DonguGun
+
+		annotation SummarizationSetBy = User
+
+	partition Fırsat = m
+		mode: import
+		source =
+				let
+				    Sql = "SELECT O.""OpprId"", O.""Name"", O.""CardCode"", O.""SlpCode"", O.""OpenDate"", O.""PredDate"", O.""CloseDate"", O.""MaxSumLoc"", O.""MaxSumSys"", O.""WtSumLoc"", O.""WtSumSys"", O.""CloPrcnt"", O.""Status"", O.""StepLast"", S.""Descript"" AS ""Asama"", S.""StepId"" AS ""AsamaSira"", R.""Descript"" AS ""Kaynak"", I.""IndName"" AS ""Sektor"", (SELECT MAX(P.""DocNumber"") FROM {S}""OPR1"" P WHERE P.""OpprId"" = O.""OpprId"" AND P.""ObjType"" = '17') AS ""SiparisNo"" FROM {S}""OOPR"" O LEFT JOIN {S}""OOST"" S ON S.""Num"" = O.""StepLast"" LEFT JOIN {S}""OOSR"" R ON R.""Num"" = O.""Source"" LEFT JOIN {S}""OOIR"" I ON I.""IndCode"" = O.""Industry""",
+				    Parcalar = List.Transform(FirmaListesi, (f) => Table.AddColumn(SapSorgu(f, Sql), "Firma", each f, type text)),
+				    Birlesik = Table.Combine(Parcalar),
+				    Durumlar = [O = [Ad = "Açık", Sira = 1], W = [Ad = "Kazanıldı", Sira = 2], L = [Ad = "Kaybedildi", Sira = 3]],
+				    Ekle = Table.AddColumn(Birlesik, "Hesaplar", each
+				        let D = Record.FieldOrDefault(Durumlar, [Status], [Ad = [Status], Sira = 9])
+				        in [
+				            FirsatKey = [Firma] & ":" & Text.From([OpprId]),
+				            MuhatapKey = [Firma] & ":" & [CardCode],
+				            SatisElemaniKey = [Firma] & ":" & Text.From([SlpCode]),
+				            Durum = D[Ad],
+				            DurumSira = D[Sira],
+				            Tarih = if [Status] = "O" then [PredDate] else [CloseDate],
+				            DonguGun = if [CloseDate] = null then null else Duration.Days(DateTime.From([CloseDate]) - DateTime.From([OpenDate]))
+				        ]),
+				    Ac = Table.ExpandRecordColumn(Ekle, "Hesaplar", {"FirsatKey", "MuhatapKey", "SatisElemaniKey", "Durum", "DurumSira", "Tarih", "DonguGun"}),
+				    Secim = Table.SelectColumns(Ac, {"Firma", "FirsatKey", "OpprId", "Name", "MuhatapKey", "SatisElemaniKey", "OpenDate", "PredDate", "CloseDate", "Tarih",
+				        "MaxSumLoc", "MaxSumSys", "WtSumLoc", "WtSumSys", "CloPrcnt", "Durum", "DurumSira", "Asama", "AsamaSira", "Kaynak", "Sektor", "SiparisNo", "DonguGun"}),
+				    Adlar = Table.RenameColumns(Secim, {{"OpprId", "FirsatNo"}, {"Name", "FirsatAdi"}, {"OpenDate", "AcilisTarihi"}, {"PredDate", "BeklenenKapanis"},
+				        {"CloseDate", "KapanisTarihi"}, {"MaxSumLoc", "Tutar"}, {"MaxSumSys", "SistemTutar"}, {"WtSumLoc", "AgirlikliTutar"}, {"WtSumSys", "AgirlikliSistemTutar"},
+				        {"CloPrcnt", "KapanisYuzde"}}),
+				    Tipler = Table.TransformColumnTypes(Adlar, {
+				        {"FirsatKey", type text}, {"FirsatNo", Int64.Type}, {"FirsatAdi", type text}, {"MuhatapKey", type text}, {"SatisElemaniKey", type text},
+				        {"AcilisTarihi", type date}, {"BeklenenKapanis", type date}, {"KapanisTarihi", type date}, {"Tarih", type date},
+				        {"Tutar", type number}, {"SistemTutar", type number}, {"AgirlikliTutar", type number}, {"AgirlikliSistemTutar", type number},
+				        {"KapanisYuzde", type number}, {"Durum", type text}, {"DurumSira", Int64.Type}, {"Asama", type text}, {"AsamaSira", Int64.Type},
+				        {"Kaynak", type text}, {"Sektor", type text}, {"SiparisNo", Int64.Type}, {"DonguGun", Int64.Type}})
+				in
+				    Tipler
+
+	annotation PBI_ResultType = Table
+

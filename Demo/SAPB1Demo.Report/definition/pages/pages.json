@@ -6,7 +6,18 @@
     "Mizan",
     "Bilanco",
     "GelirTablosu",
-    "CariEkstre"
+    "CariEkstre",
+    "Yaslandirma",
+    "SatisMenu",
+    "SatisAnalizi",
+    "SatinalmaAnalizi",
+    "FirsatMenu",
+    "FirsatHuni",
+    "FirsatPerformans",
+    "MuhatapMenu",
+    "MusteriAnalizi",
+    "MuhatapKarti",
+    "Aktiviteler"
   ],
-  "activePageName": "Bilanco"
+  "activePageName": "AnaMenu"
 }

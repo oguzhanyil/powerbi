@@ -4,10 +4,10 @@
   "position": {
     "x": 80,
     "y": 540,
-    "z": 440,
+    "z": 590,
     "height": 110,
     "width": 428,
-    "tabOrder": 440
+    "tabOrder": 590
   },
   "visual": {
     "visualType": "shape",
@@ -140,7 +140,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             }

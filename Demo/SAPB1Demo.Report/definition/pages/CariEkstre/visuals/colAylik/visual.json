@@ -4,10 +4,10 @@
   "position": {
     "x": 1276,
     "y": 338,
-    "z": 400,
+    "z": 480,
     "height": 350,
     "width": 624,
-    "tabOrder": 400
+    "tabOrder": 480
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -42,11 +42,12 @@
                       "Entity": "Hareket"
                     }
                   },
-                  "Property": "Borç"
+                  "Property": "Ekstre Borç"
                 }
               },
-              "queryRef": "Hareket.Borç",
-              "nativeQueryRef": "Borç"
+              "queryRef": "Hareket.Ekstre Borç",
+              "nativeQueryRef": "Ekstre Borç",
+              "displayName": "Borç"
             },
             {
               "field": {
@@ -56,11 +57,12 @@
                       "Entity": "Hareket"
                     }
                   },
-                  "Property": "Alacak"
+                  "Property": "Ekstre Alacak"
                 }
               },
-              "queryRef": "Hareket.Alacak",
-              "nativeQueryRef": "Alacak"
+              "queryRef": "Hareket.Ekstre Alacak",
+              "nativeQueryRef": "Ekstre Alacak",
+              "displayName": "Alacak"
             }
           ]
         }
@@ -195,7 +197,7 @@
             }
           },
           "selector": {
-            "metadata": "Hareket.Borç"
+            "metadata": "Hareket.Ekstre Borç"
           }
         },
         {
@@ -213,7 +215,7 @@
             }
           },
           "selector": {
-            "metadata": "Hareket.Alacak"
+            "metadata": "Hareket.Ekstre Alacak"
           }
         }
       ],
@@ -308,7 +310,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Aylık borç ve alacak'"
+                  "Value": "'Aylık borç ve alacak (gösterilen cari)'"
                 }
               }
             },

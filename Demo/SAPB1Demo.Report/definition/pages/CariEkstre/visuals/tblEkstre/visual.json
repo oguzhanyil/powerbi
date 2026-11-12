@@ -3,11 +3,11 @@
   "name": "tblEkstre",
   "position": {
     "x": 20,
-    "y": 338,
-    "z": 420,
-    "height": 722,
+    "y": 366,
+    "z": 500,
+    "height": 694,
     "width": 1240,
-    "tabOrder": 420
+    "tabOrder": 500
   },
   "visual": {
     "visualType": "tableEx",
@@ -122,18 +122,18 @@
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
                       "Entity": "Hareket"
                     }
                   },
-                  "Property": "ParaBirimi"
+                  "Property": "Ekstre Borç"
                 }
               },
-              "queryRef": "Hareket.ParaBirimi",
-              "nativeQueryRef": "ParaBirimi",
-              "displayName": "PB"
+              "queryRef": "Hareket.Ekstre Borç",
+              "nativeQueryRef": "Ekstre Borç",
+              "displayName": "Borç"
             },
             {
               "field": {
@@ -143,25 +143,12 @@
                       "Entity": "Hareket"
                     }
                   },
-                  "Property": "Borç"
+                  "Property": "Ekstre Alacak"
                 }
               },
-              "queryRef": "Hareket.Borç",
-              "nativeQueryRef": "Borç"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Hareket"
-                    }
-                  },
-                  "Property": "Alacak"
-                }
-              },
-              "queryRef": "Hareket.Alacak",
-              "nativeQueryRef": "Alacak"
+              "queryRef": "Hareket.Ekstre Alacak",
+              "nativeQueryRef": "Ekstre Alacak",
+              "displayName": "Alacak"
             },
             {
               "field": {
@@ -177,6 +164,51 @@
               "queryRef": "Hareket.Ekstre Bakiye",
               "nativeQueryRef": "Ekstre Bakiye",
               "displayName": "Bakiye"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Hareket"
+                    }
+                  },
+                  "Property": "Ekstre PB"
+                }
+              },
+              "queryRef": "Hareket.Ekstre PB",
+              "nativeQueryRef": "Ekstre PB",
+              "displayName": "PB"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Hareket"
+                    }
+                  },
+                  "Property": "İşlem PB"
+                }
+              },
+              "queryRef": "Hareket.İşlem PB",
+              "nativeQueryRef": "İşlem PB",
+              "displayName": "İşlem PB"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Hareket"
+                    }
+                  },
+                  "Property": "Ekstre Döviz Tutar"
+                }
+              },
+              "queryRef": "Hareket.Ekstre Döviz Tutar",
+              "nativeQueryRef": "Ekstre Döviz Tutar",
+              "displayName": "Döviz Tutarı"
             }
           ]
         }

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "txtEtiket2",
   "position": {
-    "x": 1262,
-    "y": 250,
-    "z": 290,
+    "x": 1005,
+    "y": 252,
+    "z": 330,
     "height": 26,
-    "width": 110,
-    "tabOrder": 290
+    "width": 104,
+    "tabOrder": 330
   },
   "visual": {
     "visualType": "textbox",

@@ -6,10 +6,10 @@ Firmalardan bağımsız, **sahte veriyle** çalışan, SAP B1 modüllerini kapsa
 
 | Sıra | Ana başlık | Alt başlıklar | Durum |
 |---|---|---|---|
-| 1 | **Finansallar** | Muhasebe, Finansal, Karşılaştırma, Bütçe | ham veri bekleniyor (havuz bütün modülleri kapsıyor) |
-| – | Satış Fırsatları | Fırsat Tahmini, Aşama Analizi, Kazanılan/Kaybedilen | planlanacak |
-| – | Satış ve Satınalma | Açık Belgeler, Satış Analizi, Satınalma Analizi | planlanacak |
-| – | Muhataplar | Aktivite, Müşteri, Tedarikçi, Tahsilat | planlanacak |
+| 1 | **Finansallar** | Mizan, Bilanço, Gelir Tablosu, Cari Ekstre, Yaşlandırma | rapor hazır (bütçe: kaynakta veri yok) |
+| 2 | **Satış ve Satınalma** | Satış Analizi, Satınalma Analizi (belge ↔ muhasebe mutabakatı) | rapor hazır |
+| 3 | **Satış Fırsatları** | Satış Hunisi, Fırsat Performansı (fırsat → sipariş bağı) | rapor hazır, **sahte veri** (canlıda modül boş) |
+| 4 | **Muhataplar** | Müşteri Analizi, Muhatap Kartı (360°, detaya git hedefi), Aktiviteler | rapor hazır, aktiviteler **sahte veri** (ham veride yok) |
 | – | Bankacılık İşlemleri | Çekler, Ödemeler, Banka Mutabakatı | planlanacak |
 | – | Stok | Stok Durumu, Değerleme, Hareketler, Seri/Parti | planlanacak |
 | – | Üretim | Ürün Ağacı, Üretim Siparişleri | planlanacak |
@@ -55,9 +55,31 @@ Rapor sorguları SAP B1 tablo ve kolon adlarını kullanır ve iki platformda da
 
 Neden `sql.js` değil: `sql.js` dosyanın tamamını belleğe yükler, GB boyutundaki ham dosyalarda çalışmaz.
 
+## Demo veritabanını kurma sırası
+
+Depo kökünden, Power BI Desktop **kapalıyken**:
+
+```powershell
+node Demo/tools/yukle-demo-db.js --kaynak tmp/ham/Firma1.sqlite --db DEMO_FIRMA1            # ham veriyi LocalDB'ye yükle
+node Demo/tools/yukle-demo-db.js --kaynak tmp/ham/Firma1.2.sqlite --db DEMO_FIRMA1 --ekle   # ek tablolar
+sqlcmd -S "(localdb)\MSSQLLocalDB" -E -b -f 65001 -d DEMO_FIRMA1 -i Demo/sql/maskele.sql          # adları maskele
+sqlcmd -S "(localdb)\MSSQLLocalDB" -E -b -f 65001 -d DEMO_FIRMA1 -i Demo/sql/sahte-firsatlar.sql  # sahte fırsatlar
+sqlcmd -S "(localdb)\MSSQLLocalDB" -E -b -f 65001 -d DEMO_FIRMA1 -i Demo/sql/sahte-aktiviteler.sql # sahte aktiviteler (fırsatlardan sonra)
+node Demo/tools/uret-rapor.js                                                              # PBIP'yi üret
+```
+
+`-f 65001` şart: `.sql` dosyaları UTF-8; verilmezse Türkçe harfler bozuk yazılır. Rapor açıldıktan sonra Desktop'ta **Yenile → Kaydet**.
+Doğrulama sorguları: `powershell -File Demo/tools/dax-sorgu.ps1 -Dosya Demo/tools/dogrulama.dax` (Desktop açıkken).
+
 ## Dosyalar
 
 | Dosya | Ne |
 |---|---|
 | [tools/package.json](tools/package.json) | Betik bağımlılıkları |
+| [tools/uret-rapor.js](tools/uret-rapor.js) | Model (TMDL) + rapor (PBIR) üreticisi; tek kaynak |
+| [tools/yukle-demo-db.js](tools/yukle-demo-db.js) | Ham SQLite → LocalDB yükleyici |
+| [sql/maskele.sql](sql/maskele.sql) | Muhatap, personel, açıklama adlarını sahte adlarla değiştirir (tekrar çalıştırılabilir) |
+| [sql/sahte-firsatlar.sql](sql/sahte-firsatlar.sql) | Satış fırsatları sahte verisi (OOST, OOSR, OOIR, OOPR, OPR1); kazanılanlar gerçek siparişlerden; deterministik |
+| [sql/sahte-aktiviteler.sql](sql/sahte-aktiviteler.sql) | Aktivite sahte verisi (OCLT, OCLS, OCLG): fırsat aşamalarına, açık fırsatların sonraki adımına ve satış faturalarına (teslimat, vade hatırlatma, tahsilat) bağlı; deterministik |
+| [tools/dax-sorgu.ps1](tools/dax-sorgu.ps1), [tools/dogrulama.dax](tools/dogrulama.dax) | Açık Desktop modeline DAX doğrulama sorguları |
 | [docs/veri-talebi.md](docs/veri-talebi.md) | Canlı veriye erişen asistana verilecek talimat: modül bazında SAP B1 tabloları, belge aileleri, dönem, HANA/SQL Server katalogları, şema (`_sema`), SQLite'a tip dönüşümü, kontrol listesi |

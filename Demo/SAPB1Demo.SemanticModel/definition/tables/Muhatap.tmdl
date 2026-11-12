@@ -1,11 +1,248 @@
 /// Muhataplar (OCRD). Firma ile iliskisi yok (Hareket uzerinden iki yol olusmasin diye); anahtar firma icerir.
+/// IlkSatisTarihi: ilk (iptal edilmemis) satis faturasi, SQL'de hesaplanir (yeni musteri olcusu icin).
 table Muhatap
-	lineageTag: fce52a80-3f42-4bf2-a364-bb3bcb001c33
+	lineageTag: aa3e7745-4947-52e9-9ca2-83b439b80407
+
+	/// Musteri analizinde "bugun": donem filtresinin son gunu, filtre yoksa son cari hareket gunu (yaslandirmayla ayni kural).
+	measure 'Analiz Tarihi' = [Yaşlandırma Tarihi]
+		formatString: dd.MM.yyyy
+		lineageTag: df1f7b22-2dc0-5b1d-91fc-b98cfea43db2
+
+	/// Ilk satis faturasi secili donemde kesilen musteri sayisi. Muhatap ile Firma arasinda iliski olmadigi icin
+	/// firma secimi Muhatap[Firma] uzerinden elle uygulanir.
+	measure 'Yeni Müşteri' =
+			VAR Ilk = MIN(Tarih[Tarih])
+			VAR Son = MAX(Tarih[Tarih])
+			VAR Firmalar = VALUES(Firma[Firma])
+			RETURN
+			    COUNTROWS(FILTER(Muhatap, Muhatap[IlkSatisTarihi] >= Ilk && Muhatap[IlkSatisTarihi] <= Son && Muhatap[Firma] IN Firmalar))
+		formatString: #,0
+		lineageTag: 18f48d66-10d6-5467-8faa-5421d9f6a192
+
+	measure 'Müşteri Başına Satış' = DIVIDE([Net Satış], [Müşteri Sayısı])
+		formatString: #,0.00
+		lineageTag: 5a60ced3-cebc-59a6-bd28-33a597073484
+
+	/// En cok satis yapilan 10 musterinin net satistaki payi (yogunlasma riski).
+	measure 'İlk 10 Müşteri Payı' =
+			VAR T = ADDCOLUMNS(VALUES(Muhatap[MuhatapKey]), "@s", [Net Satış])
+			RETURN
+			    DIVIDE(SUMX(TOPN(10, T, [@s], DESC), [@s]), [Net Satış])
+		formatString: 0.0%
+		lineageTag: 01d3da22-0b61-5e93-8619-f7af2df5c0d1
+
+	measure 'Son Satış Tarihi' =
+			VAR Ref = [Analiz Tarihi]
+			RETURN
+			    CALCULATE(MAX('Satış Belge'[Tarih]), REMOVEFILTERS(Tarih), 'Satış Belge'[Tarih] <= Ref, 'Satış Belge'[BelgeTuru] = "Fatura")
+		formatString: dd.MM.yyyy
+		lineageTag: 36e0a727-844b-571e-b6ee-781e7c445825
+
+	measure 'Son Satıştan Gün' =
+			VAR Son = [Son Satış Tarihi]
+			RETURN
+			    IF(NOT ISBLANK(Son), INT([Analiz Tarihi] - Son))
+		formatString: #,0
+		lineageTag: e06bc87c-ff9f-57d7-829d-43b5afc6f0e9
+
+	/// Son satistan gecen gune gore segment; sinirlar Müşteri Segmenti tablosundan (tek kaynak).
+	measure 'Müşteri Segmenti' =
+			VAR G = [Son Satıştan Gün]
+			RETURN
+			    IF(NOT ISBLANK(G), MAXX(FILTER(ALL('Müşteri Segmenti'), 'Müşteri Segmenti'[Min] <= G && G <= 'Müşteri Segmenti'[Max]), 'Müşteri Segmenti'[Segment]))
+		lineageTag: a8829f78-2f97-5d84-9783-b983f8a5a8e4
+
+	/// Analiz tarihine kadar en az bir faturasi olan musteriler, son faturadan gecen gun secili segmentin araligindaysa.
+	/// Donem filtresi yalniz analiz tarihini belirler: donemden once alim yapip donemde almayan musteri de sayilir (kayip analizi).
+	measure 'Segment Müşteri Sayısı' =
+			VAR Ref = [Analiz Tarihi]
+			VAR Alt = MIN('Müşteri Segmenti'[Min])
+			VAR Ust = MAX('Müşteri Segmenti'[Max])
+			VAR Musteriler = ADDCOLUMNS(VALUES(Muhatap[MuhatapKey]), "@Son", CALCULATE(MAX('Satış Belge'[Tarih]), REMOVEFILTERS(Tarih), 'Satış Belge'[Tarih] <= Ref, 'Satış Belge'[BelgeTuru] = "Fatura"))
+			RETURN
+			    COUNTROWS(FILTER(Musteriler, NOT ISBLANK([@Son]) && INT(Ref - [@Son]) >= Alt && INT(Ref - [@Son]) <= Ust))
+		formatString: #,0
+		lineageTag: 92a0b6d8-4dc3-560e-91a4-98debe2c85bb
+
+	/// 181 gundur ve daha uzun suredir satis yapilmayan musteriler.
+	measure 'Risk Altındaki Müşteri' = CALCULATE([Segment Müşteri Sayısı], 'Müşteri Segmenti'[Sıra] >= 3)
+		formatString: #,0
+		lineageTag: 24b1040d-8d68-576f-af89-cfdef8985f06
+
+	/// Pareto cizgisi: bu musteri ve kendisinden buyuk musterilerin net satistaki toplam payi.
+	measure 'Kümülatif Satış Payı' =
+			VAR Cur = [Net Satış]
+			VAR T = FILTER(ADDCOLUMNS(ALLSELECTED(Muhatap[Muhatap]), "@s", [Net Satış]), [@s] > 0)
+			RETURN
+			    IF(Cur > 0, DIVIDE(SUMX(FILTER(T, [@s] >= Cur), [@s]), SUMX(T, [@s])))
+		formatString: 0.0%
+		lineageTag: 468b0d48-7a52-534b-8342-b7ea8db8dd22
+
+	measure 'ABC Müşteri Sayısı' =
+			VAR T = FILTER(ADDCOLUMNS(ALLSELECTED(Muhatap[Muhatap]), "@s", [Net Satış]), [@s] > 0)
+			VAR Toplam = SUMX(T, [@s])
+			VAR K = ADDCOLUMNS(T, "@Onceki", VAR s = [@s] RETURN DIVIDE(SUMX(FILTER(T, [@s] > s), [@s]), Toplam))
+			VAR Alt = MIN('ABC Sınıfı'[Min])
+			VAR Ust = MAX('ABC Sınıfı'[Max])
+			VAR Sinif = FILTER(K, [@Onceki] >= Alt && [@Onceki] < Ust)
+			RETURN
+			    COUNTROWS(Sinif)
+		formatString: #,0
+		lineageTag: 13623eda-ff33-528f-bf55-e600c9b01dc2
+
+	measure 'ABC Net Satış' =
+			VAR T = FILTER(ADDCOLUMNS(ALLSELECTED(Muhatap[Muhatap]), "@s", [Net Satış]), [@s] > 0)
+			VAR Toplam = SUMX(T, [@s])
+			VAR K = ADDCOLUMNS(T, "@Onceki", VAR s = [@s] RETURN DIVIDE(SUMX(FILTER(T, [@s] > s), [@s]), Toplam))
+			VAR Alt = MIN('ABC Sınıfı'[Min])
+			VAR Ust = MAX('ABC Sınıfı'[Max])
+			VAR Sinif = FILTER(K, [@Onceki] >= Alt && [@Onceki] < Ust)
+			RETURN
+			    SUMX(Sinif, [@s])
+		formatString: #,0.00
+		lineageTag: 5313e444-bb2a-562a-9d05-ddf6ac2e53aa
+
+	measure 'Müşteri ABC Sınıfı' =
+			VAR Cur = [Net Satış]
+			VAR T = FILTER(ADDCOLUMNS(ALLSELECTED(Muhatap[Muhatap]), "@s", [Net Satış]), [@s] > 0)
+			VAR Onceki = DIVIDE(SUMX(FILTER(T, [@s] > Cur), [@s]), SUMX(T, [@s]))
+			RETURN
+			    IF(Cur > 0, MAXX(FILTER(ALL('ABC Sınıfı'), 'ABC Sınıfı'[Min] <= Onceki && Onceki < 'ABC Sınıfı'[Max]), 'ABC Sınıfı'[Kısa]))
+		lineageTag: 619f330c-34c3-506e-aa4b-45f2a4fc59a6
+
+	/// Muhatap kartinda gosterilen muhatap: tek secim (dilimleyici ya da detay sayfasi) varsa o; yoksa en yuksek satisli
+	/// musteri (Kart Ayarı), o da secime uymuyorsa secimdeki ilk muhatap.
+	measure 'Kart Muhatap' =
+			VAR Varsayilan = MAX('Kart Ayarı'[VarsayilanMuhatap])
+			VAR Secim = CALCULATETABLE(VALUES(Muhatap[MuhatapKey]), ALLSELECTED(Muhatap))
+			RETURN
+			    IF(HASONEVALUE(Muhatap[MuhatapKey]), VALUES(Muhatap[MuhatapKey]),
+			        IF(Varsayilan IN Secim, Varsayilan, CALCULATE(MIN(Muhatap[MuhatapKey]), ALLSELECTED(Muhatap))))
+		lineageTag: e289d777-9d7c-586d-9050-bd00a85e4514
+
+	measure 'Kart Başlık' =
+			VAR K = [Kart Muhatap]
+			VAR Ad = LOOKUPVALUE(Muhatap[Muhatap], Muhatap[MuhatapKey], K)
+			VAR Tur = LOOKUPVALUE(Muhatap[MuhatapTuru], Muhatap[MuhatapKey], K)
+			VAR Ulke = LOOKUPVALUE(Muhatap[Ulke], Muhatap[MuhatapKey], K)
+			VAR Kayit = LOOKUPVALUE(Muhatap[KayitTarihi], Muhatap[MuhatapKey], K)
+			RETURN
+			    Ad & "   ·   " & Tur & IF(Ulke <> "", "   ·   " & Ulke) & IF(NOT ISBLANK(Kayit), "   ·   kayıt " & FORMAT(Kayit, "dd.MM.yyyy"))
+			        & IF(HASONEVALUE(Muhatap[MuhatapKey]), "", "      (otomatik: en yüksek satışlı müşteri; değiştirmek için Muhatap'tan seçin)")
+		lineageTag: e7902f63-8593-5e68-b2f8-1b1c49c83638
+
+	/// Analiz tarihindeki cari bakiye (tum hesaplar, borc +). Aylik grafikte her ayin son gunu.
+	measure 'Kart Bakiye' =
+			VAR K = [Kart Muhatap]
+			VAR Ref = [Analiz Tarihi]
+			RETURN
+			    CALCULATE([Bakiye], REMOVEFILTERS(Muhatap), Hareket[MuhatapKey] = K, REMOVEFILTERS(Tarih), Tarih[Tarih] <= Ref)
+		formatString: #,0.00
+		lineageTag: bfc7b23b-89d5-566e-b009-9e37f7f8a349
+
+	measure 'Kart Net Satış' =
+			VAR K = [Kart Muhatap]
+			RETURN
+			    CALCULATE([Net Satış], REMOVEFILTERS(Muhatap), 'Satış Belge'[MuhatapKey] = K)
+		formatString: #,0.00
+		lineageTag: cd68feeb-10fe-57b4-a097-f167fb98255d
+
+	measure 'Kart Alış' =
+			VAR K = [Kart Muhatap]
+			RETURN
+			    CALCULATE([Alış Faturası Tutarı], REMOVEFILTERS(Muhatap), 'Satınalma Belge'[MuhatapKey] = K)
+		formatString: #,0.00
+		lineageTag: 1ff6ea5f-b6c2-50f1-844a-fd9ed51f75c1
+
+	measure 'Kart Yaşlandırma' =
+			VAR K = [Kart Muhatap]
+			RETURN
+			    CALCULATE([Yaşlandırma Tutarı], REMOVEFILTERS(Muhatap), Hareket[MuhatapKey] = K)
+		formatString: #,0.00
+		lineageTag: 8f039c58-6f20-5e55-bf27-6f877cc4245e
+
+	/// Vadesi gecmis bakiye (borc +, tedarikcide eksi).
+	measure 'Kart Vadesi Geçmiş' = CALCULATE([Kart Yaşlandırma], 'Vade Aralığı'[Sıra] >= 1)
+		formatString: #,0.00
+		lineageTag: 3c468db8-93d2-5c7e-bc5d-d23a0107d2b9
+
+	measure 'Kart Açık Sipariş' =
+			VAR K = [Kart Muhatap]
+			RETURN
+			    CALCULATE([Açık Satış Siparişi], REMOVEFILTERS(Muhatap), 'Satış Belge'[MuhatapKey] = K)
+			        + CALCULATE([Açık Satınalma Siparişi], REMOVEFILTERS(Muhatap), 'Satınalma Belge'[MuhatapKey] = K)
+		formatString: #,0.00
+		lineageTag: b04b4e26-df21-544f-bdee-8eb33989efd0
+
+	measure 'Kart Açık Fırsat' =
+			VAR K = [Kart Muhatap]
+			RETURN
+			    CALCULATE([Açık Fırsat Tutarı], REMOVEFILTERS(Muhatap), 'Fırsat'[MuhatapKey] = K)
+		formatString: #,0.00
+		lineageTag: 86bc7cd9-338c-5610-87f5-0092a8930a3a
+
+	measure 'Kart Fatura Adedi' =
+			VAR K = [Kart Muhatap]
+			RETURN
+			    CALCULATE([Satış Fatura Adedi], REMOVEFILTERS(Muhatap), 'Satış Belge'[MuhatapKey] = K)
+		formatString: #,0
+		lineageTag: d711bc2b-f1eb-5405-9ab9-f27c95960403
+
+	measure 'Kart İlk İşlem' =
+			VAR K = [Kart Muhatap]
+			RETURN
+			    CALCULATE(MIN(Hareket[FisTarihi]), REMOVEFILTERS(Muhatap), REMOVEFILTERS(Tarih), Hareket[MuhatapKey] = K)
+		formatString: dd.MM.yyyy
+		lineageTag: 9252ac54-11ec-515d-b01b-5fff01a165c0
+
+	measure 'Kart Son İşlem' =
+			VAR K = [Kart Muhatap]
+			VAR Ref = [Analiz Tarihi]
+			RETURN
+			    CALCULATE(MAX(Hareket[FisTarihi]), REMOVEFILTERS(Muhatap), REMOVEFILTERS(Tarih), Hareket[MuhatapKey] = K, Hareket[FisTarihi] <= Ref)
+		formatString: dd.MM.yyyy
+		lineageTag: 08c24ee5-1416-5341-a203-44b4c85a84af
+
+	measure 'Kart Son Aktivite' =
+			VAR K = [Kart Muhatap]
+			RETURN
+			    CALCULATE(MAX(Aktivite[Tarih]), REMOVEFILTERS(Muhatap), REMOVEFILTERS(Tarih), Aktivite[MuhatapKey] = K, Aktivite[Durum] = "Tamamlandı")
+		formatString: dd.MM.yyyy
+		lineageTag: 0d2e242e-eb4b-52ae-a3b3-668640539170
+
+	/// Kapatilmamis aktivitelerin en erkeni (gecikmis olan varsa o gelir).
+	measure 'Kart Bekleyen Aktivite' =
+			VAR K = [Kart Muhatap]
+			RETURN
+			    CALCULATE(MIN(Aktivite[Tarih]), REMOVEFILTERS(Muhatap), REMOVEFILTERS(Tarih), Aktivite[MuhatapKey] = K, Aktivite[Durum] <> "Tamamlandı")
+		formatString: dd.MM.yyyy
+		lineageTag: d1094ad2-f0ee-598b-b63d-20a6ac61e29b
+
+	measure 'Kart Satış Belgesi' =
+			VAR K = [Kart Muhatap]
+			RETURN
+			    CALCULATE([Satış Belge Tutarı], REMOVEFILTERS(Muhatap), 'Satış Belge'[MuhatapKey] = K)
+		formatString: #,0.00
+		lineageTag: 3fabc1b0-6328-55e6-b503-588c598ff74d
+
+	measure 'Kart Fırsat' =
+			VAR K = [Kart Muhatap]
+			RETURN
+			    CALCULATE([Fırsat Tutarı], REMOVEFILTERS(Muhatap), 'Fırsat'[MuhatapKey] = K)
+		formatString: #,0.00
+		lineageTag: e3bc8d57-a83d-56c9-adbc-714bd0045bf6
+
+	measure 'Kart Aktivite' =
+			VAR K = [Kart Muhatap]
+			RETURN
+			    CALCULATE(COUNTROWS(Aktivite), REMOVEFILTERS(Muhatap), Aktivite[MuhatapKey] = K)
+		formatString: #,0
+		lineageTag: 3ea1a752-9353-5621-8e4a-99e0630dfb28
 
 	column Firma
 		dataType: string
 		isHidden
-		lineageTag: c64cd8a9-93a3-4cb5-802c-1c389da26f40
+		lineageTag: 1b1c3e6b-1eec-5d6a-860c-de4ed477cfed
 		summarizeBy: none
 		sourceColumn: Firma
 
@@ -14,7 +251,7 @@ table Muhatap
 	column MuhatapKey
 		dataType: string
 		isHidden
-		lineageTag: b2fc40f4-335f-4db9-8c2d-3f31a963b10f
+		lineageTag: 393573d4-c3e3-59fe-865c-a9ab5df09277
 		summarizeBy: none
 		sourceColumn: MuhatapKey
 
@@ -22,7 +259,7 @@ table Muhatap
 
 	column MuhatapKodu
 		dataType: string
-		lineageTag: dac93cb3-9cad-4893-8232-cee747100665
+		lineageTag: 00d5c474-5072-5ba1-a059-85ec1b965579
 		summarizeBy: none
 		sourceColumn: MuhatapKodu
 
@@ -30,7 +267,7 @@ table Muhatap
 
 	column MuhatapAdi
 		dataType: string
-		lineageTag: 1ccc030e-0180-4a6c-a5a9-f027f9f90e3d
+		lineageTag: 1a2324f9-4be2-520a-acb0-75f0d12ba562
 		summarizeBy: none
 		sourceColumn: MuhatapAdi
 
@@ -38,7 +275,7 @@ table Muhatap
 
 	column Muhatap
 		dataType: string
-		lineageTag: a7ee05d0-8de8-4fa5-addb-0fce7062dda1
+		lineageTag: a443fe7d-9e3a-5144-9401-1f8d195e158c
 		summarizeBy: none
 		sourceColumn: Muhatap
 
@@ -46,7 +283,7 @@ table Muhatap
 
 	column MuhatapTuru
 		dataType: string
-		lineageTag: 86c19b19-af9a-47be-a3ba-ea3e734b21e3
+		lineageTag: bf9175a7-ba2f-5c39-8e3a-5f0c5d1c5b1a
 		summarizeBy: none
 		sourceColumn: MuhatapTuru
 
@@ -55,7 +292,7 @@ table Muhatap
 	column GrupKodu
 		dataType: int64
 		formatString: 0
-		lineageTag: cba6d69f-9a35-44a5-ab77-db1400d2fd84
+		lineageTag: ceb1341d-8c2b-57ca-ad8f-15ef2d76349f
 		summarizeBy: none
 		sourceColumn: GrupKodu
 
@@ -63,9 +300,39 @@ table Muhatap
 
 	column ParaBirimi
 		dataType: string
-		lineageTag: a9630a08-7138-4b85-84df-938ba316c739
+		lineageTag: ed617ed4-6e2e-5456-8f85-89e585f9bd85
 		summarizeBy: none
 		sourceColumn: ParaBirimi
+
+		annotation SummarizationSetBy = User
+
+	column Ulke
+		dataType: string
+		lineageTag: a27e6d2f-f698-53f0-b18f-37e3c559ad5a
+		summarizeBy: none
+		sourceColumn: Ulke
+
+		annotation SummarizationSetBy = User
+
+	column KayitTarihi
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		lineageTag: f0e36928-c93b-5092-b6d3-c5c5d4473772
+		summarizeBy: none
+		sourceColumn: KayitTarihi
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = User
+
+	column IlkSatisTarihi
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		lineageTag: 98413f5c-83a6-5a6a-a3bd-696058712924
+		summarizeBy: none
+		sourceColumn: IlkSatisTarihi
+
+		annotation UnderlyingDateTimeDataType = Date
 
 		annotation SummarizationSetBy = User
 
@@ -73,15 +340,19 @@ table Muhatap
 		mode: import
 		source =
 				let
-				    Sql = "SELECT ""CardCode"", ""CardName"", ""CardType"", ""GroupCode"", ""Currency"" FROM {S}""OCRD""",
+				    Sql = "SELECT C.""CardCode"", C.""CardName"", C.""CardType"", C.""GroupCode"", C.""Currency"", C.""Country"", C.""CreateDate"", (SELECT MIN(I.""DocDate"") FROM {S}""OINV"" I WHERE I.""CardCode"" = C.""CardCode"" AND I.""CANCELED"" = 'N') AS ""IlkSatis"" FROM {S}""OCRD"" C",
 				    Parcalar = List.Transform(FirmaListesi, (f) => Table.AddColumn(SapSorgu(f, Sql), "Firma", each f, type text)),
 				    Birlesik = Table.Combine(Parcalar),
+				    Ulkeler = [TR = "Türkiye", DE = "Almanya", GB = "Birleşik Krallık", IT = "İtalya", NL = "Hollanda", FR = "Fransa", ES = "İspanya", AT = "Avusturya", CZ = "Çekya", HU = "Macaristan", IE = "İrlanda", UA = "Ukrayna", US = "ABD", CN = "Çin", ZA = "Güney Afrika", EG = "Mısır", AE = "Birleşik Arap Emirlikleri", RU = "Rusya", IQ = "Irak", AZ = "Azerbaycan"],
 				    Anahtar = Table.AddColumn(Birlesik, "MuhatapKey", each [Firma] & ":" & [CardCode], type text),
 				    Gorunen = Table.AddColumn(Anahtar, "Muhatap", each [CardCode] & "  " & (if [CardName] = null then "" else [CardName]), type text),
 				    Tur = Table.AddColumn(Gorunen, "MuhatapTuru", each if [CardType] = "C" then "Müşteri" else if [CardType] = "S" then "Tedarikçi" else "Aday", type text),
-				    Secim = Table.SelectColumns(Tur, {"Firma", "MuhatapKey", "CardCode", "CardName", "Muhatap", "MuhatapTuru", "GroupCode", "Currency"}),
-				    Adlar = Table.RenameColumns(Secim, {{"CardCode", "MuhatapKodu"}, {"CardName", "MuhatapAdi"}, {"GroupCode", "GrupKodu"}, {"Currency", "ParaBirimi"}}),
-				    Tipler = Table.TransformColumnTypes(Adlar, {{"MuhatapKodu", type text}, {"MuhatapAdi", type text}, {"GrupKodu", Int64.Type}, {"ParaBirimi", type text}})
+				    Ulke = Table.AddColumn(Tur, "Ulke", each if [Country] = null or [Country] = "" then "(belirtilmemiş)" else Record.FieldOrDefault(Ulkeler, [Country], [Country]), type text),
+				    Secim = Table.SelectColumns(Ulke, {"Firma", "MuhatapKey", "CardCode", "CardName", "Muhatap", "MuhatapTuru", "GroupCode", "Currency", "Ulke", "CreateDate", "IlkSatis"}),
+				    Adlar = Table.RenameColumns(Secim, {{"CardCode", "MuhatapKodu"}, {"CardName", "MuhatapAdi"}, {"GroupCode", "GrupKodu"}, {"Currency", "ParaBirimi"},
+				        {"CreateDate", "KayitTarihi"}, {"IlkSatis", "IlkSatisTarihi"}}),
+				    Tipler = Table.TransformColumnTypes(Adlar, {{"MuhatapKodu", type text}, {"MuhatapAdi", type text}, {"GrupKodu", Int64.Type}, {"ParaBirimi", type text},
+				        {"KayitTarihi", type date}, {"IlkSatisTarihi", type date}})
 				in
 				    Tipler
 

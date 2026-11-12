@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "slcMuhatap",
   "position": {
-    "x": 1004,
+    "x": 1064,
     "y": 112,
-    "z": 220,
+    "z": 250,
     "height": 76,
     "width": 480,
-    "tabOrder": 220
+    "tabOrder": 250
   },
   "visual": {
     "visualType": "slicer",
@@ -53,6 +53,19 @@
         {
           "properties": {
             "selfFilterEnabled": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "selection": [
+        {
+          "properties": {
+            "strictSingleSelect": {
               "expr": {
                 "Literal": {
                   "Value": "true"

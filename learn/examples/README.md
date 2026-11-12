@@ -37,4 +37,8 @@ Alıştırma için örneği **`-deneme`** ekiyle kopyala (`kosul-sirasi-deneme.j
 | [tablo-satir-kimligi.js](tablo-satir-kimligi.js) | Tablo görselinin görünen kolonlarla gruplamasının taklidi; kimlik kolonu etkisi | [tablo-satir-kimligi](../power-bi/tablo-satir-kimligi.md) | `node` ile çalıştırıldı |
 | [sema-parametre.js](sema-parametre.js) | Parametreyi SQL metnine izinli liste + yer tutucuyla koymak; kontrolsüz birleştirmenin enjeksiyonu | [power-query-parametre](../power-bi/power-query-parametre.md) | `node` ile çalıştırıldı |
 | [git-lfs-sonradan-kural.ps1](git-lfs-sonradan-kural.ps1) | LFS kuralı sonradan eklenince eski commit'in değişmemesi; push öncesi hatalı commit'in düzeltilmesi | [git-temelleri §6](../concepts/git-temelleri.md) | çalıştırıldı (PowerShell 5.1, git-lfs 3.2.0) |
+| [abc-pareto.dax](abc-pareto.dax) | ABC sınıfı, `>` / `>=` sınır farkı, analiz tarihine göre segment | [abc-pareto-ve-segment](../power-bi/abc-pareto-ve-segment.md) | Desktop'ta çalıştırıldı |
+| [gosterilen-kayit.dax](gosterilen-kayit.dax) | Seçim yoksa varsayılan kayıt; seçimin boyutta sorulması | [gosterilen-kayit-deseni](../power-bi/gosterilen-kayit-deseni.md) | Desktop'ta çalıştırıldı |
+| [kur-cevrimi.js](kur-cevrimi.js) | Günlük kur, boşluk doldurma, kur yönü, tarihsel / değerleme farkı, gün gün çevirme | [kur-cevrimi](../power-bi/kur-cevrimi.md) | `node` ile çalıştırıldı |
+| [deterministik-sahte-veri.sql](deterministik-sahte-veri.sql) | Hash ile tekrarlanabilir veri; `NEWID()` karşılaştırması | [deterministik-sahte-veri](../sql/deterministik-sahte-veri.md) | LocalDB'de çalıştırıldı |
 | [veri/](veri/) | Örneklerin girdi dosyaları (uydurma) | — | — |

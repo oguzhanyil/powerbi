@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "txtAc1",
   "position": {
-    "x": 544,
+    "x": 455,
     "y": 418,
-    "z": 230,
+    "z": 260,
     "height": 30,
-    "width": 388,
-    "tabOrder": 230
+    "width": 299,
+    "tabOrder": 260
   },
   "visual": {
     "visualType": "textbox",
@@ -23,7 +23,7 @@
                     "textStyle": {
                       "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
                       "fontSize": "11pt",
-                      "color": "#2563EB",
+                      "color": "#7C3AED",
                       "fontWeight": "bold"
                     }
                   }

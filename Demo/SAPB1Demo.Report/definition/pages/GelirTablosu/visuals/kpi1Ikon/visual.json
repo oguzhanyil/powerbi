@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "kpi1Ikon",
   "position": {
-    "x": 433,
+    "x": 437,
     "y": 254,
-    "z": 300,
+    "z": 350,
     "height": 26,
     "width": 26,
-    "tabOrder": 300
+    "tabOrder": 350
   },
   "visual": {
     "visualType": "image",

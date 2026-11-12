@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "ikn3Ikon",
   "position": {
-    "x": 1450,
-    "y": 250,
-    "z": 360,
+    "x": 1183,
+    "y": 252,
+    "z": 410,
     "height": 28,
     "width": 28,
-    "tabOrder": 360
+    "tabOrder": 410
   },
   "visual": {
     "visualType": "image",

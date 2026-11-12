@@ -4,10 +4,10 @@
   "position": {
     "x": 436,
     "y": 396,
-    "z": 330,
+    "z": 390,
     "height": 196,
     "width": 336,
-    "tabOrder": 330
+    "tabOrder": 390
   },
   "visual": {
     "visualType": "shape",
@@ -74,7 +74,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E2E8F0'"
+                      "Value": "'#7C3AED'"
                     }
                   }
                 }
@@ -140,7 +140,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             }

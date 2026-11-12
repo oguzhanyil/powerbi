@@ -1,0 +1,138 @@
+/// Firsatlarin asama gecmisi (OPR1): firsat her asamaya girdiginde bir satir. Donusum hunisi: asamaya ULASAN firsat sayisi.
+table 'Fırsat Aşama'
+	lineageTag: adeb42c8-2622-5148-9fb7-4547cf6c8b61
+
+	/// Asamaya en az bir kez giren firsat sayisi. Huni bu olcuyle soldan saga daralir: asamalar arasi donusum.
+	measure 'Aşamaya Ulaşan Fırsat' = DISTINCTCOUNT('Fırsat Aşama'[FirsatKey])
+		formatString: #,0
+		lineageTag: 18e5a911-857b-5bb0-83a0-19a907499dcb
+
+	/// Ilk asamaya giren firsatlarin bu asamaya ulasan payi.
+	measure 'Aşama Dönüşüm Oranı' =
+			VAR Sira = SELECTEDVALUE('Fırsat Aşama'[AsamaSira])
+			VAR Ilk = CALCULATE([Aşamaya Ulaşan Fırsat], REMOVEFILTERS('Fırsat Aşama'[Asama], 'Fırsat Aşama'[AsamaSira]), 'Fırsat Aşama'[AsamaSira] = 1)
+			RETURN
+			    DIVIDE([Aşamaya Ulaşan Fırsat], Ilk)
+		formatString: 0.0%
+		lineageTag: 02926eea-9776-592c-93af-11117a89cb3d
+
+	column Firma
+		dataType: string
+		isHidden
+		lineageTag: 55c65e82-cc09-5388-8824-579f7b89a6b6
+		summarizeBy: none
+		sourceColumn: Firma
+
+		annotation SummarizationSetBy = User
+
+	column FirsatKey
+		dataType: string
+		isHidden
+		lineageTag: 1ff647e5-6001-593d-9895-0ed9801fca4a
+		summarizeBy: none
+		sourceColumn: FirsatKey
+
+		annotation SummarizationSetBy = User
+
+	column Satir
+		dataType: int64
+		formatString: 0
+		lineageTag: ac636bf4-2f28-569a-a2d6-687fdf6a8193
+		summarizeBy: none
+		sourceColumn: Satir
+
+		annotation SummarizationSetBy = User
+
+	column Asama
+		dataType: string
+		lineageTag: fe6c56d0-5ff2-51e7-8a51-e52cea2f123e
+		summarizeBy: none
+		sourceColumn: Asama
+		sortByColumn: AsamaSira
+
+		annotation SummarizationSetBy = User
+
+	column AsamaSira
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 10334821-2d5c-5f84-aa5a-dc8ef59ff8b0
+		summarizeBy: none
+		sourceColumn: AsamaSira
+
+		annotation SummarizationSetBy = User
+
+	column BaslangicTarihi
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		lineageTag: a0ddb793-b980-55ac-a246-8bd2b6cb4016
+		summarizeBy: none
+		sourceColumn: BaslangicTarihi
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = User
+
+	column BitisTarihi
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		lineageTag: 59a75d14-409a-50df-8583-b3e76709e464
+		summarizeBy: none
+		sourceColumn: BitisTarihi
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = User
+
+	column KapanisYuzde
+		dataType: double
+		formatString: 0
+		lineageTag: 77b22fa7-9791-5ff7-9d8a-f8b878506c75
+		summarizeBy: none
+		sourceColumn: KapanisYuzde
+
+		annotation SummarizationSetBy = User
+
+	column BelgeTuru
+		dataType: string
+		lineageTag: fec432ee-4e18-5baa-847e-7ae5b5b4e1ee
+		summarizeBy: none
+		sourceColumn: BelgeTuru
+
+		annotation SummarizationSetBy = User
+
+	column BelgeNo
+		dataType: int64
+		formatString: 0
+		lineageTag: 17a1fe9e-75df-5a3a-a7dd-ecacb0dafeeb
+		summarizeBy: none
+		sourceColumn: BelgeNo
+
+		annotation SummarizationSetBy = User
+
+	column Durum
+		dataType: string
+		lineageTag: 1eff843c-099a-5c2b-b7ea-8ba8f8d082f8
+		summarizeBy: none
+		sourceColumn: Durum
+
+		annotation SummarizationSetBy = User
+
+	partition 'Fırsat Aşama' = m
+		mode: import
+		source =
+				let
+				    Sql = "SELECT P.""OpprId"", P.""Line"", P.""Step_Id"", P.""OpenDate"", P.""CloseDate"", P.""ClosePrcnt"", P.""ObjType"", P.""DocNumber"", P.""Status"", S.""Descript"" AS ""Asama"" FROM {S}""OPR1"" P LEFT JOIN {S}""OOST"" S ON S.""Num"" = P.""Step_Id""",
+				    Parcalar = List.Transform(FirmaListesi, (f) => Table.AddColumn(SapSorgu(f, Sql), "Firma", each f, type text)),
+				    Birlesik = Table.Combine(Parcalar),
+				    Anahtar = Table.AddColumn(Birlesik, "FirsatKey", each [Firma] & ":" & Text.From([OpprId]), type text),
+				    Secim = Table.SelectColumns(Anahtar, {"Firma", "FirsatKey", "Line", "Asama", "Step_Id", "OpenDate", "CloseDate", "ClosePrcnt", "ObjType", "DocNumber", "Status"}),
+				    Adlar = Table.RenameColumns(Secim, {{"Line", "Satir"}, {"Step_Id", "AsamaSira"}, {"OpenDate", "BaslangicTarihi"}, {"CloseDate", "BitisTarihi"},
+				        {"ClosePrcnt", "KapanisYuzde"}, {"ObjType", "BelgeTuru"}, {"DocNumber", "BelgeNo"}, {"Status", "Durum"}}),
+				    Tipler = Table.TransformColumnTypes(Adlar, {{"Satir", Int64.Type}, {"Asama", type text}, {"AsamaSira", Int64.Type}, {"BaslangicTarihi", type date},
+				        {"BitisTarihi", type date}, {"KapanisYuzde", type number}, {"BelgeTuru", type text}, {"BelgeNo", Int64.Type}, {"Durum", type text}})
+				in
+				    Tipler
+
+	annotation PBI_ResultType = Table
+

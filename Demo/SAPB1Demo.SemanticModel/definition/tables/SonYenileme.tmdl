@@ -1,14 +1,14 @@
 table SonYenileme
-	lineageTag: 76732549-040b-4357-a672-da99af695a7e
+	lineageTag: 03e54ccf-8cdf-5965-8499-1a8f3d2fd420
 
 	measure 'Son Yenileme' = "Son yenileme: " & FORMAT(MAX(SonYenileme[Zaman]), "dd.MM.yyyy HH:mm")
-		lineageTag: 0c8a0685-16cc-4f5a-9e89-8b718fce034d
+		lineageTag: 0805a9b5-ac9b-5864-9a12-56b1f00fa2fb
 
 	column Zaman
 		dataType: dateTime
 		isHidden
 		formatString: dd.MM.yyyy HH:mm
-		lineageTag: 14ff5c9d-da3f-42df-a208-914c74fe3eab
+		lineageTag: 77592842-6bd6-5653-b5f6-43ac334b8fb4
 		summarizeBy: none
 		sourceColumn: Zaman
 

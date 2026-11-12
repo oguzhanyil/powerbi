@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "ikn1Zemin",
   "position": {
-    "x": 548,
-    "y": 236,
-    "z": 170,
+    "x": 459,
+    "y": 238,
+    "z": 200,
     "height": 56,
     "width": 56,
-    "tabOrder": 170
+    "tabOrder": 200
   },
   "visual": {
     "visualType": "shape",

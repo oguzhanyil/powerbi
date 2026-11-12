@@ -3,11 +3,11 @@
   "name": "ikn0Ikon",
   "position": {
     "x": 118,
-    "y": 250,
-    "z": 90,
+    "y": 252,
+    "z": 110,
     "height": 28,
     "width": 28,
-    "tabOrder": 90
+    "tabOrder": 110
   },
   "visual": {
     "visualType": "image",

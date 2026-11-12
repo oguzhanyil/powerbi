@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "txtRaporAciklama2",
   "position": {
-    "x": 988,
+    "x": 810,
     "y": 352,
-    "z": 310,
-    "height": 60,
-    "width": 388,
-    "tabOrder": 310
+    "z": 350,
+    "height": 64,
+    "width": 299,
+    "tabOrder": 350
   },
   "visual": {
     "visualType": "textbox",

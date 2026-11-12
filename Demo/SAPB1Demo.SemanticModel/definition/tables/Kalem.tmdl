@@ -1,0 +1,61 @@
+/// Stok kalemleri (OITM) ve kalem gruplari (OITB).
+table Kalem
+	lineageTag: 094aed0f-2dc8-5ef6-b403-f0a1238f8f05
+
+	column Firma
+		dataType: string
+		isHidden
+		lineageTag: c0ea7a7a-2d91-586c-87e3-bf23e01b2994
+		summarizeBy: none
+		sourceColumn: Firma
+
+		annotation SummarizationSetBy = User
+
+	column KalemKey
+		dataType: string
+		isHidden
+		lineageTag: 01ecbab2-3947-5078-b316-3014ee9730af
+		summarizeBy: none
+		sourceColumn: KalemKey
+
+		annotation SummarizationSetBy = User
+
+	column KalemKodu
+		dataType: string
+		lineageTag: 551c2795-2574-5265-8dc1-b25084c72ea9
+		summarizeBy: none
+		sourceColumn: KalemKodu
+
+		annotation SummarizationSetBy = User
+
+	column KalemAdi
+		dataType: string
+		lineageTag: 44e743a0-e2f4-5cb6-bd94-f8bae1439f61
+		summarizeBy: none
+		sourceColumn: KalemAdi
+
+		annotation SummarizationSetBy = User
+
+	column KalemGrubu
+		dataType: string
+		lineageTag: dad2bf39-8e61-59c5-82e8-c17d908ce5c7
+		summarizeBy: none
+		sourceColumn: KalemGrubu
+
+		annotation SummarizationSetBy = User
+
+	partition Kalem = m
+		mode: import
+		source =
+				let
+				    Sql = "SELECT T0.""ItemCode"", T0.""ItemName"", T1.""ItmsGrpNam"" FROM {S}""OITM"" T0 LEFT JOIN {S}""OITB"" T1 ON T1.""ItmsGrpCod"" = T0.""ItmsGrpCod""",
+				    Parcalar = List.Transform(FirmaListesi, (f) => Table.AddColumn(SapSorgu(f, Sql), "Firma", each f, type text)),
+				    Birlesik = Table.Combine(Parcalar),
+				    Anahtar = Table.AddColumn(Birlesik, "KalemKey", each [Firma] & ":" & [ItemCode], type text),
+				    Adlar = Table.RenameColumns(Anahtar, {{"ItemCode", "KalemKodu"}, {"ItemName", "KalemAdi"}, {"ItmsGrpNam", "KalemGrubu"}}),
+				    Tipler = Table.TransformColumnTypes(Adlar, {{"KalemKodu", type text}, {"KalemAdi", type text}, {"KalemGrubu", type text}})
+				in
+				    Tipler
+
+	annotation PBI_ResultType = Table
+

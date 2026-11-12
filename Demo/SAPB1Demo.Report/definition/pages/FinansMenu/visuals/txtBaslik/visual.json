@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "txtBaslik",
   "position": {
-    "x": 160,
-    "y": 96,
-    "z": 50,
+    "x": 172,
+    "y": 78,
+    "z": 60,
     "height": 50,
     "width": 1200,
-    "tabOrder": 50
+    "tabOrder": 60
   },
   "visual": {
     "visualType": "textbox",
@@ -23,7 +23,7 @@
                     "textStyle": {
                       "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
                       "fontSize": "28pt",
-                      "color": "#0F172A",
+                      "color": "#FFFFFF",
                       "fontWeight": "bold"
                     }
                   }

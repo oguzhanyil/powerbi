@@ -1,0 +1,51 @@
+/// Yaslandirma kovalari. Modelde iliskisi YOK: olcu, secili kovanin Min/Max gununu okuyup vade tarihine uygular.
+table 'Vade Aralığı'
+	lineageTag: 5c523dd5-28c6-5fd3-874a-d4588e84a5e6
+
+	column Sıra
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 44093aec-4a00-5245-8abf-7d455fffaf15
+		summarizeBy: none
+		sourceColumn: [Sıra]
+
+		annotation SummarizationSetBy = User
+
+	column Aralık
+		dataType: string
+		lineageTag: f6a243b2-3ded-545e-b951-df37b6b9f3c2
+		summarizeBy: none
+		sourceColumn: [Aralık]
+		sortByColumn: Sıra
+
+		annotation SummarizationSetBy = User
+
+	column Min
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 501cc54d-a1ab-5fe7-ae74-c02a5633e372
+		summarizeBy: none
+		sourceColumn: [Min]
+
+		annotation SummarizationSetBy = User
+
+	column Max
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0d9a4240-e0a2-5e3f-b4f9-5645659bd7a4
+		summarizeBy: none
+		sourceColumn: [Max]
+
+		annotation SummarizationSetBy = User
+
+	partition 'Vade Aralığı' = calculated
+		mode: import
+		source =
+				DATATABLE("Sıra", INTEGER, "Aralık", STRING, "Min", INTEGER, "Max", INTEGER, {
+				    {0, "Vadesi gelmemiş", -100000, -1}, {1, "0-30 gün", 0, 30}, {2, "31-60 gün", 31, 60}, {3, "61-90 gün", 61, 90},
+				    {4, "91-120 gün", 91, 120}, {5, "121-150 gün", 121, 150}, {6, "150+ gün", 151, 100000}
+				})
+

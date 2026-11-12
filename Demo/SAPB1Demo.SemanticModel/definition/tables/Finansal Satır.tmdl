@@ -1,12 +1,12 @@
 /// Bilanco ve gelir tablosu satirlari. Tur: Baslik (deger yok), Grup, Hesap, Toplam.
 /// Carpan: pasif ve gelir satirlari -1 ile carpilir (alacak bakiyesi pozitif gorunsun). Eklenti ham (borc - alacak) gosterir.
 table 'Finansal Satır'
-	lineageTag: 20ac78ba-762b-421e-988f-d159ed1fcdb7
+	lineageTag: ecd8db8c-f6d0-5211-9551-0b43b523d6cf
 
 	column SatırKod
 		dataType: string
 		isHidden
-		lineageTag: 0600a883-e0d7-4589-bb70-28ed15f920c1
+		lineageTag: bd678606-7528-5ac3-a32f-ea1fc9cf5fe7
 		summarizeBy: none
 		sourceColumn: [SatırKod]
 
@@ -14,7 +14,7 @@ table 'Finansal Satır'
 
 	column Satır
 		dataType: string
-		lineageTag: 78b47e51-9447-4777-ada5-1b150215e4b9
+		lineageTag: 174792cf-7461-5d84-aefb-c387c580fe2c
 		summarizeBy: none
 		sourceColumn: [Satır]
 		sortByColumn: SatırKod
@@ -23,7 +23,7 @@ table 'Finansal Satır'
 
 	column Rapor
 		dataType: string
-		lineageTag: b284491b-1552-43af-b68c-96dff1437433
+		lineageTag: 28f1566d-5728-52ba-bd39-c9a7d8c9ff69
 		summarizeBy: none
 		sourceColumn: [Rapor]
 
@@ -31,7 +31,7 @@ table 'Finansal Satır'
 
 	column Bölüm
 		dataType: string
-		lineageTag: 9ccc326b-0c6f-4db4-83a6-bc017551cbce
+		lineageTag: e691a031-8956-5b7e-a4ad-46c8c24e26c5
 		summarizeBy: none
 		sourceColumn: [Bölüm]
 
@@ -39,7 +39,7 @@ table 'Finansal Satır'
 
 	column Tür
 		dataType: string
-		lineageTag: 3a67e769-ed2d-47b3-8a78-ddbfce844a8c
+		lineageTag: 9b0876fd-11c1-5dc2-a79d-59f73c41c01a
 		summarizeBy: none
 		sourceColumn: [Tür]
 
@@ -48,7 +48,7 @@ table 'Finansal Satır'
 	column Çarpan
 		dataType: int64
 		isHidden
-		lineageTag: d493fcd0-c08f-4fb9-b2ed-bff81b3e9f33
+		lineageTag: b17ede23-2563-5a0b-b5d9-d59e3767cb96
 		summarizeBy: none
 		sourceColumn: [Çarpan]
 
@@ -95,6 +95,8 @@ table 'Finansal Satır'
 				        "SatırKod", STRING, "Satır", STRING, "Rapor", STRING, "Bölüm", STRING, "Tür", STRING, "Çarpan", INTEGER,
 				        {
 				            {"2Z", "AKTİF (VARLIKLAR) TOPLAMI", "Bilanço", "Aktif", "Toplam", 1},
+				            {"59K", "DÖNEM KÂRI (ZARARI) – HENÜZ KAPANMAMIŞ (6-7 Lİ HESAPLAR)", "Bilanço", "Pasif", "Hesap", -1},
+				            {"5Y", "SERBEST VE NAZIM HESAPLAR (8-9; MAHSUPLAŞMA)", "Bilanço", "Pasif", "Toplam", -1},
 				            {"5Z", "PASİF (KAYNAKLAR) TOPLAMI", "Bilanço", "Pasif", "Toplam", -1},
 				            {"61T", "NET SATIŞLAR", "Gelir Tablosu", "Gelir", "Toplam", -1},
 				            {"62T", "BRÜT SATIŞ KARI VEYA ZARARI", "Gelir Tablosu", "Gelir", "Toplam", -1},

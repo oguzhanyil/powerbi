@@ -4,10 +4,10 @@
   "position": {
     "x": 454,
     "y": 516,
-    "z": 370,
+    "z": 460,
     "height": 44,
     "width": 300,
-    "tabOrder": 370
+    "tabOrder": 460
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Fırsat tahmini, aşama analizi, kazanılan / kaybedilen",
+                    "value": "Satış hunisi, beklenen gelir, kazanma oranı, fırsattan siparişe",
                     "textStyle": {
                       "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
                       "fontSize": "10pt",

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "kpi3Deger",
   "position": {
-    "x": 1496,
+    "x": 1500,
     "y": 222,
-    "z": 220,
+    "z": 270,
     "height": 90,
-    "width": 332,
-    "tabOrder": 220
+    "width": 328,
+    "tabOrder": 270
   },
   "visual": {
     "visualType": "card",
@@ -23,12 +23,12 @@
                       "Entity": "Hareket"
                     }
                   },
-                  "Property": "Fiş Sayısı"
+                  "Property": "Ticari Alacak"
                 }
               },
-              "queryRef": "Hareket.Fiş Sayısı",
-              "nativeQueryRef": "Fiş Sayısı",
-              "displayName": "Yevmiye fişi"
+              "queryRef": "Hareket.Ticari Alacak",
+              "nativeQueryRef": "Ticari Alacak",
+              "displayName": "Ticari alacak (120)"
             }
           ]
         }

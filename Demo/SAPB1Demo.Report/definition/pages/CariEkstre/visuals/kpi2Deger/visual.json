@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "kpi2Deger",
   "position": {
-    "x": 1054,
+    "x": 1058,
     "y": 222,
-    "z": 350,
+    "z": 410,
     "height": 90,
-    "width": 363,
-    "tabOrder": 350
+    "width": 359,
+    "tabOrder": 410
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "Hareket"
                     }
                   },
-                  "Property": "Alacak"
+                  "Property": "Ekstre Alacak"
                 }
               },
-              "queryRef": "Hareket.Alacak",
-              "nativeQueryRef": "Alacak",
+              "queryRef": "Hareket.Ekstre Alacak",
+              "nativeQueryRef": "Ekstre Alacak",
               "displayName": "Alacak"
             }
           ]
