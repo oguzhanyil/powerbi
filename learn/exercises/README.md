@@ -32,6 +32,7 @@ Biçim: [SABLON.md](../SABLON.md#alıştırma-dosyası-biçimi).
 | [powershell-temelleri.md](powershell-temelleri.md) | Parametre okumak, boş dosya koruması, `$LASTEXITCODE` | 13 | okuma + kod |
 | [dax-filtre-baglami.md](dax-filtre-baglami.md) | Filtre bağlamını elle hesaplamak, pay yüzdesi | 8 | hesap + kod |
 | [parent-child-hiyerarsi.md](parent-child-hiyerarsi.md) | Yolu elle kurmak, yetim hesap, devir bakiyesi | 7, 8 | hesap + kod |
+| [erp-proseduru-modele-tasimak.md](erp-proseduru-modele-tasimak.md) | Parametreleri sınıflandırmak, dengesizliği hesaplamak, varsayılan farkını ölçmek | 6, 7, 8 | düşünme + SQL |
 | [filtre-mi-yeniden-kurma.md](filtre-mi-yeniden-kurma.md) | İsteği filtre / yeniden kurma diye ayırmak; kökü değiştirmek | 6, 7 | düşünme + kod |
 | [coalesce-tip-onceligi.md](coalesce-tip-onceligi.md) | `COALESCE`/`ISNULL` sonuç tipini tahmin | 4 | SQL |
 | [deterministik-sahte-veri.md](deterministik-sahte-veri.md) | Tuz seçimi, yeni kural eklemek | 5 | düşünme + SQL |

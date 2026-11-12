@@ -41,4 +41,5 @@ Alıştırma için örneği **`-deneme`** ekiyle kopyala (`kosul-sirasi-deneme.j
 | [gosterilen-kayit.dax](gosterilen-kayit.dax) | Seçim yoksa varsayılan kayıt; seçimin boyutta sorulması | [gosterilen-kayit-deseni](../power-bi/gosterilen-kayit-deseni.md) | Desktop'ta çalıştırıldı |
 | [kur-cevrimi.js](kur-cevrimi.js) | Günlük kur, boşluk doldurma, kur yönü, tarihsel / değerleme farkı, gün gün çevirme | [kur-cevrimi](../power-bi/kur-cevrimi.md) | `node` ile çalıştırıldı |
 | [deterministik-sahte-veri.sql](deterministik-sahte-veri.sql) | Hash ile tekrarlanabilir veri; `NEWID()` karşılaştırması | [deterministik-sahte-veri](../sql/deterministik-sahte-veri.md) | LocalDB'de çalıştırıldı |
+| [para-birimi-modlari.sql](para-birimi-modlari.sql) | ERP'nin üç para birimi kolonu; işlem PB modunda para birimi başına dengenin bozulması | [erp-proseduru-modele-tasimak](../power-bi/erp-proseduru-modele-tasimak.md), [kur-cevrimi §11](../power-bi/kur-cevrimi.md#11-başka-bir-yol-erp-tutarı-zaten-çevirmişse) | HANA'da çalıştırıldı |
 | [veri/](veri/) | Örneklerin girdi dosyaları (uydurma) | — | — |

@@ -1,6 +1,8 @@
-/// Alan parametresi (field parameter): matris satirlarina hangi LV sutunlarinin gelecegini secer.
+/// Alan parametresi (field parameter): matris satirlarina hangi alanlarin gelecegini secer.
 /// Secim yok -> tum seviyeler ic ice (tam agac). Tek seviye -> yalniz o seviyenin hesaplari.
-/// Birden fazla -> secilen seviyelerden olusan agac (or. Seviye 2 > Seviye 4).
+/// Birden fazla -> secilen alanlardan olusan agac (or. Seviye 2 > Seviye 4).
+/// "Cari" = prosedurdeki CariDetay='E'; hesap seviyelerinin ALTINDA kalsin diye sira numarasi 7.
+/// Para birimi burada DEGIL: matriste "Para Birimi" olcu kolonu olarak gosteriliyor.
 table 'Hesap Seviyesi'
 	lineageTag: 08ec8570-bd05-46a8-95d7-7532e862425e
 
@@ -46,7 +48,8 @@ table 'Hesap Seviyesi'
 				    ("Seviye 4", NAMEOF('Hesap'[LV 4]), 3),
 				    ("Seviye 5", NAMEOF('Hesap'[LV 5]), 4),
 				    ("Seviye 6", NAMEOF('Hesap'[LV 6]), 5),
-				    ("Seviye 7", NAMEOF('Hesap'[LV 7]), 6)
+				    ("Seviye 7", NAMEOF('Hesap'[LV 7]), 6),
+				    ("Cari", NAMEOF('Hareket'[CariAdi]), 7)
 				}
 
 	annotation PBI_Id = 0b991390ab5743e7a170f745fdd37d24

@@ -1,0 +1,16 @@
+/// Tek satirlik bagimsiz tablo: dilimleyicide tek bir ogeye donustugu icin onay kutusu gibi calisir.
+/// Secili ise ISFILTERED dogru doner -> Hareket[Açılış Dahil] = TRUE -> acilis/kapanis fisleri dahil.
+/// Secili degilse prosedurun varsayilani gecerlidir (kapanisBakiye=0: TransType -2/-3 haric).
+table Gösterim
+	lineageTag: ae1a2d95-0e37-49d8-a4cf-58f4b9ee4689
+
+	column Seçenek
+		dataType: string
+		lineageTag: 393022ef-2c79-40ed-8c9a-2860091e2a30
+		summarizeBy: none
+		sourceColumn: [Seçenek]
+
+	partition Gösterim = calculated
+		mode: import
+		source = DATATABLE("Seçenek", STRING, {{"Açılış / kapanış belgelerini göster"}})
+

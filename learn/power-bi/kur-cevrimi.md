@@ -97,3 +97,25 @@ TL'de alacak var, tarihsel USD'de sıfır görünüyor. Aradaki 319,81 USD kur f
 - [power-query-parametre.md](power-query-parametre.md): tek sorguda birden çok kaynak
 - [toplam-mutabakati.md](../debugging/toplam-mutabakati.md): değişmezlerle doğrulama
 - Gerçek projede: [rota: SAP B1 demo raporu](../projects/sap-b1-demo-raporu.md)
+
+## 11. Başka bir yol: ERP tutarı zaten çevirmişse
+
+Bu dersin 1–10. bölümleri kuru **kendimiz** çevirdiğimiz durumu anlatır: elimizde yalnız belgenin kendi tutarı ve bir kur tablosu vardır.
+
+Ama bazı ERP'ler her yevmiye satırını baştan **üç kez** saklar: yerel para biriminde, sistem (grup raporlama) para biriminde ve satırın kendi para biriminde. O zaman çevirmeye hiç gerek yoktur; doğru kolonu seçmek yeterlidir.
+
+| | Kendimiz çeviririz (§1–10) | ERP'nin kolonunu okuruz (§11) |
+|---|---|---|
+| Gerekli girdi | Belge tutarı + günlük kur tablosu | ERP'nin hazır kolonları |
+| Hangi kur kullanılır | Bizim seçtiğimiz (işlem günü / rapor tarihi) | ERP'nin belge anında yazdığı kur |
+| Esneklik | Yüksek: istediğimiz para birimine, istediğimiz tarihin kuruyla | Düşük: yalnız ERP'nin tuttuğu üç para birimi |
+| Mutabakat | ERP'nin tutarıyla küçük farklar çıkabilir (yuvarlama, farklı kur) | Birebir tutar |
+| Kurulum | Kur tablosu, boşluk doldurma, yön kontrolü | Kolon seçen bir `SWITCH` ölçüsü |
+
+**Hangisi seçilir?**
+
+- Rapor ERP ekranıyla **birebir tutmak zorundaysa** (mizan, resmî rapor) ERP'nin kolonunu oku. Kendi kurunla çevirirsen farklar çıkar ve her farkı savunmak zorunda kalırsın.
+- Kullanıcı **ERP'de olmayan** bir para birimi ya da "bugünün kuruyla göster" gibi bir şey istiyorsa kendimiz çeviririz; başka yolu yok.
+- İkisi bir arada da olur: mizan ERP kolonundan, yönetim raporu kendi çevrimimizden.
+
+ERP kolonunu okuma deseni, mod seçici ve tuzakları: [erp-proseduru-modele-tasimak.md §4.2](erp-proseduru-modele-tasimak.md#42-hangi-kolon--bağlantısız-mod-tablosu). Oradaki önemli uyarı: ERP'nin "işlem para birimi" kolonunda **borç = alacak değişmezi geçerli değildir**, çünkü bir fişin satırları farklı para birimlerinde olabilir.

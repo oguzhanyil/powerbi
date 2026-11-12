@@ -18,7 +18,8 @@ DAX örnekleri `DEFINE TABLE` / `DATATABLE` ile kendi verisini üreten sorgular 
 | [filtre-mi-yeniden-kurma.md](filtre-mi-yeniden-kurma.md): filtre ile parametreyle yeniden hesaplama farkı; köprü tablo; dinamik M parametresi | 6, 7 | yazıldı |
 | [abc-pareto-ve-segment.md](abc-pareto-ve-segment.md): ABC sınıfı ("kendisinden büyüklerin payı"), `ALLSELECTED`, sınırları tabloda tutulan dinamik segment | 8 | yazıldı |
 | [gosterilen-kayit-deseni.md](gosterilen-kayit-deseni.md): seçim yoksa varsayılan kayıt, boş satır gizleme, detaya git (drillthrough) | 8, 9 | yazıldı (detaya git Desktop'ta kullanıcıyla denenmedi) |
-| [kur-cevrimi.md](kur-cevrimi.md): günlük kur tablosu, kur yönü, işlem günü kuru ile rapor tarihi kuru | 6, 8 | yazıldı |
+| [kur-cevrimi.md](kur-cevrimi.md): günlük kur tablosu, kur yönü, işlem günü kuru ile rapor tarihi kuru; §11 ERP tutarı zaten çevirmişse | 6, 8 | yazıldı |
+| [erp-proseduru-modele-tasimak.md](erp-proseduru-modele-tasimak.md): rapor prosedürünün parametrelerini dilimleyici / ölçü / seviye diye dağıtmak; bağlantısız mod tablosu | 6, 7, 8 | yazıldı (model tarafı Desktop'ta doğrulanmadı) |
 | `power-query-temelleri.md` | 6 | planlandı |
 | `import-directquery.md` | 6 | planlandı |
 | `veri-modelleme.md`: yıldız şema, ilişkiler, tarih tablosu | 7 | planlandı |

@@ -119,6 +119,91 @@
 - Dinamik Finans sayfası `HiddenInViewMode`: Service'te sayfa listesinde görünmez, yalnız butonla açılır. Başlık bandında **Ana sayfa** butonu var.
 - ⚠️ **Kapak sayfası güvenlik değildir.** Rapora erişimi Power BI Service yetkisi belirler (çalışma alanı/uygulama paylaşımı, Entra ID girişi). Kullanıcıya göre firma kısıtı gerekirse RLS eklenmeli (henüz yok).
 
+## SAP B1 mizan prosedüründen taşınan mantık (2026-11-12)
+
+Kaynak: `HS_TrialBalanceNewHANA` (her şirket şemasında, 21 parametre). Prosedürün tamamı değil, istenen üç mekanizma taşındı. Genel desen: [learn/power-bi/erp-proseduru-modele-tasimak.md](../learn/power-bi/erp-proseduru-modele-tasimak.md).
+
+| Prosedür parametresi | Modeldeki karşılığı | Varsayılan |
+|---|---|---|
+| `kapanisBakiye` | **Açılış / kapanış belgelerini göster** onay kutusu (`Gösterim` tek satırlık bağımsız tablo). İşaretli → `TransType -2/-3` dahil; boş → hariç | **işaretsiz** (= prosedürün `kapanisBakiye=0` varsayılanı) |
+| `devreden` | `Devir Bakiye` ölçüsü (matriste **Açılış Bakiye**) + `Kapanış Bakiye` | devreden=1 karşılığı: dönem öncesi her zaman hesaplanır |
+| `Currency` | `Para Birimi` bağlantısız tablosu (tek açılır liste: Tüm PB / Yerel / Sistem / her döviz kodu) + `Borç Ham`/`Alacak Ham` ölçülerinde `SWITCH` | Yerel PB (UPB) |
+| `CariDetay` | `Hareket[CariAdi]`, `[CariKodu]`, `[CariTipi]` sütunları + alan parametresinde **Cari** girişi (tek kırılım girişi; para birimi kırılım değil, ölçü kolonu) | kapalı (seçilmezse cari kırılımı yok) |
+| `DateType` | taşınmadı (yalnız `RefDate` kullanılıyor; veride `TaxDate` farkı 60 satır) | — |
+| `KebirMizan`, `negative`, `BAKIYESIZGOSTERME`, `StokDetay`, `enflasyonKayitlari`, `BPLId`, `LVL1/2`, `acctcode1/2`, `checkDuzeltme13`, `journalvoucher`, `HAREKETGORMEMIS`, `ReportType` | taşınmadı | — |
+
+**Para Birimi açılır listesi** — SAP B1 mizan ekranındaki tek listenin karşılığı (`OADM`: MainCurncy = TRY, SysCurrncy = USD; 9 şirkette de aynı)
+
+| Seçim | Kod | Kaynak kolon | Satır filtresi |
+|---|---|---|---|
+| Tüm PB (TPB) | `TPB` | satır TL ise `Debit`/`Credit`, değilse `FCDebit`/`FCCredit` | yok |
+| Yerel PB (UPB) | `UPB` | `Debit` / `Credit` | yok |
+| Sistem PB (SPB) | `SPB` | `SYSDeb` / `SYSCred` | yok |
+| EUR / GBP / USD | kodun kendisi | `FCDebit` / `FCCredit` | `FCCurrency = kod` |
+
+Döviz satırları sabit değil: `Hareket[ParaBirimi]`'nden üretilir, yeni bir döviz kullanılırsa liste kendiliğinden büyür. (Ekrandaki SEK bu kurulumun verisinde yok.)
+
+Matriste **Para Birimi** kolonu seçime göre değişir: UPB'de `YerelPB`, SPB'de `SistemPB`, TPB'de satırdaki para birimi, tek PB seçiminde kodun kendisi.
+
+### Tüm PB (TPB): karma satırlarda tutar gösterilmez
+
+Bir matris satırı (firma, hesap grubu, hesap, cari…) birden fazla para birimi içeriyorsa **tutarlar boş bırakılır**; farklı para birimleri toplanmaz. `Karma PB` ölçüsü bunu denetler, `Borç`/`Alacak` boş döner, türevleri (Bakiye, Açılış, Kapanış) kendiliğinden boşalır. Para Birimi kolonu nedenini yazar: `Karma: EUR, TRY`.
+
+UPB ve SPB'de bu durum oluşmaz (her satır tek para birimine çevrilmiştir); tek PB seçiminde de satırlar o para birimine süzülür.
+
+**Etkisi (2026-11-12, açılış/kapanış hariç):**
+
+| Kırılım | Karma (boş kalacak) | Toplam |
+|---|---|---|
+| Genel toplam | 4 para birimi → **boş** | — |
+| Firma | **4** | 8 (hareketi olan) |
+| Hesap (en alt) | **23** | 301 |
+
+Yani TPB'de üst toplamlar ve 23 hesap boş görünür; 278 hesap tutarını gösterir.
+
+Para birimi **kırılım seviyesi değildir** (hesap seviyesi dilimleyicisinde yer almaz); matriste yalnız ölçü kolonu olarak gösterilir. Karma satırların tutarı boş kalır — amaçlanan davranış budur. Tek bir para biriminin tutarları gerekiyorsa Para Birimi listesinden o kod seçilir (EUR / GBP / USD).
+
+**Kontrol toplamları (2026-11-12, HANA; açılış/kapanış kutusu İŞARETSİZ)**
+
+| Seçim | Borç | Alacak | Net |
+|---|---|---|---|
+| Yerel PB (UPB) | 4.158.967.882,92 | 4.158.967.882,92 | **0,00** |
+| Sistem PB (SPB) | 84.562.959,20 | 84.562.959,20 | **0,00** |
+| Tüm PB → TRY | 4.122.518.007,70 | 4.122.487.355,69 | 30.652,01 |
+| Tüm PB → USD | 314.664,61 | 314.384,47 | 280,14 |
+| Tüm PB → EUR | 534.679,43 | 534.679,43 | **0,00** |
+| Tüm PB → GBP | 5.879,97 | 5.879,97 | **0,00** |
+| EUR (tek PB) | 534.679,43 | 534.679,43 | **0,00** |
+| GBP (tek PB) | 5.879,97 | 5.879,97 | **0,00** |
+| USD (tek PB) | 314.664,61 | 314.384,47 | 280,14 |
+
+Kutu **işaretliyken** (açılış/kapanış dahil): UPB 8.344.449.105,73 · SPB 170.148.850,83 (ikisi de dengeli).
+
+Tek PB seçimindeki tutarlar, Tüm PB'deki aynı para biriminin tutarlarıyla birebir aynı — beklenen davranış.
+
+⚠️ **Tüm PB modunda TRY ve USD netleri sıfır değil.** Nedeni veride doğrulandı: 4 karma para birimli fiş (bir satırı dövizli, karşı satırı TL) ve 3 satırda PB kodu girilmiş ama döviz tutarı boş bırakılmış. Prosedür de aynı sonucu verir. Denge kontrolü UPB ve SPB'de yapılır.
+
+Yukarıdaki "Tüm PB → …" satırları para birimine göre gruplanmış **SQL referanslarıdır**; raporda TPB seçiliyken bu dökümün karşılığı yoktur (karma satırlar boş kalır). Raporda tek bir para biriminin toplamını görmek için Para Birimi listesinden o kodu seç: EUR / GBP / USD satırları bu tabloyla birebir tutmalı.
+
+**Veri kontrolleri (2026-11-12, HANA)**
+- Açılış fişi (`TransType = -2`): 1.924 satır. Dahil edildiğinde toplam borç 8,34 milyar; prosedürün varsayılanıyla (hariç) 4,16 milyar. `TransType = -3` (kapanış) veride henüz yok.
+- `SYSDeb`/`SYSCred` dolu ve dengeli; sistem PB toplamı 169,2 milyon USD.
+- Dövizli satır: 207 (EUR 53, USD 152, GBP 2).
+- Cari: `JDT1.ShortName` yalnız `OCRD`'de karşılığı varsa gerçek caridir; kalan satırlarda muhasebe hesap kodudur ve cari sütunları boş kalır.
+- Hesapların tamamı tek tip: **31 hesap tamamen carili, 270 hesap tamamen carisiz, karma hesap yok.**
+
+**Cari kırılımında boş satır (düzeltildi, 2026-11-12)**
+
+Cari seviyesi seçiliyken carisi olmayan hesapların altında adı boş bir satır çıkıyordu (hesabın kendisini tekrarlıyordu). `Cari Dışı Satır` ölçüsü bunu engelliyor:
+
+```dax
+Cari Dışı Satır = ISINSCOPE ( Hareket[CariAdi] ) && ISBLANK ( SELECTEDVALUE ( Hareket[CariAdi] ) )
+```
+
+`ISINSCOPE` cari gerçekten bir satır seviyesiyse doğru döner; değer de boşsa `Borç`, `Alacak` ve `Para Birimi` boş döner. Matris bütün değer kolonları boş olan satırı göstermez. `Bakiye` ve `Açılış Bakiye` bunlardan türediği için kendiliğinden boşalır.
+
+Karma hesap olmadığı için **hiçbir tutar gizlenmez**: carisiz hesaplar zaten cari alt satırı üretmemeli.
+
 **Şablondan bilerek alınmayanlar:** `TrialType` ve `LV_M` dilimleyicileri (şablonda ne anlama geldikleri bilinmiyor), kırık gezinme ve yer imi butonları, `Dondurma` filtresi, 2024'e sabitlenmiş tarih aralığı.
 
 ## Dinamik Finans ekranı (şablondaki hâli)

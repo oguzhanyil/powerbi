@@ -1,0 +1,53 @@
+/// Prosedurdeki Currency parametresinin karsiligi; SAP B1 mizan ekranindaki tek acilir liste gibi:
+/// Tum PB (TPB), Yerel PB (UPB), Sistem PB (SPB) ve veride gecen her doviz kodu tek tek.
+/// Hicbir tabloya bagli degil (disconnected): filtre degil, olculerin SELECTEDVALUE ile
+/// okudugu bir "ayar"dir. Bkz. Hareket[Borç Ham].
+/// Doviz satirlari Hareket[ParaBirimi]'nden uretilir; yeni bir PB kullanilirsa liste kendiliginden buyur.
+table 'Para Birimi'
+	lineageTag: d3b535fa-414a-4f02-8653-d6ac37f93052
+
+	column 'Para Birimi'
+		dataType: string
+		lineageTag: be0b3eca-ff7d-4cbc-93e1-ecb92053c626
+		summarizeBy: none
+		sourceColumn: [Para Birimi]
+		sortByColumn: Sıra
+
+	/// UPB / SPB / TPB ya da dogrudan doviz kodu (EUR, USD, ...).
+	column Kod
+		dataType: string
+		isHidden
+		lineageTag: 85407298-ef76-4589-86dd-909d0063d191
+		summarizeBy: none
+		sourceColumn: [Kod]
+
+	column Sıra
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5f972b12-5fe8-4d6c-a86d-fcee6f5953f8
+		summarizeBy: none
+		sourceColumn: [Sıra]
+
+	partition 'Para Birimi' = calculated
+		mode: import
+		source =
+				UNION(
+				    DATATABLE(
+				        "Para Birimi", STRING,
+				        "Kod", STRING,
+				        "Sıra", INTEGER,
+				        {
+				            {"Tüm PB (TPB)", "TPB", 1},
+				            {"Yerel PB (UPB)", "UPB", 2},
+				            {"Sistem PB (SPB)", "SPB", 3}
+				        }
+				    ),
+				    SELECTCOLUMNS(
+				        FILTER(DISTINCT(Hareket[ParaBirimi]), NOT ISBLANK(Hareket[ParaBirimi])),
+				        "Para Birimi", Hareket[ParaBirimi],
+				        "Kod", Hareket[ParaBirimi],
+				        "Sıra", 4
+				    )
+				)
+

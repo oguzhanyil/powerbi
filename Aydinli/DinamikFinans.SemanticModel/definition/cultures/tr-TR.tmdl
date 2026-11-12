@@ -247,6 +247,16 @@ cultureInfo tr-TR
 			          "devir bakiye": {
 			            "State": "Generated"
 			          }
+			        },
+			        {
+			          "Açılış Bakiye": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },
@@ -1952,6 +1962,69 @@ cultureInfo tr-TR
 			        {
 			          "hesap seviyesi sıra": {
 			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "gösterim.seçenek": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Gösterim",
+			          "ConceptualProperty": "Seçenek"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Gösterim": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "para_birimi.para_birimi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Para Birimi",
+			          "ConceptualProperty": "Para Birimi"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Para Birimi": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "hareket.cariadi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hareket",
+			          "ConceptualProperty": "CariAdi"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Cari": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
 			          }
 			        }
 			      ]

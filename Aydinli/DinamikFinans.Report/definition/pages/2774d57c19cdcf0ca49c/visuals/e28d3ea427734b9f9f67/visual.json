@@ -43,7 +43,7 @@
               },
               "queryRef": "Hesap.LV 1",
               "nativeQueryRef": "Seviye 1",
-              "active": true,
+              "active": false,
               "displayName": "Seviye 1"
             },
             {
@@ -59,7 +59,7 @@
               },
               "queryRef": "Hesap.LV 2",
               "nativeQueryRef": "Seviye 2",
-              "active": true,
+              "active": false,
               "displayName": "Seviye 2"
             },
             {
@@ -75,7 +75,7 @@
               },
               "queryRef": "Hesap.LV 3",
               "nativeQueryRef": "Seviye 3",
-              "active": true,
+              "active": false,
               "displayName": "Seviye 3"
             },
             {
@@ -141,6 +141,22 @@
               "nativeQueryRef": "Seviye 7",
               "active": false,
               "displayName": "Seviye 7"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Hareket"
+                    }
+                  },
+                  "Property": "CariAdi"
+                }
+              },
+              "queryRef": "Hareket.CariAdi",
+              "nativeQueryRef": "Cari",
+              "active": false,
+              "displayName": "Cari"
             }
           ],
           "fieldParameters": [
@@ -156,7 +172,7 @@
                 }
               },
               "index": 1,
-              "length": 7
+              "length": 8
             }
           ]
         },
@@ -170,11 +186,26 @@
                       "Entity": "Hareket"
                     }
                   },
+                  "Property": "Para Birimi"
+                }
+              },
+              "queryRef": "Hareket.Para Birimi",
+              "nativeQueryRef": "Para Birimi"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Hareket"
+                    }
+                  },
                   "Property": "Devir Bakiye"
                 }
               },
               "queryRef": "Hareket.Devir Bakiye",
-              "nativeQueryRef": "Devir Bakiye"
+              "nativeQueryRef": "Devir Bakiye",
+              "displayName": "Açılış Bakiye"
             },
             {
               "field": {
@@ -233,6 +264,7 @@
             "queryRefs": [
               "Hesap.Firma Adı"
             ],
+            "isCollapsed": true,
             "identityKeys": [
               {
                 "Column": {
@@ -251,12 +283,14 @@
             "queryRefs": [
               "Hesap.LV 1"
             ],
+            "isCollapsed": true,
             "isPinned": true
           },
           {
             "queryRefs": [
               "Hesap.LV 2"
             ],
+            "isCollapsed": true,
             "isPinned": true
           },
           {
@@ -293,11 +327,40 @@
             ],
             "isCollapsed": true,
             "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "Hareket.CariAdi"
+            ],
+            "isCollapsed": true
           }
         ],
         "root": {}
       }
     ],
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "396.34146519483056D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Hesap.Firma Adı"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {}
+        }
+      ]
+    },
     "visualContainerObjects": {
       "title": [
         {
@@ -389,104 +452,6 @@
               }
             },
             "Property": "Firma Adı"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "7102f200ee61af63bc14",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Hesap"
-              }
-            },
-            "Property": "LV 3"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "e60dc24f57f77a0c16d2",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Hesap"
-              }
-            },
-            "Property": "LV 1"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "d968b3a92fd85f1c4cd2",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Hesap"
-              }
-            },
-            "Property": "LV 2"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "681cfdd1709f102088d6",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Hesap"
-              }
-            },
-            "Property": "LV 4"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "bd775d45e1b716a4dc7b",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Hesap"
-              }
-            },
-            "Property": "LV 5"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "17db69daff52ab370d8c",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Hesap"
-              }
-            },
-            "Property": "LV 6"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "e3e88ceac13d0c954282",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Hesap"
-              }
-            },
-            "Property": "LV 7"
           }
         },
         "type": "Categorical"

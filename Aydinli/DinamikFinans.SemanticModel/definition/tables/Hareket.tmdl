@@ -1,12 +1,20 @@
-/// Yevmiye satirlari (JDT1), tum firmalar. Tutarlar yerel para birimi (TRY); doviz tutarlari ayri sutunda.
+/// Yevmiye satirlari (JDT1), tum firmalar. SAP B1 HS_TrialBalanceNewHANA prosedurunun
+/// para birimi (Currency), acilis/kapanis fisi (kapanisBakiye) ve cari detay (CariDetay)
+/// mantigi bu tabloya tasindi. Ayrinti: Aydinli/README.md.
 table Hareket
 	lineageTag: 59120828-8967-48e0-b1c9-26693f370dfb
 
-	measure Borç = SUM(Hareket[BorcTutar])
+	/// Onay kutusu bossa acilis/kapanis fisleri disarida kalir (prosedurun varsayilani).
+	/// Olcu referansi CALCULATE icinde yeniden hesaplanir; VAR kullanilsaydi hesaplanmazdi.
+	measure Borç =
+			IF([Cari Dışı Satır], BLANK(),
+			    IF([Açılış Dahil], [Borç Ham], CALCULATE([Borç Ham], Hareket[FisTuru] = "Normal hareket")))
 		formatString: #,0.00
 		lineageTag: 74b0fa77-8b2c-4aac-81c0-08a7858e3afd
 
-	measure Alacak = SUM(Hareket[AlacakTutar])
+	measure Alacak =
+			IF([Cari Dışı Satır], BLANK(),
+			    IF([Açılış Dahil], [Alacak Ham], CALCULATE([Alacak Ham], Hareket[FisTuru] = "Normal hareket")))
 		formatString: #,0.00
 		lineageTag: b8c08465-68cd-47c4-9bc6-14d22c19236f
 
@@ -14,8 +22,9 @@ table Hareket
 		formatString: #,0.00
 		lineageTag: 64d47c40-2a8b-4e28-a03c-ca9b1e5b778e
 
-	/// Secili donemin ilk gununden onceki tum hareketlerin bakiyesi.
-	/// Tarih filtresi kaldirilip yerine "ilk gunden once" filtresi konur.
+	/// Prosedurdeki devreden=1: secili donemin ilk gununden onceki tum hareketlerin bakiyesi
+	/// (= acilis bakiyesi). Tarih filtresi kaldirilip yerine "ilk gunden once" filtresi konur.
+	/// Fis turu ve para birimi filtreleri korunur.
 	measure 'Devir Bakiye' =
 			VAR IlkGun = MIN(Tarih[Tarih])
 			RETURN
@@ -23,10 +32,12 @@ table Hareket
 		formatString: #,0.00
 		lineageTag: 0be520ca-8e47-491c-9f61-40179424d2d1
 
+	/// Prosedurdeki kapanis bakiyesi: devir + donem neti.
 	measure 'Kapanış Bakiye' = [Devir Bakiye] + [Bakiye]
 		formatString: #,0.00
 		lineageTag: ca37f61e-cadf-4809-b559-d99ebe1775dc
 
+	/// Ham doviz tutarlari (FCDebit/FCCredit). Para birimi modundan bagimsizdir.
 	measure 'Döviz Borç' = SUM(Hareket[DovizBorcTutar])
 		formatString: #,0.00
 		lineageTag: 1c4222d1-ccda-47b4-be0d-8b04d4d5f9a0
@@ -54,7 +65,7 @@ table Hareket
 			    IF(ISBLANK(b), BLANK(), FORMAT(ABS(b), "#,0") & IF(b < 0, " A", " B"))
 		lineageTag: 038b9a80-27d3-4b65-ac9e-e3a796e2077f
 
-	/// Baslik bandindaki dinamik secim ozeti: firma + donem.
+	/// Baslik bandindaki dinamik secim ozeti: firma + donem + para birimi modu.
 	measure 'Seçim Özeti' =
 			VAR SeciliFirma = COUNTROWS(VALUES(Firma[FirmaAdi]))
 			VAR TumFirma = COUNTROWS(ALL(Firma[FirmaAdi]))
@@ -65,15 +76,95 @@ table Hareket
 			        SeciliFirma & " firma seçili")
 			VAR Ilk = IF(ISFILTERED(Tarih), MIN(Tarih[Tarih]), CALCULATE(MIN(Hareket[FisTarihi]), REMOVEFILTERS(Tarih)))
 			VAR Son = IF(ISFILTERED(Tarih), MAX(Tarih[Tarih]), CALCULATE(MAX(Hareket[FisTarihi]), REMOVEFILTERS(Tarih)))
+			VAR Mod = SELECTEDVALUE('Para Birimi'[Para Birimi], "Yerel PB (UPB)")
+			VAR Acilis = IF([Açılış Dahil], "  ·  açılış/kapanış dahil", "")
 			RETURN
 			    FirmaMetni & "   |   " & FORMAT(Ilk, "dd.MM.yyyy") & " – " & FORMAT(Son, "dd.MM.yyyy")
+			        & "   |   " & Mod & Acilis
 		lineageTag: 0788c884-98db-4bbb-894d-49212109a9bb
 
-	/// Firma + fis no: fis numaralari her sirkette 1'den basladigi icin tek basina tekil degil.
 	/// Kapak sayfasi icin: rapordaki firma sayisi (FirmaListesi).
 	measure 'Firma Sayısı' = COUNTROWS(Firma)
 		formatString: #,0
 		lineageTag: c82b6086-2b4c-4e90-8958-f06e5b7ed578
+
+	/// Cari detayda: kac farkli cari (musteri/tedarikci) var.
+	measure 'Cari Sayısı' = DISTINCTCOUNT(Hareket[CariKodu])
+		formatString: #,0
+		lineageTag: bc0c5d71-3d05-41e5-b066-2e846cea4607
+
+	/// Acilis/kapanis onay kutusu isaretli mi? (prosedurdeki kapanisBakiye parametresi)
+	/// 'Gösterim' tek satirlik bagimsiz tablodur; dilimleyicide secili ise ISFILTERED dogru doner.
+	measure 'Açılış Dahil' = ISFILTERED('Gösterim'[Seçenek])
+		isHidden
+		lineageTag: 2e4bd59e-495c-4005-b2c3-483d2ac77705
+
+	/// Para birimi secimine gore kaynak sutunu secer (prosedurdeki Currency parametresi):
+	/// UPB = yerel (Debit), SPB = sistem (SYSDeb), TPB = islem PB, tek PB = FCDebit + o PB filtresi.
+	/// TPB'de karma satirda BLANK doner: farkli para birimleri toplanmaz.
+	measure 'Borç Ham' =
+			VAR Kod = SELECTEDVALUE('Para Birimi'[Kod], "UPB")
+			RETURN
+			    SWITCH(Kod,
+			        "UPB", SUM(Hareket[BorcTutar]),
+			        "SPB", SUM(Hareket[SistemBorcTutar]),
+			        "TPB", IF([Karma PB], BLANK(), SUM(Hareket[IslemBorcTutar])),
+			        CALCULATE(SUM(Hareket[DovizBorcTutar]), Hareket[ParaBirimi] = Kod)
+			    )
+		formatString: #,0.00
+		isHidden
+		lineageTag: 3955b52b-4363-40d8-a6c7-7d707812a723
+
+	measure 'Alacak Ham' =
+			VAR Kod = SELECTEDVALUE('Para Birimi'[Kod], "UPB")
+			RETURN
+			    SWITCH(Kod,
+			        "UPB", SUM(Hareket[AlacakTutar]),
+			        "SPB", SUM(Hareket[SistemAlacakTutar]),
+			        "TPB", IF([Karma PB], BLANK(), SUM(Hareket[IslemAlacakTutar])),
+			        CALCULATE(SUM(Hareket[DovizAlacakTutar]), Hareket[ParaBirimi] = Kod)
+			    )
+		formatString: #,0.00
+		isHidden
+		lineageTag: e0b64bb5-5eb1-40b2-abd7-16210e90c7b5
+
+	/// Matristeki "Para Birimi" kolonu: gosterilen tutarlarin hangi para biriminde oldugu.
+	/// Tum PB modunda satirda birden fazla PB varsa tutarlar bos birakilir; bu kolon nedenini yazar.
+	measure 'PB Ham' =
+			VAR Kod = SELECTEDVALUE('Para Birimi'[Kod], "UPB")
+			VAR IslemPB = CONCATENATEX(VALUES(Hareket[IslemParaBirimi]), Hareket[IslemParaBirimi], ", ")
+			RETURN
+			    SWITCH(Kod,
+			        "UPB", CONCATENATEX(VALUES(Hareket[YerelPB]), Hareket[YerelPB], ", "),
+			        "SPB", CONCATENATEX(VALUES(Hareket[SistemPB]), Hareket[SistemPB], ", "),
+			        "TPB", IF([Karma PB], "Karma: " & IslemPB, IslemPB),
+			        Kod
+			    )
+		isHidden
+		lineageTag: c9aaf729-dc80-4771-b4c0-23a87647a9a9
+
+	/// Bos cari satirinda bu da bos donmeli: matris ancak BUTUN deger kolonlari bossa satiri gizler.
+	measure 'Para Birimi' =
+			IF([Cari Dışı Satır], BLANK(),
+			    IF([Açılış Dahil], [PB Ham], CALCULATE([PB Ham], Hareket[FisTuru] = "Normal hareket")))
+		lineageTag: d01dc361-1bfc-45da-bcb9-ef25cb29625a
+
+	/// Bulunulan satirda (firma/hesap/cari kirilimi) birden fazla para birimi var mi?
+	/// Yalniz Tum PB (TPB) modunda olusabilir; UPB/SPB zaten tek para birimine cevrilmistir,
+	/// tek PB seciminde de satirlar o para birimine suzulur.
+	measure 'Karma PB' = COUNTROWS(VALUES(Hareket[IslemParaBirimi])) > 1
+		isHidden
+		lineageTag: e9920a0d-bafd-447f-8eab-a66f48f88a9a
+
+	/// Cari kirilimi acikken, carisi olmayan hesaplarin altinda bos bir satir olusuyordu
+	/// (JDT1.ShortName muhasebe hesaplarinda cari degil, hesap kodudur -> CariAdi bos).
+	/// ISINSCOPE: Cari gercekten bir satir seviyesi mi? Oyleyse ve deger bossa olculer bos doner,
+	/// matris butun degerleri bos olan satiri gostermez.
+	/// Guvenli: veride karma hesap yok (2026-11-12: 31 hesap tamamen carili, 270 tamamen carisiz),
+	/// yani gizlenen satir hicbir tutari saklamaz.
+	measure 'Cari Dışı Satır' = ISINSCOPE(Hareket[CariAdi]) && ISBLANK(SELECTEDVALUE(Hareket[CariAdi]))
+		isHidden
+		lineageTag: 1c9446cc-81ed-4e1b-b904-0bfa09d8838c
 
 	column Firma
 		dataType: string
@@ -120,6 +211,7 @@ table Hareket
 
 	column MuhatapKodu
 		dataType: string
+		isHidden
 		lineageTag: 6e39c50d-a664-48f7-bfc4-ebb032118476
 		summarizeBy: none
 		sourceColumn: MuhatapKodu
@@ -144,6 +236,7 @@ table Hareket
 		summarizeBy: sum
 		sourceColumn: AlacakTutar
 
+	/// Ham FCCurrency: yalniz dovizli satirlarda dolu (TL satirlarda bos).
 	column ParaBirimi
 		dataType: string
 		lineageTag: d362d591-7434-4eab-9cd7-2f97071fcd3f
@@ -164,32 +257,140 @@ table Hareket
 		summarizeBy: sum
 		sourceColumn: DovizAlacakTutar
 
+	/// Prosedurdeki kapanisBakiye parametresinin karsiligi. Prosedurun varsayilani (kapanisBakiye=0)
+	/// TransType -2 ve -3'u (acilis/kapanis fisi) HARIC tutar; dilimleyicide "Normal hareket" secilir.
+	column FisTuru
+		dataType: string
+		lineageTag: 83a34706-4045-491b-8bb5-549185bd2933
+		summarizeBy: none
+		sourceColumn: FisTuru
+
+	/// JDT1.ShortName yalniz OCRD'de karsiligi varsa cari kodudur; muhasebe hesaplarinda bostur.
+	column CariKodu
+		dataType: string
+		lineageTag: d180ee8a-004e-41ac-aaa5-4afa29d5c79b
+		summarizeBy: none
+		sourceColumn: CariKodu
+
+	column CariAdi
+		dataType: string
+		lineageTag: 96d343b8-c523-4063-8de3-14a333bfc9e8
+		summarizeBy: none
+		sourceColumn: CariAdi
+
+	column CariTipi
+		dataType: string
+		lineageTag: 090a35d7-63da-4fe9-9aae-9be3eae435e3
+		summarizeBy: none
+		sourceColumn: CariTipi
+
+	/// Sistem para birimi (OADM.SysCurrncy = USD) tutarlari: prosedurdeki Currency='SPB'.
+	column SistemBorcTutar
+		dataType: double
+		isHidden
+		lineageTag: 977da416-ea5b-4c12-9401-95ed018bc08b
+		summarizeBy: sum
+		sourceColumn: SistemBorcTutar
+
+	column SistemAlacakTutar
+		dataType: double
+		isHidden
+		lineageTag: 3ab8dab4-e386-4956-8dad-f77600c5bf86
+		summarizeBy: sum
+		sourceColumn: SistemAlacakTutar
+
+	/// Islem para birimi (prosedurdeki Currency='TPB'): satirin kendi para birimi.
+	/// TL satirlarda yerel PB adi, dovizli satirlarda FCCurrency.
+	column IslemParaBirimi
+		dataType: string
+		lineageTag: 2013f405-758f-4ef7-8eca-465d072ee8a3
+		summarizeBy: none
+		sourceColumn: IslemParaBirimi
+
+	column IslemBorcTutar
+		dataType: double
+		isHidden
+		lineageTag: 0884d4f4-c3f7-4fb0-ba26-47116dfde8ec
+		summarizeBy: sum
+		sourceColumn: IslemBorcTutar
+
+	column IslemAlacakTutar
+		dataType: double
+		isHidden
+		lineageTag: 8da08764-3312-4dec-b917-76a21f7dadd8
+		summarizeBy: sum
+		sourceColumn: IslemAlacakTutar
+
+	/// Firmanin yerel (OADM.MainCurncy) ve sistem (OADM.SysCurrncy) para birimi kodlari.
+	/// Matristeki "Para Birimi" kolonu bunlari okur; kod sabit yazilmaz.
+	column YerelPB
+		dataType: string
+		isHidden
+		lineageTag: f71d5494-706d-4b11-81bf-86fff38683c0
+		summarizeBy: none
+		sourceColumn: YerelPB
+
+	column SistemPB
+		dataType: string
+		isHidden
+		lineageTag: 07d8524d-da90-43ea-ab5f-537f1a333fcd
+		summarizeBy: none
+		sourceColumn: SistemPB
+
 	partition Hareket = m
 		mode: import
 		source =
 				let
 				    FirmaSql = (db as text) as text =>
+				        // Yerel para birimi (OADM.MainCurncy) firma basina okunur; TPB karsilastirmasinda kullanilir.
+				        let
+				            Yerel  = "(SELECT ""MainCurncy"" FROM """ & db & """.OADM)",
+				            Sistem = "(SELECT ""SysCurrncy"" FROM """ & db & """.OADM)"
+				        in
 				        "SELECT '" & db & "' ""Firma"""
 				        & ", '" & db & ":' || T1.""Account"" ""HesapKey"""
 				        & ", T1.""RefDate"" ""FisTarihi"""
 				        & ", T1.""TransId"" ""FisNo"""
 				        & ", T1.""Line_ID"" ""SatirNo"""
 				        & ", T1.""TransType"" ""IslemTuru"""
+				        // kapanisBakiye: TransType -2 = acilis fisi, -3 = kapanis fisi
+				        & ", CASE WHEN T1.""TransType"" IN (-2,-3) THEN 'Açılış/kapanış fişi' ELSE 'Normal hareket' END ""FisTuru"""
 				        & ", T1.""ShortName"" ""MuhatapKodu"""
+				        // CariDetay: ShortName yalniz OCRD'de varsa cari
+				        & ", CASE WHEN T2.""CardCode"" IS NULL THEN NULL ELSE T1.""ShortName"" END ""CariKodu"""
+				        & ", T2.""CardName"" ""CariAdi"""
+				        & ", CASE T2.""CardType"" WHEN 'C' THEN 'Müşteri' WHEN 'S' THEN 'Tedarikçi' ELSE NULL END ""CariTipi"""
 				        & ", T1.""LineMemo"" ""Aciklama"""
 				        & ", T1.""Debit"" ""BorcTutar"""
 				        & ", T1.""Credit"" ""AlacakTutar"""
+				        // Currency='SPB': sistem para birimi
+				        & ", T1.""SYSDeb"" ""SistemBorcTutar"""
+				        & ", T1.""SYSCred"" ""SistemAlacakTutar"""
+				        & ", " & Yerel & " ""YerelPB"""
+				        & ", " & Sistem & " ""SistemPB"""
+				        // Currency='TPB': islem para birimi
+				        & ", IFNULL(T1.""FCCurrency"", " & Yerel & ") ""IslemParaBirimi"""
+				        & ", CASE WHEN IFNULL(T1.""FCCurrency"", " & Yerel & ") = " & Yerel & " THEN T1.""Debit"" ELSE T1.""FCDebit"" END ""IslemBorcTutar"""
+				        & ", CASE WHEN IFNULL(T1.""FCCurrency"", " & Yerel & ") = " & Yerel & " THEN T1.""Credit"" ELSE T1.""FCCredit"" END ""IslemAlacakTutar"""
 				        & ", T1.""FCCurrency"" ""ParaBirimi"""
 				        & ", T1.""FCDebit"" ""DovizBorcTutar"""
 				        & ", T1.""FCCredit"" ""DovizAlacakTutar"""
-				        & " FROM """ & db & """.JDT1 T1",
+				        & " FROM """ & db & """.JDT1 T1"
+				        & " LEFT JOIN """ & db & """.OCRD T2 ON T2.""CardCode"" = T1.""ShortName""",
 				    Sorgu = Text.Combine(List.Transform(FirmaListesi, FirmaSql), " UNION ALL "),
 				    Kaynak = Odbc.Query(HanaBaglanti, Sorgu),
 				    Tipler = Table.TransformColumnTypes(Kaynak, {
 				        {"Firma", type text}, {"HesapKey", type text}, {"FisTarihi", type date},
 				        {"FisNo", Int64.Type}, {"SatirNo", Int64.Type}, {"IslemTuru", type text},
-				        {"MuhatapKodu", type text}, {"Aciklama", type text},
-				        {"BorcTutar", type number}, {"AlacakTutar", type number}, {"ParaBirimi", type text},
+				        {"FisTuru", type text}, {"MuhatapKodu", type text},
+				        {"CariKodu", type text}, {"CariAdi", type text}, {"CariTipi", type text},
+				        {"Aciklama", type text},
+				        {"BorcTutar", type number}, {"AlacakTutar", type number},
+				        {"SistemBorcTutar", type number}, {"SistemAlacakTutar", type number},
+				        {"YerelPB", type text}, {"SistemPB", type text},
+				        {"IslemParaBirimi", type text},
+				        {"IslemBorcTutar", type number}, {"IslemAlacakTutar", type number},
+				        {"ParaBirimi", type text},
 				        {"DovizBorcTutar", type number}, {"DovizAlacakTutar", type number}})
 				in
 				    Tipler

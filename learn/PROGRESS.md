@@ -68,6 +68,9 @@ Gerçek bir görev sırasında açıklandı; alıştırma veya kendi açıklaman
 | 2026-11-11 | "Gösterilen kayıt" deseni (seçim yoksa varsayılan), hesaplanmış ayar tablosu, detaya git | 8, 9 | Cari ekstre ve muhatap kartının boş açılmaması |
 | 2026-11-11 | ABC (Pareto) sınıfı, `ALLSELECTED`, analiz tarihine göre segment | 8 | Müşteri analizi sayfası |
 | 2026-11-11 | Deterministik sahte veri (`HASHBYTES`) | 5 | Boş ERP modülleri için demo verisi |
+| 2026-11-12 | ERP rapor prosedürünün parametrelerini modele dağıtmak (dilimleyici / ölçü / seviye / taşınmaz) | 6, 7, 8 | 21 parametreli bir mizan prosedüründen üç mekanizmanın taşınması |
+| 2026-11-12 | Bağlantısız mod tablosu + `SWITCH`: ölçünün hangi kaynak sütunu toplayacağını kullanıcı seçer | 8 | Yerel / sistem / işlem para birimi seçicisi |
+| 2026-11-12 | ERP'nin önceden çevirdiği para birimi kolonları; işlem PB'de "borç = alacak" değişmezinin geçersizliği | 6, 11 | Karma para birimli fiş ve eksik döviz tutarı |
 
 ## Pekiştirilmesi gereken konular
 

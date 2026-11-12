@@ -18,6 +18,8 @@ ref table Hareket
 ref table Tarih
 ref table SonYenileme
 ref table 'Hesap Seviyesi'
+ref table 'Para Birimi'
+ref table Gösterim
 
 ref cultureInfo tr-TR
 
