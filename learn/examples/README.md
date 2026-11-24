@@ -42,4 +42,5 @@ Alıştırma için örneği **`-deneme`** ekiyle kopyala (`kosul-sirasi-deneme.j
 | [kur-cevrimi.js](kur-cevrimi.js) | Günlük kur, boşluk doldurma, kur yönü, tarihsel / değerleme farkı, gün gün çevirme | [kur-cevrimi](../power-bi/kur-cevrimi.md) | `node` ile çalıştırıldı |
 | [deterministik-sahte-veri.sql](deterministik-sahte-veri.sql) | Hash ile tekrarlanabilir veri; `NEWID()` karşılaştırması | [deterministik-sahte-veri](../sql/deterministik-sahte-veri.md) | LocalDB'de çalıştırıldı |
 | [para-birimi-modlari.sql](para-birimi-modlari.sql) | ERP'nin üç para birimi kolonu; işlem PB modunda para birimi başına dengenin bozulması | [erp-proseduru-modele-tasimak](../power-bi/erp-proseduru-modele-tasimak.md), [kur-cevrimi §11](../power-bi/kur-cevrimi.md#11-başka-bir-yol-erp-tutarı-zaten-çevirmişse) | HANA'da çalıştırıldı |
+| [json-dizi-duzlesmesi.ps1](json-dizi-duzlesmesi.ps1) | Dizi içinde dizinin düzleşmesi; iki doğru yöntem; yazmadan önce yapı kontrolü | [node-json-oku-degistir-yaz §7](../programming/node-json-oku-degistir-yaz.md#7-sık-yapılan-hatalar) | çalıştırıldı (PowerShell 5.1) |
 | [veri/](veri/) | Örneklerin girdi dosyaları (uydurma) | — | — |

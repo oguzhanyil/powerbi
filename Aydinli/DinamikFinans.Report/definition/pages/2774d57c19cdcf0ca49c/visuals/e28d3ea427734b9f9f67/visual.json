@@ -43,7 +43,7 @@
               },
               "queryRef": "Hesap.LV 1",
               "nativeQueryRef": "Seviye 1",
-              "active": false,
+              "active": true,
               "displayName": "Seviye 1"
             },
             {
@@ -264,7 +264,6 @@
             "queryRefs": [
               "Hesap.Firma Adı"
             ],
-            "isCollapsed": true,
             "identityKeys": [
               {
                 "Column": {
@@ -283,50 +282,43 @@
             "queryRefs": [
               "Hesap.LV 1"
             ],
-            "isCollapsed": true,
-            "isPinned": true
+            "isCollapsed": true
           },
           {
             "queryRefs": [
               "Hesap.LV 2"
             ],
-            "isCollapsed": true,
-            "isPinned": true
+            "isCollapsed": true
           },
           {
             "queryRefs": [
               "Hesap.LV 3"
             ],
-            "isCollapsed": true,
-            "isPinned": true
+            "isCollapsed": true
           },
           {
             "queryRefs": [
               "Hesap.LV 4"
             ],
-            "isCollapsed": true,
-            "isPinned": true
+            "isCollapsed": true
           },
           {
             "queryRefs": [
               "Hesap.LV 5"
             ],
-            "isCollapsed": true,
-            "isPinned": true
+            "isCollapsed": true
           },
           {
             "queryRefs": [
               "Hesap.LV 6"
             ],
-            "isCollapsed": true,
-            "isPinned": true
+            "isCollapsed": true
           },
           {
             "queryRefs": [
               "Hesap.LV 7"
             ],
-            "isCollapsed": true,
-            "isPinned": true
+            "isCollapsed": true
           },
           {
             "queryRefs": [

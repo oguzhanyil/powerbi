@@ -196,6 +196,83 @@ Borç = IF ( [Cari Dışı Satır], BLANK (), <normal hesap> )
 1. **Bütün değer kolonlarını boşalt.** Tek bir kolon (ör. bir metin etiketi) dolu kalırsa matris satırı yine gösterir.
 2. **Önce veriyi kontrol et.** Bir üst satırın hem kırılımlı hem kırılımsız alt kayıtları varsa, kırılımsız kısmı gizlemek tutarı ekrandan siler ama üst toplamda bırakır: çocuklar toplamı ana satırı tutmaz. Bu dersin çıktığı projede böyle bir karma kayıt olmadığı SQL ile doğrulandı, o yüzden gizlemek güvenliydi. Karma varsa gizlemek yerine etiketlemek (ör. "(cari dışı)") gerekir.
 
+### 4.4. Aralık parametreleri (başlangıç – bitiş)
+
+ERP ekranlarında "şu koddan şu koda" tipi iki kutu yaygındır (`kod1` / `kod2`). Power BI'da tek bir dilimleyici bunu yapamaz: metin sütunlarında "arasında" kipi yoktur.
+
+Desen, mod seçicinin ikizidir — **iki bağımsız tablo**, her biri olası değerlerin listesi:
+
+```dax
+Kod Aralığı Başlangıç = SELECTCOLUMNS ( DISTINCT ( Hesap[HesapKodu] ), "Başlangıç", Hesap[HesapKodu] )
+-- Bitiş tablosu da aynı
+
+Borç =
+VAR Bas = SELECTEDVALUE ( 'Kod Aralığı Başlangıç'[Başlangıç] )
+VAR Bit = SELECTEDVALUE ( 'Kod Aralığı Bitiş'[Bitiş] )
+RETURN
+    CALCULATE (
+        [Borç Ham],
+        KEEPFILTERS ( FILTER ( VALUES ( Hesap[HesapKodu] ),
+            ( ISBLANK ( Bas ) || Hesap[HesapKodu] >= Bas )
+                && ( ISBLANK ( Bit ) || Hesap[HesapKodu] <= Bit ) ) )
+    )
+```
+
+Üç ayrıntı:
+
+- **`ISBLANK` kontrolü** sınır seçilmediğinde o tarafı etkisiz bırakır. Olmazsa boş seçim her şeyi süzer.
+- **`VALUES`, `ALL` değil.** `VALUES` o anki bağlamda görünen kodları verir (bir hesap satırında tek kod); `ALL` bütün kodları getirip gereksiz iş yapar. Sonuç aynı, maliyet farklı.
+- **Filtre, üst toplamları da keser.** Aralık dışındaki hesaplar hiçbir seviyede toplama girmez — istenen de budur.
+- **Dilimleyiciyi aranabilir yap.** Liste binlerce kod içerebilir; arama kutusu olmadan kullanılamaz. PBIR'da bu, slicer'ın `objects.general` bloğundaki `selfFilterEnabled` özelliğidir (Desktop'ta: Biçim → Dilimleyici ayarları → Arama). Tek seçim için ayrıca `objects.selection.singleSelect`.
+- **İki sınırı ters sırala.** Başlangıç artan, bitiş azalan (`query.sortDefinition` → `Descending`); böylece iki sınır da listenin başından seçilir.
+
+### 4.4.1. Alan parametresinde sıra: tıklama sırası kazanır
+
+Alan parametresi tablosundaki sıra sütunu (`sortByColumn`) alanların **dilimleyicide** görünme sırasını belirler. Ama matrise **tıklama sırasıyla** yerleşirler: kullanıcı önce "Seviye 4" sonra "Seviye 3" seçerse kırılım `4 > 3` olur — hiyerarşi ters döner.
+
+Bunu dosyadan doğrulayabilirsin: Desktop hem dilimleyicinin kayıtlı seçimini hem görselin satır alanlarını tıklama sırasıyla yazar.
+
+```
+"projections": [ … "Hesap.LV 4", "Hesap.LV 3" ]     ← tıklama sırası, Sıra değil
+```
+
+Yapılabilecekler:
+
+| Yol | Sonuç |
+|---|---|
+| Kayıtlı durumu dosyada sıraya sokmak | Rapor **doğru sırayla açılır**; sonraki tıklamalarda yine bozulabilir. Riskli: bkz. aşağıdaki uyarı |
+| Kullanıcıya "artan sırada seç" demek | İşe yarar ama hatırlanması gerekir |
+| Alan parametresinden vazgeçip sabit hiyerarşi | Sıra garanti olur, seviye seçme özelliği kaybolur |
+
+Model tarafından değiştirilemez; sıra sütunu burada devreye girmez. Kayıtlı durumu düzeltmek, dosyaya yazılan üç yeri birlikte sıraya sokmayı gerektirir: görselin `projections` dizisi, `expansionStates.levels` ve dilimleyicinin kayıtlı seçimi (`Values`, `decomposedIdentities.values`, `valueMap` — üçü paralel dizidir, birini sıralayıp ötekini unutursan etiketler değerlerle karışır).
+
+> ⚠️ Bu dosyalardaki `Values` ve `decomposedIdentities.values` **dizi içinde dizi**dir. Bir JSON aracından geçirip yeniden yazarken bu yapı düzleşebilir ve rapor açılmaz olur. Gerçek bir denemede tam olarak bu oldu. Yöntem ve korunma: [node-json-oku-degistir-yaz.md §7](../programming/node-json-oku-degistir-yaz.md#7-sık-yapılan-hatalar).
+
+**Metin mi sayı mı?** Kod sütunu metinse karşılaştırma **alfabetik** olur ve kodlar farklı uzunluktaysa sezgiye ters sonuç verir: `"2" < "200"` doğrudur, yani `100`–`200` aralığı `2` kodunu da içine alır. Bu bir hata değil; prosedürün `WHERE kod >= :kod1 AND kod <= :kod2` ifadesi de aynı şeyi yapar. Önemli olan **aynı davranışı** üretmektir, çünkü kullanıcı iki raporu karşılaştıracaktır. Sayıya çevirmek daha "doğru" görünebilir ama kodlarda harf varsa (ör. `A00…`) çevrim patlar ve ERP'yle tutmaz.
+
+### 4.5. Küçük ama önemli: ayraç seçimi
+
+Kod ve adı tek sütunda birleştirmek yaygındır (`1000100001 > KASA HESABI TL`). Ayracı seçerken **veriye bak**: bu dersin çıktığı projede ayraç `-` idi ve hesap adlarının dörtte birinde zaten `-` geçiyordu; kullanıcı Excel'de "metni sütunlara böl" yaptığında satırlar yanlış yerden kırılıyordu.
+
+Kod sütununu ararken de acele etme: ERP'lerde aynı anlamdaki alan beklediğin tabloda ve beklediğin yazımla olmayabilir (bir harf farkı, ya da ana tablo yerine onun uzantı tablosu). "Yok" demeden önce şema genelinde kolon adını ara:
+
+```sql
+SELECT table_name, column_name
+FROM bilgi_semasi_kolonlari
+WHERE UPPER(column_name) LIKE '%ARADIGIN_PARCA%';
+```
+
+Ayraç adayını seçmeden önce de tek bir sorgu yeter:
+
+```sql
+SELECT COUNT(*) AS toplam,
+       SUM(CASE WHEN ad LIKE '%-%' THEN 1 ELSE 0 END) AS tire,
+       SUM(CASE WHEN ad LIKE '%>%' THEN 1 ELSE 0 END) AS buyuktur
+FROM hesaplar;
+```
+
+Hiç geçmeyen karakteri seç. Birleştirilen bütün alanlarda (hesap, cari, şirket) **aynı** ayracı kullan; kullanıcı tek bir kuralla ayrıştırabilsin.
+
 ## 5. Açıklamalı örnek
 
 [examples/para-birimi-modlari.sql](../examples/para-birimi-modlari.sql) — HANA'da çalıştırıldı.

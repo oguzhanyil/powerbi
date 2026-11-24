@@ -20,6 +20,8 @@ ref table SonYenileme
 ref table 'Hesap Seviyesi'
 ref table 'Para Birimi'
 ref table Gösterim
+ref table 'Hesap Aralığı Başlangıç'
+ref table 'Hesap Aralığı Bitiş'
 
 ref cultureInfo tr-TR
 

@@ -1,0 +1,21 @@
+/// Prosedurdeki acctcode1 parametresi: hesap araliginin ALT siniri.
+/// Hicbir tabloya bagli degil (disconnected); olculer SELECTEDVALUE ile okur, CALCULATE ile suzer.
+/// Secim yoksa alt sinir uygulanmaz. Karsilastirma METIN siralamasina gore yapilir -
+/// hesap kodlari sabit genislikte oldugu icin prosedurdeki ">= acctcode1" ile ayni sonucu verir.
+table 'Hesap Aralığı Başlangıç'
+	lineageTag: 987d7ef9-5d6e-4c16-b2f6-bfcdca839b50
+
+	column 'Hesap Kodu (başlangıç)'
+		dataType: string
+		lineageTag: 34f254f6-dc8b-4fb6-8db6-753e70103f1d
+		summarizeBy: none
+		sourceColumn: [Hesap Kodu (başlangıç)]
+
+	partition 'Hesap Aralığı Başlangıç' = calculated
+		mode: import
+		source =
+				SELECTCOLUMNS(
+				    DISTINCT(Hesap[HesapKodu]),
+				    "Hesap Kodu (başlangıç)", Hesap[HesapKodu]
+				)
+

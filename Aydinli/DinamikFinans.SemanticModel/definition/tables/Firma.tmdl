@@ -1,3 +1,5 @@
+/// Rapora giren sirketler. Sirket kodu ADM1."GlblLocNum" alanindan gelir
+/// (dikkat: kolon adi GlbLocNum degil, GlblLocNum). Her sirket semasinda ADM1 tek satirdir.
 table Firma
 	lineageTag: f03be3da-4b23-4581-af04-0f775509ba0c
 
@@ -8,20 +10,38 @@ table Firma
 		summarizeBy: none
 		sourceColumn: Firma
 
+	/// "6010 > AYDINLI ..." - ayrac hesap ve cari adlariyla ayni (bkz. Hesap.tmdl).
 	column FirmaAdi
 		dataType: string
 		lineageTag: 2aead4b9-6430-4505-8803-f824250994f2
 		summarizeBy: none
 		sourceColumn: FirmaAdi
+		sortByColumn: FirmaKodu
+
+	/// Sirket kodu (4 hane, 9 sirkette de dolu ve tekil). FirmaAdi bu sutuna gore siralanir.
+	column FirmaKodu
+		dataType: string
+		lineageTag: e446b56e-b535-4399-9a4d-a1d92f9dd1b2
+		summarizeBy: none
+		sourceColumn: FirmaKodu
 
 	partition Firma = m
 		mode: import
 		source =
 				let
-				    Liste = Text.Combine(List.Transform(FirmaListesi, each "'" & _ & "'"), ","),
-				    Sorgu = "SELECT ""dbName"" ""Firma"", ""cmpName"" ""FirmaAdi"" FROM ""SBOCOMMON"".""SRGC"" WHERE ""dbName"" IN (" & Liste & ")",
+				    // Sirket adi ve kodu ayni semadan okunur; ADM1 ve OADM birer satir oldugu icin
+				    // CROSS JOIN tek satir uretir. Kod bossa ad tek basina gosterilir.
+				    FirmaSql = (db as text) as text =>
+				        "SELECT '" & db & "' ""Firma"""
+				        & ", T1.""GlblLocNum"" ""FirmaKodu"""
+				        & ", CASE WHEN T1.""GlblLocNum"" IS NULL OR T1.""GlblLocNum"" = ''"
+				        & "       THEN T0.""CompnyName"""
+				        & "       ELSE T1.""GlblLocNum"" || ' > ' || T0.""CompnyName"" END ""FirmaAdi"""
+				        & " FROM """ & db & """.OADM T0 CROSS JOIN """ & db & """.ADM1 T1",
+				    Sorgu = Text.Combine(List.Transform(FirmaListesi, FirmaSql), " UNION ALL "),
 				    Kaynak = Odbc.Query(HanaBaglanti, Sorgu),
-				    Tipler = Table.TransformColumnTypes(Kaynak, {{"Firma", type text}, {"FirmaAdi", type text}})
+				    Tipler = Table.TransformColumnTypes(Kaynak, {
+				        {"Firma", type text}, {"FirmaKodu", type text}, {"FirmaAdi", type text}})
 				in
 				    Tipler
 

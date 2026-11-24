@@ -103,6 +103,36 @@ fs.writeFileSync(dosya, t, 'utf8');
 | Göreli yol: `fs.readFileSync('visual.json')` | Betik başka klasörden çalışınca dosya bulunamaz (`ENOENT`) | `path.join(__dirname, …)` |
 | Çapa bulunamayınca devam etmek | Yama "ok" der ama hiçbir şey değişmemiştir | `if (!t.includes(capa)) throw …` |
 | Desktop açıkken çalıştırmak | Desktop kapanınca değişiklik kaybolur | Önce Desktop'ı kapat ([kod-ile-power-bi-is-akisi.md](../architecture/kod-ile-power-bi-is-akisi.md#altın-kural-desktop-açıkken-dosyaya-dokunma)) |
+| Diziyi yeniden sıralarken **iç dizinin düzleşmesi** | Dosya geçerli JSON kalır ama **yapı bozulur**; Power BI raporu açamaz | Aşağıya bak |
+
+### İç dizinin düzleşmesi
+
+Rapor dosyalarında "dizi içinde dizi" yapısı vardır — dilimleyicinin seçili değerleri böyle saklanır:
+
+```json
+"Values": [ [ { "Literal": { "Value": "'A'" } } ], [ { "Literal": { "Value": "'B'" } } ] ]
+```
+
+Bu diziyi yeniden sıralamak isteyince PowerShell'in boru hattı iç dizileri **açar** ve yapı tek katmana iner:
+
+```powershell
+$v.Values = @(1,0 | ForEach-Object { $v.Values[$_] })    # YANLIŞ -> [ {...}, {...} ]
+$v.Values = @(1,0 | ForEach-Object { , $v.Values[$_] })  # DOĞRU  -> [ [{...}], [{...}] ]
+```
+
+Baştaki `,` ifadeyi "tek elemanlı dizi" yapar ve açılmayı engeller. Aynı tuzak JavaScript'te `[].concat(...)` ve `flat()` ile, Python'da `sum(listeler, [])` ile kurulur.
+
+**Asıl ders tek satırda:** çıktı **geçerli JSON** olduğu için `JSON.parse` / `ConvertFrom-Json` hata vermez. Hata ancak dosyayı okuyan program (burada Power BI) patlayınca ortaya çıkar. Bu yüzden yamadan sonra **yapıyı** kaynakla karşılaştır, yalnız "geçerli mi" diye bakma:
+
+```powershell
+# eleman SAYISI yetmez: bozuk halde de 2 eleman var. Elemanin DIZI olup olmadigina bak.
+function YapiOzeti($d) { (@($d) | ForEach-Object { if ($_ -is [Array]) {'dizi'} else {'nesne'} }) -join ',' }
+if ((YapiOzeti $yeni.Values) -ne (YapiOzeti $kaynak.Values)) { throw 'yapi bozuldu, yazma' }
+```
+
+Çalıştırılabilir örnek: [examples/json-dizi-duzlesmesi.ps1](../examples/json-dizi-duzlesmesi.ps1) — hatayı, iki doğru yöntemi ve yazmadan önceki kontrolü gösterir.
+
+Gerçek bir olay: bir mizan raporunda dilimleyicinin seçim sırasını düzeltmek için dosya bu şekilde yeniden yazıldı; dosya geçerli JSON'du ama rapor açılmaz oldu. Dosya yedekten geri alındı. Bu yüzden **yamadan önce yedek al** — yamanın kendisi kadar önemli.
 
 ## 8. Doğrulama
 

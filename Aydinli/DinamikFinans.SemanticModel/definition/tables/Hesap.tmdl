@@ -198,7 +198,9 @@ table Hesap
 				        & ", '" & db & ":' || T0.""AcctCode"" ""HesapKey"""
 				        & ", CASE WHEN T0.""FatherNum"" IS NULL THEN NULL ELSE '" & db & ":' || T0.""FatherNum"" END ""UstHesapKey"""
 				        & ", T0.""AcctCode"" ""HesapKodu"""
-				        & ", CASE WHEN T0.""Levels"" = 1 THEN T0.""AcctName"" ELSE T0.""AcctCode"" || ' - ' || T0.""AcctName"" END ""HesapAdi"""
+				        // Ayrac ' > ': hesap adlarinin 13.633'unde '-' geciyor, Excel'de metni sutunlara
+				        // bolerken yanlis yerden ayiriyordu. '>' hicbir hesap/cari adinda gecmiyor (2026-11-24).
+				        & ", CASE WHEN T0.""Levels"" = 1 THEN T0.""AcctName"" ELSE T0.""AcctCode"" || ' > ' || T0.""AcctName"" END ""HesapAdi"""
 				        & ", T0.""Levels"" ""Seviye"""
 				        & ", T0.""Postable"" ""Kayit"""
 				        & " FROM """ & db & """.OACT T0",

@@ -4,17 +4,42 @@
 table Hareket
 	lineageTag: 59120828-8967-48e0-b1c9-26693f370dfb
 
-	/// Onay kutusu bossa acilis/kapanis fisleri disarida kalir (prosedurun varsayilani).
-	/// Olcu referansi CALCULATE icinde yeniden hesaplanir; VAR kullanilsaydi hesaplanmazdi.
+	/// Iki kesit filtresi tek CALCULATE'te:
+	/// 1) Fis turu - onay kutusu bossa acilis/kapanis fisleri disarida (prosedurdeki kapanisBakiye=0).
+	/// Kutu isaretliyse Dahil=TRUE olur ve kosul her satir icin dogru, yani filtre etkisiz kalir.
+	/// 2) Hesap araligi - prosedurdeki acctcode1/acctcode2. Sinir secilmemisse o taraf uygulanmaz.
+	/// Olcu referansi ([Borç Ham]) CALCULATE icinde yeniden hesaplanir; VAR kullanilsaydi hesaplanmazdi.
 	measure Borç =
-			IF([Cari Dışı Satır], BLANK(),
-			    IF([Açılış Dahil], [Borç Ham], CALCULATE([Borç Ham], Hareket[FisTuru] = "Normal hareket")))
+			VAR Dahil = [Açılış Dahil]
+			VAR Bas = [Hesap Alt Sınır]
+			VAR Bit = [Hesap Üst Sınır]
+			RETURN
+			    IF([Cari Dışı Satır], BLANK(),
+			        CALCULATE(
+			            [Borç Ham],
+			            KEEPFILTERS(FILTER(VALUES(Hareket[FisTuru]),
+			                Dahil || Hareket[FisTuru] = "Normal hareket")),
+			            KEEPFILTERS(FILTER(VALUES(Hesap[HesapKodu]),
+			                (ISBLANK(Bas) || Hesap[HesapKodu] >= Bas)
+			                    && (ISBLANK(Bit) || Hesap[HesapKodu] <= Bit)))
+			        ))
 		formatString: #,0.00
 		lineageTag: 74b0fa77-8b2c-4aac-81c0-08a7858e3afd
 
 	measure Alacak =
-			IF([Cari Dışı Satır], BLANK(),
-			    IF([Açılış Dahil], [Alacak Ham], CALCULATE([Alacak Ham], Hareket[FisTuru] = "Normal hareket")))
+			VAR Dahil = [Açılış Dahil]
+			VAR Bas = [Hesap Alt Sınır]
+			VAR Bit = [Hesap Üst Sınır]
+			RETURN
+			    IF([Cari Dışı Satır], BLANK(),
+			        CALCULATE(
+			            [Alacak Ham],
+			            KEEPFILTERS(FILTER(VALUES(Hareket[FisTuru]),
+			                Dahil || Hareket[FisTuru] = "Normal hareket")),
+			            KEEPFILTERS(FILTER(VALUES(Hesap[HesapKodu]),
+			                (ISBLANK(Bas) || Hesap[HesapKodu] >= Bas)
+			                    && (ISBLANK(Bit) || Hesap[HesapKodu] <= Bit)))
+			        ))
 		formatString: #,0.00
 		lineageTag: b8c08465-68cd-47c4-9bc6-14d22c19236f
 
@@ -144,9 +169,22 @@ table Hareket
 		lineageTag: c9aaf729-dc80-4771-b4c0-23a87647a9a9
 
 	/// Bos cari satirinda bu da bos donmeli: matris ancak BUTUN deger kolonlari bossa satiri gizler.
+	/// Borç/Alacak ile ayni filtreler uygulanir: aralik disinda kalan satirda bu da bos donmeli,
+	/// yoksa matris butun tutarlari bos olan satiri yine gosterir.
 	measure 'Para Birimi' =
-			IF([Cari Dışı Satır], BLANK(),
-			    IF([Açılış Dahil], [PB Ham], CALCULATE([PB Ham], Hareket[FisTuru] = "Normal hareket")))
+			VAR Dahil = [Açılış Dahil]
+			VAR Bas = [Hesap Alt Sınır]
+			VAR Bit = [Hesap Üst Sınır]
+			RETURN
+			    IF([Cari Dışı Satır], BLANK(),
+			        CALCULATE(
+			            [PB Ham],
+			            KEEPFILTERS(FILTER(VALUES(Hareket[FisTuru]),
+			                Dahil || Hareket[FisTuru] = "Normal hareket")),
+			            KEEPFILTERS(FILTER(VALUES(Hesap[HesapKodu]),
+			                (ISBLANK(Bas) || Hesap[HesapKodu] >= Bas)
+			                    && (ISBLANK(Bit) || Hesap[HesapKodu] <= Bit)))
+			        ))
 		lineageTag: d01dc361-1bfc-45da-bcb9-ef25cb29625a
 
 	/// Bulunulan satirda (firma/hesap/cari kirilimi) birden fazla para birimi var mi?
@@ -165,6 +203,16 @@ table Hareket
 	measure 'Cari Dışı Satır' = ISINSCOPE(Hareket[CariAdi]) && ISBLANK(SELECTEDVALUE(Hareket[CariAdi]))
 		isHidden
 		lineageTag: 1c9446cc-81ed-4e1b-b904-0bfa09d8838c
+
+	/// Hesap araligi sinirlari (prosedurdeki acctcode1 / acctcode2).
+	/// Dilimleyicide secim yoksa BLANK doner ve o taraf uygulanmaz.
+	measure 'Hesap Alt Sınır' = SELECTEDVALUE('Hesap Aralığı Başlangıç'[Hesap Kodu (başlangıç)])
+		isHidden
+		lineageTag: e65ba3f5-8d53-441f-a848-e13e5c7fd9d0
+
+	measure 'Hesap Üst Sınır' = SELECTEDVALUE('Hesap Aralığı Bitiş'[Hesap Kodu (bitiş)])
+		isHidden
+		lineageTag: 519e78a5-e91e-4c80-8521-5359f13a5201
 
 	column Firma
 		dataType: string
@@ -358,7 +406,8 @@ table Hareket
 				        & ", T1.""ShortName"" ""MuhatapKodu"""
 				        // CariDetay: ShortName yalniz OCRD'de varsa cari
 				        & ", CASE WHEN T2.""CardCode"" IS NULL THEN NULL ELSE T1.""ShortName"" END ""CariKodu"""
-				        & ", T2.""CardName"" ""CariAdi"""
+				        // Cari kodu + adi, hesap adiyla ayni ayracla (bkz. Hesap.tmdl)
+				        & ", CASE WHEN T2.""CardCode"" IS NULL THEN NULL ELSE T2.""CardCode"" || ' > ' || T2.""CardName"" END ""CariAdi"""
 				        & ", CASE T2.""CardType"" WHEN 'C' THEN 'Müşteri' WHEN 'S' THEN 'Tedarikçi' ELSE NULL END ""CariTipi"""
 				        & ", T1.""LineMemo"" ""Aciklama"""
 				        & ", T1.""Debit"" ""BorcTutar"""

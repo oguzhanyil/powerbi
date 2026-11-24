@@ -107,16 +107,6 @@ cultureInfo tr-TR
 			            },
 			            "Weight": 0.9
 			          }
-			        },
-			        {
-			          "Seviye 2": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
 			        }
 			      ]
 			    },
@@ -136,16 +126,6 @@ cultureInfo tr-TR
 			        },
 			        {
 			          "Ana Hesap Grubu": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        },
-			        {
-			          "Seviye 1": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -448,16 +428,6 @@ cultureInfo tr-TR
 			          "lv 5": {
 			            "State": "Generated"
 			          }
-			        },
-			        {
-			          "Seviye 5": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
 			        }
 			      ]
 			    },
@@ -474,16 +444,6 @@ cultureInfo tr-TR
 			          "lv 6": {
 			            "State": "Generated"
 			          }
-			        },
-			        {
-			          "Seviye 6": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
 			        }
 			      ]
 			    },
@@ -499,16 +459,6 @@ cultureInfo tr-TR
 			        {
 			          "lv 7": {
 			            "State": "Generated"
-			          }
-			        },
-			        {
-			          "Seviye 7": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
 			          }
 			        }
 			      ]
@@ -2015,10 +1965,40 @@ cultureInfo tr-TR
 			          "ConceptualProperty": "CariAdi"
 			        }
 			      },
+			      "State": "Generated"
+			    },
+			    "hesap_aralığı_başlangıç.hesap_kodu_başlangıç": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hesap Aralığı Başlangıç",
+			          "ConceptualProperty": "Hesap Kodu (başlangıç)"
+			        }
+			      },
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Cari": {
+			          "Hesap aralığı — başlangıç": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "hesap_aralığı_bitiş.hesap_kodu_bitiş": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hesap Aralığı Bitiş",
+			          "ConceptualProperty": "Hesap Kodu (bitiş)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Hesap aralığı — bitiş": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",

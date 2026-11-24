@@ -71,6 +71,9 @@ Gerçek bir görev sırasında açıklandı; alıştırma veya kendi açıklaman
 | 2026-11-12 | ERP rapor prosedürünün parametrelerini modele dağıtmak (dilimleyici / ölçü / seviye / taşınmaz) | 6, 7, 8 | 21 parametreli bir mizan prosedüründen üç mekanizmanın taşınması |
 | 2026-11-12 | Bağlantısız mod tablosu + `SWITCH`: ölçünün hangi kaynak sütunu toplayacağını kullanıcı seçer | 8 | Yerel / sistem / işlem para birimi seçicisi |
 | 2026-11-12 | ERP'nin önceden çevirdiği para birimi kolonları; işlem PB'de "borç = alacak" değişmezinin geçersizliği | 6, 11 | Karma para birimli fiş ve eksik döviz tutarı |
+| 2026-11-24 | Aralık parametresi: iki bağımsız tablo + `CALCULATE`/`KEEPFILTERS`; metin sıralamasının sayısal sezgiden farkı | 8 | Mizanda "şu hesaptan şu hesaba" seçimi |
+| 2026-11-24 | Ayraç seçimini veriye bakarak yapmak (Excel'de metni sütunlara bölme) | 11 | Hesap adlarındaki `-` yüzünden ayrıştırmanın bozulması |
+| 2026-11-24 | JSON yamasında iç dizinin düzleşmesi; "geçerli JSON" ile "doğru yapı" farkı; yazmadan önce yapı kontrolü ve yedek | 2, 13 | Rapor dosyasının bozulup yedekten geri alınması |
 
 ## Pekiştirilmesi gereken konular
 

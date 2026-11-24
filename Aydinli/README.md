@@ -129,6 +129,7 @@ Kaynak: `HS_TrialBalanceNewHANA` (her şirket şemasında, 21 parametre). Prosed
 | `devreden` | `Devir Bakiye` ölçüsü (matriste **Açılış Bakiye**) + `Kapanış Bakiye` | devreden=1 karşılığı: dönem öncesi her zaman hesaplanır |
 | `Currency` | `Para Birimi` bağlantısız tablosu (tek açılır liste: Tüm PB / Yerel / Sistem / her döviz kodu) + `Borç Ham`/`Alacak Ham` ölçülerinde `SWITCH` | Yerel PB (UPB) |
 | `CariDetay` | `Hareket[CariAdi]`, `[CariKodu]`, `[CariTipi]` sütunları + alan parametresinde **Cari** girişi (tek kırılım girişi; para birimi kırılım değil, ölçü kolonu) | kapalı (seçilmezse cari kırılımı yok) |
+| `acctcode1` / `acctcode2` | `Hesap Aralığı Başlangıç` / `Hesap Aralığı Bitiş` bağımsız tabloları + iki dilimleyici; `Borç`/`Alacak`/`Para Birimi` ölçülerinde `CALCULATE` filtresi | seçim yok (sınırsız) |
 | `DateType` | taşınmadı (yalnız `RefDate` kullanılıyor; veride `TaxDate` farkı 60 satır) | — |
 | `KebirMizan`, `negative`, `BAKIYESIZGOSTERME`, `StokDetay`, `enflasyonKayitlari`, `BPLId`, `LVL1/2`, `acctcode1/2`, `checkDuzeltme13`, `journalvoucher`, `HAREKETGORMEMIS`, `ReportType` | taşınmadı | — |
 
@@ -184,6 +185,50 @@ Tek PB seçimindeki tutarlar, Tüm PB'deki aynı para biriminin tutarlarıyla bi
 ⚠️ **Tüm PB modunda TRY ve USD netleri sıfır değil.** Nedeni veride doğrulandı: 4 karma para birimli fiş (bir satırı dövizli, karşı satırı TL) ve 3 satırda PB kodu girilmiş ama döviz tutarı boş bırakılmış. Prosedür de aynı sonucu verir. Denge kontrolü UPB ve SPB'de yapılır.
 
 Yukarıdaki "Tüm PB → …" satırları para birimine göre gruplanmış **SQL referanslarıdır**; raporda TPB seçiliyken bu dökümün karşılığı yoktur (karma satırlar boş kalır). Raporda tek bir para biriminin toplamını görmek için Para Birimi listesinden o kodu seç: EUR / GBP / USD satırları bu tabloyla birebir tutmalı.
+
+## Bilinen davranış: seviye seçim sırası (2026-11-24)
+
+Hesap seviyesi dilimleyicisi bir **alan parametresidir**. Power BI, seçilen alanları `Hesap Seviyesi[Sıra]` sütununa göre değil, **kullanıcının tıklama sırasına** göre matrise yerleştirir. Önce Seviye 4 sonra Seviye 3 seçilirse kırılım `4 > 3` olur.
+
+Dosyadan doğrulandı: Desktop hem dilimleyicinin kayıtlı seçimini hem matrisin satır alanlarını tıklama sırasıyla yazıyor.
+
+- **Kullanırken:** seviyeleri **artan sırada** seç (önce 3, sonra 4). Yanlış sıraya girdiysen dilimleyiciyi temizleyip doğru sırayla seç.
+- **Kullanıcı kararı (2026-11-24):** Bu davranışa dokunulmayacak. Değerlendirilip bırakılan seçenekler: seviye aralığı (başlangıç–bitiş) dilimleyicileri, küçük seviyeleri listeden gizlemek, sabit hiyerarşi.
+- Power BI dilimleyicilerinde öğeleri "pasif/gri" yapmak mümkün değil; öğe ya listededir ya değildir.
+
+> ⚠️ **Kayıtlı sırayı dosyadan düzeltmeye kalkma.** 2026-11-24'te denendi ve rapor açılmaz hâle geldi: `Values` / `decomposedIdentities.values` dizileri **dizi içinde dizi** yapısındadır, bir JSON aracından geçirilirken düzleşebilir. Ayrıntı ve doğru yöntem: [learn/programming/node-json-oku-degistir-yaz.md](../learn/programming/node-json-oku-degistir-yaz.md).
+
+## Hesap aralığı (2026-11-24)
+
+Sol panelde iki dilimleyici: **Hesap aralığı — başlangıç** ve **— bitiş**. İkisi de bağımsız tablodur; seçim yoksa o taraf uygulanmaz. Tek seçimli ve **arama kutuludur** (`general.selfFilterEnabled`) — yaklaşık 6.000 hesap kodu arasından yazarak bulunur.
+
+Sıralama: başlangıç **artan** (küçük kod üstte), bitiş **azalan** (`query.sortDefinition` → `Descending`). İki sınır da listenin başındakinden seçilebilsin diye.
+
+Karşılaştırma prosedürdeki gibi **metin sıralamasına** göre yapılır (`AcctCode >= :acctcode1 AND <= :acctcode2`). Hesap kodları farklı uzunlukta olduğu için sonuç sayısal sezgiden ayrılabilir:
+
+| Aralık | Ne gelir |
+|---|---|
+| `1` → `2` | 1 ile başlayan bütün hesaplar (1.228 hesap) **ve** `2` kodunun kendisi |
+| `100` → `200` | `100`, `10001`, `1000100001` … `198…` ve ayrıca `2` ile 15 haneli kök `100000000000000` |
+
+Pratik kullanım: bir ana grubun tamamı için `1` → `2` gibi sınırlar seçilir. Davranış ERP ekranıyla birebir aynıdır (2026-11-24 doğrulandı).
+
+## Ayraç ve kod gösterimi (2026-11-24)
+
+- Hesap adı: `1000100001 > KASA HESABI TL` — ayraç **`-` yerine `>`**. Hesap adlarının 13.633'ünde `-` geçtiği için Excel'de "metni sütunlara böl" yanlış yerden ayırıyordu. `>` hiçbir hesap, cari ya da şirket adında geçmiyor (kontrol edildi).
+- Cari adı: `CardCode > CardName` — cari kodu artık ada dahil, aynı ayraçla.
+- Kök hesaplarda (Seviye 1) kod gösterilmez, yalnız ad.
+- Şirket adı: `6010 > AYDINLI İNŞ.TURZ.SAN.TİC.` — kod `ADM1."GlblLocNum"` alanından.
+  - ⚠️ Kolon adı **`GlblLocNum`** (iki `l`), `GlbLocNum` değil; `OADM`'de değil **`ADM1`**'de. Her şema için ADM1 tek satır, `OADM` ile `CROSS JOIN` edilir.
+  - 2026-11-24 kontrolü: 9 şirkette de dolu, kodlar tekil (1020, 1052, 3010, 6010, 6020, 6030, 6040, 6060, 6080).
+  - `Firma[FirmaAdi]`, `FirmaKodu` sütununa göre sıralanır. Kod boş kalırsa yalnız ad gösterilir.
+  - Matristeki firma seviyesi, firma dilimleyicisi ve başlıktaki seçim özeti aynı biçimi kullanır.
+
+## Varsayılan tarih aralığı
+
+Tarih dilimleyicisinin kayıtlı varsayılanı: **yılın başı → bulunulan ayın başı** (şu an 01.01.2026 → 01.11.2026).
+
+⚠️ Bu **kayıtlı bir değer**, kendiliğinden ilerlemez. Yıl ya da ay değişince raporu açıp dilimleyiciyi güncellemek ve kaydetmek gerekir. Gerçekten dinamik olması istenirse tarih tablosuna yenilemede hesaplanan bir "varsayılan dönem" bayrak sütunu eklenebilir; o durumda ikinci bir dilimleyici gerekir.
 
 **Veri kontrolleri (2026-11-12, HANA)**
 - Açılış fişi (`TransType = -2`): 1.924 satır. Dahil edildiğinde toplam borç 8,34 milyar; prosedürün varsayılanıyla (hariç) 4,16 milyar. `TransType = -3` (kapanış) veride henüz yok.

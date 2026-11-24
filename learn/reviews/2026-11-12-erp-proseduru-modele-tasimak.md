@@ -66,6 +66,44 @@ Gizlemenin güvenli olduğu **SQL ile doğrulandı**: hesapların hepsi tek tip 
 
 **Doğrulanmadı:** `ISINSCOPE`'un alan parametresiyle sürülen satır seviyelerinde beklendiği gibi davrandığı Desktop'ta sınanmadı. Davranmazsa koruma sessizce devre dışı kalır (boş satır geri gelir), yanlış tutar üretmez.
 
+## Ek 5 (2026-11-24): aralık parametresi ve ayraç
+
+Dört istek daha karşılandı; derse §4.4 (aralık parametreleri) ve §4.5 (ayraç seçimi) eklendi.
+
+| İddia | Durum | Yöntem |
+|---|---|---|
+| Hesap adlarının önemli bölümünde `-` geçiyor, `>` hiç geçmiyor | doğrulandı | Tüm şirketlerde sayıldı: 52.977 hesap adının 13.633'ünde `-`, 0'ında `>`; 7.073 cari adının 675'inde `-`, 0'ında `>` |
+| Metin aralığı `kod1`–`kod2` prosedürle aynı sonucu verir ve sezgiden ayrılabilir | doğrulandı | Gerçek hesap planında `100`–`200` ve `1`–`2` aralıkları çalıştırıldı; `2` kodunun ve 15 haneli kökün aralığa girdiği görüldü |
+| Şirket adının önüne ERP'deki şirket kodunun eklenmesi | doğrulandı | Alan ilk aradığım tabloda ve o yazımla yoktu; kullanıcının düzeltmesiyle şema genelinde kolon adı arandı ve ek tablodaki doğru yazım bulundu. 9 şirkette de dolu ve tekil olduğu sorguyla görüldü |
+| `CALCULATE` içinde `VALUES` vs `ALL` maliyet farkı | **değerlendirme** | Ölçülmedi; DAX'ın bilinen davranışına dayanıyor |
+| Aralık ve ayraç değişikliklerinin raporda doğru çalışması | **doğrulanmadı** | Desktop'ta yenilenmedi |
+
+Gizlilik: derse eklenen örnek SQL uydurma kolon adlarıyla yazıldı; gerçek hesap kodu, şirket adı ve tutar geçmiyor.
+
+### Ek: alan parametresinde sıra (§4.4.1)
+
+| İddia | Durum | Yöntem |
+|---|---|---|
+| Alan parametresinde matris sırasını **tıklama sırası** belirler, sıra sütunu değil | doğrulandı | Kullanıcı önce 4. sonra 3. seviyeyi seçip kaydetti; kaydedilen dosyada hem dilimleyicinin seçim dizisi hem görselin `projections` dizisi tıklama sırasında çıktı |
+| Kayıtlı sıra dosyadan düzeltilebilir | doğrulandı | Üç paralel dizi (`Values`, `decomposedIdentities.values`, `valueMap`) ve görselin `projections` + `expansionStates.levels` dizileri sıra düzenine göre yeniden sıralandı; sonuç JSON olarak doğrulandı |
+| Sonraki tıklamalarda sıranın yine bozulup bozulmayacağı | **doğrulanmadı** | Desktop'ta tekrar denenmedi; davranışın görselin kendisinden geldiği, modelden değiştirilemediği sonucuna dosya kanıtıyla varıldı |
+
+Dilimleyici arama kutusunun özellik adı (`selfFilterEnabled`) tahmin edilmedi; depodaki başka bir projenin mevcut yamasından alındı. Görsel sıralama bloğunun biçimi de Desktop'ın kendi kaydettiği bir görselden kopyalandı.
+
+### Ek: bozulan rapor ve geri alma
+
+Kayıtlı seviye sırasını dosyadan düzeltme denemesi **raporu açılmaz hâle getirdi**. Dosyalar yedekten geri alındı; kullanıcı kararıyla sıra davranışına artık dokunulmuyor.
+
+| Konu | Durum | Yöntem |
+|---|---|---|
+| Hatanın nedeni: `Values` / `decomposedIdentities.values` dizi-içinde-dizi yapısının düzleşmesi | doğrulandı | Bozuk ve sağlam dosyaların farkı karşılaştırıldı; düzleşme doğrudan görüldü |
+| Geri alma sonrası dosyaların sağlam olduğu | doğrulandı | Yedekler geri yazıldı, iç dizi yapısı ve matrisin genişletme bloğu yeniden kontrol edildi |
+| `examples/json-dizi-duzlesmesi.ps1` | doğrulandı | Çalıştırıldı; hatalı yöntem "KALDI", iki doğru yöntem "GEÇTİ" verdi |
+| Örnekteki yapı kontrolünün ilk hâli | **düzeltildi** | İlk sürüm eleman sayısına bakıyordu ve bozuk çıktıyı "geçti" sayıyordu; elemanın dizi olup olmadığına bakacak şekilde değiştirildi ve yeniden çalıştırıldı |
+| Geri alınan raporun Desktop'ta açıldığı | **doğrulanmadı** | Kullanıcının açması bekleniyor |
+
+Çıkarılan ders `programming/node-json-oku-degistir-yaz.md` §7'ye eklendi: geçerli JSON üretmek yapının doğru olduğu anlamına gelmez; yamadan önce yedek al, yazmadan önce yapıyı kaynakla karşılaştır.
+
 ## Açık kalanlar
 
 - Modelin Desktop'ta yenilenmesi ve üç mekanizmanın gerçek veride doğrulanması: **yapılmadı**. Ders ve rotada DAX tarafı "doğrulanmadı" diye işaretli.

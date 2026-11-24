@@ -1,0 +1,19 @@
+/// Prosedurdeki acctcode2 parametresi: hesap araliginin UST siniri.
+/// Bkz. 'Hesap Aralığı Başlangıç'. Secim yoksa ust sinir uygulanmaz.
+table 'Hesap Aralığı Bitiş'
+	lineageTag: 5df36805-1e8b-4a5d-a2f1-65ce8869e0f1
+
+	column 'Hesap Kodu (bitiş)'
+		dataType: string
+		lineageTag: 770e7da6-a16b-41df-b5c0-910f7fe41f04
+		summarizeBy: none
+		sourceColumn: [Hesap Kodu (bitiş)]
+
+	partition 'Hesap Aralığı Bitiş' = calculated
+		mode: import
+		source =
+				SELECTCOLUMNS(
+				    DISTINCT(Hesap[HesapKodu]),
+				    "Hesap Kodu (bitiş)", Hesap[HesapKodu]
+				)
+
